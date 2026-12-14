@@ -304,7 +304,7 @@ def claims(vocab, repo_dir):
 
     A read or write of a format that has profiles (vocab/profiles.yml) in main code also gets
     "profile": the variable names and conventions found in the code of the files with the call
-    (see file_profiles), and its evidence is a call in a file that holds profile entries, when
+    (see file_profiles), and its evidence is a call in the file that holds the most entries, when
     there is one.
     """
     exts = {e for _, _, es, _ in vocab.code for e in es}
@@ -350,10 +350,10 @@ def claims(vocab, repo_dir):
             entries = profiles.get(key[0])
             if entries is not None and key[1] in ("reads", "writes"):
                 c.setdefault("profile", set()).update(entries)
-            # Lower is better: main code first, then (for a profiled format) a file whose code
-            # holds profile entries, so the evidence line sits next to the names, then a call
-            # rather than a definition or an import.
-            r = (PRIORITY[place], 0 if entries or key[0] not in vocab.profiles else 1, decl)
+            # Lower is better: main code first, then (for a profiled format) the file whose code
+            # holds the most profile entries, so the evidence line sits next to the names, then a
+            # call rather than a definition or an import.
+            r = (PRIORITY[place], -len(entries or ()), decl)
             if key not in rank or r < rank[key]:
                 rank[key] = r
                 c.update(evidence=s[:180], file=rel, line=i, where=place)

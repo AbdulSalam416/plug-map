@@ -202,6 +202,7 @@ class ProfileScopeTest(unittest.TestCase):
     def test_names_go_to_the_format_of_the_nearest_call_and_evidence_follows_them(self):
         by = claims_for({
             "pkg/a_io.py": 'ds = xr.open_dataset("other.nc")\n',
+            "pkg/a_temp.py": 'ds = xr.open_dataset(p)\nx = ds["t2m"]\n',
             "pkg/b_convert.py": ('def convert(src, dst):\n    ds = xr.open_dataset(src)\n'
                                  '    t = ds["t2m"]\n    u = ds["u100"]\n' + "    x = 1\n" * 10 +
                                  '    f = h5py.File(dst, "w")\n    f["GTI"] = gti\n'),

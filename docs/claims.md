@@ -57,7 +57,8 @@ Every dependency each tool declares, not only the ones that match a vocabulary t
  "tools": [
   {"name": "PyBOP", "repo": "https://github.com/pybop-team/pybop", "commit": "87f1bd56…", "purl": "pkg:pypi/pybop",
    "declares": [{"registry": "pypi", "name": "pybop", "file": "pyproject.toml"}],
-   "deps": [{"registry": "pypi", "name": "pybamm", "file": "pyproject.toml"}, …]}]}
+   "deps": [{"registry": "pypi", "name": "pybamm", "file": "pyproject.toml", "scope": "runtime"},
+            {"registry": "pypi", "name": "pytest", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}, …]}]}
 ```
 
 One entry per tool that was read. Tool fields:
@@ -67,11 +68,21 @@ One entry per tool that was read. Tool fields:
 | `name`, `repo`, `commit`, `purl` | yes | as in `data/tools/<slug>.json` |
 | `skipped` | when not recorded | why: no cached clone, or the clone is at another commit than the one recorded. Such a tool has no `declares` or `deps` |
 | `declares` | when recorded | the package names the tool declares for itself, in every manifest that has one |
-| `deps` | when recorded | every dependency in its top-level manifests, one row per (manifest, registry, name) |
+| `deps` | when recorded | every dependency in its top-level manifests, one row per (manifest, registry, name, section) |
 
 `declares` rows: `registry`, `name` (as written), `file` (the manifest), and when present `uuid` (Julia `Project.toml`) and `private: true` (the manifest asks the registry never to publish it: npm `"private": true`, or the PyPI classifier `Private :: Do Not Upload`). This list is wider than the PURL: it also reads the `name` of a Julia `Project.toml`, and all manifests rather than the first. The `purl` stays as it was, because it identifies the tool in the claims.
 
-`deps` rows: `registry`, `name` (as written in the manifest), `file`, and `uuid` for Julia dependencies. It includes build, test, docs and optional dependencies; the manifest section isn't recorded.
+`deps` rows: `registry`, `name` (as written in the manifest), `file`, `scope`, `extra` when the name is listed under a named extra, and `uuid` for Julia dependencies.
+
+`scope` says which part of the manifest lists the name. It separates a dependency needed only to test or document a tool, just as the code reader separates a call found only in tests:
+
+| scope | where |
+|---|---|
+| `runtime` | `[project] dependencies`, `install_requires`, Poetry `[tool.poetry.dependencies]`, Pipfile `[packages]`, package.json `dependencies`, composer `require`, Cargo `[dependencies]`, Julia `[deps]`, DESCRIPTION `Imports`/`Depends`, go.mod, a Gemfile `gem` outside a test/development group, Maven/Gradle dependencies not scoped to tests, `requirements.txt` and conda environment files |
+| `optional` | an extra (`[project.optional-dependencies]`, `extras_require`, `[options.extras_require]`), Julia `[weakdeps]`, package.json `peerDependencies`/`optionalDependencies`, DESCRIPTION `Suggests`, Maven `<optional>true` |
+| `dev` | an extra whose name contains one of the words test, tests, testing, doc, docs, documentation, dev, develop, development, lint, build, ci (split on `-`, `_`, `.`: `build_docs` is dev, `testkit` is not); `[build-system] requires`; `[dependency-groups]`; `dependencies` in any other pyproject table (tool environments such as `[tool.hatch.envs.*]`); Poetry dev and group tables; `tests_require`; Pipfile `[dev-packages]`; `devDependencies`, `require-dev`, Cargo `[dev-dependencies]`; Julia `[extras]`; Gemfile test/development groups; Maven `<scope>test</scope>`, Gradle `test*` configurations; requirements and environment files whose name contains one of those words (`requirements_dev.txt`, `environment_docs.yaml`) |
+
+`extra` is the extra's name as written, also for a dev extra such as `test`. A name listed in several sections gets one row per section, so nothing is lost; `data/deplinks.json` takes the strongest. Julia `[extras]` rows are recorded here but, as before, aren't used for claims.
 
 Registries, named as Package-URL types: `pypi` (requirements*.txt, pyproject.toml, setup.py, setup.cfg, Pipfile, and the `- pip:` list of a conda environment file), `conda` (the rest of environment*.yml), `npm` (package.json), `composer`, `gem` (Gemfile), `cargo`, `julia` (Project.toml), `golang` (go.mod), `cran` (DESCRIPTION), `maven` (pom.xml, build.gradle; the artifact id only).
 
@@ -84,7 +95,9 @@ Direct links: tool A declares tool B's package as a dependency. Computed by `pyt
   {"from": "https://github.com/assume-framework/assume", "from_purl": "pkg:pypi/assume-framework", "commit": "12aff48c…",
    "to": "https://github.com/PyPSA/PyPSA", "to_purl": "pkg:pypi/pypsa", "to_commit": "6c455945…",
    "declared_in": "pyproject.toml",
-   "evidence": [{"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}],
+   "evidence": [{"registry": "conda", "name": "pypsa", "file": "environment_docs.yaml", "scope": "dev", "cross_registry": "conda→pypi"},
+                {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "network"}],
+   "scope": "optional",
    "terms": ["pypsa"]}]}
 ```
 
@@ -93,15 +106,17 @@ Direct links: tool A declares tool B's package as a dependency. Computed by `pyt
 | `from`, `from_purl`, `commit` | yes | the dependent tool and the commit whose manifests were read |
 | `to`, `to_purl`, `to_commit` | yes | the tool whose package it depends on |
 | `declared_in` | yes | the manifest of `to` that declares the matched name |
-| `evidence` | yes | one row per manifest entry: `registry`, `name` as written, `file` (in `from`, at `commit`). `uuid: true` when a Julia dependency's UUID equals the one `to` declares |
+| `evidence` | yes | one row per manifest entry: `registry`, `name` as written, `file` (in `from`, at `commit`), `scope`, `extra`. `uuid: true` when a Julia dependency's UUID equals the one `to` declares; `cross_registry: "conda→pypi"` when a conda package was matched to a PyPI name |
+| `scope` | yes | the strongest scope among the evidence rows: `runtime`, then `optional`, then `dev`. A `dev` link is a dependency for tests, docs or tooling only, like a code call found only in tests |
+| `cross_registry` | when every evidence row is | `conda→pypi`: the link rests only on conda packages matched to a PyPI name |
 | `terms` | when any | vocabulary terms (not weak ones) the same dependency is evidence of. Such a dependency is already a `uses` claim, so don't count it twice |
 | `shared_name` | when more than one | number of tools that declare the matched name; the link is made to each |
 
-Rules: a dependency matches only a name declared in the same registry (a conda package doesn't match a PyPI name). Names are compared after normalizing per registry: PEP 503 for PyPI (case, `-`, `_` and `.` are equivalent), lower case for conda and composer, lower case with `_` as `-` for cargo, as written for the rest. A Julia dependency whose UUID differs from the declared one isn't linked. A tool never links to itself, and names marked `private` aren't matched.
+Rules: a dependency matches a name declared in the same registry. The one exception: a conda package also matches a PyPI name when the two are equal after PEP 503 normalization (conda-forge mostly repackages PyPI releases under the same name). Such matches are flagged `cross_registry`. No tool declares a conda name, so otherwise conda dependencies would match nothing. Names are compared after normalizing per registry: PEP 503 for PyPI (case, `-`, `_` and `.` are equivalent), lower case for conda and composer, lower case with `_` as `-` for cargo, as written for the rest. A Julia dependency whose UUID differs from the declared one isn't linked. A tool never links to itself, and names marked `private` aren't matched.
 
 To link to the evidence on GitHub: `{from}/blob/{commit}/{file}`.
 
-Limits: a tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read.
+Limits: a tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read: an environment file in a subfolder (such as `envs/environment.yaml`) isn't in the sparse checkout. A conda→pypi match assumes the conda-forge package of that name is the PyPI project's; that isn't checked either. Scopes come from section and extra names, so an extra called `all` or `full` counts as optional even when it bundles test tools.
 
 ## `data/snapshots.json`
 

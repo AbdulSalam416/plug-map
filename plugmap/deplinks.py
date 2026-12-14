@@ -18,7 +18,7 @@ import re
 from collections import Counter, defaultdict
 
 from . import harvest
-from .extract.deps import manifest_deps, read_text
+from .extract.deps import SCOPES, manifest_deps, read_text
 from .paths import DEPLINKS, DEPS_DIR, TOOLS_DIR, category_entry, slugify
 from .purl import declared_names, pep503
 from .vocab import norm_dep
@@ -32,14 +32,19 @@ NORMALIZE = {
 }
 
 
+# A conda package matches a PyPI name too when the two are equal after PEP 503 normalization:
+# conda-forge mostly repackages PyPI releases under the same name. Flagged on the link.
+CROSS = {"conda": ("pypi", "conda→pypi")}
+
+
 def normalize(registry, name):
     return NORMALIZE.get(registry, lambda n: n)(name.strip())
 
 
 def _julia_uuids(text):
-    """name -> uuid for the [deps] and [weakdeps] tables of a Julia Project.toml."""
+    """name -> uuid for the [deps], [weakdeps] and [extras] tables of a Julia Project.toml."""
     out = {}
-    for m in re.finditer(r"^\[(?:deps|weakdeps)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.M | re.S):
+    for m in re.finditer(r"^\[(?:deps|weakdeps|extras)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.M | re.S):
         for k, v in re.findall(r"^\s*[\"']?([A-Za-z0-9_.\-]+)[\"']?\s*=\s*\"([0-9a-fA-F-]{36})\"", m.group(1), re.M):
             out[k] = v.lower()
     return out
@@ -57,8 +62,10 @@ def capture_tool(tool):
     files = harvest.top_files(dest)
     uuids = {}
     deps = []
-    for d in manifest_deps(dest, files):
-        row = {"registry": d["registry"], "name": d["written"], "file": d["file"]}
+    for d in manifest_deps(dest, files, record_only=True):
+        row = {"registry": d["registry"], "name": d["written"], "file": d["file"], "scope": d["scope"]}
+        if d.get("extra"):
+            row["extra"] = d["extra"]
         if d["registry"] == "julia":
             if d["file"] not in uuids:
                 uuids[d["file"]] = _julia_uuids(read_text(os.path.join(dest, d["file"])))
@@ -105,9 +112,11 @@ def links(records, vocab=None):
     """Direct links from dependency records (from every category, so links can cross them).
 
     One link per (dependent, dependency tool), with one evidence row per manifest entry.
-    Same registry only; no link from a repository to itself; names a manifest marks as never to
+    Same registry only, except a conda package matching a PyPI name (CROSS, flagged
+    `cross_registry`); no link from a repository to itself; names a manifest marks as never to
     be published (`private`) aren't matched. A Julia dependency whose UUID differs
     from the one the matched package declares is a different package and is not linked.
+    `scope` is the strongest scope among the evidence rows (runtime > optional > dev).
     `terms` lists the (non-weak) vocabulary terms the dependency is also evidence of, so a site
     can avoid counting the same dependency twice.
     """
@@ -126,23 +135,30 @@ def links(records, vocab=None):
     out = {}
     for r in tools.values():
         for dep in r["deps"]:
-            targets = by_name.get((dep["registry"], normalize(dep["registry"], dep["name"])), [])
-            for target, decl in targets:
-                if target["repo"] == r["repo"]:
-                    continue
-                if dep.get("uuid") and decl.get("uuid") and dep["uuid"] != decl["uuid"]:
-                    continue
-                link = out.setdefault((r["repo"], target["repo"]), {
-                    "from": r["repo"], "from_purl": r["purl"], "commit": r["commit"],
-                    "to": target["repo"], "to_purl": target["purl"], "to_commit": target["commit"],
-                    "declared_in": decl["file"], "evidence": []})
-                ev = {"registry": dep["registry"], "name": dep["name"], "file": dep["file"]}
-                if dep.get("uuid") and decl.get("uuid"):
-                    ev["uuid"] = True
-                if ev not in link["evidence"]:
-                    link["evidence"].append(ev)
-                if len(targets) > 1:
-                    link["shared_name"] = len(targets)
+            for registry, cross in [(dep["registry"], None)] + ([CROSS[dep["registry"]]] if dep["registry"] in CROSS else []):
+                targets = by_name.get((registry, normalize(registry, dep["name"])), [])
+                for target, decl in targets:
+                    if target["repo"] == r["repo"]:
+                        continue
+                    if dep.get("uuid") and decl.get("uuid") and dep["uuid"] != decl["uuid"]:
+                        continue
+                    link = out.setdefault((r["repo"], target["repo"]), {
+                        "from": r["repo"], "from_purl": r["purl"], "commit": r["commit"],
+                        "to": target["repo"], "to_purl": target["purl"], "to_commit": target["commit"],
+                        "declared_in": decl["file"], "evidence": []})
+                    ev = {k: dep[k] for k in ("registry", "name", "file", "scope", "extra") if dep.get(k)}
+                    if dep.get("uuid") and decl.get("uuid"):
+                        ev["uuid"] = True
+                    if cross:
+                        ev["cross_registry"] = cross
+                    if ev not in link["evidence"]:
+                        link["evidence"].append(ev)
+                    if len(targets) > 1:
+                        link["shared_name"] = len(targets)
+    for link in out.values():
+        link["scope"] = min((ev["scope"] for ev in link["evidence"]), key=SCOPES.index)
+        if all(ev.get("cross_registry") for ev in link["evidence"]):
+            link["cross_registry"] = link["evidence"][0]["cross_registry"]
     for link in out.values() if vocab is not None else ():
         terms = sorted({t for ev in link["evidence"] for t, weak in vocab.dep_index.get(norm_dep(ev["name"]), [])
                         if not weak})
@@ -162,6 +178,8 @@ def summary(found, vocab=None):
     registries = Counter(ev["registry"] for x in found for ev in {e["registry"]: e for e in x["evidence"]}.values())
     eco = [x for x in found if vocab is not None and any(vocab.kind(t) == "ecosystem" for t in x.get("terms", []))]
     return {"links": len(found), "by_registry": dict(registries.most_common()),
+            "by_scope": {s: sum(1 for x in found if x["scope"] == s) for s in SCOPES},
+            "cross_registry": sum(1 for x in found if x.get("cross_registry")),
             "with_terms": sum(1 for x in found if x.get("terms")), "with_ecosystem_terms": len(eco),
             "shared_name": sum(1 for x in found if x.get("shared_name")),
             "most_depended_on": to.most_common(15)}

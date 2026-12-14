@@ -223,6 +223,13 @@ class CallConditionsTest(unittest.TestCase):
         self.assertIn(("netcdf", "reads"), by)
         self.assertNotIn(("raster_gis", "reads"), by)
 
+    def test_own_to_file_method_is_not_a_gis_write(self):
+        by = claims_for({"pkg/results.py": "class Results:\n    def to_file(self, folder):\n        pass\n\n"
+                                            "def save(segment):\n    segment.to_file(folder=f)\n"})
+        self.assertNotIn(("vector_gis", "writes"), by)
+        by = claims_for({"pkg/regions.py": "def save(regions, out):\n    regions.to_crs(4326).to_file(out)\n"})
+        self.assertIn(("vector_gis", "writes"), by)
+
     def test_conditions_are_checked_by_validate(self):
         with mock.patch("plugmap.vocab._load", side_effect=self._vocab_with({"if_args": "(", "when": "x"})):
             problems = validate()

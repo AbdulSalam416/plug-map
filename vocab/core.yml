@@ -321,6 +321,8 @@ terms:
     languages:
     - python
     pattern: '\.to_file\s*\('
+    # many projects have a to_file method of their own: count it only in files that deal with GIS data
+    if_file: 'geopandas|\bgpd\.|GeoDataFrame|GeoSeries|fiona|pyogrio|\.shp\b|\.gpkg\b|geojson|GPKG|ESRI Shapefile|\.geometry\b|\bto_crs\s*\(|\bset_crs\s*\(|\bcrs\s*='
   - role: writes
     languages:
     - r

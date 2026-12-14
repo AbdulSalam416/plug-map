@@ -221,6 +221,9 @@
           l.scope = l.deps.some(function (d) { return d.s === 'runtime'; }) ? 'runtime' : 'optional';
           l.cross = l.deps.every(function (d) { return d.cr; });
         }
+        // Whether r's own code imports w's package: main, examples_or_tests, no or unknown, with the
+        // first import line (file, line) when there is one. Absent in data from before it was recorded.
+        l.imp = row[4] ? { s: row[4][0], f: row[4][1] || null, l: row[4][2] || null } : null;
         links.push(l); w.down.push(l); r.up.push(l);
       });
     });
@@ -297,7 +300,25 @@
     return h('span', { class: cls || 'ev' }, l.r.n + ' declares ', h('span', { class: 'mono' }, d.n), ' in ',
       href ? h('a', { href: href, target: '_blank', rel: 'noopener' }, d.f) : d.f,
       [brief ? '' : depScope(l), l.cross ? 'a conda package matched to the PyPI name' : ''].filter(Boolean).map(function (s) { return ' · ' + s; }).join(''),
-      l.deps.length > 1 ? ' (+' + (l.deps.length - 1) + ' more)' : '');
+      l.deps.length > 1 ? ' (+' + (l.deps.length - 1) + ' more)' : '',
+      depImport(l));
+  }
+  // Whether the dependent's own code imports the package: the first import line, linked at the commit
+  // that was read, or that it is declared but not imported. A declaration alone isn't use, so the
+  // difference is shown rather than hidden; the link keeps its tier either way.
+  function depImport(l) {
+    var m = l.imp;
+    if (!m) { return null; }
+    var place = function () {
+      var at = m.f + (m.l ? ':' + m.l : ''), href = evidenceLink(l.r, { f: m.f, l: m.l });
+      return h('span', { class: 'mono' }, href ? h('a', { href: href, target: '_blank', rel: 'noopener' }, at) : at);
+    };
+    if (m.s === 'main' && m.f) { return h('span', null, ' · imported in ', place()); }
+    if (m.s === 'examples_or_tests' && m.f) {
+      return h('span', { class: 'muted' }, ' · declared, not imported in main code (only in examples or tests: ', place(), ')');
+    }
+    if (m.s === 'no') { return h('span', { class: 'muted' }, ' · declared, not imported in main code'); }
+    return h('span', { class: 'muted' }, ' · imports not checked');
   }
   // Every directed link in the mapped data (one tool declares another's package as a dependency, or
   // writes a format in its own code that another reads in its own code), counted once per pair, by tier.

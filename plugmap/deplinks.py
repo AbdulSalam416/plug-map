@@ -7,6 +7,8 @@ Two steps, both offline and both reading the cached clones as text only:
               -> data/deps/<slug>.json
     match     a dependency links to the tool that declares the same name in the same registry
               -> data/deplinks.json
+    imports   whether the dependent's own code imports the dependency's package (imports.py),
+              recorded on each link as `import`
 
 Capture checks that the cached clone is still at the commit recorded for the tool and skips it
 otherwise, so every piece of evidence stays pinned to the commit the claims cite. It never
@@ -17,7 +19,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from . import harvest
+from . import harvest, imports
 from .extract.deps import SCOPES, manifest_deps, read_text
 from .paths import DEPLINKS, DEPS_DIR, TOOLS_DIR, category_entry, load_config, slugify
 from .purl import declared_names, pep503
@@ -188,6 +190,7 @@ def refresh(names, log=print):
     mapped = mapped_categories()
     vocab = Vocabulary(sorted({p for c in mapped for p in c.get("pack", [])}))
     found = links(load_records([slugify(c["name"]) for c in mapped]), vocab)
+    imports.add_imports(found)
     write_links(found)
     return found, vocab
 
@@ -202,6 +205,8 @@ def summary(found, vocab=None):
             "cross_registry": sum(1 for x in found if x.get("cross_registry")),
             "with_terms": sum(1 for x in found if x.get("terms")), "with_ecosystem_terms": len(eco),
             "shared_name": sum(1 for x in found if x.get("shared_name")),
+            "imported": {s: dict(Counter(x["import"]["imported"] for x in found if x["scope"] == s and x.get("import")))
+                         for s in SCOPES},
             "most_depended_on": to.most_common(15)}
 
 

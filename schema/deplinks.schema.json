@@ -15,7 +15,7 @@
     "cross_registry": {"enum": ["conda→pypi"]},
     "link": {
       "type": "object",
-      "required": ["from", "from_purl", "commit", "to", "to_purl", "to_commit", "declared_in", "evidence", "scope"],
+      "required": ["from", "from_purl", "commit", "to", "to_purl", "to_commit", "declared_in", "evidence", "scope", "import"],
       "additionalProperties": false,
       "properties": {
         "from": {"type": "string", "description": "Repository URL of the dependent tool."},
@@ -29,8 +29,45 @@
         "scope": {"$ref": "#/$defs/scope", "description": "Strongest scope among the evidence rows."},
         "cross_registry": {"$ref": "#/$defs/cross_registry", "description": "Present when every evidence row is a cross-registry match."},
         "terms": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
-        "shared_name": {"type": "integer", "minimum": 2, "description": "Number of tools that declare the matched name."}
+        "shared_name": {"type": "integer", "minimum": 2, "description": "Number of tools that declare the matched name."},
+        "import": {"$ref": "#/$defs/import"}
       }
+    },
+    "import": {
+      "type": "object",
+      "description": "Whether the dependent's own code imports the dependency's package, read from both clones at `commit` and `to_commit`.",
+      "required": ["imported"],
+      "additionalProperties": false,
+      "properties": {
+        "imported": {"enum": ["main", "examples_or_tests", "no", "unknown"]},
+        "names": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "Import names of the dependency that were looked for."},
+        "names_from": {"type": "string", "minLength": 1, "description": "What gave the names: `source tree`, a manifest file name, or `distribution name`."},
+        "evidence": {
+          "type": "object",
+          "required": ["file", "line", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "file": {"type": "string", "minLength": 1, "description": "Source file in `from`, at `commit`."},
+            "line": {"type": "integer", "minimum": 1},
+            "text": {"type": "string", "minLength": 1, "maxLength": 180},
+            "where": {"enum": ["examples", "tests"], "description": "Present when the import is only in examples or tests."}
+          }
+        },
+        "reason": {"type": "string", "minLength": 1, "description": "Why the result is unknown."}
+      },
+      "allOf": [
+        {"$comment": "Found: the names, and the best line, which says where only when it isn't main code.",
+         "if": {"properties": {"imported": {"const": "main"}}},
+         "then": {"required": ["names", "names_from", "evidence"],
+                  "properties": {"reason": false, "evidence": {"properties": {"where": false}}}}},
+        {"if": {"properties": {"imported": {"const": "examples_or_tests"}}},
+         "then": {"required": ["names", "names_from", "evidence"],
+                  "properties": {"reason": false, "evidence": {"required": ["where"]}}}},
+        {"if": {"properties": {"imported": {"const": "no"}}},
+         "then": {"required": ["names", "names_from"], "properties": {"reason": false, "evidence": false}}},
+        {"if": {"properties": {"imported": {"const": "unknown"}}},
+         "then": {"required": ["reason"], "properties": {"evidence": false}}}
+      ]
     },
     "evidence": {
       "type": "object",

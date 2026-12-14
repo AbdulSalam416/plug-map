@@ -16,7 +16,20 @@
      "scope": "runtime"
     }
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "examples_or_tests",
+    "names": [
+     "pypsa"
+    ],
+    "names_from": "source tree",
+    "evidence": {
+     "file": "docs/examples/run.py",
+     "line": 3,
+     "text": "import pypsa",
+     "where": "examples"
+    }
+   }
   },
   {
    "from": "https://github.com/wind-python/feedinlib",
@@ -34,7 +47,11 @@
      "scope": "optional"
     }
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "unknown",
+    "reason": "dependent: no cached clone"
+   }
   }
  ]
 }

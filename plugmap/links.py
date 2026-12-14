@@ -153,7 +153,8 @@ def compact(links):
     in the reader's manifests: [[file, name as written, scope, extra or null, cross registry]...],
     with trailing empty values left out, and, when known, a fifth: whether the reader imports the
     writer's package, [imported, file, line] with the first import line (file and line only for
-    `main` and `examples_or_tests`)."""
+    `main` and `examples_or_tests`), and a fourth item, the id of the entry in
+    config/corrections.yml, when a reviewed correction set the result (corrections.py)."""
     keys, pos = [], {}
 
     def ref(key):
@@ -172,6 +173,6 @@ def compact(links):
             imp = link.get("import")
             if imp:
                 ev = imp.get("evidence") or {}
-                row.append(_trim([imp["imported"], ev.get("file"), ev.get("line")]))
+                row.append(_trim([imp["imported"], ev.get("file"), ev.get("line"), imp.get("corrected")]))
         by_tier[link["tier"]].append(row)
     return {"tools": keys, "links": by_tier}

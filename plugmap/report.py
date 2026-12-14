@@ -5,6 +5,7 @@ committed:
 
     data/deplinks.json        direct dependencies, with whether the dependent imports the package
     data/claims/*.jsonl       read/write calls in each tool's own code, and every other claim
+    config/corrections.yml    reviewed corrections, applied to both of the above as on the site
     data/tools/*.json         tool names
     data/accuracy.json        the checked sample: fit per link tier, how many verdicts a person confirmed
     data/snapshots.json       when the repositories were read and the claims extracted
@@ -30,7 +31,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
-from . import snapshots
+from . import corrections, snapshots
 from .accuracy import ACCURACY, SAMPLE_DIR, load as load_verdicts, rate
 from .links import LINK_SCOPES, TIERS, tool_key
 from .paths import CLAIMS_DIR, DEPLINKS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
@@ -64,7 +65,8 @@ def direct_summary(deplinks, names, top_min=TOP_MIN_DEPENDENTS):
 
     deplinks: the links of data/deplinks.json. names: {tool key: name}.
     Returns counts by scope and by import result, the tools at least `top_min` tools depend on
-    (with how many of those import them), and every link not imported in main code."""
+    (with how many of those import them), every link not imported in main code, and how many
+    import results come from a reviewed correction (config/corrections.yml) rather than the check."""
     links = [d for d in deplinks if d["scope"] in LINK_SCOPES]
     count = lambda ls: {k: sum(1 for d in ls if _imported(d) == k) for k in IMPORTED}  # noqa: E731
     on = defaultdict(list)
@@ -89,6 +91,7 @@ def direct_summary(deplinks, names, top_min=TOP_MIN_DEPENDENTS):
         "depended_on": len(on),
         "imported": count(links),
         "imported_rate": rate(count(links)["main"], len(links)),
+        "corrected": sum(1 for d in links if (d.get("import") or {}).get("corrected")),
         "top_min": top_min,
         "top": top,
         "not_imported": not_imported,
@@ -324,10 +327,13 @@ def applied_layers(cfg=None):
                        for p in c.get("pack", [])}
 
 
-def compute(terms=None, layers=None, accuracy_path=ACCURACY, links_path=LINKS, domain_path=DOMAIN_VERDICTS):
+def compute(terms=None, layers=None, accuracy_path=ACCURACY, links_path=LINKS, domain_path=DOMAIN_VERDICTS,
+            fixes=None):
     """The report from the committed files, or None when data/accuracy.json or site/data/links.json
     is missing. terms: the vocabulary ({id: {kind, layer, semantic, code, ...}}); layers: the
-    vocabulary layers applied to the mapped categories. Both default to what the repository has."""
+    vocabulary layers applied to the mapped categories. Both default to what the repository has.
+    fixes: the corrections entries (default: config/corrections.yml), applied to the claims and
+    direct links as aggregate.py applies them to the site."""
     if not (os.path.exists(accuracy_path) and os.path.exists(links_path)):
         return None
     if terms is None:
@@ -342,8 +348,11 @@ def compute(terms=None, layers=None, accuracy_path=ACCURACY, links_path=LINKS, d
     for p in sorted(glob.glob(os.path.join(TOOLS_DIR, "*.json"))):
         for t in _read_json(p):
             names.setdefault(tool_key(t["repo"]), t["name"])
+    fixes = corrections.load() if fixes is None else fixes
+    claims = corrections.apply_claims(claims, fixes)[0]
+    deplinks = corrections.apply_deplinks(_read_json(DEPLINKS)["links"] if os.path.exists(DEPLINKS) else [], fixes)[0]
     return summarize(
-        deplinks=_read_json(DEPLINKS)["links"] if os.path.exists(DEPLINKS) else [],
+        deplinks=deplinks,
         claims=claims, names=names, terms=terms, layers=set(layers),
         links=_read_json(links_path), accuracy=_read_json(accuracy_path),
         domain_items=(load_verdicts(domain_path).get("items") or []) if os.path.exists(domain_path) else [],

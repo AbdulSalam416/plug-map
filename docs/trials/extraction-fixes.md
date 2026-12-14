@@ -231,3 +231,33 @@ Direct dependency links: 0 new, 0 gone, 0 with a new scope.
 - HAMS (`github.com/YingyiLiu/HAMS`): README no longer mentions OpenFAST
 - Prospect Energy (`gitlab.com/prospect-energy/prospect-server`): README no longer mentions YAML config
 - COPPER (`gitlab.com/sesit/copper`): README no longer mentions YAML config
+
+## After the second sample
+
+The second accuracy sample (drawn on the 14 December extraction) found two kinds of error the fixes above didn't cover. **These checks, too, were made by an AI agent (Claude), not by a person.**
+
+### 8. `.to_json(` without a target
+
+PyBaMM's JSON write cited `return pybamm.Symbol.to_json(self)` (`expression_tree/averages.py:41`), which returns a dict (`claims-code.yml#c-59dd6d9c13`, `not_io`). The cause is general: `x.to_json()` and `x.to_json(orient=…)` return a string (pandas, pydantic, many projects' own methods), and `Cls.to_json(self)` calls a parent's method. In `vocab/core.yml` the `.to_json(` pattern now needs a target, as `to_mpc` does: a first positional argument other than `self`/`cls`, or a path keyword (`path_or_buf`, `path`, `filename`, `fname`, `file`, `fp`, `buf`). A second pattern keeps `f.write(x.to_json())`.
+
+Measured before committing, by re-running the code reader on the cached clones of all 165 tools with a code JSON-write claim, then confirmed by `run --all --reextract` (extractor `b954f800a727` → `ccd9cd1d3359`). Only JSON writes changed:
+
+| change | claims | what they are (evidence lines read by the agent) |
+|---|---|---|
+| removed | 12 | 11 are string conversions, right to remove: RAMP, Solar Forecast Arbiter, weave (`pyproj.CRS…to_json()`), dsgrid, EPM, galv (`json.loads(df.to_json())`), honeybee (55 calls of its own `to_json()` methods, none with a target), feedinlib, pypowsybl, openenergytracker, shyft. 1 is a real write lost: earthpv's `.write_text(` with `pd.Series(meta).to_json(indent=2)` on the next line, which the one-line pattern can't see |
+| evidence moved | 9 | PyBaMM, pandapower, FlexMeasures, Grid2op (was a `warnings.warn` f-string), muiogo, dgen and PUDL now cite a real write (`json.dump`, or `to_json` with a path). opendsm (main → tests) and VeraGrid (examples → tests) keep only test matches: none of their main-code `to_json` calls has a target |
+| count only | 20 | evidence unchanged |
+
+otsun's `f.write(self.to_json())` would also have gone; the second pattern keeps it (3 lines in all the clones match it, one of them commented out). JSON is a generic term, so no link, converter or report number changed. `data/accuracy.json` is unchanged, since the verdict files describe the extraction they were drawn from; `tests/accuracy/draw.py --check` now says `claims-code` and `claims-code-nonmain` differ from a fresh draw, as expected after a re-extraction, and the sample was not redrawn.
+
+PyBaMM does write JSON (`json.dump` in `expression_tree/operations/serialise.py:247`), so its claim stays with that line as evidence and needs no entry in `config/corrections.yml`.
+
+### pandapower's MATPOWER write cites `def to_mpc(…)`: not fixed
+
+The domain sample marks pandapower → pypownet `evidence_ok: false`: pandapower's MATPOWER write cites `def to_mpc(net, filename=None, **kwargs):` (`pandapower/converter/matpower/to_mpc.py:19`), while the write is the `savemat(filename, mpc)` at line 45. Fix 7 didn't move it because there is nothing to move it to:
+
+- Fix 7 prefers a call over a definition *among the matches*, and ranks main code before tests. In pandapower the definition is the only match for the MATPOWER-write pattern (`count: 1`). The one other `to_mpc(` call, `to_mpc(net)` in `pandapower/test/converter/test_to_ppc_and_mpc.py:36`, has no file and is rightly excluded by fix 3's `if_args`; the example in the docstring (line 37) isn't scanned.
+- The `if_args` condition does interact, but not as a cause of the wrong choice: it accepts the definition line because the signature's `filename=None` matches `\bfilename\s*=`. Excluding definitions from conditional patterns would remove pandapower's only match, and with it a correct claim (pandapower does write MATPOWER cases) and its `domain` links, including pandapower → pypownet, which the sample judged to fit.
+- The real write is `savemat`, scipy's general `.mat` writer, which isn't a MATPOWER pattern. A rule that counted `savemat(` as MATPOWER in a function that builds an `mpc` would be about pandapower's code.
+
+So no general fix exists; the claim is right and only its evidence line is weak. It stays as it is.

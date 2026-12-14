@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map corrections",
+  "description": "config/corrections.yml: reviewed corrections to claims and to the import check of direct links, applied when the site data is built. Fields as documented in docs/corrections.md.",
+  "type": "object",
+  "required": ["corrections"],
+  "additionalProperties": false,
+  "properties": {
+    "corrections": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "repo": {"type": "string", "pattern": "^https?://[^\\s/]+/\\S+[^/\\s]$"},
+    "role": {"enum": ["reads", "writes", "speaks", "pulls", "uses"]},
+    "entry": {
+      "type": "object",
+      "required": ["id", "kind", "commit", "reason", "source", "reviewed_by"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 80,
+               "description": "Unique, stable name of the entry; the site refers to it."},
+        "kind": {"enum": ["claim", "import"]},
+        "commit": {"$ref": "#/$defs/commit",
+                   "description": "The commit the correction was checked at: the claim's commit, or the dependent's (`from`) for an import."},
+        "repo": {"$ref": "#/$defs/repo", "description": "claim: the tool's repository URL, as in data/claims."},
+        "term": {"type": "string", "minLength": 1, "description": "claim: the vocabulary id."},
+        "role": {"$ref": "#/$defs/role", "description": "claim: the role the extractor gave the claim."},
+        "method": {"enum": ["code", "dependency", "readme"], "description": "claim, optional: narrows the match."},
+        "file": {"type": "string", "minLength": 1, "description": "claim, optional: the claim's file."},
+        "line": {"type": "integer", "minimum": 1, "description": "claim, optional: the claim's evidence line."},
+        "action": {"enum": ["remove", "role"], "description": "claim: leave it out, or change its role to `to`."},
+        "to": {"$ref": "#/$defs/role", "description": "claim with action role: the right role."},
+        "from": {"$ref": "#/$defs/repo", "description": "import: the dependent tool's repository URL."},
+        "dependency": {"$ref": "#/$defs/repo", "description": "import: the repository URL of the tool it depends on (`to` in data/deplinks.json)."},
+        "imported": {"enum": ["main", "examples_or_tests", "no"], "description": "import: the right result of the import check."},
+        "evidence": {
+          "type": "object",
+          "required": ["file", "line", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "file": {"type": "string", "minLength": 1},
+            "line": {"type": "integer", "minimum": 1},
+            "text": {"type": "string", "minLength": 1, "maxLength": 180},
+            "where": {"enum": ["examples", "tests"]}
+          }
+        },
+        "reason": {"type": "string", "minLength": 10, "description": "Why the claim or the import result is wrong, checkable at the commit."},
+        "source": {"type": ["integer", "string"], "minimum": 1, "pattern": "^[^#\\s]+(#[A-Za-z0-9_.-]+)?$",
+                   "description": "An issue number in Plug Map's repository, or a pointer to a file in it (path#item)."},
+        "reviewed_by": {"type": ["string", "null"], "minLength": 1,
+                        "description": "The person who confirmed the correction; null when nobody has yet (e.g. an AI agent found it)."}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "claim"}}},
+         "then": {"required": ["repo", "term", "role", "action"],
+                  "properties": {"from": false, "dependency": false, "imported": false, "evidence": false}}},
+        {"if": {"properties": {"kind": {"const": "claim"}, "action": {"const": "role"}}, "required": ["kind", "action"]},
+         "then": {"required": ["to"]},
+         "else": {"properties": {"to": false}}},
+        {"if": {"properties": {"kind": {"const": "import"}}},
+         "then": {"required": ["from", "dependency", "imported"],
+                  "properties": {"repo": false, "term": false, "role": false, "method": false, "file": false,
+                                 "line": false, "action": false}}},
+        {"if": {"properties": {"imported": {"enum": ["main", "examples_or_tests"]}}, "required": ["imported"]},
+         "then": {"required": ["evidence"]}}
+      ]
+    }
+  }
+}

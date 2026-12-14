@@ -260,6 +260,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .badge.rejected { background: var(--color-track); color: var(--color-text-soft); }
 .tag { font-family: var(--font-heading); font-size: 12px; font-weight: 500; padding: 2px 8px; background: var(--color-bg-alt); border: 1px solid var(--color-border); color: var(--color-text-soft); }
 .tag.aux { background: var(--color-warning-bg); border-color: currentColor; color: var(--color-warning); }
+/* A claim or import line set by a reviewed correction (config/corrections.yml): links to its source. */
+.tag.fix { background: var(--color-accepted-bg); border-color: currentColor; color: var(--color-accepted); text-decoration: none; }
+a.tag.fix:hover { text-decoration: underline; }
+.fix-row { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--color-border); }
 
 /* Term marks: the official logo on a light tile, or a drawn tile with a short name.
    File formats get a folded corner, cut in the colour of what sits behind the tile (--mark-surround). */

@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 
 import yaml
 
-from . import converters, report, snapshots
+from . import converters, corrections, report, snapshots
 from .accuracy import ACCURACY
 from .catalog import category_counts
 from .links import TIERS, build_links, compact, tool_key
@@ -30,6 +30,16 @@ def _claims(slug):
     path = os.path.join(CLAIMS_DIR, slug + ".jsonl")
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
+
+
+def site_correction(e):
+    """A corrections entry as the site shows it: the tool it belongs to as `u` (the dependent, for
+    an import), with the claim or link it corrects, why, its source and who reviewed it."""
+    keep = ("id", "kind", "term", "role", "method", "file", "line", "action", "to", "dependency",
+            "imported", "evidence", "reason", "source", "reviewed_by", "commit")
+    out = {k: e[k] for k in keep if k in e}
+    out["u"] = e["repo"] if e["kind"] == "claim" else e["from"]
+    return out
 
 
 def build_site_data(log=print):
@@ -49,6 +59,10 @@ def build_site_data(log=print):
                 totals = json.load(f)
     snaps = snapshots.load(SNAPSHOTS)
     os.makedirs(SITE_DATA, exist_ok=True)
+    # Reviewed corrections (config/corrections.yml), applied to the raw extraction here, so every
+    # file below, links and the report included, shows the corrected claims.
+    fixes = corrections.load()
+    hits = {}
     cats, methods = [], Counter()
     linkable = []  # (tool key, its non-weak claims in site order) for every tool read, in site order
     for c in cfg["categories"]:
@@ -69,7 +83,9 @@ def build_site_data(log=print):
                 tools = json.load(f)
             entry["total"] = entry["total"] or len(tools)
             by_repo, raw = defaultdict(list), defaultdict(list)
-            for cl in _claims(slug):
+            fixed, n = corrections.apply_claims(_claims(slug), fixes)
+            hits.update({k: hits.get(k, 0) + v for k, v in n.items()})
+            for cl in fixed:
                 if cl.get("weak"):
                     continue
                 methods[cl["method"]] += 1
@@ -84,6 +100,8 @@ def build_site_data(log=print):
                     row["x"] = cl["where"]
                 if cl.get("profile"):  # variable names and conventions in the same file (vocab/profiles.yml)
                     row["pf"] = cl["profile"]
+                if cl.get("corrected"):  # its role was corrected (config/corrections.yml)
+                    row["cr"] = cl["corrected"]
                 by_repo[cl["repo"]].append(row)
                 raw[cl["repo"]].append(cl)
             out = [{"n": t["name"], "u": t["repo"], "c": t["category"], "sc": t["sub_category"],
@@ -101,6 +119,12 @@ def build_site_data(log=print):
     if os.path.exists(DEPLINKS):
         with open(DEPLINKS, encoding="utf-8") as f:
             deplinks = json.load(f)["links"]
+    deplinks, n = corrections.apply_deplinks(deplinks, fixes)
+    hits.update(n)
+    stale = [e["id"] for e in fixes if not hits.get(e["id"])]
+    if stale:
+        log(f"  config/corrections.yml: {len(stale)} entries match nothing and were not applied "
+            f"(run `python -m plugmap validate`): {', '.join(stale)}")
     links = build_links(linkable, vocab.terms, deplinks)
     with open(os.path.join(SITE_DATA, "links.json"), "w", encoding="utf-8") as f:
         json.dump(compact(links), f, separators=(",", ":"), ensure_ascii=False)
@@ -117,7 +141,7 @@ def build_site_data(log=print):
     elif os.path.exists(site_accuracy):
         os.remove(site_accuracy)
     # The report page's numbers, from the files written above and data/ (report.py).
-    has_report = report.build_report(vocab.terms, report.applied_layers(cfg), log=log) is not None
+    has_report = report.build_report(vocab.terms, report.applied_layers(cfg), log=log, fixes=fixes) is not None
     proposals = []
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:
@@ -147,6 +171,8 @@ def build_site_data(log=print):
                       "used_by": [c["name"] for c in cfg["categories"] if p in c.get("pack", [])]}
                      for p in pack_names()],
         "methods": dict(methods),
+        # Corrections that applied, for the tool pages (docs/corrections.md); stale ones are left out.
+        "corrections": [site_correction(e) for e in corrections.applied(fixes, hits)],
         "proposed": [{"n": p["name"], "k": p.get("kind", ""), "from": p.get("found_in", ""),
                       "also": p.get("also_found_in", []), "cat": p.get("category", ""), "r": p.get("role", ""),
                       "q": p.get("quote", ""), "status": p.get("status", "open"), "by": p.get("proposed_by", "")}

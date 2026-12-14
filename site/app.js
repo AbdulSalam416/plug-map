@@ -23,6 +23,8 @@
   var D = null;          // prepared data
   var catState = {};     // per-category UI state: { sub, q, limit }
   var convQ = '';        // filter on the converters page
+  var lookupQ = '';      // the home page lookup, kept while browsing
+  var lookupItems = null;
   var PAGE = 30;
 
   // ---------- tiny DOM helper ----------
@@ -292,6 +294,7 @@
     add(main, h('section', { class: 'hero' },
       h('h1', null, 'Which open-source sustainability tools share data formats?'),
       h('p', { class: 'lede' }, 'Plug Map reads each tool’s code and shows the formats it reads and writes, with evidence. Shared formats, not verified compatibility.'),
+      lookup(),
       common.length ? h('nav', { class: 'hero-marks', 'aria-label': 'Found most often' },
         common.map(function (k) { return h('a', { class: 'hero-mark', href: termHref(k), title: D.V[k].l, 'aria-label': D.V[k].l }, mark(k)); })) : null,
       h('p', { class: 'hero-meta' }, plural(D.tools.length, 'tool') + ' · ' + plural(claims, 'claim'),
@@ -310,6 +313,87 @@
       waiting.length ? h('p', { class: 'small muted' }, next.length
         ? 'Next: ' + next.map(function (c) { return c.n; }).join(', ') + (waiting.length > next.length ? ' · ' + (waiting.length - next.length) + ' more queued' : '')
         : waiting.length + ' more categories queued') : null));
+  }
+
+  // ---------- lookup ----------
+  // One box over terms (label and id) and tools (name and repository), leading to the term or tool page.
+  // Results are plain links; Enter in the box opens the first one, the arrow keys move through them.
+  function words(s) { return ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+  function lookupIndex() {
+    if (lookupItems) { return lookupItems; }
+    lookupItems = Object.keys(D.V).map(function (k) {
+      return { term: k, hay: [words(D.V[k].l), words(k)], n: D.anyCount[k] || 0, href: termHref(k) };
+    }).concat(D.tools.map(function (t) {
+      return { tool: t, hay: [words(t.n), words(toolKey(t))], n: t.st || 0, href: toolHref(t) };
+    }));
+    return lookupItems;
+  }
+  // 4 whole name, 3 start of the name, 2 start of a word, 1 anywhere; every word of the query must match.
+  function lookupScore(item, q) {
+    var qs = q.trim().split(' '), best = 0;
+    item.hay.forEach(function (hay) {
+      if (!qs.every(function (w) { return hay.indexOf(w) >= 0; })) { return; }
+      var sc = hay === ' ' + q.trim() + ' ' ? 4 : hay.indexOf(' ' + q.trim()) === 0 ? 3 : hay.indexOf(' ' + qs[0]) >= 0 ? 2 : 1;
+      best = Math.max(best, sc);
+    });
+    return best;
+  }
+  function lookupFind(raw) {
+    var q = words(raw).trim();
+    if (!q) { return []; }
+    return lookupIndex().map(function (it) { return { it: it, s: lookupScore(it, q) }; })
+      .filter(function (r) { return r.s > 0; })
+      .sort(function (a, b) { return (b.s - a.s) || ((a.it.term ? 0 : 1) - (b.it.term ? 0 : 1)) || (b.it.n - a.it.n); })
+      .map(function (r) { return r.it; });
+  }
+  function lookup() {
+    var MAX = 8;
+    var input = h('input', { id: 'lookup', class: 'search lookup-input', type: 'search', autocomplete: 'off', spellcheck: 'false',
+      value: lookupQ, placeholder: 'e.g. NetCDF, MATPOWER, ERA5, PyPSA', 'aria-describedby': 'lookup-hint',
+      oninput: function (e) { lookupQ = e.target.value; draw(); },
+      onkeydown: function (e) {
+        if (e.key === 'ArrowDown') { var a = list.querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+      } });
+    var status = h('p', { class: 'sr-only', role: 'status' });
+    var list = h('ul', { class: 'lookup-results', 'aria-label': 'Matches' });
+    var more = h('p', { class: 'small muted' });
+    // Arrow keys between results; up from the first goes back to the box, Escape too.
+    list.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(list.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+      if (i < 0) { return; }
+      if (e.key === 'ArrowDown' && i < links.length - 1) { e.preventDefault(); links[i + 1].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (i ? links[i - 1] : input).focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); input.focus(); }
+    });
+    var found = [];
+    function draw() {
+      list.textContent = ''; more.textContent = '';
+      found = lookupFind(lookupQ);
+      if (!lookupQ.trim()) { status.textContent = ''; list.hidden = true; return; }
+      list.hidden = !found.length;
+      status.textContent = found.length ? plural(found.length, 'match', 'matches') : 'No matches';
+      found.slice(0, MAX).forEach(function (it) {
+        var t = it.tool, k = it.term;
+        add(list, h('li', null, h('a', { href: it.href, class: 'lookup-hit' },
+          k ? slot(k, 'sm') : h('span', { class: 'mark-slot mark-slot--sm' }, h('span', { class: 'mark mark--sm mark--fb mark--tool', 'aria-hidden': 'true',
+            'data-len': String(Math.min(monogram(t.n).length, 5)) }, monogram(t.n))),
+          h('span', { class: 'lookup-text' }, h('span', { class: 'lookup-name' }, k ? D.V[k].l : t.n),
+            h('span', { class: 'tiny muted' }, k
+              ? capital(KIND_NAME[D.V[k].k] || D.V[k].k) + (D.V[k].sem ? ', domain format' : '') + ' · ' + (it.n ? plural(it.n, 'tool') : 'not seen in a mapped tool yet')
+              : 'Tool · ' + t.c + ' · ' + toolKey(t))))));
+      });
+      if (found.length > MAX) { more.textContent = (found.length - MAX) + ' more matches: type more to narrow them down.'; }
+      if (!found.length) {
+        add(more, ['Nothing matches “' + lookupQ.trim() + '”. Try a format such as NetCDF, a data source such as ERA5, or a tool’s name, or ',
+          h('a', { href: '#/vocabulary' }, 'browse the vocabulary'), '.']);
+      }
+    }
+    draw();
+    return h('form', { class: 'lookup', role: 'search', 'aria-label': 'Look up a format or tool',
+      onsubmit: function (e) { e.preventDefault(); if (found.length) { location.hash = found[0].href; } } },
+      h('label', { class: 'lookup-label', 'for': 'lookup' }, 'What do you have?'),
+      h('p', { id: 'lookup-hint', class: 'small muted' }, 'A format, standard, data source or tool. Find what reads it, what writes it and what works with it, with the evidence.'),
+      input, status, list, more);
   }
 
   // The method and the overall picture, shown on the About page.

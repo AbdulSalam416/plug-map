@@ -6,6 +6,8 @@ The repositories were read on 11 October 2026 (the second run of that day, which
 
 The [accuracy sample](#accuracy-sample) below was re-drawn on the 14 December extraction; the first sample, on the 11 October extraction, is compared there.
 
+The site's report page (`#/report`) draws these findings together with a chart each, from numbers computed by a script: see [report.md](report.md).
+
 ## Coverage
 
 | Category | Catalog | Read | Any claim | Shows a specific plug | Read/write direction known |

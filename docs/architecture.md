@@ -60,6 +60,7 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/purl.py` | Package-URL from the declared package name, falling back to `pkg:github/...` |
 | `plugmap/pipeline.py` | run a category; exclude "home" terms (PyPSA doesn't *use* PyPSA) |
 | `plugmap/aggregate.py` | compact JSON for the site; catalog totals cache |
+| `plugmap/remap_summary.py` | per-category before/after counts for the monthly re-map pull request |
 | `plugmap/ai.py` | providers (OpenAI Responses API, Anthropic Messages API), prompt, verification, proposals file |
 | `plugmap/cli.py` | the `python -m plugmap` commands |
 

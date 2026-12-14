@@ -151,7 +151,7 @@ git push -u origin main
 
 Before your first commit, check that `git status` doesn't list `.env` or `cache/`. The `.gitignore` excludes both.
 
-The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push. It validates the vocabulary, runs the tests, and checks that `site/data` matches `data/`.
+The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push. It validates the vocabulary, runs the tests, and checks that `site/data` matches `data/`. A second one (`.github/workflows/remap.yml`) re-maps the data monthly and opens a pull request with the changes; see [docs/deploy.md](docs/deploy.md#updating-the-data).
 
 ## Deploying the site
 

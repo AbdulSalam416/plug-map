@@ -37,7 +37,7 @@ This is the second run of the day. It read the same commits as the first, so the
 - Jupyter notebooks are not read. General formats (CSV, JSON, Excel, YAML) are only scanned in Python, Julia and R. Languages other than these 12 (Go, C#, Ruby…) only get dependency and README claims.
 - Profiles only see variable names in the code of the file with the read or write call.
 - A claim says a code path exists, not that it's the main use.
-- README claims have lower precision (about 87% on a small sample). Ecosystem names need a usage word on the same line.
+- README claims have lower precision (44 of 50 in the [accuracy sample](#accuracy-sample), agent-checked). Ecosystem names need a usage word on the same line.
 - One function used for both reading and writing must be split by its mode argument. HDFStore was fixed this way after it showed up on PyPSA's page. More cases like it probably exist; the evidence on each tool page makes them easy to spot.
 
 ## AI pilot
@@ -53,7 +53,7 @@ On 12 tools where the rules found nothing specific, an AI reading the README fou
 | stratum | correct / checked | precision | 95% interval |
 |---|---|---|---|
 | Code claims, main code | 49 / 50 | 98% | 90–100% |
-| Dependency claims | 48 / 50 | 96% | 87–99% |
+| Dependency claims | 48 / 50 | 96% | 86–99% |
 | README claims | 44 / 50 | 88% | 76–94% |
 | Code claims only in tests or examples | 20 / 20 real I/O | 100% | 84–100% |
 | Links, tier `names` (all 20) | 18 / 20 | 90% | 70–97% |

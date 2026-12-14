@@ -35,9 +35,9 @@ config/categories.yml ─┐
 
 | Reader | Finds | Direction? | Precision |
 |---|---|---|---|
-| Code calls | `to_netcdf(`, `pd.read_parquet(`, `EntsoePandasClient(`… | yes | high (30/30 in a spot check) |
-| Dependencies | `netcdf4` in requirements, `PowerModels` in Project.toml… | no | high, but a dependency may be unused |
-| README | "supports CIM", "data from ERA5"… | no | lower; ecosystem names need a usage word on the same line |
+| Code calls | `to_netcdf(`, `pd.read_parquet(`, `EntsoePandasClient(`… | yes | high: 49/50 in the [accuracy sample](accuracy.md) |
+| Dependencies | `netcdf4` in requirements, `PowerModels` in Project.toml… | no | high: 48/50; a dependency may be unused |
+| README | "supports CIM", "data from ERA5"… | no | lower: 44/50; ecosystem names need a usage word on the same line |
 
 Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are recorded with `weak: true` and left out of the site.
 
@@ -69,6 +69,7 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/aggregate.py` | compact JSON for the site; catalog totals cache |
 | `plugmap/links.py` | the one definition of a link between tools: which pairs, which direction, which tier, and the claims behind each side; written to `site/data/links.json` |
 | `plugmap/remap_summary.py` | per-category before/after counts for the monthly re-map pull request |
+| `plugmap/accuracy.py` | `python -m plugmap accuracy`: precision and fit per stratum from the verdict files in `tests/accuracy/` (drawn by `tests/accuracy/draw.py`), written to `data/accuracy.json`; see [accuracy.md](accuracy.md) |
 | `plugmap/ai.py` | providers (OpenAI Responses API, Anthropic Messages API), prompt, verification, proposals file |
 | `plugmap/cli.py` | the `python -m plugmap` commands |
 

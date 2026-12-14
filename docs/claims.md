@@ -126,6 +126,10 @@ The date each category was last mapped, i.e. when its repositories were read: `{
 
 Number of catalog projects per category at the last catalog fetch. Used when the site is rebuilt offline.
 
+## `data/accuracy.json`
+
+Precision of claims and links on a fixed random sample, written by `python -m plugmap accuracy` from the verdict files in `tests/accuracy/`; CI checks the two are in sync. Top level: `sample` (`seed`, `drawn`, `data_snapshot`: the mapping dates the sample was drawn from, `plugmap_commit`), `checked`, `confirmed_by_person`, `agent_only`, `order` and `strata`. Per stratum: `kind` (`claim`, `link`, `deplink`), `population`, `sample_size`, `n_checked`, `n_correct`, `precision`, `wilson95` (95% Wilson interval), `verdicts` (count per verdict), `confirmed_by_person`, `agent_only`. Links add `fit` (count per fit value), `fit_rate` (share that `fits`, with its interval) and, for tool links, `fit_or_partly_rate` and `evidence_ok` (share whose cited lines themselves show the I/O); dependency links add `by_scope`. Rates are `{k, n, rate, wilson95}`. Verdicts with `confirmed_by: null` were made by an AI agent and await a person's review. See [accuracy.md](accuracy.md).
+
 ## `site/data/` (generated; don't edit)
 
 Compact versions for the browser, made by `python -m plugmap site`.

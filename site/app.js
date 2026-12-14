@@ -3,6 +3,7 @@
  * Data (written by `python -m plugmap site`):
  *   data/index.json        categories, vocabulary, layers, proposals, method counts
  *   data/<slug>.json       one per mapped category: { category, tools: [...] }
+ *   data/links.json        every link between tools, tiered (plugmap/links.py; format in docs/claims.md)
  *
  * Tool keys:  n name, u repo URL, c category, sc sub-category, st stars, a last commit date,
  *             d description, k commit hash read, p Package-URL, pb how the PURL was derived,
@@ -151,14 +152,14 @@
   }
 
   // ---------- data preparation ----------
-  function prep(index, catFiles) {
+  function prep(index, catFiles, linkFile) {
     var V = index.vocab;
     var spec = function (k) { return V[k] && V[k].k !== 'generic'; };
     var tools = [];
     catFiles.forEach(function (f) { f.tools.forEach(function (t) { tools.push(t); }); });
-    tools.forEach(function (t) {
-      t.plugs = new Set(); t.reads = new Set(); t.writes = new Set(); t.any = new Set();
-      t.pf = { reads: {}, writes: {} };  // term -> Set of profile entries ("cf:air_temperature")
+    tools.forEach(function (t, i) {
+      t.idx = i; t.plugs = new Set(); t.reads = new Set(); t.writes = new Set(); t.any = new Set();
+      t.up = []; t.down = [];  // links from data/links.json where this tool reads / writes
       t.cl.forEach(function (c) {
         if (!V[c.i]) { return; }
         t.any.add(c.i);
@@ -168,16 +169,13 @@
           // mean the tool exports that format, so calls found only in tests or examples don't count.
           if (c.m === 'code' && !c.x && c.r === 'reads') { t.reads.add(c.i); }
           if (c.m === 'code' && !c.x && c.r === 'writes') { t.writes.add(c.i); }
-          if (c.m === 'code' && !c.x && c.pf && t.pf[c.r]) { t.pf[c.r][c.i] = new Set(c.pf); }
         }
       });
     });
-    var N = tools.length, df = {}, anyCount = {}, writersOf = {}, readersOf = {};
+    var N = tools.length, df = {}, anyCount = {};
     tools.forEach(function (t) {
       t.plugs.forEach(function (k) { df[k] = (df[k] || 0) + 1; });
       t.any.forEach(function (k) { anyCount[k] = (anyCount[k] || 0) + 1; });
-      t.writes.forEach(function (k) { (writersOf[k] = writersOf[k] || []).push(t); });
-      t.reads.forEach(function (k) { (readersOf[k] = readersOf[k] || []).push(t); });
     });
     // Rarer shared formats say more about a real connection than CSV does: weight by inverse frequency.
     var idf = {};
@@ -185,10 +183,22 @@
     var byCat = {}, catBySlug = {}, byKey = {};
     index.cats.forEach(function (c) { byCat[c.n] = []; catBySlug[c.slug] = c; });
     tools.forEach(function (t) { (byCat[t.c] = byCat[t.c] || []).push(t); byKey[toolKey(t)] = t; });
+    // Links are worked out once, in Python (plugmap/links.py), and arrive grouped by tier.
+    // Each term entry points at the claim on each side: { k term, wc writer's claim, rc reader's claim, shared names }.
+    var tiers = index.tiers || [], links = [];
+    var ends = linkFile.tools.map(function (k) { return byKey[k]; });
+    tiers.forEach(function (id, rank) {
+      (linkFile.links[id] || []).forEach(function (row) {
+        var w = ends[row[0]], r = ends[row[1]];
+        if (!w || !r) { return; }
+        var l = { w: w, r: r, tier: id, rank: rank, terms: row[2].map(function (v) { return { k: v[0], wc: v[1], rc: v[2], shared: v[3] || [] }; }) };
+        links.push(l); w.down.push(l); r.up.push(l);
+      });
+    });
     var layerTitle = {};
     (index.layers || []).forEach(function (l) { layerTitle[l.id] = l.id === 'core' ? 'core' : l.title.toLowerCase(); });
     return { raw: index, V: V, spec: spec, sem: function (k) { return !!(V[k] && V[k].sem); }, tools: tools, N: N, df: df, anyCount: anyCount, idf: idf,
-      writersOf: writersOf, readersOf: readersOf, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
+      tiers: tiers, links: links, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
       layerTitle: layerTitle,
       mapped: index.cats.filter(function (c) { return c.s === 'mapped'; }) };
   }
@@ -203,41 +213,38 @@
     if (!snap) { return ''; }
     return snap.first === snap.last ? fmtDay(snap.last) : fmtDay(snap.first) + ' – ' + fmtDay(snap.last);
   }
-  // Labels for a link between two tools, strongest first (see neighbours() and linkStrength()).
-  var tierName = ['Same variable names', 'Domain format', 'Container format only'];
-  var tierNote = [
-    'They use the same variable names or conventions in the files that read and write this format.',
-    'The format fixes what the data means, not only how it is stored.',
-    'They share a file format, but nothing found shows the contents line up.'];
-  // Strongest evidence first, in the data colours: green for a name match, blue for a domain format, grey for a container.
-  var tierTone = ['green', 'blue', 'grey'];
+  // Labels for the link tiers in data/links.json, by id. The order, strongest first, is `tiers` in index.json.
+  // Colours: green for a name match, blue for a domain format, grey for a container.
+  var TIER = {
+    names: { name: 'Same variable names', tone: 'green',
+      note: 'They use the same variable names or conventions in the files that read and write this format.' },
+    domain: { name: 'Domain format', tone: 'blue',
+      note: 'The format fixes what the data means, not only how it is stored.' },
+    container: { name: 'Container format only', tone: 'grey',
+      note: 'They share a file format, but nothing found shows the contents line up.' }
+  };
+  function tierInfo(id) { return TIER[id] || { name: id, tone: 'grey', note: '' }; }
+  // The terms of a link that earned its tier: the ones with shared names, or the domain formats.
+  // For a container link, every term.
+  function earned(id, v) {
+    if (id === 'names') { return v.shared.length > 0; }
+    if (id === 'domain') { return D.sem(v.k); }
+    return true;
+  }
   // Every directed link in the mapped data (one tool writes a format in its own code, another reads
-  // it in its own code), labelled the same way as on tool pages. Counted once per pair of tools.
+  // it in its own code), counted once per pair of tools, by tier.
   function linkStrength() {
-    var pairs = {};
-    Object.keys(D.writersOf).forEach(function (k) {
-      (D.readersOf[k] || []).forEach(function (r) {
-        D.writersOf[k].forEach(function (w) {
-          if (w === r) { return; }
-          var key = toolKey(w) + '>' + toolKey(r);
-          var p = pairs[key] = pairs[key] || { named: false, sem: false, via: [], namedVia: {}, profiles: {} };
-          p.via.push(k);
-          if (D.sem(k)) { p.sem = true; }
-          var a = w.pf.writes[k], b = r.pf.reads[k];
-          if (a && b) { a.forEach(function (x) { if (b.has(x)) { p.named = true; p.namedVia[k] = true; p.profiles[x.split(':')[0]] = true; } }); }
-        });
-      });
-    });
-    var out = { total: 0, n: [0, 0, 0], terms: [{}, {}, {}], profiles: {} };
-    Object.keys(pairs).forEach(function (key) {
-      var p = pairs[key], tier = p.named ? 0 : p.sem ? 1 : 2;
-      out.total++; out.n[tier]++;
-      Object.keys(p.profiles).forEach(function (id) { out.profiles[id] = (out.profiles[id] || 0) + 1; });
-      p.via.forEach(function (k) {
+    var out = { total: D.links.length, n: {}, terms: {}, profiles: {} };
+    D.tiers.forEach(function (id) { out.n[id] = 0; out.terms[id] = {}; });
+    D.links.forEach(function (l) {
+      var profiles = {};
+      out.n[l.tier]++;
+      l.terms.forEach(function (v) {
+        v.shared.forEach(function (x) { profiles[x.split(':')[0]] = true; });
         // Name the format that earned the label, not a container the same two tools also share.
-        if ((tier === 0 && !p.namedVia[k]) || (tier === 1 && !D.sem(k))) { return; }
-        out.terms[tier][k] = (out.terms[tier][k] || 0) + 1;
+        if (earned(l.tier, v)) { out.terms[l.tier][v.k] = (out.terms[l.tier][v.k] || 0) + 1; }
       });
+      Object.keys(profiles).forEach(function (id) { out.profiles[id] = (out.profiles[id] || 0) + 1; });
     });
     return out;
   }
@@ -335,31 +342,34 @@
       return Object.keys(terms).sort(function (a, b) { return terms[b] - terms[a]; }).slice(0, max);
     };
     var names = function (keys) { return keys.map(function (k) { return D.V[k].l; }).join(', '); };
-    var via = [top(s.terms[0], 3), top(s.terms[1], 4), top(s.terms[2], 4)];
-    var detail = [
-      'Through ' + names(via[0]) + ' files with the same ' +
-        Object.keys(s.profiles).map(function (id) { return (D.raw.profiles || {})[id] || id; }).join(' or '),
-      'Through ' + names(via[1]),
-      'Mostly through ' + names(via[2])];
+    var via = {}, detail = {};
+    D.tiers.forEach(function (id) {
+      via[id] = top(s.terms[id], id === 'names' ? 3 : 4);
+      detail[id] = id === 'names'
+        ? 'Through ' + names(via[id]) + ' files with the same ' +
+          Object.keys(s.profiles).map(function (p) { return (D.raw.profiles || {})[p] || p; }).join(' or ')
+        : (id === 'container' ? 'Mostly through ' : 'Through ') + names(via[id]);
+    });
     var cats = D.mapped.map(function (c) { return c.n; });
-    var label = s.total ? tierName.map(function (t, i) { return t + ': ' + share(s.n[i]); }).join(', ') : '';
+    var label = s.total ? D.tiers.map(function (id) { return tierInfo(id).name + ': ' + share(s.n[id]); }).join(', ') : '';
     return h('section', { class: 'panel strength' },
       h('h2', null, 'How strong are the links between tools?'),
       h('p', { class: 'small muted' }, s.total
         ? fmt(s.total) + ' links: one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
         : 'No links yet: they appear once tools in the mapped categories write and read the same format in their code.'),
       s.total ? [
-        h('div', { class: 'spectrum', role: 'img', 'aria-label': label }, s.n.map(function (n, i) {
-          return n ? h('span', { class: 'spectrum-seg fill ' + tierTone[i], style: 'flex-grow:' + n }) : null;
+        h('div', { class: 'spectrum', role: 'img', 'aria-label': label }, D.tiers.map(function (id) {
+          return s.n[id] ? h('span', { class: 'spectrum-seg fill ' + tierInfo(id).tone, style: 'flex-grow:' + s.n[id] }) : null;
         })),
-        h('div', { class: 'tiers' }, tierName.map(function (t, i) {
-          return h('div', { class: 'tier', title: tierNote[i] },
-            h('span', { class: 'tier-name' }, h('span', { class: 'swatch fill ' + tierTone[i], 'aria-hidden': 'true' }), t),
-            h('span', { class: 'tier-share' }, share(s.n[i])),
-            h('span', { class: 'tier-count' }, plural(s.n[i], 'link')),
-            h('span', { class: 'small muted' }, tierNote[i]),
-            s.n[i] ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[i].map(function (k) { return mark(k, 'sm'); })),
-              h('span', { class: 'tiny muted' }, detail[i])) : null);
+        h('div', { class: 'tiers' }, D.tiers.map(function (id) {
+          var ti = tierInfo(id);
+          return h('div', { class: 'tier', title: ti.note },
+            h('span', { class: 'tier-name' }, h('span', { class: 'swatch fill ' + ti.tone, 'aria-hidden': 'true' }), ti.name),
+            h('span', { class: 'tier-share' }, share(s.n[id])),
+            h('span', { class: 'tier-count' }, plural(s.n[id], 'link')),
+            h('span', { class: 'small muted' }, ti.note),
+            s.n[id] ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })),
+              h('span', { class: 'tiny muted' }, detail[id])) : null);
         }))] : null,
       h('p', { class: 'tiny muted' }, 'Counted across the ' + plural(cats.length, 'mapped category', 'mapped categories') + ' (' + cats.join(', ') +
         '), and recounted whenever a category is added.'));
@@ -518,44 +528,38 @@
     var left = h('section', { class: 'grow stack', style: 'gap:40px' },
       groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'));
 
-    // Every link is a shared format with the direction found in code, but the evidence differs.
-    // Tier 0: same variable names or conventions inside the file (a profile match).
-    // Tier 1: a domain format, which fixes what the data means (vocabulary `semantic: true`).
-    // Tier 2: only a container such as NetCDF or HDF5; nothing shows the contents line up.
-    // Rarer formats rank higher within a tier.
-    function neighbours(mine, other, myRole, theirRole) {
-      var score = {};
-      mine.forEach(function (k) {
-        var my = t.pf[myRole][k];
-        (other[k] || []).forEach(function (u) {
-          if (u === t) { return; }
-          var key = toolKey(u);
-          var e = score[key] = score[key] || { u: u, w: 0, via: [], shared: [], sem: false, named: {} };
-          e.w += D.idf[k] || 0; e.via.push(k);
-          if (D.sem(k)) { e.sem = true; }
-          var theirs = u.pf[theirRole][k];
-          if (my && theirs) { my.forEach(function (x) { if (theirs.has(x)) { e.shared.push(x); e.named[k] = true; } }); }
+    // Every link is a shared format with the direction found in code, but the evidence differs; its
+    // tier comes with it from data/links.json. Strongest tier first, then rarer formats, then more stars.
+    // Remaining ties keep a fixed order: by this tool's first claim behind the link, then catalog order.
+    function neighbours(links, upstream) {
+      return links.map(function (l) {
+        var mine = function (v) { return upstream ? v.rc : v.wc; };  // this tool's claim for the term
+        var terms = l.terms.slice().sort(function (a, b) { return mine(a) - mine(b); });
+        var e = { u: upstream ? l.w : l.r, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: mine(terms[0]) };
+        terms.forEach(function (v) {
+          e.w += D.idf[v.k] || 0;
+          if (v.shared.length) { e.named[v.k] = true; e.shared = e.shared.concat(v.shared); }
         });
-      });
-      return Object.keys(score).map(function (k) {
-        var e = score[k]; e.tier = e.shared.length ? 0 : e.sem ? 1 : 2;
         // Name the formats that earned the label first, then rarer ones.
         var key = function (x) { return e.named[x] ? 0 : D.sem(x) ? 1 : 2; };
-        e.via.sort(function (a, b) { return (key(a) - key(b)) || ((D.idf[b] || 0) - (D.idf[a] || 0)); });
-        e.keys = e.via;
+        e.keys = terms.map(function (v) { return v.k; })
+          .sort(function (a, b) { return (key(a) - key(b)) || ((D.idf[b] || 0) - (D.idf[a] || 0)); });
         e.via = e.keys.map(function (x) { return V[x].l; });
         return e;
-      }).sort(function (a, b) { return (a.tier - b.tier) || (b.w - a.w) || (b.u.st - a.u.st); });
+      }).sort(function (a, b) {
+        return (a.rank - b.rank) || (b.w - a.w) || (b.u.st - a.u.st) || (a.first - b.first) || (a.u.idx - b.u.idx);
+      });
     }
     function side(title, note, verb, list, none) {
-      var counts = [0, 0, 0], rows = [], last = -1;
-      list.forEach(function (e) { counts[e.tier]++; });
+      var counts = {}, rows = [], last = null;
+      list.forEach(function (e) { counts[e.tier] = (counts[e.tier] || 0) + 1; });
       // Grouped under the label each link earned, so the label is said once per group, not on every row.
       list.slice(0, 5).forEach(function (e) {
         if (e.tier !== last) {
+          var ti = tierInfo(e.tier);
           last = e.tier;
-          rows.push(h('h3', { class: 'nb-tier', title: tierNote[e.tier] },
-            h('span', { class: 'swatch fill ' + tierTone[e.tier], 'aria-hidden': 'true' }), tierName[e.tier], h('span', { class: 'chip-count' }, counts[e.tier])));
+          rows.push(h('h3', { class: 'nb-tier', title: ti.note },
+            h('span', { class: 'swatch fill ' + ti.tone, 'aria-hidden': 'true' }), ti.name, h('span', { class: 'chip-count' }, counts[e.tier])));
         }
         rows.push(h('a', { class: 'nb', href: toolHref(e.u) }, h('span', { class: 'name' }, e.u.n),
           h('span', { class: 'nb-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, e.keys.slice(0, 3).map(function (k) { return mark(k, 'sm'); })),
@@ -569,8 +573,8 @@
         list.length > 5 ? h('span', { class: 'tiny muted', style: 'padding-top:6px' }, (list.length - 5) + ' more') : null);
     }
     var right = h('aside', { class: 'side stack', style: 'gap:40px' },
-      side('Upstream', 'Tools that write what this one reads.', 'writes', neighbours(t.reads, D.writersOf, 'reads', 'writes'), 'None found yet.'),
-      side('Downstream', 'Tools that read what this one writes.', 'reads', neighbours(t.writes, D.readersOf, 'writes', 'reads'), 'None found yet.'));
+      side('Upstream', 'Tools that write what this one reads.', 'writes', neighbours(t.up, true), 'None found yet.'),
+      side('Downstream', 'Tools that read what this one writes.', 'reads', neighbours(t.down, false), 'None found yet.'));
     add(main, h('div', { class: 'row-wrap', style: 'gap:56px' }, left, right));
   }
 
@@ -711,8 +715,9 @@
     var built = document.getElementById('built');
     if (index.snapshot) { built.textContent = ' · data snapshot ' + snapshotText(index.snapshot); }
     var mapped = index.cats.filter(function (c) { return c.s === 'mapped'; });
-    return Promise.all(mapped.map(function (c) { return getJSON('data/' + c.slug + '.json'); })).then(function (files) {
-      D = prep(index, files);
+    return Promise.all(mapped.map(function (c) { return getJSON('data/' + c.slug + '.json'); })
+      .concat([getJSON('data/links.json')])).then(function (files) {
+      D = prep(index, files.slice(0, -1), files[files.length - 1]);
       main.removeAttribute('aria-busy');
       route();
     });

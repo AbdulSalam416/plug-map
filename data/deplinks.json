@@ -9,8 +9,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -22,8 +23,9 @@
    "to_commit": "5ab944f5b3992306c2c90c18d28aff58d6ded9aa",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "pysolar", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "pysolar", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/assume-framework/assume",
@@ -34,8 +36,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "oeds"},
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "test"}
    ],
+   "scope": "optional",
    "terms": ["pvlib"]
   },
   {
@@ -47,8 +51,10 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+    {"registry": "conda", "name": "pypsa", "file": "environment_docs.yaml", "scope": "dev", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "network"}
    ],
+   "scope": "optional",
    "terms": ["pypsa"]
   },
   {
@@ -60,8 +66,10 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "optional", "extra": "oeds"},
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "dev", "extra": "test"}
+   ],
+   "scope": "optional"
   },
   {
    "from": "https://github.com/b3nn0/epexpredictor",
@@ -72,8 +80,9 @@
    "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["entsoe"]
   },
   {
@@ -85,8 +94,9 @@
    "to_commit": "443d866b3ac2d24aeb7dd3ca1a262f1d39589244",
    "declared_in": "setup.cfg",
    "evidence": [
-    {"registry": "pypi", "name": "pygfunction", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "pygfunction", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/BreakingBytes/pvfree",
@@ -97,8 +107,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -110,10 +121,11 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "Pipfile"},
-    {"registry": "pypi", "name": "pypsa", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pypsa", "file": "setup.cfg"}
+    {"registry": "pypi", "name": "pypsa", "file": "Pipfile", "scope": "runtime"},
+    {"registry": "pypi", "name": "pypsa", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pypsa", "file": "setup.cfg", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pypsa"]
   },
   {
@@ -125,8 +137,9 @@
    "to_commit": "42c8a804d7d093eed2754e0a754127e9734b2355",
    "declared_in": "setup.cfg",
    "evidence": [
-    {"registry": "pypi", "name": "powersimdata", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "powersimdata", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/chrisyeh96/sustaingym",
@@ -137,9 +150,41 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "all"},
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "building"}
    ],
+   "scope": "optional",
    "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/climatecompatiblegrowth/geoh2",
+   "from_purl": "pkg:github/climatecompatiblegrowth/geoh2",
+   "commit": "b2d2c3299265c065d6ea9a0b63323c962da5b155",
+   "to": "https://github.com/pypsa/atlite",
+   "to_purl": "pkg:pypi/atlite",
+   "to_commit": "caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "conda", "name": "atlite", "file": "environment.yaml", "scope": "runtime", "cross_registry": "conda→pypi"}
+   ],
+   "scope": "runtime",
+   "cross_registry": "conda→pypi",
+   "terms": ["era5"]
+  },
+  {
+   "from": "https://github.com/climatecompatiblegrowth/geoh2",
+   "from_purl": "pkg:github/climatecompatiblegrowth/geoh2",
+   "commit": "b2d2c3299265c065d6ea9a0b63323c962da5b155",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "conda", "name": "pypsa", "file": "environment.yaml", "scope": "runtime", "cross_registry": "conda→pypi"}
+   ],
+   "scope": "runtime",
+   "cross_registry": "conda→pypi",
+   "terms": ["pypsa"]
   },
   {
    "from": "https://github.com/CURENT/andes",
@@ -150,8 +195,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "optional", "extra": "interop"}
    ],
+   "scope": "optional",
    "terms": ["pandapower"]
   },
   {
@@ -163,8 +209,9 @@
    "to_commit": "dcafc496da4da621e8c36a139e473c02321d6887",
    "declared_in": "setup.cfg",
    "evidence": [
-    {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml", "scope": "optional", "extra": "interop"}
    ],
+   "scope": "optional",
    "terms": ["cim"]
   },
   {
@@ -176,8 +223,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -189,8 +237,9 @@
    "to_commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "mosaik", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "mosaik", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/DrafProject/draf",
@@ -201,8 +250,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -214,8 +264,10 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "optional", "extra": "fileio"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -227,8 +279,9 @@
    "to_commit": "dcafc496da4da621e8c36a139e473c02321d6887",
    "declared_in": "setup.cfg",
    "evidence": [
-    {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml", "scope": "optional", "extra": "converter"}
    ],
+   "scope": "optional",
    "terms": ["cim"]
   },
   {
@@ -240,8 +293,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -253,8 +307,9 @@
    "to_commit": "27d343fb966361a4e6cc99650241f651778fc50f",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "opem", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "opem", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/eigenergy/powerio",
@@ -265,8 +320,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "optional", "extra": "bench"}
    ],
+   "scope": "optional",
    "terms": ["pandapower"]
   },
   {
@@ -278,8 +334,9 @@
    "to_commit": "28c324f9bf4fb3913b0a60dba3dd732b46084c3b",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "gridx-egret", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "gridx-egret", "file": "pyproject.toml", "scope": "optional", "extra": "bench"}
+   ],
+   "scope": "optional"
   },
   {
    "from": "https://github.com/eigenergy/powerio",
@@ -290,8 +347,9 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "bench"}
    ],
+   "scope": "optional",
    "terms": ["pypsa"]
   },
   {
@@ -303,8 +361,9 @@
    "to_commit": "55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerModelsACDC", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerModelsACDC", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["powermodels"]
   },
   {
@@ -316,8 +375,9 @@
    "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["matpower", "powermodels"]
   },
   {
@@ -329,8 +389,9 @@
    "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["matpower", "powermodels"]
   },
   {
@@ -342,8 +403,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -355,9 +417,10 @@
    "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml"},
-    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["entsoe"]
   },
   {
@@ -369,8 +432,10 @@
    "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "optional", "extra": "full"},
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
+   ],
+   "scope": "optional"
   },
   {
    "from": "https://github.com/flixopt/flixopt",
@@ -381,8 +446,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "docs"}
    ],
+   "scope": "dev",
    "terms": ["pvlib"]
   },
   {
@@ -394,8 +460,9 @@
    "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/greco-project/pvcompare",
@@ -406,8 +473,9 @@
    "to_commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "feedinlib", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "feedinlib", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/greco-project/pvcompare",
@@ -418,8 +486,9 @@
    "to_commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.thermal", "file": "setup.py"}
+    {"registry": "pypi", "name": "oemof.thermal", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -431,8 +500,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -444,8 +514,9 @@
    "to_commit": "03bf1fa0a9819aaae275a1cad344d60682a42b2d",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "multi_vector_simulator", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "multi_vector_simulator", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/Grid2op/grid2op",
@@ -456,8 +527,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -469,8 +541,9 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "chronix2grid"}
    ],
+   "scope": "optional",
    "terms": ["pypsa"]
   },
   {
@@ -482,9 +555,10 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"},
-    {"registry": "pypi", "name": "pypsa", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pypsa", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pypsa"]
   },
   {
@@ -496,8 +570,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -509,9 +584,10 @@
    "to_commit": "443d866b3ac2d24aeb7dd3ca1a262f1d39589244",
    "declared_in": "setup.cfg",
    "evidence": [
-    {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pygfunction", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pygfunction", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/lanl-ansi/PowerModelsAnnex.jl",
@@ -522,8 +598,9 @@
    "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["matpower", "powermodels"]
   },
   {
@@ -535,9 +612,10 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pandapower", "file": "setup.py"}
+    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pandapower", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -549,10 +627,11 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "environment-macos-latest.yml"},
-    {"registry": "pypi", "name": "pvlib", "file": "environment-ubuntu-latest.yml"},
-    {"registry": "pypi", "name": "pvlib", "file": "environment-windows-latest.yml"}
+    {"registry": "pypi", "name": "pvlib", "file": "environment-macos-latest.yml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "environment-ubuntu-latest.yml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "environment-windows-latest.yml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -564,8 +643,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -577,8 +657,9 @@
    "to_commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.thermal", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "oemof.thermal", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -590,9 +671,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"},
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -604,9 +686,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"},
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -618,8 +701,9 @@
    "to_commit": "6b27f3acadd6d1e37748e639b23091b027a8478a",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "floris", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "floris", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -630,8 +714,9 @@
    "to_commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "hopp", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "hopp", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -642,8 +727,9 @@
    "to_commit": "e9e4ccc6a87f50c0c65d236154a2897e752c47c9",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -654,8 +740,9 @@
    "to_commit": "bf357ee9e7fc01ee73d7085139055c598ac02ff8",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -666,8 +753,9 @@
    "to_commit": "3249f188c0569e399b9f95676511a2178ce1fc41",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/HOPP",
@@ -678,8 +766,9 @@
    "to_commit": "6b27f3acadd6d1e37748e639b23091b027a8478a",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "floris", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "floris", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/HOPP",
@@ -690,8 +779,9 @@
    "to_commit": "e9e4ccc6a87f50c0c65d236154a2897e752c47c9",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/HOPP",
@@ -702,8 +792,9 @@
    "to_commit": "5ab944f5b3992306c2c90c18d28aff58d6ded9aa",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "pysolar", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "pysolar", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/pvdegradationtools",
@@ -714,8 +805,9 @@
    "to_commit": "b5b37a7fc9f6324be166fc5a712fcc4e933c9d97",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "photovoltaic", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "photovoltaic", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/pvdegradationtools",
@@ -726,8 +818,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -739,8 +832,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -752,8 +846,9 @@
    "to_commit": "dc7e65fce35fa24c3152eb208ebb792a6f9a9494",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "NREL-NRWAL", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "NREL-NRWAL", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/reV",
@@ -764,8 +859,9 @@
    "to_commit": "fa7ec34c4d0f9398db8f04a26ca0fd739be2d2ab",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "NLR-PySAM", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "NLR-PySAM", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/reVX",
@@ -776,8 +872,9 @@
    "to_commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "HOPP", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "HOPP", "file": "pyproject.toml", "scope": "optional", "extra": "flicker"}
+   ],
+   "scope": "optional"
   },
   {
    "from": "https://github.com/NatLabRockies/reVX",
@@ -788,8 +885,9 @@
    "to_commit": "a865fbde598b1ff6226889fb87c48659e3d9fb9c",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "NLR-reV", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "NLR-reV", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/natlabrockies/rosco",
@@ -800,8 +898,10 @@
    "to_commit": "56c553596c99ddb81b26628c7141f482e10ce4ac",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml"}
+    {"registry": "conda", "name": "wisdem", "file": "environment.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["wisdem"]
   },
   {
@@ -813,8 +913,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -826,8 +927,9 @@
    "to_commit": "dda975f2a87d4f11f3de8a1044c5ac211f6effad",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "ghedesigner", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "ghedesigner", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -838,8 +940,9 @@
    "to_commit": "6b27f3acadd6d1e37748e639b23091b027a8478a",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "floris", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "floris", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -850,8 +953,9 @@
    "to_commit": "e8285aa15b65fe3c62637a6481995474308c3328",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "NREL-landbosse", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "NREL-landbosse", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -862,8 +966,9 @@
    "to_commit": "bf357ee9e7fc01ee73d7085139055c598ac02ff8",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -874,8 +979,9 @@
    "to_commit": "3249f188c0569e399b9f95676511a2178ce1fc41",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/nlrwindsystems/weis",
@@ -886,8 +992,10 @@
    "to_commit": "9d6c0a763abe7a9f9d8100f85fe9e5517de143ae",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "rosco", "file": "pyproject.toml"}
+    {"registry": "conda", "name": "rosco", "file": "environment.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "rosco", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["rosco"]
   },
   {
@@ -899,8 +1007,10 @@
    "to_commit": "56c553596c99ddb81b26628c7141f482e10ce4ac",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml"}
+    {"registry": "conda", "name": "wisdem", "file": "environment.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["wisdem"]
   },
   {
@@ -912,8 +1022,11 @@
    "to_commit": "bf357ee9e7fc01ee73d7085139055c598ac02ff8",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml"}
-   ]
+    {"registry": "conda", "name": "orbit-nrel", "file": "environment.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "conda", "name": "orbit-nrel", "file": "environment_dev.yml", "scope": "dev", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/nlrwindsystems/wisdem",
@@ -924,8 +1037,11 @@
    "to_commit": "3249f188c0569e399b9f95676511a2178ce1fc41",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml"}
-   ]
+    {"registry": "conda", "name": "wombat", "file": "environment.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "conda", "name": "wombat", "file": "environment_dev.yml", "scope": "dev", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/nreca-bts/omf",
@@ -936,8 +1052,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -949,8 +1066,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -962,8 +1080,9 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/oemof/oemof",
@@ -974,8 +1093,9 @@
    "to_commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "feedinlib", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "feedinlib", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/oemof/oemof",
@@ -986,8 +1106,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -999,8 +1120,9 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/oemof/oemof-solph",
@@ -1011,8 +1133,9 @@
    "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
+   ],
+   "scope": "dev"
   },
   {
    "from": "https://github.com/oemof/oemof-solph",
@@ -1023,8 +1146,9 @@
    "to_commit": "25930c5fd6ef5b1058fae923ed48cb833f3cbce2",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.demand", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "oemof.demand", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
+   ],
+   "scope": "dev"
   },
   {
    "from": "https://github.com/oemof/oemof-thermal",
@@ -1035,8 +1159,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1048,8 +1173,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1061,8 +1187,9 @@
    "to_commit": "d6fa3d411186b61f35ccfa579c801cd0d410d07f",
    "declared_in": "package.json",
    "evidence": [
-    {"registry": "npm", "name": "@openpv/simshady", "file": "package.json"}
-   ]
+    {"registry": "npm", "name": "@openpv/simshady", "file": "package.json", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/openclimatefix/solar-consumer",
@@ -1073,8 +1200,9 @@
    "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["entsoe"]
   },
   {
@@ -1086,9 +1214,10 @@
    "to_commit": "22d0db6cab8141ec6afe86b739b3f49346d82f88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "open-mastr", "file": "environment.yaml"},
-    {"registry": "pypi", "name": "open-mastr", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "open-mastr", "file": "environment.yaml", "scope": "runtime"},
+    {"registry": "pypi", "name": "open-mastr", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/openkfw/germanrenewableenergy",
@@ -1099,9 +1228,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "environment.yaml"},
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "environment.yaml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1113,10 +1243,11 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "environment.yml"},
-    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"},
-    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "environment.yml", "scope": "runtime"},
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1128,8 +1259,9 @@
    "to_commit": "ec371523b084b07e76ed8878962992232ff2b655",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "catalystcoop.pudl", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "catalystcoop.pudl", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/powsybl/pypowsybl",
@@ -1140,8 +1272,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "setup.cfg"}
+    {"registry": "pypi", "name": "pandapower", "file": "setup.cfg", "scope": "optional", "extra": "pandapower"}
    ],
+   "scope": "optional",
    "terms": ["pandapower"]
   },
   {
@@ -1153,8 +1286,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "optional"}
    ],
+   "scope": "optional",
    "terms": ["pvlib"]
   },
   {
@@ -1166,9 +1300,11 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"},
-    {"registry": "pypi", "name": "pvlib", "file": "requirements-min.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "all"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements-min.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1180,8 +1316,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "doc"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1193,8 +1331,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "doc"}
    ],
+   "scope": "dev",
    "terms": ["pvlib"]
   },
   {
@@ -1206,8 +1345,9 @@
    "to_commit": "d0ad5a9b722c3b599d30a7b61cd88f74c5207630",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "PyProBE-Data", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "PyProBE-Data", "file": "pyproject.toml", "scope": "optional", "extra": "pyprobe"}
+   ],
+   "scope": "optional"
   },
   {
    "from": "https://github.com/PyPSA/powerplantmatching",
@@ -1218,8 +1358,9 @@
    "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["entsoe"]
   },
   {
@@ -1231,8 +1372,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
    ],
+   "scope": "dev",
    "terms": ["pandapower"]
   },
   {
@@ -1244,8 +1386,10 @@
    "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "optional", "extra": "tsam"},
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "dev", "extra": "docs"}
+   ],
+   "scope": "optional"
   },
   {
    "from": "https://github.com/PyPSA/pypsa-usa",
@@ -1256,8 +1400,9 @@
    "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/PyPSA/pypsa-usa",
@@ -1268,8 +1413,9 @@
    "to_commit": "caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "atlite", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "atlite", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["era5"]
   },
   {
@@ -1281,8 +1427,54 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/pypsa/technology-data",
+   "from_purl": "pkg:github/pypsa/technology-data",
+   "commit": "fa9645b159ab14686ab32c0d06eafff8b006375a",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "conda", "name": "pypsa", "file": "environment.yaml", "scope": "runtime", "cross_registry": "conda→pypi"}
+   ],
+   "scope": "runtime",
+   "cross_registry": "conda→pypi",
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/PyPSA/whobs-server",
+   "from_purl": "pkg:github/pypsa/whobs-server",
+   "commit": "9f587ce7f23a37cc899a4551e4a3d0ea90707208",
+   "to": "https://github.com/pypsa/atlite",
+   "to_purl": "pkg:pypi/atlite",
+   "to_commit": "caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "conda", "name": "atlite", "file": "environment.yaml", "scope": "runtime", "cross_registry": "conda→pypi"}
+   ],
+   "scope": "runtime",
+   "cross_registry": "conda→pypi",
+   "terms": ["era5"]
+  },
+  {
+   "from": "https://github.com/PyPSA/whobs-server",
+   "from_purl": "pkg:github/pypsa/whobs-server",
+   "commit": "9f587ce7f23a37cc899a4551e4a3d0ea90707208",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "conda", "name": "pypsa", "file": "environment.yaml", "scope": "runtime", "cross_registry": "conda→pypi"}
+   ],
+   "scope": "runtime",
+   "cross_registry": "conda→pypi",
    "terms": ["pypsa"]
   },
   {
@@ -1294,8 +1486,9 @@
    "to_commit": "9fe65b2af09d9057ed429d9e8a9ef2bba1d708aa",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "solcore", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "solcore", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/reegis/deflex",
@@ -1306,8 +1499,9 @@
    "to_commit": "d2d7502862c8eec6963de97d9710bc27e4a41a5c",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "oemof", "file": "setup.py"}
+    {"registry": "pypi", "name": "oemof", "file": "setup.py", "scope": "optional", "extra": "dummy"}
    ],
+   "scope": "optional",
    "terms": ["oemof"]
   },
   {
@@ -1319,8 +1513,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1332,8 +1527,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1345,8 +1541,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1358,8 +1555,9 @@
    "to_commit": "65d72556911dd41d7dd62262f3cb14c045082736",
    "declared_in": "DESCRIPTION",
    "evidence": [
-    {"registry": "cran", "name": "antaresRead", "file": "DESCRIPTION"}
-   ]
+    {"registry": "cran", "name": "antaresRead", "file": "DESCRIPTION", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/ruifeng-tan/batterylife",
@@ -1370,8 +1568,9 @@
    "to_commit": "2861ae3b8c79938c7fc8e6fe9986b799ca71c7dd",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "BatteryML", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "BatteryML", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sandialabs/pvOps",
@@ -1382,9 +1581,10 @@
    "to_commit": "06fd59694b2a9461ff29c5d22d691bb23c4f956e",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvanalytics", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pvanalytics", "file": "setup.py"}
-   ]
+    {"registry": "pypi", "name": "pvanalytics", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvanalytics", "file": "setup.py", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sandialabs/pvOps",
@@ -1395,9 +1595,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1409,8 +1610,9 @@
    "to_commit": "ca272a0f641c245454c0490089fe6f48c00f4f06",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "capytaine", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "capytaine", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sanpen/veragrid",
@@ -1421,8 +1623,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1434,8 +1637,9 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sesmg/sesmg",
@@ -1446,8 +1650,9 @@
    "to_commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "feedinlib", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "feedinlib", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sesmg/sesmg",
@@ -1458,8 +1663,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1471,8 +1677,9 @@
    "to_commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.thermal", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "oemof.thermal", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1484,8 +1691,9 @@
    "to_commit": "573445064e33e05724613fa5bae0429303360acb",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "uuid": true}
-   ]
+    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
@@ -1496,8 +1704,9 @@
    "to_commit": "c3f9ef2e70b482839a609b2f6af2a822a4a1530a",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerSimulations", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerSimulations", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["sienna"]
   },
   {
@@ -1509,8 +1718,9 @@
    "to_commit": "619d2ea67572e41bc125d37b13a146185a691644",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["matpower", "sienna"]
   },
   {
@@ -1522,8 +1732,9 @@
    "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["matpower", "powermodels"]
   },
   {
@@ -1535,8 +1746,9 @@
    "to_commit": "573445064e33e05724613fa5bae0429303360acb",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "uuid": true}
-   ]
+    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/sienna-platform/powersimulations.jl",
@@ -1547,8 +1759,9 @@
    "to_commit": "619d2ea67572e41bc125d37b13a146185a691644",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "uuid": true}
+    {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
+   "scope": "runtime",
    "terms": ["matpower", "sienna"]
   },
   {
@@ -1560,8 +1773,9 @@
    "to_commit": "573445064e33e05724613fa5bae0429303360acb",
    "declared_in": "Project.toml",
    "evidence": [
-    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "uuid": true}
-   ]
+    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/slacgismo/pv-system-profiler",
@@ -1572,8 +1786,9 @@
    "to_commit": "e1cd896e6bd86f2fb12bd4c588af4f3a64103e92",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/slacgismo/StatisticalClearSky",
@@ -1584,8 +1799,9 @@
    "to_commit": "e1cd896e6bd86f2fb12bd4c588af4f3a64103e92",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/SolarArbiter/solarforecastarbiter-core",
@@ -1596,9 +1812,10 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1610,8 +1827,9 @@
    "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["entsoe"]
   },
   {
@@ -1623,8 +1841,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1636,8 +1855,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1649,8 +1869,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1662,8 +1883,9 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pypsa"]
   },
   {
@@ -1675,8 +1897,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1688,8 +1911,9 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/tum-ens/hamlet",
@@ -1700,8 +1924,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -1713,8 +1938,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1726,8 +1952,9 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/tumftm/revol-e-tion",
@@ -1738,8 +1965,9 @@
    "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["oemof"]
   },
   {
@@ -1751,8 +1979,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1764,8 +1993,9 @@
    "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pypsa"]
   },
   {
@@ -1777,8 +2007,9 @@
    "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
    "declared_in": "setup.py",
    "evidence": [
-    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://github.com/wouterpeere/GHEtool",
@@ -1789,9 +2020,10 @@
    "to_commit": "443d866b3ac2d24aeb7dd3ca1a262f1d39589244",
    "declared_in": "setup.cfg",
    "evidence": [
-    {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt"},
-    {"registry": "pypi", "name": "pygfunction", "file": "setup.cfg"}
-   ]
+    {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt", "scope": "runtime"},
+    {"registry": "pypi", "name": "pygfunction", "file": "setup.cfg", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://gitlab.com/diw-evu/oet/openenergytracker",
@@ -1802,8 +2034,9 @@
    "to_commit": "22d0db6cab8141ec6afe86b739b3f49346d82f88",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "open_mastr", "file": "requirements_offline.txt"}
-   ]
+    {"registry": "pypi", "name": "open_mastr", "file": "requirements_offline.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://gitlab.com/dlr-ve/esy/amiris/amiris-py",
@@ -1814,8 +2047,9 @@
    "to_commit": "57ebcb38349c7910aaa7aad508f76801f987f2e9",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "fameio", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "fameio", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://gitlab.com/elenia1/elenia-energy-library",
@@ -1826,8 +2060,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pandapower"]
   },
   {
@@ -1839,8 +2074,9 @@
    "to_commit": "876e7a7be470258cefa524a36eeb08293008b5dc",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "simbench", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "simbench", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://gitlab.com/elenia1/elenia-energy-library",
@@ -1851,8 +2087,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1864,8 +2101,9 @@
    "to_commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "mosaik", "file": "requirements.txt"}
-   ]
+    {"registry": "pypi", "name": "mosaik", "file": "requirements.txt", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://gitlab.com/mosaik/mosaik",
@@ -1876,8 +2114,9 @@
    "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "dev"}
    ],
+   "scope": "dev",
    "terms": ["pandapower"]
   },
   {
@@ -1889,8 +2128,9 @@
    "to_commit": "876e7a7be470258cefa524a36eeb08293008b5dc",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "simbench", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "simbench", "file": "pyproject.toml", "scope": "dev"}
+   ],
+   "scope": "dev"
   },
   {
    "from": "https://gitlab.com/sunpeek/sunpeek",
@@ -1901,8 +2141,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1914,8 +2155,12 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "conda", "name": "pvlib", "file": "environment_ci.yml", "scope": "dev", "cross_registry": "conda→pypi"},
+    {"registry": "conda", "name": "pvlib", "file": "environment_unix.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "conda", "name": "pvlib", "file": "environment_windows.yml", "scope": "runtime", "cross_registry": "conda→pypi"},
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1927,8 +2172,9 @@
    "to_commit": "65d314f40f85f9d49e683748112e5ea7cc75b5ef",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "wetb", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "wetb", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   },
   {
    "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake",
@@ -1939,8 +2185,9 @@
    "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
+   "scope": "runtime",
    "terms": ["pvlib"]
   },
   {
@@ -1952,8 +2199,9 @@
    "to_commit": "fdc275bf351e991432010f716e0ba77e0314398b",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "topfarm", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "topfarm", "file": "pyproject.toml", "scope": "dev", "extra": "docs"}
+   ],
+   "scope": "dev"
   },
   {
    "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2",
@@ -1964,8 +2212,9 @@
    "to_commit": "e9ade9059c419ccbd55250748910f74cb7063b7e",
    "declared_in": "pyproject.toml",
    "evidence": [
-    {"registry": "pypi", "name": "py-wake", "file": "pyproject.toml"}
-   ]
+    {"registry": "pypi", "name": "py-wake", "file": "pyproject.toml", "scope": "runtime"}
+   ],
+   "scope": "runtime"
   }
  ]
 }

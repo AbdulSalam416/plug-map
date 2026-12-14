@@ -27,6 +27,9 @@ CLAIM_VERDICTS = ("correct", "wrong_term", "wrong_role", "not_io", "unclear")
 STATED = ("correct", "wrong", "unclear")
 FIT = ("fits", "partly", "format_only", "no", "unknown")
 DEP_FIT = ("fits", "partly", "no", "unknown")
+# Only for code claims found in tests or examples: does the call show what the tool itself reads
+# or writes (its data interface), rather than a fixture, a docs build or a user's script?
+ABOUT_TOOL = ("yes", "no", "unclear")
 
 # Stratum kinds: `claim` items have `verdict`; `link` and `deplink` items have `stated` and `fit`.
 KINDS = ("claim", "link", "deplink")
@@ -82,6 +85,8 @@ def validate(stratum):
         if kind == "claim":
             if it.get("verdict") not in CLAIM_VERDICTS + (None,):
                 out.append(f"{name} {iid}: verdict {it.get('verdict')!r} not in {CLAIM_VERDICTS}")
+            if it.get("about_tool") not in ABOUT_TOOL + (None,):
+                out.append(f"{name} {iid}: about_tool {it.get('about_tool')!r} not in {ABOUT_TOOL}")
         else:
             fits = DEP_FIT if kind == "deplink" else FIT
             if it.get("stated") not in STATED + (None,):
@@ -131,6 +136,10 @@ def summarize_stratum(s):
         "seed": s.get("seed"),
         "drawn": s.get("drawn"),
     }
+    if kind == "claim" and any("about_tool" in it for it in items):
+        answered = [it["about_tool"] for it in checked if it.get("about_tool") is not None]
+        out["about_tool"] = _counts(answered, ABOUT_TOOL)
+        out["about_tool_rate"] = rate(out["about_tool"]["yes"], len(answered))
     if kind != "claim":
         fits = DEP_FIT if kind == "deplink" else FIT
         with_fit = [it for it in checked if it.get("fit") is not None]
@@ -156,11 +165,12 @@ def summarize_stratum(s):
 def summarize(strata):
     """data/accuracy.json content from loaded verdict files."""
     names = [s["stratum"] for s in strata]
+    per = {s["stratum"]: summarize_stratum(s) for s in strata}
     seeds = sorted({s.get("seed") for s in strata if s.get("seed") is not None})
     drawn = sorted({s.get("drawn") for s in strata if s.get("drawn")})
     snapshot = next((s.get("snapshot") for s in strata if s.get("snapshot")), None)
-    all_checked = sum(summarize_stratum(s)["n_checked"] for s in strata)
-    confirmed = sum(summarize_stratum(s)["confirmed_by_person"] for s in strata)
+    all_checked = sum(x["n_checked"] for x in per.values())
+    confirmed = sum(x["confirmed_by_person"] for x in per.values())
     return {
         "about": "Precision of claims and links on a fixed random sample, checked by reading the code at "
                  "the pinned commits. Verdicts with confirmed_by null were made by an AI agent and await "
@@ -172,7 +182,7 @@ def summarize(strata):
         "confirmed_by_person": confirmed,
         "agent_only": all_checked - confirmed,
         "order": names,
-        "strata": {s["stratum"]: summarize_stratum(s) for s in strata},
+        "strata": per,
     }
 
 

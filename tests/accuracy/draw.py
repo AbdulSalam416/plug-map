@@ -304,6 +304,9 @@ def draw():
         head = {"stratum": name, "kind": kind, "label": label, "seed": SEED, "drawn": today, "snapshot": snap}
         if kind == "claim":
             pop = [claim_item(c, deps, cache) for c in pops[name]]
+            if name == "claims-code-nonmain":
+                for it in pop:
+                    it["about_tool"] = None
             items, spare, skipped = pick(pop, name, n, reserve, claim_check(cache))
         elif kind == "link":
             pop = link_population(name.split("-", 1)[1])

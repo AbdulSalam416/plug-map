@@ -26,9 +26,9 @@
   "plugmap_commit": "7fc2e7e0f0579623b180ffeb70f52584a061da5c",
   "verdict_files": "tests/accuracy/<stratum>.yml"
  },
- "checked": 240,
+ "checked": 280,
  "confirmed_by_person": 0,
- "agent_only": 240,
+ "agent_only": 280,
  "order": [
   "claims-code",
   "claims-dependency",
@@ -45,23 +45,23 @@
    "label": "code claims in main code",
    "population": 1806,
    "sample_size": 50,
-   "n_checked": 14,
-   "n_correct": 14,
-   "precision": 1.0,
+   "n_checked": 50,
+   "n_correct": 49,
+   "precision": 0.98,
    "wilson95": [
-    0.785,
-    1.0
+    0.895,
+    0.996
    ],
    "verdicts": {
-    "correct": 14,
-    "wrong_term": 0,
+    "correct": 49,
+    "wrong_term": 1,
     "wrong_role": 0,
     "not_io": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 14,
-   "not_checked": 36,
+   "agent_only": 50,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14"
@@ -123,38 +123,38 @@
    "label": "code claims found only in tests or examples (not counted on the site)",
    "population": 214,
    "sample_size": 20,
-   "n_checked": 16,
-   "n_correct": 15,
-   "precision": 0.938,
+   "n_checked": 20,
+   "n_correct": 19,
+   "precision": 0.95,
    "wilson95": [
-    0.717,
-    0.989
+    0.764,
+    0.991
    ],
    "verdicts": {
-    "correct": 15,
+    "correct": 19,
     "wrong_term": 1,
     "wrong_role": 0,
     "not_io": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 16,
-   "not_checked": 4,
+   "agent_only": 20,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14",
    "about_tool": {
     "yes": 1,
-    "no": 14,
+    "no": 18,
     "unclear": 1
    },
    "about_tool_rate": {
     "k": 1,
-    "n": 16,
-    "rate": 0.062,
+    "n": 20,
+    "rate": 0.05,
     "wilson95": [
-     0.011,
-     0.283
+     0.009,
+     0.236
     ]
    }
   },

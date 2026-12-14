@@ -1,0 +1,1288 @@
+stratum: links-container
+kind: link
+label: links, tier container (only container formats shared)
+seed: 20261214
+drawn: '2026-12-14'
+snapshot:
+  data:
+    energy-storage: '2026-10-11'
+    energy-systems: '2026-10-11'
+    renewable-energy: '2026-10-11'
+  plugmap_commit: 3ec3cef95d524725c0aae6016faac2fe2b31690a
+  sha256:
+    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
+    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
+    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
+    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
+    data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
+    data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
+    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
+    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
+    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
+    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
+    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
+    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
+    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
+    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+population: 7007
+size: 30
+items:
+- id: l-cb8bbf7037
+  tier: container
+  writer:
+    name: whobs-server
+    repo: https://github.com/PyPSA/whobs-server
+    commit: 9f587ce7f23a37cc899a4551e4a3d0ea90707208
+  reader:
+    name: ASSETRA
+    repo: https://github.com/ijbd/assetra
+    commit: a742d2af9c481ca395aac710920aad6869ecb887
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: convert_and_downscale_cutout.py
+      line: 77
+      role: writes
+      evidence: profiles.to_netcdf(filename,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/convert_and_downscale_cutout.py#L77
+    reader:
+      file: assetra/system.py
+      line: 136
+      role: reads
+      evidence: 'with xr.open_dataset(dataset_file) as ds:'
+      url: https://github.com/ijbd/assetra/blob/a742d2af9c481ca395aac710920aad6869ecb887/assetra/system.py#L136
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-36d653bc85
+  tier: container
+  writer:
+    name: ElexonDataPortal
+    repo: https://github.com/OSUKED/ElexonDataPortal
+    commit: d8be59c56dda41bd8f2a9efbb3620b4b563710da
+  reader:
+    name: PV4GER
+    repo: https://github.com/kdmayer/3D-PV-Locator
+    commit: b5d5cdca3a77d9ee29237c642bafc7ddb5cb2775
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: ElexonDataPortal/vis/map.py
+      line: 37
+      role: writes
+      evidence: gdf_route.to_file(f'{data_dir}/network_routes.json', driver='GeoJSON')
+      url: https://github.com/OSUKED/ElexonDataPortal/blob/d8be59c56dda41bd8f2a9efbb3620b4b563710da/ElexonDataPortal/vis/map.py#L37
+    reader:
+      file: src/pipeline_components/registry_creator.py
+      line: 78
+      role: reads
+      evidence: self.rooftop_gdf = gpd.read_file(
+      url: https://github.com/kdmayer/3D-PV-Locator/blob/b5d5cdca3a77d9ee29237c642bafc7ddb5cb2775/src/pipeline_components/registry_creator.py#L78
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-fc70ab3e29
+  tier: container
+  writer:
+    name: GridFM
+    repo: https://github.com/gridfm/gridfm-graphkit
+    commit: 8a8defbc9ab41caa65b07c75e8e1ee23636877cd
+  reader:
+    name: PowerIO
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: gridfm_graphkit/cli.py
+      line: 456
+      role: writes
+      evidence: df.to_parquet(out_path, index=False)
+      url: https://github.com/gridfm/gridfm-graphkit/blob/8a8defbc9ab41caa65b07c75e8e1ee23636877cd/gridfm_graphkit/cli.py#L456
+    reader:
+      file: powerio/src/gridfm.rs
+      line: 21
+      role: reads
+      evidence: use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/powerio/src/gridfm.rs#L21
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f9e532459d
+  tier: container
+  writer:
+    name: ReEDS
+    repo: https://github.com/NatLabRockies/ReEDS-2.0
+    commit: 2f583ff5af61b36b0bed43a2deb6a2c1a1104650
+  reader:
+    name: pvlib-python
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: ReEDS_Augur/prep_data.py
+      line: 574
+      role: writes
+      evidence: h5out[key].astype(np.float32).to_hdf(
+      url: https://github.com/NatLabRockies/ReEDS-2.0/blob/2f583ff5af61b36b0bed43a2deb6a2c1a1104650/ReEDS_Augur/prep_data.py#L574
+    reader:
+      file: pvlib/clearsky.py
+      line: 208
+      role: reads
+      evidence: 'with h5py.File(filepath, ''r'') as lt_h5_file:'
+      url: https://github.com/pvlib/pvlib-python/blob/88fb562455a43da38329dfc3fe6d5039659a5225/pvlib/clearsky.py#L208
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-c2bab33959
+  tier: container
+  writer:
+    name: pyconturb
+    repo: https://gitlab.windenergy.dtu.dk/pyconturb/pyconturb
+    commit: dedd3feb8c1c2ac9ec26c2bfc26bbbbbeec032dc
+  reader:
+    name: InfrastructureSystems.jl
+    repo: https://github.com/sienna-platform/infrastructuresystems.jl
+    commit: 573445064e33e05724613fa5bae0429303360acb
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: pyconturb/coherence.py
+      line: 161
+      role: writes
+      evidence: 'with h5py.File(coh_file, ''w'') as hf:'
+      url: https://gitlab.windenergy.dtu.dk/pyconturb/pyconturb/-/blob/dedd3feb8c1c2ac9ec26c2bfc26bbbbbeec032dc/pyconturb/coherence.py#L161
+    reader:
+      file: src/hdf5_time_series_storage.jl
+      line: 142
+      role: reads
+      evidence: return HDF5.h5open(storage.file_path, "r") do file
+      url: https://github.com/sienna-platform/infrastructuresystems.jl/blob/573445064e33e05724613fa5bae0429303360acb/src/hdf5_time_series_storage.jl#L142
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-8ef9cafb65
+  tier: container
+  writer:
+    name: GMSEUS
+    repo: https://github.com/stidjaco/gmseus
+    commit: e915d3e22886b190948a52ff0aa150cb45b2ae83
+  reader:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: utils/osmUtils.py
+      line: 644
+      role: writes
+      evidence: panelData.to_file(os.path.join(osmPanelsPath, regionName + 'SolarPanels.shp'))
+      url: https://github.com/stidjaco/gmseus/blob/e915d3e22886b190948a52ff0aa150cb45b2ae83/utils/osmUtils.py#L644
+    reader:
+      file: scripts/FES/gsp_metadata.py
+      line: 209
+      role: reads
+      evidence: gdf = gpd.read_file(spatial_path)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/FES/gsp_metadata.py#L209
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-71d203579a
+  tier: container
+  writer:
+    name: sup3r
+    repo: https://github.com/NatLabRockies/sup3r
+    commit: 0fd0c0f1b0409043da49e44db5527c1f1f1f74ca
+  reader:
+    name: LAVA
+    repo: https://github.com/dea-ge/lava
+    commit: 43fdfd8b4683094d50a577bbd8a2ab780766ee5f
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: sup3r/bias/bias_calc_vortex.py
+      line: 129
+      role: writes
+      evidence: ds.to_netcdf(out_file, format='NETCDF4', engine='h5netcdf')
+      url: https://github.com/NatLabRockies/sup3r/blob/0fd0c0f1b0409043da49e44db5527c1f1f1f74ca/sup3r/bias/bias_calc_vortex.py#L129
+    reader:
+      file: energy_profiles.py
+      line: 123
+      role: reads
+      evidence: ds = xr.open_mfdataset(cutout_files)
+      url: https://github.com/dea-ge/lava/blob/43fdfd8b4683094d50a577bbd8a2ab780766ee5f/energy_profiles.py#L123
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-311883de34
+  tier: container
+  writer:
+    name: entsoe-py
+    repo: https://github.com/EnergieID/entsoe-py
+    commit: 0cae4006c5fc81952c4717323417a3dbe94a8222
+  reader:
+    name: 24/7 CFE
+    repo: https://github.com/PyPSA/247-cfe
+    commit: 7d4c55f8874f0a1217a51ed50f3bf723c212c6c1
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: entsoe/geo/utils.py
+      line: 33
+      role: writes
+      evidence: s.to_file(os.path.join(outputfolder, f"{s['zoneName'].iloc[0]}.geojson"), driver='GeoJSON')
+      url: https://github.com/EnergieID/entsoe-py/blob/0cae4006c5fc81952c4717323417a3dbe94a8222/entsoe/geo/utils.py#L33
+    reader:
+      file: scripts/plot_maps.py
+      line: 265
+      role: reads
+      evidence: world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
+      url: https://github.com/PyPSA/247-cfe/blob/7d4c55f8874f0a1217a51ed50f3bf723c212c6c1/scripts/plot_maps.py#L265
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-79dd57300c
+  tier: container
+  writer:
+    name: enflow
+    repo: https://github.com/rebase-energy/emflow
+    commit: 843bbdc7ac372b7b4a735ed0f000d8bef3db0847
+  reader:
+    name: energyRt
+    repo: https://github.com/optimal2050/energyRt
+    commit: c1121fb064fd4d98decb73fade9b40319a0a6713
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: emflow/data/io/grid.py
+      line: 140
+      role: writes
+      evidence: df.to_parquet(tmp)
+      url: https://github.com/rebase-energy/emflow/blob/843bbdc7ac372b7b4a735ed0f000d8bef3db0847/emflow/data/io/grid.py#L140
+    reader:
+      file: R/exchange.R
+      line: 62
+      role: reads
+      evidence: parquet = arrow::read_parquet(path),
+      url: https://github.com/optimal2050/energyRt/blob/c1121fb064fd4d98decb73fade9b40319a0a6713/R/exchange.R#L62
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-db5b33d5da
+  tier: container
+  writer:
+    name: PREP-SHOT
+    repo: https://github.com/PREP-NexT/PREP-SHOT
+    commit: a411bb09e54624989f8cf0d1ae441e0de38af5ae
+  reader:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: prepshot/output_data.py
+      line: 255
+      role: writes
+      evidence: ds.to_netcdf(f'{output_filename}.nc')
+      url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/prepshot/output_data.py#L255
+    reader:
+      file: scripts/demand/add_demand_flexibility.py
+      line: 175
+      role: reads
+      evidence: ds = xr.open_dataset(path)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/demand/add_demand_flexibility.py#L175
+  - term: parquet
+    basis: true
+    writer:
+      file: prepshot/pcm.py
+      line: 694
+      role: writes
+      evidence: df.to_parquet(out_dir / f'{key}.parquet', compression='zstd')
+      url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/prepshot/pcm.py#L694
+    reader:
+      file: scripts/market/elexon_data.py
+      line: 176
+      role: reads
+      evidence: return pd.read_parquet(path)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L176
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-9974e75068
+  tier: container
+  writer:
+    name: HIM
+    repo: https://github.com/FZJ-IEK3-VSA/HIM
+    commit: 638a72a12f0e1405f44e5f8fc6ad8dba9698864d
+  reader:
+    name: deflex
+    repo: https://github.com/reegis/deflex
+    commit: a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: HIM/dataHandling.py
+      line: 405
+      role: writes
+      evidence: polyDataFrame.to_file(savepath)
+      url: https://github.com/FZJ-IEK3-VSA/HIM/blob/638a72a12f0e1405f44e5f8fc6ad8dba9698864d/HIM/dataHandling.py#L405
+    reader:
+      file: src/deflex/geometries.py
+      line: 123
+      role: reads
+      evidence: regions = gpd.read_file(name)
+      url: https://github.com/reegis/deflex/blob/a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd/src/deflex/geometries.py#L123
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-b8b598c51d
+  tier: container
+  writer:
+    name: PyPSA-FES
+    repo: https://github.com/centrefornetzero/pypsa-fes
+    commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
+  reader:
+    name: openfast
+    repo: https://github.com/openfast/openfast
+    commit: 2895884d2be01862173c88d70f86b358d2f1a50a
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: scripts/build_cop_profiles.py
+      line: 46
+      role: writes
+      evidence: cop.to_netcdf(snakemake.output[f"cop_{source}_{area}"])
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/build_cop_profiles.py#L46
+    reader:
+      file: glue-codes/openfast-cpp/src/OpenFAST.cpp
+      line: 68
+      role: reads
+      evidence: int ierr = nc_open(rst_filename.c_str(), NC_NOWRITE, &ncid);
+      url: https://github.com/openfast/openfast/blob/2895884d2be01862173c88d70f86b358d2f1a50a/glue-codes/openfast-cpp/src/OpenFAST.cpp#L68
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-2c95b5a9e4
+  tier: container
+  writer:
+    name: entsoe-py
+    repo: https://github.com/EnergieID/entsoe-py
+    commit: 0cae4006c5fc81952c4717323417a3dbe94a8222
+  reader:
+    name: PyWake
+    repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
+    commit: e9ade9059c419ccbd55250748910f74cb7063b7e
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: entsoe/geo/utils.py
+      line: 33
+      role: writes
+      evidence: s.to_file(os.path.join(outputfolder, f"{s['zoneName'].iloc[0]}.geojson"), driver='GeoJSON')
+      url: https://github.com/EnergieID/entsoe-py/blob/0cae4006c5fc81952c4717323417a3dbe94a8222/entsoe/geo/utils.py#L33
+    reader:
+      file: py_wake/utils/maps.py
+      line: 13
+      role: reads
+      evidence: dk = gpd.read_file(f)
+      url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/py_wake/utils/maps.py#L13
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f5ada1d924
+  tier: container
+  writer:
+    name: GMSEUS
+    repo: https://github.com/stidjaco/gmseus
+    commit: e915d3e22886b190948a52ff0aa150cb45b2ae83
+  reader:
+    name: PyPSA-Earth
+    repo: https://github.com/pypsa-meets-earth/pypsa-earth
+    commit: b5905941f081bf7d3368ec1612e4f9ef92bfd871
+  terms:
+  - term: raster_gis
+    basis: true
+    writer:
+      file: utils/gmseusUtils.py
+      line: 1375
+      role: writes
+      evidence: 'with rasterio.open(output_file, "w", **out_meta) as dest:'
+      url: https://github.com/stidjaco/gmseus/blob/e915d3e22886b190948a52ff0aa150cb45b2ae83/utils/gmseusUtils.py#L1375
+    reader:
+      file: scripts/build_salt_cavern_potentials.py
+      line: 246
+      role: reads
+      evidence: 'with rioxarray.open_rasterio(paths.copernicus, masked=True) as rds:'
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/build_salt_cavern_potentials.py#L246
+  - term: vector_gis
+    basis: true
+    writer:
+      file: utils/osmUtils.py
+      line: 644
+      role: writes
+      evidence: panelData.to_file(os.path.join(osmPanelsPath, regionName + 'SolarPanels.shp'))
+      url: https://github.com/stidjaco/gmseus/blob/e915d3e22886b190948a52ff0aa150cb45b2ae83/utils/osmUtils.py#L644
+    reader:
+      file: scripts/_helpers.py
+      line: 1424
+      role: reads
+      evidence: return gpd.read_file(fn)
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/_helpers.py#L1424
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f807c88616
+  tier: container
+  writer:
+    name: atlite
+    repo: https://github.com/pypsa/atlite
+    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
+  reader:
+    name: PREP-SHOT
+    repo: https://github.com/PREP-NexT/PREP-SHOT
+    commit: a411bb09e54624989f8cf0d1ae441e0de38af5ae
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: atlite/cutout.py
+      line: 469
+      role: writes
+      evidence: self.data.to_netcdf(fn)
+      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/cutout.py#L469
+    reader:
+      file: prepshot/pcm.py
+      line: 162
+      role: reads
+      evidence: ds = xr.open_dataset(path, engine=engine)
+      url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/prepshot/pcm.py#L162
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f76d567ddf
+  tier: container
+  writer:
+    name: welib
+    repo: https://github.com/ebranlard/welib
+    commit: dd67c604bd9034991d243820d4f6967c74ca5827
+  reader:
+    name: PyPSA-China
+    repo: https://github.com/pypsa/pypsa-china
+    commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: welib/weio/netcdf_file.py
+      line: 29
+      role: writes
+      evidence: self.data.to_netcdf(self.filename)
+      url: https://github.com/ebranlard/welib/blob/dd67c604bd9034991d243820d4f6967c74ca5827/welib/weio/netcdf_file.py#L29
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 99
+      role: reads
+      evidence: ds_tech = xr.open_dataset(snakemake.input["profile_" + tech])
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L99
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-bd3ea1c4d7
+  tier: container
+  writer:
+    name: PyPSA-Eur
+    repo: https://github.com/pypsa/pypsa-eur
+    commit: a06ffc90477592b89b94e5e9b03865f4ec5d8f46
+  reader:
+    name: Open Energy Tracker
+    repo: https://gitlab.com/diw-evu/oet/openenergytracker
+    commit: 98cabf0a89d105936a9ebc95f4bdef7153dd2507
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: scripts/base_network.py
+      line: 1703
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.onshore_regions)
+      url: https://github.com/pypsa/pypsa-eur/blob/a06ffc90477592b89b94e5e9b03865f4ec5d8f46/scripts/base_network.py#L1703
+    reader:
+      file: scripts/DE/create_res_dh.py
+      line: 68
+      role: reads
+      evidence: dh_res_mun = gpd.read_parquet(io.BytesIO(resp_mun.content))
+      url: https://gitlab.com/diw-evu/oet/openenergytracker/-/blob/98cabf0a89d105936a9ebc95f4bdef7153dd2507/scripts/DE/create_res_dh.py#L68
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-6f44542eba
+  tier: container
+  writer:
+    name: openmodelica-microgrid-gym
+    repo: https://github.com/upb-lea/openmodelica-microgrid-gym
+    commit: a81e522594c4048aa63ae0cfdc2ea4682ca98307
+  reader:
+    name: urbs
+    repo: https://github.com/tum-ens/urbs
+    commit: 37487e67e905af3a21360f72c7075be20c533ad9
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: experiments/model_validation/single_inverter_voltage_current_control_safe_opt_includingTB_4D.py
+      line: 314
+      role: writes
+      evidence: env.history.df.to_hdf('env_hist_obs2plt.hd5', 'hist')
+      url: https://github.com/upb-lea/openmodelica-microgrid-gym/blob/a81e522594c4048aa63ae0cfdc2ea4682ca98307/experiments/model_validation/single_inverter_voltage_current_control_safe_opt_includingTB_4D.py#L314
+    reader:
+      file: urbs/saveload.py
+      line: 63
+      role: reads
+      evidence: 'with pd.HDFStore(filename, mode=''r'') as store:'
+      url: https://github.com/tum-ens/urbs/blob/37487e67e905af3a21360f72c7075be20c533ad9/urbs/saveload.py#L63
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-695f2d01a8
+  tier: container
+  writer:
+    name: earth-osm
+    repo: https://github.com/pypsa-meets-earth/earth-osm
+    commit: 94b7dac5a5e0ae8e753422aad877d7ab6c87057d
+  reader:
+    name: eDisGo
+    repo: https://github.com/openego/eDisGo
+    commit: e87f7ab408629fc485b32079edcf28b4128303b5
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: earth_osm/export.py
+      line: 331
+      role: writes
+      evidence: gdf.to_file(geojson_path, driver="GeoJSON")
+      url: https://github.com/pypsa-meets-earth/earth-osm/blob/94b7dac5a5e0ae8e753422aad877d7ab6c87057d/earth_osm/export.py#L331
+    reader:
+      file: edisgo/io/electromobility_import.py
+      line: 340
+      role: reads
+      evidence: gdf = gpd.read_file(path / f)
+      url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/io/electromobility_import.py#L340
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-a489082b1a
+  tier: container
+  writer:
+    name: bifacial_radiance
+    repo: https://github.com/natlabrockies/bifacial_radiance
+    commit: aac0f884484c64d7454471b63d33c9b2d2ce5bbb
+  reader:
+    name: onsset
+    repo: https://github.com/OnSSET/onsset
+    commit: 486c26039ecbf8614d68da90c7b4968b2f4a5b13
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: bifacial_radiance/spectral_utils.py
+      line: 380
+      role: writes
+      evidence: spectral_alb.to_file(alb_file)
+      url: https://github.com/natlabrockies/bifacial_radiance/blob/aac0f884484c64d7454471b63d33c9b2d2ce5bbb/bifacial_radiance/spectral_utils.py#L380
+    reader:
+      file: onsset/onsset.py
+      line: 1536
+      role: reads
+      evidence: data = gpd.read_file(mv_lines_path)
+      url: https://github.com/OnSSET/onsset/blob/486c26039ecbf8614d68da90c7b4968b2f4a5b13/onsset/onsset.py#L1536
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-50dba56803
+  tier: container
+  writer:
+    name: PyProBE
+    repo: https://github.com/imperialcollegelondon/pyprobe
+    commit: d0ad5a9b722c3b599d30a7b61cd88f74c5207630
+  reader:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: pyprobe/cell.py
+      line: 411
+      role: writes
+      evidence: lf.collect().write_parquet(output_data_path)
+      url: https://github.com/imperialcollegelondon/pyprobe/blob/d0ad5a9b722c3b599d30a7b61cd88f74c5207630/pyprobe/cell.py#L411
+    reader:
+      file: scripts/market/elexon_data.py
+      line: 176
+      role: reads
+      evidence: return pd.read_parquet(path)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L176
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-c184a7e52e
+  tier: container
+  writer:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  reader:
+    name: Open Modeling Framework
+    repo: https://github.com/nreca-bts/omf
+    commit: ddafed0f1fac044d888954d20965bbe0ed24a5d0
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: scripts/demand/build_heat_profiles.py
+      line: 372
+      role: writes
+      evidence: heat_demand_ds.to_netcdf(output_heat_demand, engine='netcdf4')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/demand/build_heat_profiles.py#L372
+    reader:
+      file: omf/weather.py
+      line: 1483
+      role: reads
+      evidence: weather_ds_accum = xr.open_dataset(file_accum, engine="netcdf4")
+      url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/omf/weather.py#L1483
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-58599d0ec3
+  tier: container
+  writer:
+    name: Weave
+    repo: https://github.com/centre-for-ai-and-climate/weave
+    commit: cd72f69467a02649b168437b4703594e4005bcc2
+  reader:
+    name: PyPSA-ASEAN
+    repo: https://github.com/pypsa-meets-earth/pypsa-asean
+    commit: a1080e7da9137631af0c6c3b9326c1243626a983
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: weave/assets/ssen_substation_locations.py
+      line: 104
+      role: writes
+      evidence: df.to_parquet(output, index=False)
+      url: https://github.com/centre-for-ai-and-climate/weave/blob/cd72f69467a02649b168437b4703594e4005bcc2/weave/assets/ssen_substation_locations.py#L104
+    reader:
+      file: scripts/build_demand_profiles.py
+      line: 253
+      role: reads
+      evidence: demcast_full_load = pd.read_parquet(load_paths)
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/build_demand_profiles.py#L253
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-a00e5e0ee3
+  tier: container
+  writer:
+    name: FlexiGIS
+    repo: https://github.com/FlexiGIS/FlexiGIS
+    commit: e6c4be6747f0e17846917a3576aa347dfb991b9b
+  reader:
+    name: Electricity Demand Data
+    repo: https://github.com/open-energy-transition/demandcast
+    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: code/flexigis_buildings.py
+      line: 302
+      role: writes
+      evidence: arg.to_file(main_destination+str(arg.buildings[0]),
+      url: https://github.com/FlexiGIS/FlexiGIS/blob/e6c4be6747f0e17846917a3576aa347dfb991b9b/code/flexigis_buildings.py#L302
+    reader:
+      file: demandcast/shapes/cenace.py
+      line: 46
+      role: reads
+      evidence: states = geopandas.read_file(
+      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/shapes/cenace.py#L46
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-cafff860eb
+  tier: container
+  writer:
+    name: PREP-SHOT
+    repo: https://github.com/PREP-NexT/PREP-SHOT
+    commit: a411bb09e54624989f8cf0d1ae441e0de38af5ae
+  reader:
+    name: PyPSA-Wal
+    repo: https://github.com/open-energy-transition/pypsa-wal
+    commit: ad83a055b7078d9a49af089eeeddeb93482bda60
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: prepshot/output_data.py
+      line: 255
+      role: writes
+      evidence: ds.to_netcdf(f'{output_filename}.nc')
+      url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/prepshot/output_data.py#L255
+    reader:
+      file: scripts/add_brownfield.py
+      line: 236
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L236
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f7bc9cfd9b
+  tier: container
+  writer:
+    name: Antares Simulator
+    repo: https://github.com/antaressimulatorteam/antares_simulator
+    commit: de4bd5c900e69da1cb0f8edf7dc7816231b80110
+  reader:
+    name: Solar Consumer
+    repo: https://github.com/openclimatefix/solar-consumer
+    commit: e4bb97e244b0e32987457a803ea3298eb7298995
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: src/libs/antares/writer/simulation_table_writer.cpp
+      line: 88
+      role: writes
+      evidence: throwOnStatusKO(parquet::arrow::WriteTable(*table,
+      url: https://github.com/antaressimulatorteam/antares_simulator/blob/de4bd5c900e69da1cb0f8edf7dc7816231b80110/src/libs/antares/writer/simulation_table_writer.cpp#L88
+    reader:
+      file: scripts/de/build_zarr.py
+      line: 45
+      role: reads
+      evidence: pd.read_parquet(CACHE / f"gen_{n}_{y}.parquet")["mw"]
+      url: https://github.com/openclimatefix/solar-consumer/blob/e4bb97e244b0e32987457a803ea3298eb7298995/scripts/de/build_zarr.py#L45
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-2d24f599d9
+  tier: container
+  writer:
+    name: JulES
+    repo: https://github.com/nve/jules
+    commit: b75e44f2270e319bd4dc78512a010a478ca9448b
+  reader:
+    name: VeraGrid
+    repo: https://github.com/sanpen/veragrid
+    commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: src/run_jules_wrapper.jl
+      line: 93
+      role: writes
+      evidence: '@time h5open(outputpath, "w") do file'
+      url: https://github.com/nve/jules/blob/b75e44f2270e319bd4dc78512a010a478ca9448b/src/run_jules_wrapper.jl#L93
+    reader:
+      file: src/VeraGridEngine/IO/veragrid/h5_interface.py
+      line: 53
+      role: reads
+      evidence: store = pd.HDFStore(file_path)
+      url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/veragrid/h5_interface.py#L53
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-6e4b29d1d7
+  tier: container
+  writer:
+    name: pyGRETA
+    repo: https://github.com/tum-ens/pygreta
+    commit: 568cb7985a0be4b311fbed8a532018fb0ea06aec
+  reader:
+    name: eDisGo
+    repo: https://github.com/openego/eDisGo
+    commit: e87f7ab408629fc485b32079edcf28b4128303b5
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: tools/OSM.py
+      line: 46
+      role: writes
+      evidence: gdf_filtered.to_file(output_file)
+      url: https://github.com/tum-ens/pygreta/blob/568cb7985a0be4b311fbed8a532018fb0ea06aec/tools/OSM.py#L46
+    reader:
+      file: edisgo/io/electromobility_import.py
+      line: 340
+      role: reads
+      evidence: gdf = gpd.read_file(path / f)
+      url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/io/electromobility_import.py#L340
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-3047febe60
+  tier: container
+  writer:
+    name: foxes
+    repo: https://github.com/fraunhoferiwes/foxes
+    commit: 7d57d7ace7cc9c78363a30070517b064c3bfb663
+  reader:
+    name: ASSETRA
+    repo: https://github.com/ijbd/assetra
+    commit: a742d2af9c481ca395aac710920aad6869ecb887
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: foxes/utils/xarray_utils.py
+      line: 322
+      role: writes
+      evidence: ds.to_netcdf(fpath, **kw)
+      url: https://github.com/fraunhoferiwes/foxes/blob/7d57d7ace7cc9c78363a30070517b064c3bfb663/foxes/utils/xarray_utils.py#L322
+    reader:
+      file: assetra/system.py
+      line: 136
+      role: reads
+      evidence: 'with xr.open_dataset(dataset_file) as ds:'
+      url: https://github.com/ijbd/assetra/blob/a742d2af9c481ca395aac710920aad6869ecb887/assetra/system.py#L136
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-a4eab584f4
+  tier: container
+  writer:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  reader:
+    name: DISPATCHES
+    repo: https://github.com/gmlc-dispatches/dispatches
+    commit: a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: scripts/market/elexon_data.py
+      line: 185
+      role: writes
+      evidence: df.to_parquet(path, compression="zstd", index=False)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L185
+    reader:
+      file: dispatches/case_studies/renewables_case/run_pricetaker_battery_ratio_size.py
+      line: 62
+      role: reads
+      evidence: lmps_df = pd.read_parquet(Path(__file__).parent / "data" / "303_LMPs_15_reserve_500_shortfall.parquet")
+      url: https://github.com/gmlc-dispatches/dispatches/blob/a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37/dispatches/case_studies/renewables_case/run_pricetaker_battery_ratio_size.py#L62
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+reserve:
+- id: l-38a089802d
+  tier: container
+  writer:
+    name: PREP-SHOT
+    repo: https://github.com/PREP-NexT/PREP-SHOT
+    commit: a411bb09e54624989f8cf0d1ae441e0de38af5ae
+  reader:
+    name: WOMBAT
+    repo: https://github.com/nlrwindsystems/wombat
+    commit: 3249f188c0569e399b9f95676511a2178ce1fc41
+  terms:
+  - term: parquet
+    basis: true
+    writer:
+      file: prepshot/pcm.py
+      line: 694
+      role: writes
+      evidence: df.to_parquet(out_dir / f'{key}.parquet', compression='zstd')
+      url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/prepshot/pcm.py#L694
+    reader:
+      file: wombat/core/environment.py
+      line: 705
+      role: reads
+      evidence: return pd.read_parquet(self.events_log_fname)
+      url: https://github.com/nlrwindsystems/wombat/blob/3249f188c0569e399b9f95676511a2178ce1fc41/wombat/core/environment.py#L705
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-72ce748bf4
+  tier: container
+  writer:
+    name: LAVA
+    repo: https://github.com/dea-ge/lava
+    commit: 43fdfd8b4683094d50a577bbd8a2ab780766ee5f
+  reader:
+    name: Euro-Calliope
+    repo: https://github.com/calliope-project/euro-calliope
+    commit: e9cb908a5b4c6274148a16b59e5dd0b412aaf560
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: weather_bias_adjust.py
+      line: 157
+      role: writes
+      evidence: ERA5_wnd100m_bias.to_netcdf(output_path + "/ERA5_wnd100m_bias.nc")
+      url: https://github.com/dea-ge/lava/blob/43fdfd8b4683094d50a577bbd8a2ab780766ee5f/weather_bias_adjust.py#L157
+    reader:
+      file: modules/industry/scripts/combined_categories.py
+      line: 40
+      role: reads
+      evidence: jrc_energy = xr.open_dataset(jrc_industry_energy)
+      url: https://github.com/calliope-project/euro-calliope/blob/e9cb908a5b4c6274148a16b59e5dd0b412aaf560/modules/industry/scripts/combined_categories.py#L40
+  - term: raster_gis
+    basis: true
+    writer:
+      file: Exclusion.py
+      line: 687
+      role: writes
+      evidence: 'with rasterio.open(output_file_available_land, "w", **binary_metadata) as dst:'
+      url: https://github.com/dea-ge/lava/blob/43fdfd8b4683094d50a577bbd8a2ab780766ee5f/Exclusion.py#L687
+    reader:
+      file: scripts/heat/population_per_gridbox.py
+      line: 57
+      role: reads
+      evidence: 'with rasterio.open(path_to_population) as src:'
+      url: https://github.com/calliope-project/euro-calliope/blob/e9cb908a5b4c6274148a16b59e5dd0b412aaf560/scripts/heat/population_per_gridbox.py#L57
+  - term: vector_gis
+    basis: true
+    writer:
+      file: spatial_data_prep.py
+      line: 239
+      role: writes
+      evidence: region.to_file(
+      url: https://github.com/dea-ge/lava/blob/43fdfd8b4683094d50a577bbd8a2ab780766ee5f/spatial_data_prep.py#L239
+    reader:
+      file: scripts/demand/load.py
+      line: 17
+      role: reads
+      evidence: units = gpd.read_file(path_to_units).set_index("id")
+      url: https://github.com/calliope-project/euro-calliope/blob/e9cb908a5b4c6274148a16b59e5dd0b412aaf560/scripts/demand/load.py#L17
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-b4d978d439
+  tier: container
+  writer:
+    name: Open-TYNDP
+    repo: https://github.com/open-energy-transition/open-tyndp
+    commit: fdc5d0e18b791fcacf5e439079e4ed1024b57c9f
+  reader:
+    name: Rewiring America
+    repo: https://github.com/rewiringamerica/api.rewiringamerica.org
+    commit: 361023256b1bfee80988797d70e4c5555c7e432c
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: scripts/base_network.py
+      line: 1709
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.regions_onshore)
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/base_network.py#L1709
+    reader:
+      file: scripts/zcta-to-geography/zcta-to-geography.py
+      line: 54
+      role: reads
+      evidence: geographies = gpd.read_file(GEOGRAPHIES_CSV_PATH)
+      url: https://github.com/rewiringamerica/api.rewiringamerica.org/blob/361023256b1bfee80988797d70e4c5555c7e432c/scripts/zcta-to-geography/zcta-to-geography.py#L54
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-dffb7fe15c
+  tier: container
+  writer:
+    name: reVX
+    repo: https://github.com/NatLabRockies/reVX
+    commit: efb19774f51a0ae4bd36bde3e5c10256824f6aa2
+  reader:
+    name: BatteryML
+    repo: https://github.com/microsoft/batteryml
+    commit: 2861ae3b8c79938c7fc8e6fe9986b799ca71c7dd
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: reVX/handlers/layered_h5.py
+      line: 210
+      role: writes
+      evidence: 'with h5py.File(self.h5_file, mode=''w'') as dst:'
+      url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/reVX/handlers/layered_h5.py#L210
+    reader:
+      file: batteryml/preprocess/preprocess_MATR.py
+      line: 46
+      role: reads
+      evidence: f = h5py.File(file)
+      url: https://github.com/microsoft/batteryml/blob/2861ae3b8c79938c7fc8e6fe9986b799ca71c7dd/batteryml/preprocess/preprocess_MATR.py#L46
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-242345686e
+  tier: container
+  writer:
+    name: WindGym
+    repo: https://gitlab.windenergy.dtu.dk/sys/windgym
+    commit: b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70
+  reader:
+    name: PyWake
+    repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
+    commit: e9ade9059c419ccbd55250748910f74cb7063b7e
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: WindGym/agent_eval.py
+      line: 498
+      role: writes
+      evidence: self.multiple_eval_ds.to_netcdf(self.name + "_eval.nc")
+      url: https://gitlab.windenergy.dtu.dk/sys/windgym/-/blob/b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70/WindGym/agent_eval.py#L498
+    reader:
+      file: py_wake/deficit_models/rans_lut.py
+      line: 37
+      role: reads
+      evidence: lut = xr.load_dataset(lut)
+      url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/py_wake/deficit_models/rans_lut.py#L37
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-eb61115081
+  tier: container
+  writer:
+    name: HYBRID
+    repo: https://github.com/idaholab/HYBRID
+    commit: d32621a05559d06ee3799495bce6085df0fadfc2
+  reader:
+    name: VeraGrid
+    repo: https://github.com/sanpen/veragrid
+    commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: developer_tools/dymola_python_testing/ModelicaPy/buildingspy/thirdParty/dymat/DyMat/Export/HDF5.py
+      line: 90
+      role: writes
+      evidence: h5File = h5py.File(fileName, 'w')
+      url: https://github.com/idaholab/HYBRID/blob/d32621a05559d06ee3799495bce6085df0fadfc2/developer_tools/dymola_python_testing/ModelicaPy/buildingspy/thirdParty/dymat/DyMat/Export/HDF5.py#L90
+    reader:
+      file: src/VeraGridEngine/IO/veragrid/h5_interface.py
+      line: 53
+      role: reads
+      evidence: store = pd.HDFStore(file_path)
+      url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/veragrid/h5_interface.py#L53
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-bf23af3293
+  tier: container
+  writer:
+    name: ElexonDataPortal
+    repo: https://github.com/OSUKED/ElexonDataPortal
+    commit: d8be59c56dda41bd8f2a9efbb3620b4b563710da
+  reader:
+    name: ExaGO
+    repo: https://github.com/pnnl/exago
+    commit: d1a4298ca2a88f3e40166d612f641586ec0a49f1
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: ElexonDataPortal/vis/map.py
+      line: 37
+      role: writes
+      evidence: gdf_route.to_file(f'{data_dir}/network_routes.json', driver='GeoJSON')
+      url: https://github.com/OSUKED/ElexonDataPortal/blob/d8be59c56dda41bd8f2a9efbb3620b4b563710da/ElexonDataPortal/vis/map.py#L37
+    reader:
+      file: viz/data/jsontocsv.py
+      line: 23
+      role: reads
+      evidence: gdf = gpd.read_file(shp_path)
+      url: https://github.com/pnnl/exago/blob/d1a4298ca2a88f3e40166d612f641586ec0a49f1/viz/data/jsontocsv.py#L23
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-56d391acc9
+  tier: container
+  writer:
+    name: ToOp
+    repo: https://github.com/eliagroup/toop
+    commit: f6ebc41e2e771459a4d64d91571196555240b38c
+  reader:
+    name: GlobalEnergyGIS
+    repo: https://github.com/niclasmattsson/GlobalEnergyGIS
+    commit: 2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412
+  terms:
+  - term: hdf5
+    basis: true
+    writer:
+      file: packages/dc_solver_pkg/src/toop_engine_dc_solver/jax/inputs.py
+      line: 395
+      role: writes
+      evidence: 'with h5py.File(binaryio, mode="w") as file:'
+      url: https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/dc_solver_pkg/src/toop_engine_dc_solver/jax/inputs.py#L395
+    reader:
+      file: src/GISwind.jl
+      line: 194
+      role: reads
+      evidence: meanwind_allyears = h5read("$climatefolder/meanwind_$(meanyears)_$(datasource)_EC-EARTH_100m.h5", "/meanwind")
+      url: https://github.com/niclasmattsson/GlobalEnergyGIS/blob/2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412/src/GISwind.jl#L194
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-04db31c016
+  tier: container
+  writer:
+    name: ElexonDataPortal
+    repo: https://github.com/OSUKED/ElexonDataPortal
+    commit: d8be59c56dda41bd8f2a9efbb3620b4b563710da
+  reader:
+    name: hydropowerlib
+    repo: https://github.com/hydro-python/hydropowerlib
+    commit: 395a153031fba6319706b3c7426e5e79869bacfd
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: ElexonDataPortal/vis/map.py
+      line: 37
+      role: writes
+      evidence: gdf_route.to_file(f'{data_dir}/network_routes.json', driver='GeoJSON')
+      url: https://github.com/OSUKED/ElexonDataPortal/blob/d8be59c56dda41bd8f2a9efbb3620b4b563710da/ElexonDataPortal/vis/map.py#L37
+    reader:
+      file: hydropowerlib/estimate.py
+      line: 200
+      role: reads
+      evidence: turbines = gpd.read_file(file_turb_graph)
+      url: https://github.com/hydro-python/hydropowerlib/blob/395a153031fba6319706b3c7426e5e79869bacfd/hydropowerlib/estimate.py#L200
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-7c0750a4a8
+  tier: container
+  writer:
+    name: flixOpt
+    repo: https://github.com/flixopt/flixopt
+    commit: 5e8d1810a7714131833e283fefbfc243e6e037d8
+  reader:
+    name: The Public Utility Data Liberation Project
+    repo: https://github.com/catalyst-cooperative/pudl
+    commit: ec371523b084b07e76ed8878962992232ff2b655
+  terms:
+  - term: vector_gis
+    basis: true
+    writer:
+      file: flixopt/results.py
+      line: 2402
+      role: writes
+      evidence: segment.to_file(folder=folder, name=segment.name, compression=compression, overwrite=overwrite)
+      url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/flixopt/results.py#L2402
+    reader:
+      file: devtools/check_against_nightly.py
+      line: 56
+      role: reads
+      evidence: local = geopandas.read_parquet(local_path)
+      url: https://github.com/catalyst-cooperative/pudl/blob/ec371523b084b07e76ed8878962992232ff2b655/devtools/check_against_nightly.py#L56
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+skipped: []

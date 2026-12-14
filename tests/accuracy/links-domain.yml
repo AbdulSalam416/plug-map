@@ -1,0 +1,1862 @@
+stratum: links-domain
+kind: link
+label: links, tier domain (shared domain format)
+seed: 20261214
+drawn: '2026-12-14'
+snapshot:
+  data:
+    energy-storage: '2026-10-11'
+    energy-systems: '2026-10-11'
+    renewable-energy: '2026-10-11'
+  plugmap_commit: 3ec3cef95d524725c0aae6016faac2fe2b31690a
+  sha256:
+    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
+    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
+    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
+    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
+    data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
+    data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
+    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
+    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
+    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
+    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
+    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
+    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
+    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
+    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+population: 436
+size: 30
+items:
+- id: l-d1ae9b31ce
+  tier: domain
+  writer:
+    name: PyPSA-ASEAN
+    repo: https://github.com/pypsa-meets-earth/pypsa-asean
+    commit: a1080e7da9137631af0c6c3b9326c1243626a983
+  reader:
+    name: VeraGrid
+    repo: https://github.com/sanpen/veragrid
+    commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
+  terms:
+  - term: parquet
+    basis: false
+    writer:
+      file: scripts/download_global_buildings.py
+      line: 147
+      role: writes
+      evidence: df.to_parquet(country_buildings_fn)
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/download_global_buildings.py#L147
+    reader:
+      file: src/VeraGridEngine/IO/veragrid/zip_interface.py
+      line: 463
+      role: reads
+      evidence: return pd.read_parquet(file_pointer)
+      url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/veragrid/zip_interface.py#L463
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_brownfield.py
+      line: 343
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_brownfield.py#L343
+    reader:
+      file: src/VeraGridEngine/IO/others/pypsa_parser.py
+      line: 522
+      role: reads
+      evidence: network.import_from_netcdf(file_path)
+      url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/others/pypsa_parser.py#L522
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-b81f88aeeb
+  tier: domain
+  writer:
+    name: PyPSA-Spain
+    repo: https://github.com/cristobal-gc/pypsa-spain
+    commit: 5dd9771549961e9c7b5d94077629cdb4c37ffb07
+  reader:
+    name: PyPSA-PL
+    repo: https://github.com/instrat-pl/pypsa-pl
+    commit: a3032fa85883745c351c19c01931d0d1e2f25664
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_transmission_projects_and_dlr.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/add_transmission_projects_and_dlr.py#L104
+    reader:
+      file: src/pypsa_pl/build_network.py
+      line: 325
+      role: reads
+      evidence: network.import_from_csv_folder(data_dir("runs", run_name, "output_network"))
+      url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/build_network.py#L325
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/base_network.py
+      line: 1685
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.onshore_regions)
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/base_network.py#L1685
+    reader:
+      file: src/pypsa_pl/plot_outputs.py
+      line: 1345
+      role: reads
+      evidence: gdf = gpd.read_file(data_dir("clean", "voivodeships.geojson"))
+      url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/plot_outputs.py#L1345
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-6e790724cb
+  tier: domain
+  writer:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  reader:
+    name: PyPSA-China
+    repo: https://github.com/pypsa/pypsa-china
+    commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/demand/build_heat_profiles.py
+      line: 372
+      role: writes
+      evidence: heat_demand_ds.to_netcdf(output_heat_demand, engine='netcdf4')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/demand/build_heat_profiles.py#L372
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 99
+      role: reads
+      evidence: ds_tech = xr.open_dataset(snakemake.input["profile_" + tech])
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L99
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/archive/aggregate_generators.py
+      line: 312
+      role: writes
+      evidence: network.export_to_netcdf(output_network)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/archive/aggregate_generators.py#L312
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 153
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L153
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/network_build/export_etys_shapefile.py
+      line: 242
+      role: writes
+      evidence: buses_gdf.to_file(buses_path, driver="ESRI Shapefile", encoding="utf-8")
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/network_build/export_etys_shapefile.py#L242
+    reader:
+      file: workflow/scripts/build_cutout.py
+      line: 68
+      role: reads
+      evidence: onshore = gpd.read_file(snakemake.input.regions_onshore)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_cutout.py#L68
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-a0b48c1e5a
+  tier: domain
+  writer:
+    name: PowerModels.jl
+    repo: https://github.com/lanl-ansi/PowerModels.jl
+    commit: d973c4f48300cd139c09315d126c1bc3e70a4ccd
+  reader:
+    name: PowerIO
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+  terms:
+  - term: matpower
+    basis: true
+    writer:
+      file: src/io/common.jl
+      line: 82
+      role: writes
+      evidence: PowerModels.export_matpower(io, data)
+      url: https://github.com/lanl-ansi/PowerModels.jl/blob/d973c4f48300cd139c09315d126c1bc3e70a4ccd/src/io/common.jl#L82
+    reader:
+      file: evals/performance/bench_julia.jl
+      line: 77
+      role: reads
+      evidence: ExaPowerIO.parse_matpower(path)
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/performance/bench_julia.jl#L77
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-fec6ed21e3
+  tier: domain
+  writer:
+    name: HAMLET
+    repo: https://github.com/tum-ens/hamlet
+    commit: 411116c7239c4b74bdc8e2d9918e7fbe19b03b61
+  reader:
+    name: ToOp
+    repo: https://github.com/eliagroup/toop
+    commit: f6ebc41e2e771459a4d64d91571196555240b38c
+  terms:
+  - term: pandapower
+    basis: true
+    writer:
+      file: hamlet/creator/setup.py
+      line: 531
+      role: writes
+      evidence: pp.to_json(grid, os.path.join(self.path_scenarios, self.name, 'general', 'grid.json'))
+      url: https://github.com/tum-ens/hamlet/blob/411116c7239c4b74bdc8e2d9918e7fbe19b03b61/hamlet/creator/setup.py#L531
+    reader:
+      file: packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py
+      line: 713
+      role: reads
+      evidence: net = pandapower.from_json(tmp_grid_path_str)
+      url: https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py#L713
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-5c4c2c1bac
+  tier: domain
+  writer:
+    name: Open Modeling Framework
+    repo: https://github.com/nreca-bts/omf
+    commit: ddafed0f1fac044d888954d20965bbe0ed24a5d0
+  reader:
+    name: PowerModels.jl
+    repo: https://github.com/lanl-ansi/PowerModels.jl
+    commit: d973c4f48300cd139c09315d126c1bc3e70a4ccd
+  terms:
+  - term: matpower
+    basis: true
+    writer:
+      file: omf/transmission.py
+      line: 158
+      role: writes
+      evidence: mpc_wrapper = to_mpc(pp_net, init='flat', calculate_voltage_angles=True, check_connectivity=False)
+      url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/omf/transmission.py#L158
+    reader:
+      file: src/io/common.jl
+      line: 22
+      role: reads
+      evidence: return PowerModels.parse_matpower(io; validate)
+      url: https://github.com/lanl-ansi/PowerModels.jl/blob/d973c4f48300cd139c09315d126c1bc3e70a4ccd/src/io/common.jl#L22
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-6309e32ef2
+  tier: domain
+  writer:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  reader:
+    name: PyPSA-Wal
+    repo: https://github.com/open-energy-transition/pypsa-wal
+    commit: ad83a055b7078d9a49af089eeeddeb93482bda60
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/demand/build_heat_profiles.py
+      line: 372
+      role: writes
+      evidence: heat_demand_ds.to_netcdf(output_heat_demand, engine='netcdf4')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/demand/build_heat_profiles.py#L372
+    reader:
+      file: scripts/add_brownfield.py
+      line: 236
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L236
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/archive/aggregate_generators.py
+      line: 312
+      role: writes
+      evidence: network.export_to_netcdf(output_network)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/archive/aggregate_generators.py#L312
+    reader:
+      file: scripts/add_brownfield.py
+      line: 361
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L361
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/network_build/export_etys_shapefile.py
+      line: 242
+      role: writes
+      evidence: buses_gdf.to_file(buses_path, driver="ESRI Shapefile", encoding="utf-8")
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/network_build/export_etys_shapefile.py#L242
+    reader:
+      file: scripts/add_electricity.py
+      line: 824
+      role: reads
+      evidence: class_regions = gpd.read_file(fn)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_electricity.py#L824
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-b52827a327
+  tier: domain
+  writer:
+    name: pypsa-usa
+    repo: https://github.com/PyPSA/pypsa-usa
+    commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  reader:
+    name: whobs-server
+    repo: https://github.com/PyPSA/whobs-server
+    commit: 9f587ce7f23a37cc899a4551e4a3d0ea90707208
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: workflow/scripts/aggregate_egs.py
+      line: 148
+      role: writes
+      evidence: out_specs.to_netcdf(snakemake.output.specs)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/aggregate_egs.py#L148
+    reader:
+      file: solve.py
+      line: 262
+      role: reads
+      evidence: o = xr.open_dataarray(filename)
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/solve.py#L262
+  - term: pypsa
+    basis: true
+    writer:
+      file: workflow/scripts/add_demand.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_demand.py#L104
+    reader:
+      file: server.py
+      line: 407
+      role: reads
+      evidence: n = pypsa.Network(fn)
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/server.py#L407
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-1b5aa0a8e7
+  tier: domain
+  writer:
+    name: PyPSA-Spain
+    repo: https://github.com/cristobal-gc/pypsa-spain
+    commit: 5dd9771549961e9c7b5d94077629cdb4c37ffb07
+  reader:
+    name: PyPSA-FES
+    repo: https://github.com/centrefornetzero/pypsa-fes
+    commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_ambient_air_temperature_yearly_average.py
+      line: 102
+      role: writes
+      evidence: average_temperature_by_region.compute(scheduler="single-threaded").to_netcdf(
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/build_ambient_air_temperature_yearly_average.py#L102
+    reader:
+      file: scripts/add_electricity.py
+      line: 366
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + car)) as ds:'
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_electricity.py#L366
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_transmission_projects_and_dlr.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/add_transmission_projects_and_dlr.py#L104
+    reader:
+      file: scripts/add_brownfield.py
+      line: 151
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network, override_component_attrs=overrides)
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L151
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_ship_raster.py
+      line: 74
+      role: writes
+      evidence: ship_density.rio.to_raster(snakemake.output[0])
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/build_ship_raster.py#L74
+    reader:
+      file: scripts/build_heating_profiles_halloran.py
+      line: 251
+      role: reads
+      evidence: population = rio.open_rasterio(snakemake.input.population)
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/build_heating_profiles_halloran.py#L251
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/base_network.py
+      line: 1685
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.onshore_regions)
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/base_network.py#L1685
+    reader:
+      file: scripts/add_electricity.py
+      line: 284
+      role: reads
+      evidence: regions = gpd.read_file(regions).set_index("name").reindex(substation_lv_i)
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_electricity.py#L284
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-3cf29c2d92
+  tier: domain
+  writer:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  reader:
+    name: PyPSA-Earth
+    repo: https://github.com/pypsa-meets-earth/pypsa-earth
+    commit: b5905941f081bf7d3368ec1612e4f9ef92bfd871
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/demand/build_heat_profiles.py
+      line: 372
+      role: writes
+      evidence: heat_demand_ds.to_netcdf(output_heat_demand, engine='netcdf4')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/demand/build_heat_profiles.py#L372
+    reader:
+      file: scripts/add_electricity.py
+      line: 545
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_files, "profile_" + carrier)) as ds:'
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/add_electricity.py#L545
+  - term: parquet
+    basis: false
+    writer:
+      file: scripts/market/elexon_data.py
+      line: 185
+      role: writes
+      evidence: df.to_parquet(path, compression="zstd", index=False)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L185
+    reader:
+      file: scripts/build_demand_profiles.py
+      line: 253
+      role: reads
+      evidence: demcast_full_load = pd.read_parquet(load_paths)
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/build_demand_profiles.py#L253
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/archive/aggregate_generators.py
+      line: 312
+      role: writes
+      evidence: network.export_to_netcdf(output_network)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/archive/aggregate_generators.py#L312
+    reader:
+      file: scripts/add_brownfield.py
+      line: 318
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/add_brownfield.py#L318
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/network_build/export_etys_shapefile.py
+      line: 242
+      role: writes
+      evidence: buses_gdf.to_file(buses_path, driver="ESRI Shapefile", encoding="utf-8")
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/network_build/export_etys_shapefile.py#L242
+    reader:
+      file: scripts/_helpers.py
+      line: 1424
+      role: reads
+      evidence: return gpd.read_file(fn)
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/_helpers.py#L1424
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-e92d8ae58e
+  tier: domain
+  writer:
+    name: PyPSA-Wal
+    repo: https://github.com/open-energy-transition/pypsa-wal
+    commit: ad83a055b7078d9a49af089eeeddeb93482bda60
+  reader:
+    name: PyPSA-KZ
+    repo: https://github.com/pypsa-meets-earth/pypsa-kz-data
+    commit: 363a18b86d48df4af4f4215abeef9f50f80ee214
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_brownfield.py
+      line: 424
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L424
+    reader:
+      file: scripts/add_exports.py
+      line: 104
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-kz-data/blob/363a18b86d48df4af4f4215abeef9f50f80ee214/scripts/add_exports.py#L104
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-5445aee1bc
+  tier: domain
+  writer:
+    name: whobs-server
+    repo: https://github.com/PyPSA/whobs-server
+    commit: 9f587ce7f23a37cc899a4551e4a3d0ea90707208
+  reader:
+    name: PyPSA-ASEAN
+    repo: https://github.com/pypsa-meets-earth/pypsa-asean
+    commit: a1080e7da9137631af0c6c3b9326c1243626a983
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: convert_and_downscale_cutout.py
+      line: 77
+      role: writes
+      evidence: profiles.to_netcdf(filename,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/convert_and_downscale_cutout.py#L77
+    reader:
+      file: scripts/add_electricity.py
+      line: 545
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_files, "profile_" + carrier)) as ds:'
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_electricity.py#L545
+  - term: pypsa
+    basis: true
+    writer:
+      file: solve.py
+      line: 813
+      role: writes
+      evidence: network.export_to_netcdf(fn,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/solve.py#L813
+    reader:
+      file: scripts/add_brownfield.py
+      line: 320
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_brownfield.py#L320
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-1ba5bc86bb
+  tier: domain
+  writer:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  reader:
+    name: pypsa-usa
+    repo: https://github.com/PyPSA/pypsa-usa
+    commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/demand/build_heat_profiles.py
+      line: 372
+      role: writes
+      evidence: heat_demand_ds.to_netcdf(output_heat_demand, engine='netcdf4')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/demand/build_heat_profiles.py#L372
+    reader:
+      file: workflow/scripts/add_electricity.py
+      line: 802
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, profile_attr)) as ds:'
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_electricity.py#L802
+  - term: parquet
+    basis: false
+    writer:
+      file: scripts/market/elexon_data.py
+      line: 185
+      role: writes
+      evidence: df.to_parquet(path, compression="zstd", index=False)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L185
+    reader:
+      file: workflow/scripts/build_demand.py
+      line: 303
+      role: reads
+      evidence: return pd.read_parquet(self.filepath[0], dtype_backend="pyarrow")
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/build_demand.py#L303
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/archive/aggregate_generators.py
+      line: 312
+      role: writes
+      evidence: network.export_to_netcdf(output_network)
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/archive/aggregate_generators.py#L312
+    reader:
+      file: workflow/scripts/add_demand.py
+      line: 50
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_demand.py#L50
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/network_build/export_etys_shapefile.py
+      line: 242
+      role: writes
+      evidence: buses_gdf.to_file(buses_path, driver="ESRI Shapefile", encoding="utf-8")
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/network_build/export_etys_shapefile.py#L242
+    reader:
+      file: workflow/scripts/_helpers.py
+      line: 79
+      role: reads
+      evidence: gdf = gpd.read_file(geojson_path)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/_helpers.py#L79
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-896e650b57
+  tier: domain
+  writer:
+    name: 24/7 Carbon Free Energy
+    repo: https://github.com/transition-zero/tza-google-cfe
+    commit: 955f828e6273eb7204003f377e5ddb6a2ae20cba
+  reader:
+    name: PyPSA-ASEAN
+    repo: https://github.com/pypsa-meets-earth/pypsa-asean
+    commit: a1080e7da9137631af0c6c3b9326c1243626a983
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: main.py
+      line: 25
+      role: writes
+      evidence: brownfield_network.export_to_netcdf(os.path.join(output_dir, f"{run_name}.nc"))
+      url: https://github.com/transition-zero/tza-google-cfe/blob/955f828e6273eb7204003f377e5ddb6a2ae20cba/main.py#L25
+    reader:
+      file: scripts/add_brownfield.py
+      line: 320
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_brownfield.py#L320
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-a0fb2ebb1d
+  tier: domain
+  writer:
+    name: PyPSA-SPICE
+    repo: https://github.com/agoenergy/pypsa-spice
+    commit: 800787c405c88f4fe03a4338892a072d4564d481
+  reader:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_baseyear.py
+      line: 853
+      role: writes
+      evidence: c.network.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/agoenergy/pypsa-spice/blob/800787c405c88f4fe03a4338892a072d4564d481/scripts/add_baseyear.py#L853
+    reader:
+      file: scripts/analysis/analyze_merit_order.py
+      line: 40
+      role: reads
+      evidence: n = pypsa.Network(f'resources/market/{SCENARIO}_wholesale.nc')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/analysis/analyze_merit_order.py#L40
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-bacc2c7bd2
+  tier: domain
+  writer:
+    name: PowerModels.jl
+    repo: https://github.com/lanl-ansi/PowerModels.jl
+    commit: d973c4f48300cd139c09315d126c1bc3e70a4ccd
+  reader:
+    name: Open Modeling Framework
+    repo: https://github.com/nreca-bts/omf
+    commit: ddafed0f1fac044d888954d20965bbe0ed24a5d0
+  terms:
+  - term: matpower
+    basis: true
+    writer:
+      file: src/io/common.jl
+      line: 82
+      role: writes
+      evidence: PowerModels.export_matpower(io, data)
+      url: https://github.com/lanl-ansi/PowerModels.jl/blob/d973c4f48300cd139c09315d126c1bc3e70a4ccd/src/io/common.jl#L82
+    reader:
+      file: omf/models/transmission.py
+      line: 47
+      role: reads
+      evidence: case = ppow.converter.from_mpc(pJoin(modelDir, matFileName))
+      url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/omf/models/transmission.py#L47
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-2f9ac58ca0
+  tier: domain
+  writer:
+    name: PyPSA-Eur
+    repo: https://github.com/pypsa/pypsa-eur
+    commit: a06ffc90477592b89b94e5e9b03865f4ec5d8f46
+  reader:
+    name: PyPSA-ASEAN
+    repo: https://github.com/pypsa-meets-earth/pypsa-asean
+    commit: a1080e7da9137631af0c6c3b9326c1243626a983
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_ambient_air_temperature_yearly_average.py
+      line: 102
+      role: writes
+      evidence: average_temperature_by_region.compute(scheduler="single-threaded").to_netcdf(
+      url: https://github.com/pypsa/pypsa-eur/blob/a06ffc90477592b89b94e5e9b03865f4ec5d8f46/scripts/build_ambient_air_temperature_yearly_average.py#L102
+    reader:
+      file: scripts/add_electricity.py
+      line: 545
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_files, "profile_" + carrier)) as ds:'
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_electricity.py#L545
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_transmission_projects_and_dlr.py
+      line: 116
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/pypsa/pypsa-eur/blob/a06ffc90477592b89b94e5e9b03865f4ec5d8f46/scripts/add_transmission_projects_and_dlr.py#L116
+    reader:
+      file: scripts/add_brownfield.py
+      line: 320
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_brownfield.py#L320
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_ship_raster.py
+      line: 64
+      role: writes
+      evidence: ship_density.rio.to_raster(snakemake.output[0])
+      url: https://github.com/pypsa/pypsa-eur/blob/a06ffc90477592b89b94e5e9b03865f4ec5d8f46/scripts/build_ship_raster.py#L64
+    reader:
+      file: scripts/build_salt_cavern_potentials.py
+      line: 246
+      role: reads
+      evidence: 'with rioxarray.open_rasterio(paths.copernicus, masked=True) as rds:'
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/build_salt_cavern_potentials.py#L246
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/base_network.py
+      line: 1703
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.onshore_regions)
+      url: https://github.com/pypsa/pypsa-eur/blob/a06ffc90477592b89b94e5e9b03865f4ec5d8f46/scripts/base_network.py#L1703
+    reader:
+      file: scripts/_helpers.py
+      line: 1360
+      role: reads
+      evidence: return gpd.read_file(fn)
+      url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/_helpers.py#L1360
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-497e0e75f7
+  tier: domain
+  writer:
+    name: 24/7 CFE
+    repo: https://github.com/PyPSA/247-cfe
+    commit: 7d4c55f8874f0a1217a51ed50f3bf723c212c6c1
+  reader:
+    name: PyPSA-GB
+    repo: https://github.com/andrewlyden/pypsa-gb
+    commit: 8e084afe4fb2d4be86f270d3f12ad3315eee2a3a
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/solve_network.py
+      line: 1718
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/PyPSA/247-cfe/blob/7d4c55f8874f0a1217a51ed50f3bf723c212c6c1/scripts/solve_network.py#L1718
+    reader:
+      file: scripts/analysis/analyze_merit_order.py
+      line: 40
+      role: reads
+      evidence: n = pypsa.Network(f'resources/market/{SCENARIO}_wholesale.nc')
+      url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/analysis/analyze_merit_order.py#L40
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f2de5717f5
+  tier: domain
+  writer:
+    name: pypsa-usa
+    repo: https://github.com/PyPSA/pypsa-usa
+    commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  reader:
+    name: PyPSA-China
+    repo: https://github.com/pypsa/pypsa-china
+    commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: workflow/scripts/aggregate_egs.py
+      line: 148
+      role: writes
+      evidence: out_specs.to_netcdf(snakemake.output.specs)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/aggregate_egs.py#L148
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 99
+      role: reads
+      evidence: ds_tech = xr.open_dataset(snakemake.input["profile_" + tech])
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L99
+  - term: pypsa
+    basis: true
+    writer:
+      file: workflow/scripts/add_demand.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_demand.py#L104
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 153
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L153
+  - term: raster_gis
+    basis: false
+    writer:
+      file: workflow/scripts/nrel_exclusion/build_nrel_availability.py
+      line: 321
+      role: writes
+      evidence: 'with rasterio.open(tmp_path, "w", **profile) as dst:'
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/nrel_exclusion/build_nrel_availability.py#L321
+    reader:
+      file: workflow/scripts/readers_geospatial.py
+      line: 30
+      role: reads
+      evidence: ds = rioxarray.open_rasterio(path, chunks=chunks, default_name="pop_density")
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/readers_geospatial.py#L30
+  - term: vector_gis
+    basis: false
+    writer:
+      file: workflow/scripts/build_bus_regions.py
+      line: 212
+      role: writes
+      evidence: onshore_regions_concat.to_file(snakemake.output.regions_onshore)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/build_bus_regions.py#L212
+    reader:
+      file: workflow/scripts/build_cutout.py
+      line: 68
+      role: reads
+      evidence: onshore = gpd.read_file(snakemake.input.regions_onshore)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_cutout.py#L68
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-05d82a38ca
+  tier: domain
+  writer:
+    name: PyPSA-DE
+    repo: https://github.com/pypsa/pypsa-de
+    commit: f7c95cbe52ad1683298e29dbac0af495af6d9057
+  reader:
+    name: PyPSA-AT
+    repo: https://github.com/aggm-ag/pypsa-at
+    commit: 01113f06ffcfe7a32d6c529abe105ddf187e332b
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_ambient_air_temperature_yearly_average.py
+      line: 102
+      role: writes
+      evidence: average_temperature_by_region.compute(scheduler="single-threaded").to_netcdf(
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/build_ambient_air_temperature_yearly_average.py#L102
+    reader:
+      file: mods/utils.py
+      line: 256
+      role: reads
+      evidence: xr.open_dataarray(path)
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L256
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_transmission_projects_and_dlr.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/add_transmission_projects_and_dlr.py#L104
+    reader:
+      file: evals/fileio.py
+      line: 156
+      role: reads
+      evidence: n = pypsa.Network(file_path)
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/evals/fileio.py#L156
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_ship_raster.py
+      line: 74
+      role: writes
+      evidence: ship_density.rio.to_raster(snakemake.output[0])
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/build_ship_raster.py#L74
+    reader:
+      file: scripts/build_gdp_pop_non_nuts3.py
+      line: 85
+      role: reads
+      evidence: 'with rasterio.open(pop_non_nuts3) as src_pop:'
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/scripts/build_gdp_pop_non_nuts3.py#L85
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/base_network.py
+      line: 1697
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.onshore_regions)
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/base_network.py#L1697
+    reader:
+      file: mods/utils.py
+      line: 271
+      role: reads
+      evidence: '".geopandas": lambda path: gpd.read_file(path).to_dict(),'
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L271
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-5616e1ffd1
+  tier: domain
+  writer:
+    name: PyPSA-Earth
+    repo: https://github.com/pypsa-meets-earth/pypsa-earth
+    commit: b5905941f081bf7d3368ec1612e4f9ef92bfd871
+  reader:
+    name: pypsa-usa
+    repo: https://github.com/PyPSA/pypsa-usa
+    commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_cop_profiles.py
+      line: 45
+      role: writes
+      evidence: cop.to_netcdf(snakemake.output[f"cop_{source}_{area}"])
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/build_cop_profiles.py#L45
+    reader:
+      file: workflow/scripts/add_electricity.py
+      line: 802
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, profile_attr)) as ds:'
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_electricity.py#L802
+  - term: parquet
+    basis: false
+    writer:
+      file: scripts/download_global_buildings.py
+      line: 147
+      role: writes
+      evidence: df.to_parquet(country_buildings_fn)
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/download_global_buildings.py#L147
+    reader:
+      file: workflow/scripts/build_demand.py
+      line: 303
+      role: reads
+      evidence: return pd.read_parquet(self.filepath[0], dtype_backend="pyarrow")
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/build_demand.py#L303
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_brownfield.py
+      line: 335
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/add_brownfield.py#L335
+    reader:
+      file: workflow/scripts/add_demand.py
+      line: 50
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_demand.py#L50
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_shapes.py
+      line: 805
+      role: writes
+      evidence: GDP_dataset.rio.to_raster(GDP_tif)
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/build_shapes.py#L805
+    reader:
+      file: workflow/scripts/nrel_exclusion/build_nrel_availability.py
+      line: 161
+      role: reads
+      evidence: 'with rasterio.open(src_path) as src:'
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/nrel_exclusion/build_nrel_availability.py#L161
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/_helpers.py
+      line: 1400
+      role: writes
+      evidence: df.to_file(fn, driver="GeoJSON")
+      url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/_helpers.py#L1400
+    reader:
+      file: workflow/scripts/_helpers.py
+      line: 79
+      role: reads
+      evidence: gdf = gpd.read_file(geojson_path)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/_helpers.py#L79
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-e54533397f
+  tier: domain
+  writer:
+    name: Open-TYNDP
+    repo: https://github.com/open-energy-transition/open-tyndp
+    commit: fdc5d0e18b791fcacf5e439079e4ed1024b57c9f
+  reader:
+    name: PyPSA-AT
+    repo: https://github.com/aggm-ag/pypsa-at
+    commit: 01113f06ffcfe7a32d6c529abe105ddf187e332b
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_ambient_air_temperature_yearly_average.py
+      line: 105
+      role: writes
+      evidence: average_temperature_by_region.compute(scheduler="single-threaded").to_netcdf(
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/build_ambient_air_temperature_yearly_average.py#L105
+    reader:
+      file: mods/utils.py
+      line: 256
+      role: reads
+      evidence: xr.open_dataarray(path)
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L256
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_brownfield.py
+      line: 692
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_brownfield.py#L692
+    reader:
+      file: evals/fileio.py
+      line: 156
+      role: reads
+      evidence: n = pypsa.Network(file_path)
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/evals/fileio.py#L156
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_ship_raster.py
+      line: 74
+      role: writes
+      evidence: ship_density.rio.to_raster(snakemake.output[0])
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/build_ship_raster.py#L74
+    reader:
+      file: scripts/build_gdp_pop_non_nuts3.py
+      line: 85
+      role: reads
+      evidence: 'with rasterio.open(pop_non_nuts3) as src_pop:'
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/scripts/build_gdp_pop_non_nuts3.py#L85
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/base_network.py
+      line: 1709
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.regions_onshore)
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/base_network.py#L1709
+    reader:
+      file: mods/utils.py
+      line: 271
+      role: reads
+      evidence: '".geopandas": lambda path: gpd.read_file(path).to_dict(),'
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L271
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-bf1498b66b
+  tier: domain
+  writer:
+    name: whobs-server
+    repo: https://github.com/PyPSA/whobs-server
+    commit: 9f587ce7f23a37cc899a4551e4a3d0ea90707208
+  reader:
+    name: PyPSA-China
+    repo: https://github.com/pypsa/pypsa-china
+    commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: convert_and_downscale_cutout.py
+      line: 77
+      role: writes
+      evidence: profiles.to_netcdf(filename,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/convert_and_downscale_cutout.py#L77
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 99
+      role: reads
+      evidence: ds_tech = xr.open_dataset(snakemake.input["profile_" + tech])
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L99
+  - term: pypsa
+    basis: true
+    writer:
+      file: solve.py
+      line: 813
+      role: writes
+      evidence: network.export_to_netcdf(fn,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/solve.py#L813
+    reader:
+      file: workflow/scripts/add_brownfield.py
+      line: 153
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L153
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-7d1d16cb82
+  tier: domain
+  writer:
+    name: PyPSA-China
+    repo: https://github.com/pypsa/pypsa-china
+    commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
+  reader:
+    name: PyPSA-Wal
+    repo: https://github.com/open-energy-transition/pypsa-wal
+    commit: ad83a055b7078d9a49af089eeeddeb93482bda60
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: workflow/scripts/build_renewable_profiles.py
+      line: 341
+      role: writes
+      evidence: average_distance.to_netcdf(snakemake.output.average_distance)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_renewable_profiles.py#L341
+    reader:
+      file: scripts/add_brownfield.py
+      line: 236
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L236
+  - term: pypsa
+    basis: true
+    writer:
+      file: workflow/scripts/add_brownfield.py
+      line: 164
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network_name, compression=compression)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L164
+    reader:
+      file: scripts/add_brownfield.py
+      line: 361
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L361
+  - term: vector_gis
+    basis: false
+    writer:
+      file: workflow/scripts/build_province_shapes.py
+      line: 114
+      role: writes
+      evidence: provinces_gdf.to_file(os.path.abspath(output_file))
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_province_shapes.py#L114
+    reader:
+      file: scripts/add_electricity.py
+      line: 824
+      role: reads
+      evidence: class_regions = gpd.read_file(fn)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_electricity.py#L824
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-df24f27ab0
+  tier: domain
+  writer:
+    name: ToOp
+    repo: https://github.com/eliagroup/toop
+    commit: f6ebc41e2e771459a4d64d91571196555240b38c
+  reader:
+    name: pandapower
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+  terms:
+  - term: matpower
+    basis: true
+    writer:
+      file: packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py
+      line: 757
+      role: writes
+      evidence: to_mpc(net, tmp_grid_path_str)
+      url: https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py#L757
+    reader:
+      file: pandapower/converter/matpower/from_mpc.py
+      line: 26
+      role: reads
+      evidence: def from_mpc(
+      url: https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pandapower/converter/matpower/from_mpc.py#L26
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-134f78752b
+  tier: domain
+  writer:
+    name: PyPSA-KZ
+    repo: https://github.com/pypsa-meets-earth/pypsa-kz-data
+    commit: 363a18b86d48df4af4f4215abeef9f50f80ee214
+  reader:
+    name: PyPSA-FES
+    repo: https://github.com/centrefornetzero/pypsa-fes
+    commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_exports.py
+      line: 112
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-kz-data/blob/363a18b86d48df4af4f4215abeef9f50f80ee214/scripts/add_exports.py#L112
+    reader:
+      file: scripts/add_brownfield.py
+      line: 151
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network, override_component_attrs=overrides)
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L151
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-eac823c2fb
+  tier: domain
+  writer:
+    name: PyPSA-DE
+    repo: https://github.com/pypsa/pypsa-de
+    commit: f7c95cbe52ad1683298e29dbac0af495af6d9057
+  reader:
+    name: Open-TYNDP
+    repo: https://github.com/open-energy-transition/open-tyndp
+    commit: fdc5d0e18b791fcacf5e439079e4ed1024b57c9f
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_ambient_air_temperature_yearly_average.py
+      line: 102
+      role: writes
+      evidence: average_temperature_by_region.compute(scheduler="single-threaded").to_netcdf(
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/build_ambient_air_temperature_yearly_average.py#L102
+    reader:
+      file: scripts/add_brownfield.py
+      line: 400
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_brownfield.py#L400
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_transmission_projects_and_dlr.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/add_transmission_projects_and_dlr.py#L104
+    reader:
+      file: scripts/add_brownfield.py
+      line: 625
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_brownfield.py#L625
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_ship_raster.py
+      line: 74
+      role: writes
+      evidence: ship_density.rio.to_raster(snakemake.output[0])
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/build_ship_raster.py#L74
+    reader:
+      file: scripts/build_nuts3_shapes.py
+      line: 210
+      role: reads
+      evidence: 'with rasterio.open(pop_non_nuts3) as src_pop:'
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/build_nuts3_shapes.py#L210
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/base_network.py
+      line: 1697
+      role: writes
+      evidence: onshore_shapes.to_file(snakemake.output.onshore_regions)
+      url: https://github.com/pypsa/pypsa-de/blob/f7c95cbe52ad1683298e29dbac0af495af6d9057/scripts/base_network.py#L1697
+    reader:
+      file: scripts/add_electricity.py
+      line: 1048
+      role: reads
+      evidence: class_regions = gpd.read_file(fn)
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_electricity.py#L1048
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-787ab06b33
+  tier: domain
+  writer:
+    name: whobs-server
+    repo: https://github.com/PyPSA/whobs-server
+    commit: 9f587ce7f23a37cc899a4551e4a3d0ea90707208
+  reader:
+    name: Open-TYNDP
+    repo: https://github.com/open-energy-transition/open-tyndp
+    commit: fdc5d0e18b791fcacf5e439079e4ed1024b57c9f
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: convert_and_downscale_cutout.py
+      line: 77
+      role: writes
+      evidence: profiles.to_netcdf(filename,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/convert_and_downscale_cutout.py#L77
+    reader:
+      file: scripts/add_brownfield.py
+      line: 400
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_brownfield.py#L400
+  - term: pypsa
+    basis: true
+    writer:
+      file: solve.py
+      line: 813
+      role: writes
+      evidence: network.export_to_netcdf(fn,
+      url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/solve.py#L813
+    reader:
+      file: scripts/add_brownfield.py
+      line: 625
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_brownfield.py#L625
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-2355eea3db
+  tier: domain
+  writer:
+    name: PyPSA-PL
+    repo: https://github.com/instrat-pl/pypsa-pl
+    commit: a3032fa85883745c351c19c01931d0d1e2f25664
+  reader:
+    name: pypsa-usa
+    repo: https://github.com/PyPSA/pypsa-usa
+    commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: src/pypsa_pl/run_simulation.py
+      line: 72
+      role: writes
+      evidence: network.export_to_csv_folder(run_dir("input_network"))
+      url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/run_simulation.py#L72
+    reader:
+      file: workflow/scripts/add_demand.py
+      line: 50
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_demand.py#L50
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-5f4675a3b9
+  tier: domain
+  writer:
+    name: pandapower
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+  reader:
+    name: RTS-GMLC
+    repo: https://github.com/gridmod/rts-gmlc
+    commit: 3ece0d3725c844056132393ee252b3083dd4eab4
+  terms:
+  - term: matpower
+    basis: true
+    writer:
+      file: pandapower/converter/matpower/to_mpc.py
+      line: 19
+      role: writes
+      evidence: 'def to_mpc(net, filename=None, **kwargs):'
+      url: https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pandapower/converter/matpower/to_mpc.py#L19
+    reader:
+      file: RTS_Data/FormattedData/MATPOWER/run.m
+      line: 1
+      role: reads
+      evidence: mpc = loadcase('RTS_GMLC.m')
+      url: https://github.com/gridmod/rts-gmlc/blob/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/FormattedData/MATPOWER/run.m#L1
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+reserve:
+- id: l-992682fef2
+  tier: domain
+  writer:
+    name: ToOp
+    repo: https://github.com/eliagroup/toop
+    commit: f6ebc41e2e771459a4d64d91571196555240b38c
+  reader:
+    name: RTS-GMLC
+    repo: https://github.com/gridmod/rts-gmlc
+    commit: 3ece0d3725c844056132393ee252b3083dd4eab4
+  terms:
+  - term: matpower
+    basis: true
+    writer:
+      file: packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py
+      line: 757
+      role: writes
+      evidence: to_mpc(net, tmp_grid_path_str)
+      url: https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py#L757
+    reader:
+      file: RTS_Data/FormattedData/MATPOWER/run.m
+      line: 1
+      role: reads
+      evidence: mpc = loadcase('RTS_GMLC.m')
+      url: https://github.com/gridmod/rts-gmlc/blob/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/FormattedData/MATPOWER/run.m#L1
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f85f00caec
+  tier: domain
+  writer:
+    name: PyPSA-KZ
+    repo: https://github.com/pypsa-meets-earth/pypsa-kz-data
+    commit: 363a18b86d48df4af4f4215abeef9f50f80ee214
+  reader:
+    name: PyPSA-PL
+    repo: https://github.com/instrat-pl/pypsa-pl
+    commit: a3032fa85883745c351c19c01931d0d1e2f25664
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_exports.py
+      line: 112
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-kz-data/blob/363a18b86d48df4af4f4215abeef9f50f80ee214/scripts/add_exports.py#L112
+    reader:
+      file: src/pypsa_pl/build_network.py
+      line: 325
+      role: reads
+      evidence: network.import_from_csv_folder(data_dir("runs", run_name, "output_network"))
+      url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/build_network.py#L325
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-54438ad870
+  tier: domain
+  writer:
+    name: PyPSA-China
+    repo: https://github.com/pypsa/pypsa-china
+    commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
+  reader:
+    name: PyPSA-AT
+    repo: https://github.com/aggm-ag/pypsa-at
+    commit: 01113f06ffcfe7a32d6c529abe105ddf187e332b
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: workflow/scripts/build_renewable_profiles.py
+      line: 341
+      role: writes
+      evidence: average_distance.to_netcdf(snakemake.output.average_distance)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_renewable_profiles.py#L341
+    reader:
+      file: mods/utils.py
+      line: 256
+      role: reads
+      evidence: xr.open_dataarray(path)
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L256
+  - term: pypsa
+    basis: true
+    writer:
+      file: workflow/scripts/add_brownfield.py
+      line: 164
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network_name, compression=compression)
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L164
+    reader:
+      file: evals/fileio.py
+      line: 156
+      role: reads
+      evidence: n = pypsa.Network(file_path)
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/evals/fileio.py#L156
+  - term: vector_gis
+    basis: false
+    writer:
+      file: workflow/scripts/build_province_shapes.py
+      line: 114
+      role: writes
+      evidence: provinces_gdf.to_file(os.path.abspath(output_file))
+      url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_province_shapes.py#L114
+    reader:
+      file: mods/utils.py
+      line: 271
+      role: reads
+      evidence: '".geopandas": lambda path: gpd.read_file(path).to_dict(),'
+      url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L271
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-0e148fe15a
+  tier: domain
+  writer:
+    name: 24/7 CFE
+    repo: https://github.com/PyPSA/247-cfe
+    commit: 7d4c55f8874f0a1217a51ed50f3bf723c212c6c1
+  reader:
+    name: eDisGo
+    repo: https://github.com/openego/eDisGo
+    commit: e87f7ab408629fc485b32079edcf28b4128303b5
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/solve_network.py
+      line: 1718
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/PyPSA/247-cfe/blob/7d4c55f8874f0a1217a51ed50f3bf723c212c6c1/scripts/solve_network.py#L1718
+    reader:
+      file: edisgo/io/ding0_import.py
+      line: 90
+      role: reads
+      evidence: grid.import_from_csv_folder(path)
+      url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/io/ding0_import.py#L90
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-6377592904
+  tier: domain
+  writer:
+    name: PyPSA-FES
+    repo: https://github.com/centrefornetzero/pypsa-fes
+    commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
+  reader:
+    name: PowerIO
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_brownfield.py
+      line: 160
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L160
+    reader:
+      file: evals/validation/validate_pypsa.py
+      line: 40
+      role: reads
+      evidence: net.import_from_csv_folder(tmp)
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L40
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-217a6fcb74
+  tier: domain
+  writer:
+    name: PyPSA-FES
+    repo: https://github.com/centrefornetzero/pypsa-fes
+    commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
+  reader:
+    name: PyPSA-Wal
+    repo: https://github.com/open-energy-transition/pypsa-wal
+    commit: ad83a055b7078d9a49af089eeeddeb93482bda60
+  terms:
+  - term: netcdf
+    basis: false
+    writer:
+      file: scripts/build_cop_profiles.py
+      line: 46
+      role: writes
+      evidence: cop.to_netcdf(snakemake.output[f"cop_{source}_{area}"])
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/build_cop_profiles.py#L46
+    reader:
+      file: scripts/add_brownfield.py
+      line: 236
+      role: reads
+      evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L236
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_brownfield.py
+      line: 160
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L160
+    reader:
+      file: scripts/add_brownfield.py
+      line: 361
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L361
+  - term: raster_gis
+    basis: false
+    writer:
+      file: scripts/build_ship_raster.py
+      line: 70
+      role: writes
+      evidence: ship_density.rio.to_raster(snakemake.output[0])
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/build_ship_raster.py#L70
+    reader:
+      file: scripts/build_shapes.py
+      line: 449
+      role: reads
+      evidence: 'with rasterio.open(pop_non_nuts3) as src_pop:'
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/build_shapes.py#L449
+  - term: vector_gis
+    basis: false
+    writer:
+      file: scripts/build_bus_regions.py
+      line: 169
+      role: writes
+      evidence: pd.concat(onshore_regions, ignore_index=True).to_file(
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/build_bus_regions.py#L169
+    reader:
+      file: scripts/add_electricity.py
+      line: 824
+      role: reads
+      evidence: class_regions = gpd.read_file(fn)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_electricity.py#L824
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-653f236781
+  tier: domain
+  writer:
+    name: PyPSA-Spain
+    repo: https://github.com/cristobal-gc/pypsa-spain
+    commit: 5dd9771549961e9c7b5d94077629cdb4c37ffb07
+  reader:
+    name: 24/7 Carbon Free Energy
+    repo: https://github.com/transition-zero/tza-google-cfe
+    commit: 955f828e6273eb7204003f377e5ddb6a2ae20cba
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_transmission_projects_and_dlr.py
+      line: 104
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output[0])
+      url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/add_transmission_projects_and_dlr.py#L104
+    reader:
+      file: src/get.py
+      line: 187
+      role: reads
+      evidence: networks['n_bf'] = pypsa.Network(f'{path}/{f}')
+      url: https://github.com/transition-zero/tza-google-cfe/blob/955f828e6273eb7204003f377e5ddb6a2ae20cba/src/get.py#L187
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-9016957a8e
+  tier: domain
+  writer:
+    name: PyPSA-KZ
+    repo: https://github.com/pypsa-meets-earth/pypsa-kz-data
+    commit: 363a18b86d48df4af4f4215abeef9f50f80ee214
+  reader:
+    name: PyPSA-Wal
+    repo: https://github.com/open-energy-transition/pypsa-wal
+    commit: ad83a055b7078d9a49af089eeeddeb93482bda60
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_exports.py
+      line: 112
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-kz-data/blob/363a18b86d48df4af4f4215abeef9f50f80ee214/scripts/add_exports.py#L112
+    reader:
+      file: scripts/add_brownfield.py
+      line: 361
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network)
+      url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L361
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-597c4bc7ce
+  tier: domain
+  writer:
+    name: PyPSA-PL
+    repo: https://github.com/instrat-pl/pypsa-pl
+    commit: a3032fa85883745c351c19c01931d0d1e2f25664
+  reader:
+    name: PyPSA-FES
+    repo: https://github.com/centrefornetzero/pypsa-fes
+    commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: src/pypsa_pl/run_simulation.py
+      line: 72
+      role: writes
+      evidence: network.export_to_csv_folder(run_dir("input_network"))
+      url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/run_simulation.py#L72
+    reader:
+      file: scripts/add_brownfield.py
+      line: 151
+      role: reads
+      evidence: n = pypsa.Network(snakemake.input.network, override_component_attrs=overrides)
+      url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L151
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-9d628a655c
+  tier: domain
+  writer:
+    name: PyPSA-KZ
+    repo: https://github.com/pypsa-meets-earth/pypsa-kz-data
+    commit: 363a18b86d48df4af4f4215abeef9f50f80ee214
+  reader:
+    name: PowerIO
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+  terms:
+  - term: pypsa
+    basis: true
+    writer:
+      file: scripts/add_exports.py
+      line: 112
+      role: writes
+      evidence: n.export_to_netcdf(snakemake.output.network)
+      url: https://github.com/pypsa-meets-earth/pypsa-kz-data/blob/363a18b86d48df4af4f4215abeef9f50f80ee214/scripts/add_exports.py#L112
+    reader:
+      file: evals/validation/validate_pypsa.py
+      line: 40
+      role: reads
+      evidence: net.import_from_csv_folder(tmp)
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L40
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+skipped: []

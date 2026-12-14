@@ -17,6 +17,7 @@ clone at its recorded commit, so only the extraction changes and every `read_on`
 """
 import json
 import os
+import re
 import time
 
 from . import catalog, harvest, snapshots
@@ -34,10 +35,18 @@ def home_terms(vocab, tool_name):
     return {k for k, t in vocab.terms.items() if n in [h.lower() for h in t.get("home_repos", [])]}
 
 
-def extract_tool(vocab, repo_dir, files, tool_name):
+def own_names(tool_name, repo_url=None):
+    """The names a README uses for its own tool: the catalog name and the repository name."""
+    names = {tool_name.strip()}
+    if repo_url:
+        names.add(re.sub(r"\.git$", "", repo_url.rstrip("/").split("/")[-1]))
+    return names
+
+
+def extract_tool(vocab, repo_dir, files, tool_name, repo_url=None):
     home = home_terms(vocab, tool_name)
     found = deps_reader.claims(vocab, repo_dir, files, home)
-    found += readme_reader.claims(vocab, repo_dir, files, home)
+    found += readme_reader.claims(vocab, repo_dir, files, home, own_names(tool_name, repo_url))
     code_claims, nfiles = code_reader.claims(vocab, repo_dir)
     found += [c for c in code_claims if c["term"] not in home]
     return found, nfiles
@@ -176,7 +185,7 @@ def run_category(name, refresh=False, workers=12, log=print, reextract=False):
                 rec["warning"] = h["warning"]
             if h["ok"]:
                 purl, basis = purl_for(h["dir"], h["files"], url)
-                found, nfiles = extract_tool(vocab, h["dir"], h["files"], rec["name"])
+                found, nfiles = extract_tool(vocab, h["dir"], h["files"], rec["name"], url)
                 rec.update(purl=purl, purl_basis=basis, source_files=nfiles)
                 for c in found:
                     c.update(tool=purl, repo=url, layer=vocab.terms[c["term"]]["layer"], commit=h["commit"])

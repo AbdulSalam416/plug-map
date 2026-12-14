@@ -99,7 +99,7 @@ The arguments are the text from the call's `(` to its matching `)`, over up to 3
 
 `python -m plugmap validate` checks that the conditions compile and that a code pattern has no other fields.
 
-**README patterns** run per line on cleaned text (badges, images, HTML and code blocks removed). Keep them specific: `\beia\b` rather than `eia`. For `kind: ecosystem`, a match also needs a usage word on the same line ("based on", "uses", "export", "compatible", …; see `settings.ecosystem_usage_words` in `core.yml`). That keeps "thanks to the PyPSA community" from counting.
+**README patterns** run per line on cleaned text (badges, images, HTML and code blocks removed, and link targets: URLs, rst `:target:` lines and Markdown `[ref]: url` definitions, keeping the link text; a name in a URL, such as a GitHub organisation, a docs host or a CI workflow file, says nothing about the tool). The tool's own name and repository name are taken out of each line too, so "PyPSA-USA is a model" doesn't count as using PyPSA. Keep them specific: `\beia\b` rather than `eia`. For `kind: ecosystem`, a match also needs a usage word on the same line ("based on", "uses", "export", "compatible", …; see `settings.ecosystem_usage_words` in `core.yml`). That keeps "thanks to the PyPSA community" from counting.
 
 **Other languages.** Fortran is case-insensitive, so start Fortran patterns with `(?i)`. C and C++ share most I/O libraries (netCDF-C, HDF5, GDAL), so list both: `languages: [c, cpp]`. Data-source patterns that match an API host or dataset name, such as `api\.eia\.gov`, work in every language. General formats (CSV, JSON, Excel, YAML) are only scanned in Python, Julia and R.
 

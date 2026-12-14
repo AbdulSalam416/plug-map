@@ -186,6 +186,33 @@ class MultiLanguageTest(unittest.TestCase):
 
 
 
+class ReadmeFalseMatchTest(unittest.TestCase):
+    README = (".. image:: https://github.com/o/t/actions/workflows/ci.svg\n"
+              "   :target: https://github.com/o/t/actions/workflows/automated-testing.yaml\n\n"
+              "PyPSA-USA is an open-source model. See our [readthedocs](https://pypsa-usa.readthedocs.io/) docs.\n"
+              "It is used as the data container for [PowerSimulations.jl](https://github.com/Sienna-Platform/X).\n"
+              "Requirements are in the `requirements.yaml` file; install them with conda.\n"
+              "[docs-url]: https://pandapower.readthedocs.io/\n"
+              "Weather data is read from ERA5 ([CDS](https://cds.climate.copernicus.eu)).\n")
+
+    def found(self, name="PyPSA-USA", url="https://github.com/PyPSA/pypsa-usa"):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "README.md"), "w") as f:
+                f.write(self.README)
+            claims, _ = extract_tool(Vocabulary(pack_names()), d, ["README.md"], name, url)
+        return {c["term"]: c for c in claims if c["method"] == "readme"}
+
+    def test_names_in_urls_ci_files_env_files_and_the_tool_name_dont_count(self):
+        found = self.found()
+        for term in ("yaml", "pypsa", "sienna", "pandapower"):
+            self.assertNotIn(term, found)
+        self.assertEqual(found["era5"]["evidence"], "Weather data is read from ERA5 ([CDS] ).")
+
+    def test_link_text_still_counts(self):
+        self.README = "Built on [PyPSA](https://pypsa.org) networks.\n"
+        self.assertIn("pypsa", self.found("Other tool", "https://github.com/o/other"))
+
+
 def claims_for(files, vocab=None):
     """Code claims for a throwaway repository: {relative path: source}."""
     with tempfile.TemporaryDirectory() as d:

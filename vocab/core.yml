@@ -851,7 +851,8 @@ terms:
   - ruamel.yaml
   - yaml
   - yaml.jl
-  readme: '\byaml\b'
+  # not on lines about installing: a conda environment or pre-commit file is YAML, but not data the tool reads
+  readme: '^(?!.*\b(conda|pip|install\w*|environments?|requirements|pre-commit)\b).*\byaml\b'
   code:
   - role: reads
     languages:

@@ -343,7 +343,7 @@ terms:
   - oemof-thermal
   - oemof.thermal
   - tespy
-  readme: '\boemof\b'
+  readme: '\boemof\b|open energy modell?ing framework'
   home_repos:
   - oemof
   - oemof solph

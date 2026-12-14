@@ -19,6 +19,7 @@ config/categories.yml ─┐
 
  deps          deplinks.py    cached clones at the recorded commit → data/deps/<slug>.json
                               (every declared dependency) → data/deplinks.json (tool A depends on B)
+                              run after step 4 by `run`, or alone by `deps`
 
  optional      ai.py          README → model → verified proposals → vocab/proposals.yml → human review
 ```

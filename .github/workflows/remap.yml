@@ -36,6 +36,8 @@ jobs:
       - name: Keep a copy of the data before the run
         run: cp -r data "$RUNNER_TEMP/data-before"
 
+      # `run` also rewrites data/deps/ and data/deplinks.json from the fresh clones, so the
+      # dependency data in the pull request is at the same commits as the claims.
       - name: Re-map every category (clones fresh)
         run: python -m plugmap run --all --refresh
 

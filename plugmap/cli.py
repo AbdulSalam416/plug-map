@@ -20,7 +20,7 @@ def cmd_catalog(a):
 
 
 def cmd_run(a):
-    from . import aggregate, catalog, pipeline
+    from . import aggregate, catalog, deplinks, pipeline
     catalog.fetch()
     if a.all:
         names = [c["name"] for c in load_config()["categories"] if c.get("pack")]
@@ -30,6 +30,10 @@ def cmd_run(a):
         sys.exit("Give --category NAME (repeatable) or --all.")
     for name in names:
         pipeline.run_category(name, refresh=a.refresh, workers=a.workers)
+    # The clones are now at the commits just recorded: record their dependencies too, so
+    # data/deps and data/deplinks.json don't stay pinned to the previous snapshot.
+    print("Recording dependencies…")
+    _report_links(*deplinks.refresh(names))
     print("Building site data…")
     aggregate.build_site_data()
 
@@ -41,22 +45,17 @@ def cmd_site(a):
 
 def cmd_deps(a):
     from . import deplinks
-    from .paths import TOOLS_DIR, slugify
-    from .vocab import Vocabulary
-    mapped = [c for c in load_config()["categories"]
-              if os.path.exists(os.path.join(TOOLS_DIR, slugify(c["name"]) + ".json"))]
     if a.all:
-        names = [c["name"] for c in mapped]
+        names = [c["name"] for c in deplinks.mapped_categories()]
     elif a.category:
         names = a.category
     else:
         sys.exit("Give --category NAME (repeatable) or --all.")
-    for name in names:
-        deplinks.capture_category(name)
-    # Links are matched across every mapped category, so a dependency can cross categories.
-    vocab = Vocabulary(sorted({p for c in mapped for p in c.get("pack", [])}))
-    found = deplinks.links(deplinks.load_records([slugify(c["name"]) for c in mapped]), vocab)
-    deplinks.write_links(found)
+    _report_links(*deplinks.refresh(names))
+
+
+def _report_links(found, vocab):
+    from . import deplinks
     s = deplinks.summary(found, vocab)
     print(f"{s['links']} direct links -> data/deplinks.json")
     print("  by registry: " + ", ".join(f"{k} {v}" for k, v in s["by_registry"].items())

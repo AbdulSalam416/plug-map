@@ -58,9 +58,9 @@ A first run of all three energy categories clones about 530 repositories into `c
 | Command | What it does |
 |---|---|
 | `python -m plugmap catalog [--refresh]` | Download the OpenSustain.tech catalog CSV; list categories |
-| `python -m plugmap run --category NAME` | Map one category (repeatable) and rebuild site data |
+| `python -m plugmap run --category NAME` | Map one category (repeatable), record its dependencies (as `deps` does), and rebuild site data |
 | `python -m plugmap run --all` | Map every category with a vocabulary pack in `config/categories.yml` |
-| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot date |
+| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot date. `run` does this too, so you need it only to redo the dependency step on its own |
 | `python -m plugmap site` | Rebuild `site/data/` from `data/` (fast, no network needed) |
 | `python -m plugmap validate` | Check the vocabulary files |
 | `python -m plugmap propose --category NAME` | Optional AI step: propose new vocabulary terms |

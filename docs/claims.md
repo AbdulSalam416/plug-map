@@ -50,7 +50,7 @@ Declared package names aren't checked against the registry, so `pkg:pypi/x` mean
 
 ## `data/deps/<slug>.json`
 
-Every dependency each tool declares, not only the ones that match a vocabulary term. Written by `python -m plugmap deps` from the cached clones, without re-reading the repositories: a tool is recorded only if its clone is still at the commit in `data/tools/<slug>.json`, so the evidence is pinned to the same commit as its claims.
+Every dependency each tool declares, not only the ones that match a vocabulary term. Written by `python -m plugmap run` for the categories it maps, right after reading them, and by `python -m plugmap deps` on its own. Both work from the cached clones, without re-reading the repositories: a tool is recorded only if its clone is still at the commit in `data/tools/<slug>.json`, so the evidence is pinned to the same commit as its claims.
 
 ```json
 {"category": "Energy Storage",
@@ -88,7 +88,7 @@ Registries, named as Package-URL types: `pypi` (requirements*.txt, pyproject.tom
 
 ## `data/deplinks.json`
 
-Direct links: tool A declares tool B's package as a dependency. Computed by `python -m plugmap deps` from all `data/deps/*.json`, so a link can cross categories.
+Direct links: tool A declares tool B's package as a dependency. Computed by `python -m plugmap run` and `python -m plugmap deps` from all `data/deps/*.json`, so a link can cross categories, including into categories the run didn't re-map.
 
 ```json
 {"links": [

@@ -29,9 +29,9 @@
    },
    "optional": {
     "links": 18,
-    "main": 12,
+    "main": 13,
     "examples_or_tests": 3,
-    "no": 3,
+    "no": 2,
     "unknown": 0
    }
   },
@@ -39,20 +39,21 @@
   "dependents": 99,
   "depended_on": 51,
   "imported": {
-   "main": 138,
+   "main": 139,
    "examples_or_tests": 3,
-   "no": 11,
+   "no": 10,
    "unknown": 0
   },
   "imported_rate": {
-   "k": 138,
+   "k": 139,
    "n": 152,
-   "rate": 0.908,
+   "rate": 0.914,
    "wilson95": [
-    0.851,
-    0.944
+    0.859,
+    0.949
    ]
   },
+  "corrected": 1,
   "top_min": 3,
   "top": [
    {
@@ -271,14 +272,6 @@
     "to": "github.com/pvlib/pvlib-python",
     "to_name": "pvlib-python",
     "scope": "runtime",
-    "imported": "no"
-   },
-   {
-    "from": "github.com/CURENT/andes",
-    "from_name": "ANDES",
-    "to": "github.com/powsybl/pypowsybl",
-    "to_name": "PyPowSyBl",
-    "scope": "optional",
     "imported": "no"
    },
    {

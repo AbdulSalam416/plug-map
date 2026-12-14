@@ -773,7 +773,20 @@ terms:
   - role: writes
     languages:
     - python
-    pattern: '\bjson\.dump\s*\(|\.to_json\s*\('
+    pattern: '\bjson\.dump\s*\('
+  - role: writes
+    languages:
+    - python
+    pattern: '\.to_json\s*\('
+    # x.to_json() and x.to_json(orient=...) return a string (pandas, pydantic, many projects' own
+    # methods), and Cls.to_json(self) calls a parent method: no file. Count it when given a target
+    # (a first positional argument other than self/cls, or a path keyword).
+    if_args: '^\(\s*(?!(?:self|cls)\s*[,)])(?![A-Za-z_]\w*\s*=[^=])[^\s)]|\b(path_or_buf|path|filename|fname|file|fp|buf)\s*='
+  - role: writes
+    languages:
+    - python
+    # ...unless the string goes straight into a file: f.write(self.to_json())
+    pattern: '\.write(_text)?\s*\([^()]*\.to_json\s*\('
   - role: writes
     languages:
     - julia

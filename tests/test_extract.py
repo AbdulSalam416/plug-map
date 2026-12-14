@@ -297,6 +297,14 @@ class CallConditionsTest(unittest.TestCase):
                      'to_mpc(\n    net,\n    os.path.join(d, "case.mat"),\n)\n'):
             self.assertIn(("matpower", "writes"), claims_for({"pkg/io.py": call}), call)
 
+    def test_to_json_without_a_target_is_not_a_file_write(self):
+        for call in ('s = df.to_json()\n', 'return json.loads(df.to_json())\n', 'x = df.to_json(orient="records")\n',
+                     'return pybamm.Symbol.to_json(self)\n', 'blob = expr.to_json(\n    indent=2)\n'):
+            self.assertNotIn(("json", "writes"), claims_for({"pkg/api.py": call}), call)
+        for call in ('df.to_json(out_path)\n', 'pp.to_json(net, filename=f)\n', 'df.to_json(path_or_buf=p)\n',
+                     'super().to_json(path)\n', 'f.write(self.to_json())\n', 'json.dump(d, f)\n'):
+            self.assertIn(("json", "writes"), claims_for({"pkg/io.py": call}), call)
+
     def test_conditions_are_checked_by_validate(self):
         with mock.patch("plugmap.vocab._load", side_effect=self._vocab_with({"if_args": "(", "when": "x"})):
             problems = validate()

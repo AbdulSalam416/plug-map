@@ -35,7 +35,7 @@ One JSON object per line, one claim each. Example:
 | `file` | code, readme | path within the repository |
 | `line` | code | 1-based line number of the evidence |
 | `count` | code | number of matching lines in the repository for this term and role, wherever they are |
-| `where` | code | where the evidence was found: `main` (the tool's own code), `examples` (examples, docs, notebooks, tutorials, demos, benchmarks, gallery) or `tests`. It is `main` whenever any match is in main code. |
+| `where` | code | where the evidence was found: `main` (the tool's own code), `examples` (examples, docs, notebooks, tutorials, demos, benchmarks, gallery, experiments, evals, archived scripts: folders named `bench`, `benches`, `experiment(s)`, `eval(s)`, `archive(s)`, `archived` count too) or `tests`. Vendored copies of other projects (`vendor/`, `third_party/`, `thirdParty/`, `3rdparty/`, `external/`, in any case and with or without `-`/`_`) aren't read at all, except a Java package of that name, which is the project's own code. It is `main` whenever any match is in main code. |
 | `profile` | code reads/writes of NetCDF, Zarr or HDF5 in main code, when found | sorted list of what's inside the file, from `vocab/profiles.yml`: `cf:<CF standard name>`, `era5:<ERA5 short name>`, or `cf_conventions`. Taken from string literals in the code of the files with the call. At most 100 entries |
 | `tool` | yes | Package-URL of the tool; `null` when none could be made (a repository on a host without a Package-URL type, such as gitee.com or a self-hosted GitLab, that declares no package name) |
 | `repo` | yes | repository URL from the catalog |

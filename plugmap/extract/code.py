@@ -6,7 +6,8 @@ Fortran (see LANGUAGES in vocab.py). Jupyter notebooks are not read (see harvest
 Text-only: files are read, never imported or executed. Comments and docstrings are skipped.
 
 Each file is classed as main code, tests, or examples (examples, docs, notebooks, tutorials,
-benchmarks). A test that writes a NetCDF fixture says little about what the tool itself writes,
+benchmarks, experiments, evaluations, archived code). Vendored copies of other projects
+(vendor/, third_party/, thirdParty/, 3rdparty/, external/, in any case or spelling) are not read. A test that writes a NetCDF fixture says little about what the tool itself writes,
 so every claim records where it was found ("where"), and its evidence comes from main code
 whenever the call appears there.
 """
@@ -17,15 +18,20 @@ from collections import Counter
 from ..vocab import LANGUAGES
 
 SKIP_DIRS = {".git", "node_modules", "site-packages", ".venv", "venv", "env", "build", "dist", "_build",
-             ".tox", "__pycache__", "vendor", "third_party", "external"}
+             ".tox", "__pycache__"}
+# Vendored copies of other projects, compared after norm_dir: thirdParty, third-party, Vendor...
+VENDORED = {"vendor", "vendors", "vendored", "thirdparty", "3rdparty", "external"}
 # Bundled or generated files that would only repeat a library's own code.
 SKIP_SUFFIXES = (".min.js", ".d.ts", ".bundle.js")
 MAX_BYTES = 400_000
 MAX_FILES = 4000  # per language, so a large web front end can't crowd out a tool's Python
 
 TEST_DIRS = {"test", "tests", "testing", "__tests__"}
+# Compared after norm_dir. Experiments, evaluations, benchmarks and archived scripts use the tool
+# (or another one); they don't show what the tool itself reads or writes.
 EXAMPLE_DIRS = {"example", "examples", "doc", "docs", "documentation", "notebook", "notebooks", "tutorial",
-                "tutorials", "demo", "demos", "benchmark", "benchmarks", "gallery"}
+                "tutorials", "demo", "demos", "benchmark", "benchmarks", "bench", "benches", "gallery",
+                "experiment", "experiments", "eval", "evals", "archive", "archives", "archived"}
 TEST_FILE = re.compile(r"^(test_.*|.*_tests?|conftest|runtests)\.\w+$|^.*\.(test|spec)\.[cm]?[jt]sx?$", re.I)
 JAVA_TEST_FILE = re.compile(r"(Test|Tests|IT)\.java$")  # case matters: Latest.java is not a test
 # Lower is better evidence.
@@ -51,12 +57,17 @@ NAME_LITERAL = re.compile(r"""["']([A-Za-z][A-Za-z0-9_]{1,100})["']""")
 MAX_PROFILE = 100  # names kept per claim
 
 
+def norm_dir(name):
+    """A folder name in lower case without "-", "_" and spaces: Third_Party -> thirdparty."""
+    return re.sub(r"[-_ ]", "", name.lower())
+
+
 def where(rel):
     """'tests', 'examples' or 'main' for a path relative to the repository root."""
     parts = rel.replace(os.sep, "/").lower().split("/")
     if TEST_FILE.match(parts[-1]) or JAVA_TEST_FILE.search(rel) or any(p in TEST_DIRS for p in parts[:-1]):
         return "tests"
-    if any(p in EXAMPLE_DIRS for p in parts[:-1]):
+    if any(norm_dir(p) in EXAMPLE_DIRS for p in parts[:-1]):
         return "examples"
     return "main"
 
@@ -183,9 +194,16 @@ def _styled_code_lines(lines, ext, style):
             yield i, s, code
 
 
+def _java_package(path):
+    """True for a folder with Java sources: in Java a folder is a package name, so a `thirdparty`
+    package is the project's own code (Java dependencies come as jars, not copied sources)."""
+    return any(f.endswith(".java") for _, _, files in os.walk(path) for f in files)
+
+
 def source_files(repo_dir, exts):
     for root, dirs, files in os.walk(repo_dir):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")
+                         and not (norm_dir(d) in VENDORED and not _java_package(os.path.join(root, d))))
         for fn in sorted(files):
             if os.path.splitext(fn)[1] not in exts or fn.endswith(SKIP_SUFFIXES):
                 continue

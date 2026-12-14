@@ -1,4 +1,5 @@
 import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -90,9 +91,25 @@ class FileClassTest(unittest.TestCase):
                  "tests/testthat/test-read.R": "tests", "docs/conf.py": "examples",
                  "examples/solar.py": "examples", "notebooks/a.py": "examples", "src/latest.py": "main",
                  "src/ReaderTest.java": "tests", "src/Latest.java": "main", "web/app.spec.tsx": "tests",
-                 "src/contest.cpp": "main", "src/io_test.cpp": "tests"}
+                 "src/contest.cpp": "main", "src/io_test.cpp": "tests",
+                 "experiments/validation/run_4D.py": "examples", "evals/performance/bench_julia.jl": "examples",
+                 "scripts/archive/aggregate.py": "examples", "benches/io.rs": "examples",
+                 "src/experimental_cases.py": "main", "pkg/evaluation/metrics.py": "main"}
         for path, want in cases.items():
             self.assertEqual(code.where(path), want, path)
+
+    def test_vendored_folders_are_not_read_in_any_spelling(self):
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ("src", "tools/thirdParty/lib", "Third-Party", "3rdparty", "vendored", "src/External"):
+                os.makedirs(os.path.join(d, sub))
+                with open(os.path.join(d, sub, "io.py"), "w") as f:
+                    f.write('df.to_csv("x.csv")\n')
+            os.makedirs(os.path.join(d, "src", "org", "x", "thirdparty", "api"))
+            with open(os.path.join(d, "src", "org", "x", "thirdparty", "api", "Api.java"), "w") as f:
+                f.write('String URI = "https://web-api.tp.entsoe.eu/api";\n')
+            files = [os.path.relpath(p, d).replace(os.sep, "/") for p in code.source_files(d, {".py", ".java"})]
+        self.assertEqual(files, ["src/io.py", "src/org/x/thirdparty/api/Api.java"],
+                         "a Java package named thirdparty is the project's own code")
 
 
 class CodeLinesTest(unittest.TestCase):

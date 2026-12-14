@@ -44,7 +44,7 @@ config/categories.yml ─┐
 Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are recorded with `weak: true` and left out of the site.
 
 **Safety.** Repositories are third-party content:
-- Clones are `--depth 1 --filter=blob:none` with a sparse checkout of top-level docs and manifests plus source files in the languages listed in `LANGUAGES` (`plugmap/vocab.py`). Jupyter notebooks are left out: saved outputs make them large (1.4 GB for the energy categories), and a call in one would only count as an example. Minified bundles, `node_modules/`, `vendor/` and `third_party/` are left out. When `SPARSE` changes, existing clones are updated at the commit already recorded, so claims stay pinned.
+- Clones are `--depth 1 --filter=blob:none` with a sparse checkout of top-level docs and manifests plus source files in the languages listed in `LANGUAGES` (`plugmap/vocab.py`). Jupyter notebooks are left out: saved outputs make them large (1.4 GB for the energy categories), and a call in one would only count as an example. Minified bundles, `node_modules/`, `vendor/` and `third_party/` are left out of the clone, and the code reader also skips vendored folders spelled otherwise (`thirdParty/`, `3rdparty/`, `external/`…). When `SPARSE` changes, existing clones are updated at the commit already recorded, so claims stay pinned.
 - Nothing is imported, built or executed. Files over 400 KB and symlinks are skipped.
 - `GIT_TERMINAL_PROMPT=0` means a private or moved repository fails rather than asking for credentials. `GIT_LFS_SKIP_SMUDGE=1` keeps Git LFS from downloading large data files.
 - In the AI step, README text is fenced with a random token and treated as data.

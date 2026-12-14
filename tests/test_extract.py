@@ -230,6 +230,13 @@ class CallConditionsTest(unittest.TestCase):
         by = claims_for({"pkg/regions.py": "def save(regions, out):\n    regions.to_crs(4326).to_file(out)\n"})
         self.assertIn(("vector_gis", "writes"), by)
 
+    def test_in_memory_conversion_is_not_a_file_write(self):
+        by = claims_for({"pkg/omt.py": "mpc = to_mpc(pp_net, init='flat', check_connectivity=False)\n"})
+        self.assertNotIn(("matpower", "writes"), by)
+        for call in ('to_mpc(net, tmp_path)\n', 'to_mpc(net, filename="case.mat")\n',
+                     'to_mpc(\n    net,\n    os.path.join(d, "case.mat"),\n)\n'):
+            self.assertIn(("matpower", "writes"), claims_for({"pkg/io.py": call}), call)
+
     def test_conditions_are_checked_by_validate(self):
         with mock.patch("plugmap.vocab._load", side_effect=self._vocab_with({"if_args": "(", "when": "x"})):
             problems = validate()

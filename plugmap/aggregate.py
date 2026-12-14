@@ -117,9 +117,7 @@ def build_site_data(log=print):
     elif os.path.exists(site_accuracy):
         os.remove(site_accuracy)
     # The report page's numbers, from the files written above and data/ (report.py).
-    mapped = {x["n"] for x in cats if x["s"] == "mapped"}
-    applied = {"core"} | {p for c in cfg["categories"] if c["name"] in mapped for p in c.get("pack", [])}
-    has_report = report.build_report(vocab.terms, applied, log=log) is not None
+    has_report = report.build_report(vocab.terms, report.applied_layers(cfg), log=log) is not None
     proposals = []
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:

@@ -1,17 +1,24 @@
 """The report's numbers (plugmap/report.py), on small synthetic inputs, so the tests don't depend on
-the committed data or the vocabulary files."""
+the vocabulary files; and one check that site/data/report.json matches the committed data."""
+import json
+import os
+import tempfile
 import unittest
 
 from plugmap import report
 
+R, W, S = {"role": "reads"}, {"role": "writes"}, {"role": "speaks"}
 TERMS = {
-    "box": {"kind": "format", "layer": "core"},                       # a container format
-    "dom": {"kind": "format", "layer": "core", "semantic": True},     # a domain format
-    "dom2": {"kind": "ecosystem", "layer": "energy", "semantic": True},
-    "plain": {"kind": "generic", "layer": "core"},                    # CSV-like
-    "p_code": {"kind": "protocol", "layer": "energy"},
+    "box": {"kind": "format", "layer": "core", "code": [R, W]},                       # a container format
+    "dom": {"kind": "format", "layer": "core", "semantic": True, "code": [R, R, W]},
+    "dom2": {"kind": "ecosystem", "layer": "energy", "semantic": True, "code": [R, W]},
+    "readonly": {"kind": "format", "layer": "core", "code": [R]},                     # no write pattern
+    "plain": {"kind": "generic", "layer": "core", "code": [R, W]},                    # CSV-like
+    "p_code": {"kind": "protocol", "layer": "energy", "code": [S]},
+    "p_tests": {"kind": "standard", "layer": "core", "code": [S]},
+    "p_codenone": {"kind": "protocol", "layer": "core", "code": [S]},
+    "p_dep": {"kind": "standard", "layer": "core"},                                   # no code pattern
     "p_readme": {"kind": "protocol", "layer": "energy"},
-    "p_tests": {"kind": "standard", "layer": "core"},
     "p_none": {"kind": "protocol", "layer": "core"},
     "p_other_pack": {"kind": "protocol", "layer": "water"},
 }
@@ -97,7 +104,8 @@ class DomainTest(unittest.TestCase):
         items = [
             {"id": "x1", "fit": "fits", "reason": "general importer",
              "writer": {"name": "W", "repo": "https://github.com/o/w/"}, "reader": {"name": "R", "repo": "https://github.com/o/r"},
-             "terms": [{"term": "dom2", "basis": True}, {"term": "box"}]},
+             "terms": [{"term": "box", "writer": {"url": "u-box-w"}},
+                       {"term": "dom2", "basis": True, "writer": {"url": "u-w"}, "reader": {"url": "u-r"}}]},
             {"id": "x2", "fit": "partly", "writer": {"name": "W", "repo": "x"}, "reader": {"name": "R", "repo": "y"},
              "terms": [{"term": "dom", "basis": True}]},
             {"id": "x3", "fit": "no", "writer": {"name": "W", "repo": "x"}, "reader": {"name": "R", "repo": "y"},
@@ -113,6 +121,7 @@ class DomainTest(unittest.TestCase):
         self.assertEqual(len(s["fits"]), 1)
         f = s["fits"][0]
         self.assertEqual((f["writer"]["key"], f["reader"]["key"], f["terms"]), ("github.com/o/w", "github.com/o/r", ["dom2"]))
+        self.assertEqual((f["writer"]["url"], f["reader"]["url"]), ("u-w", "u-r"), "the lines of the term behind the tier")
         self.assertEqual(s["sample"]["fit_rate"], {"k": 1, "n": 3})
 
 
@@ -146,6 +155,23 @@ class TierTest(unittest.TestCase):
         s = report.tier_summary({"direct": 1}, {}, {"imported": None})
         self.assertIsNone(s["tiers"][1]["sample"])
         self.assertEqual(rate_of(s["format_links_fit"]), (0, 0))
+        self.assertIsNone(s["format_links_estimate"], "no checked format tier, no estimate")
+
+    def test_stratified_estimate_weights_by_tier_size(self):
+        strata = {"links-domain": {"n_checked": 30, "population": 400, "fit": {"fits": 6}, "fit_rate": {"k": 6, "n": 30}},
+                  "links-names": {"n_checked": 20, "population": 21, "fit": {"fits": 1}, "fit_rate": {"k": 1, "n": 20}},
+                  "links-container": {"n_checked": 30, "population": 3579, "fit": {"fits": 0}, "fit_rate": {"k": 0, "n": 30}}}
+        s = report.tier_summary({"direct": 9, "domain": 400, "names": 21, "container": 3579}, strata, {"imported": {"k": 0, "n": 0}})
+        est = s["format_links_estimate"]
+        # (400 * 6/30 + 21 * 1/20 + 3579 * 0) / 4000
+        self.assertAlmostEqual(est["rate"], round(81.05 / 4000, 4))
+        self.assertEqual(est["links"], 4000)
+        self.assertEqual([(w["tier"], w["weight"]) for w in est["weights"]],
+                         [("domain", 0.1), ("names", round(21 / 4000, 4)), ("container", 0.8948)])
+        self.assertEqual(rate_of(s["format_links_fit"]), (7, 80), "the plain pooled count is kept")
+        self.assertNotIn("wilson95", s["format_links_fit"], "no interval on the pooled count")
+        self.assertTrue(s["tiers"][2]["whole"], "20 of 21 checked: nearly the whole tier")
+        self.assertFalse(s["tiers"][1]["whole"])
 
 
 class GapsTest(unittest.TestCase):
@@ -155,25 +181,45 @@ class GapsTest(unittest.TestCase):
             claim("a", "box", "reads", where="tests"),          # same tool again: counted once
             claim("d", "box", "writes", where="tests"),          # only in tests: not counted
             claim("e", "box", "writes", weak=True),              # weak: not counted
+            dict(claim("f", "box", "writes"), where=None),       # no `where`: not counted as main code
             claim("a", "dom", "writes"), claim("b", "dom", "writes"), claim("c", "dom", "reads"),
+            claim("a", "readonly", "reads"), claim("b", "readonly", "reads"),
             claim("a", "plain", "reads"), claim("a", "plain", "writes"),   # generic: left out
             claim("a", "unknown_term", "reads"),                 # not in the vocabulary
-            claim("a", "p_code", "speaks"),
-            claim("b", "p_readme", "uses", method="readme"),
+            claim("a", "p_code", "speaks"), claim("b", "p_code", "uses", method="readme"),
             claim("c", "p_tests", "speaks", where="tests"),
+            claim("a", "p_dep", "uses", method="dependency"), claim("b", "p_dep", "uses", method="readme"),
+            claim("b", "p_readme", "uses", method="readme"),
         ]
 
-    def test_read_write_ordered_by_share_that_writes(self):
+    def test_read_write_only_for_terms_found_both_ways(self):
         s = report.gaps(self.claims, TERMS, {"core", "energy"})
-        self.assertEqual(s["read_write"], [{"term": "box", "reads": 2, "writes": 1},
-                                           {"term": "dom", "reads": 1, "writes": 2}])
+        self.assertEqual([(r["term"], r["reads"], r["writes"]) for r in s["read_write"]], [("box", 2, 1), ("dom", 1, 2)])
+        self.assertEqual(s["read_write"][0]["patterns"], {"reads": 1, "writes": 1})
+        self.assertFalse(s["read_write"][0]["lopsided"])
+        self.assertTrue(s["read_write"][1]["lopsided"], "2 read patterns, 1 write pattern")
+        self.assertEqual([(r["term"], r["reads"], r["writes"], r["missing"]) for r in s["one_way"]],
+                         [("readonly", 2, 0, "writes")], "no write pattern: listed apart, not as a gap")
 
-    def test_protocols_by_what_the_claims_show(self):
+    def test_protocols_by_what_could_be_detected(self):
         p = report.gaps(self.claims, TERMS, {"core", "energy"})["protocols"]
-        self.assertEqual(p["total"], 4, "only layers applied to mapped categories")
-        self.assertEqual(p["in_code"], [{"term": "p_code", "tools": 1}])
-        self.assertEqual(p["mentioned"], [{"term": "p_readme", "tools": 1}, {"term": "p_tests", "tools": 1}])
-        self.assertEqual(p["none"], ["p_none"])
+        self.assertEqual(p["total"], 6, "only layers applied to mapped categories")
+        self.assertEqual(p["with_code_pattern"], 3)
+        det, nod = p["detectable"], p["not_detectable"]
+        self.assertEqual([(r["term"], r["tools"]) for r in det["in_code"]], [("p_code", 1)])
+        self.assertEqual([(r["term"], r["tools"]) for r in det["only_elsewhere"]], [("p_tests", 1)])
+        self.assertEqual(det["nowhere"], ["p_codenone"])
+        self.assertEqual([(r["term"], r["tools"]) for r in nod["in_dependency"]], [("p_dep", 1)])
+        self.assertEqual([(r["term"], r["tools"]) for r in nod["readme_only"]], [("p_readme", 1)])
+        self.assertEqual(nod["nowhere"], ["p_none"])
+        self.assertEqual(det["in_code"][0]["found"], {"code": 1, "code_other": 0, "dependency": 0, "readme": 1})
+
+
+class RobustnessTest(unittest.TestCase):
+    def test_unknown_import_value_counts_as_unknown(self):
+        s = report.direct_summary([dep("a", "lib", imported="something_new")], {})
+        self.assertEqual(s["imported"]["unknown"], 1)
+        self.assertEqual(s["not_imported"][0]["imported"], "unknown")
 
 
 class SnapshotTest(unittest.TestCase):
@@ -200,10 +246,30 @@ class SummarizeTest(unittest.TestCase):
         self.assertEqual(out["sample"]["confirmed_by_person"], 3)
         self.assertEqual(out["tiers"]["total"], 4)
         self.assertEqual([r["links"] for r in out["tiers"]["tiers"]], [2, 1, 0, 1])
-        self.assertEqual(rate_of(out["direct"]["sample"]["imported"]), (1, 2))
+        self.assertEqual(out["direct"]["sample"]["imported"], {"k": 1, "n": 2})
         self.assertEqual(out["direct"]["imported"]["no"], 1)
         self.assertEqual(out["domain"]["by_term"][0]["term"], "dom")
         self.assertEqual(out["snapshot"]["extracted"]["last"], "2026-12-14")
+
+
+class BuildTest(unittest.TestCase):
+    def test_committed_report_matches_the_data(self):
+        """site/data/report.json is what report.py makes from the committed files, as CI checks
+        data/accuracy.json against the verdict files. If this fails, rebuild the site data."""
+        if not os.path.exists(report.REPORT):
+            self.skipTest("no site/data/report.json")
+        with open(report.REPORT, encoding="utf-8") as f:
+            committed = f.read()
+        self.assertEqual(report.dumps(report.compute()), committed)
+
+    def test_missing_inputs_write_nothing_and_remove_an_old_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            path, missing = os.path.join(d, "report.json"), os.path.join(d, "missing.json")
+            for kw in ({"accuracy_path": missing}, {"links_path": missing}):
+                with open(path, "w") as f:
+                    f.write("{}")
+                self.assertIsNone(report.build_report(TERMS, {"core"}, log=lambda *a: None, path=path, **kw))
+                self.assertFalse(os.path.exists(path), kw)
 
 
 if __name__ == "__main__":

@@ -317,12 +317,7 @@
   "sample": {
    "imported": {
     "k": 24,
-    "n": 26,
-    "rate": 0.923,
-    "wilson95": [
-     0.759,
-     0.979
-    ]
+    "n": 26
    },
    "import_ok": {
     "k": 30,
@@ -420,11 +415,13 @@
    {
     "writer": {
      "key": "github.com/sogno-platform/cimpy",
-     "name": "CIMpy"
+     "name": "CIMpy",
+     "url": "https://github.com/sogno-platform/cimpy/blob/ac400d43c015afc4ac58e7e833b91fcba6f32812/cimpy/cimexport.py#L359"
     },
     "reader": {
      "key": "github.com/powsybl/powsybl-core",
-     "name": "PowSyBl"
+     "name": "PowSyBl",
+     "url": "https://github.com/powsybl/powsybl-core/blob/0a7e5410d41a7eee3ccf61fc8f6b39f145ab648d/cgmes/cgmes-conversion/src/main/java/com/powsybl/cgmes/conversion/CgmesExport.java#L53"
     },
     "terms": [
      "cim"
@@ -435,11 +432,13 @@
    {
     "writer": {
      "key": "github.com/e2niee/pandapower",
-     "name": "pandapower"
+     "name": "pandapower",
+     "url": "https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pandapower/converter/matpower/to_mpc.py#L19"
     },
     "reader": {
      "key": "github.com/MarvinLer/pypownet",
-     "name": "pypownet"
+     "name": "pypownet",
+     "url": "https://github.com/MarvinLer/pypownet/blob/8839d90b11f0241844355594184156c42b1d1ef6/parameters/make_reference_grid.py#L13"
     },
     "terms": [
      "matpower"
@@ -450,11 +449,13 @@
    {
     "writer": {
      "key": "github.com/lanl-ansi/PowerModels.jl",
-     "name": "PowerModels.jl"
+     "name": "PowerModels.jl",
+     "url": "https://github.com/lanl-ansi/PowerModels.jl/blob/d973c4f48300cd139c09315d126c1bc3e70a4ccd/src/io/common.jl#L82"
     },
     "reader": {
      "key": "github.com/e2niee/pandapower",
-     "name": "pandapower"
+     "name": "pandapower",
+     "url": "https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pandapower/converter/matpower/from_mpc.py#L103"
     },
     "terms": [
      "matpower"
@@ -465,11 +466,13 @@
    {
     "writer": {
      "key": "github.com/Grid2op/grid2op",
-     "name": "Grid2Op"
+     "name": "Grid2Op",
+     "url": "https://github.com/Grid2op/grid2op/blob/a1736886d18c14f6e19520813d2b3e432179e3b9/grid2op/Backend/pandaPowerBackend.py#L1437"
     },
     "reader": {
      "key": "github.com/eliagroup/toop",
-     "name": "ToOp"
+     "name": "ToOp",
+     "url": "https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py#L713"
     },
     "terms": [
      "pandapower"
@@ -480,11 +483,13 @@
    {
     "writer": {
      "key": "github.com/tum-ens/hamlet",
-     "name": "HAMLET"
+     "name": "HAMLET",
+     "url": "https://github.com/tum-ens/hamlet/blob/411116c7239c4b74bdc8e2d9918e7fbe19b03b61/hamlet/creator/setup.py#L531"
     },
     "reader": {
      "key": "github.com/eliagroup/toop",
-     "name": "ToOp"
+     "name": "ToOp",
+     "url": "https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py#L713"
     },
     "terms": [
      "pandapower"
@@ -504,12 +509,7 @@
     "measure": "imported",
     "sample": {
      "k": 24,
-     "n": 26,
-     "rate": 0.923,
-     "wilson95": [
-      0.759,
-      0.979
-     ]
+     "n": 26
     }
    },
    {
@@ -546,7 +546,8 @@
      "no": 11,
      "unknown": 0
     },
-    "population": 403
+    "population": 403,
+    "whole": false
    },
    {
     "tier": "names",
@@ -574,7 +575,8 @@
      "no": 12,
      "unknown": 0
     },
-    "population": 21
+    "population": 21,
+    "whole": true
    },
    {
     "tier": "container",
@@ -610,201 +612,438 @@
      "no": 23,
      "unknown": 0
     },
-    "population": 6523
+    "population": 6523,
+    "whole": false
    }
   ],
   "format_links_fit": {
    "k": 6,
-   "n": 80,
-   "rate": 0.075,
-   "wilson95": [
-    0.035,
-    0.154
+   "n": 80
+  },
+  "format_links_estimate": {
+   "rate": 0.0098,
+   "links": 6947,
+   "weights": [
+    {
+     "tier": "domain",
+     "links": 403,
+     "weight": 0.058,
+     "k": 5,
+     "n": 30
+    },
+    {
+     "tier": "names",
+     "links": 21,
+     "weight": 0.003,
+     "k": 1,
+     "n": 20
+    },
+    {
+     "tier": "container",
+     "links": 6523,
+     "weight": 0.939,
+     "k": 0,
+     "n": 30
+    }
    ]
   }
  },
  "gaps": {
   "read_write": [
    {
-    "term": "weather_files",
-    "reads": 5,
-    "writes": 0
-   },
-   {
-    "term": "openfast_files",
-    "reads": 2,
-    "writes": 0
-   },
-   {
-    "term": "psse",
-    "reads": 2,
-    "writes": 0
-   },
-   {
-    "term": "iamc",
-    "reads": 1,
-    "writes": 0
-   },
-   {
     "term": "matpower",
     "reads": 10,
-    "writes": 4
+    "writes": 4,
+    "patterns": {
+     "reads": 3,
+     "writes": 3
+    },
+    "lopsided": false
    },
    {
     "term": "zarr",
     "reads": 7,
-    "writes": 4
+    "writes": 4,
+    "patterns": {
+     "reads": 3,
+     "writes": 1
+    },
+    "lopsided": true
    },
    {
     "term": "vector_gis",
     "reads": 63,
-    "writes": 37
+    "writes": 37,
+    "patterns": {
+     "reads": 7,
+     "writes": 7
+    },
+    "lopsided": false
    },
    {
     "term": "raster_gis",
     "reads": 28,
-    "writes": 17
+    "writes": 17,
+    "patterns": {
+     "reads": 7,
+     "writes": 6
+    },
+    "lopsided": false
    },
    {
     "term": "cim",
     "reads": 3,
-    "writes": 2
+    "writes": 2,
+    "patterns": {
+     "reads": 2,
+     "writes": 2
+    },
+    "lopsided": false
    },
    {
     "term": "hdf5",
     "reads": 44,
-    "writes": 30
+    "writes": 30,
+    "patterns": {
+     "reads": 9,
+     "writes": 9
+    },
+    "lopsided": false
    },
    {
     "term": "netcdf",
     "reads": 54,
-    "writes": 44
+    "writes": 44,
+    "patterns": {
+     "reads": 9,
+     "writes": 8
+    },
+    "lopsided": false
    },
    {
     "term": "pypsa",
     "reads": 20,
-    "writes": 18
+    "writes": 18,
+    "patterns": {
+     "reads": 1,
+     "writes": 1
+    },
+    "lopsided": false
    },
    {
     "term": "parquet",
     "reads": 38,
-    "writes": 35
+    "writes": 35,
+    "patterns": {
+     "reads": 8,
+     "writes": 8
+    },
+    "lopsided": false
    },
    {
     "term": "pandapower",
     "reads": 4,
-    "writes": 6
+    "writes": 6,
+    "patterns": {
+     "reads": 1,
+     "writes": 1
+    },
+    "lopsided": false
+   }
+  ],
+  "one_way": [
+   {
+    "term": "weather_files",
+    "reads": 5,
+    "writes": 0,
+    "patterns": {
+     "reads": 2,
+     "writes": 0
+    },
+    "missing": "writes"
+   },
+   {
+    "term": "openfast_files",
+    "reads": 2,
+    "writes": 0,
+    "patterns": {
+     "reads": 1,
+     "writes": 0
+    },
+    "missing": "writes"
+   },
+   {
+    "term": "psse",
+    "reads": 2,
+    "writes": 0,
+    "patterns": {
+     "reads": 1,
+     "writes": 0
+    },
+    "missing": "writes"
+   },
+   {
+    "term": "iamc",
+    "reads": 1,
+    "writes": 0,
+    "patterns": {
+     "reads": 1,
+     "writes": 0
+    },
+    "missing": "writes"
    }
   ],
   "protocols": {
    "total": 35,
-   "in_code": [
-    {
-     "term": "mcp",
-     "tools": 7
-    },
-    {
-     "term": "mqtt",
-     "tools": 7
-    },
-    {
-     "term": "modbus",
-     "tools": 4
-    },
-    {
-     "term": "cim",
-     "tools": 3
-    },
-    {
-     "term": "bacnet",
-     "tools": 1
-    },
-    {
-     "term": "canbus",
-     "tools": 1
-    },
-    {
-     "term": "i2c",
-     "tools": 1
-    },
-    {
-     "term": "iamc",
-     "tools": 1
-    },
-    {
-     "term": "ocpp",
-     "tools": 1
-    }
-   ],
-   "mentioned": [
-    {
-     "term": "gym",
-     "tools": 13
-    },
-    {
-     "term": "grpc",
-     "tools": 5
-    },
-    {
-     "term": "linked_data",
-     "tools": 5
-    },
-    {
-     "term": "fmi",
-     "tools": 4
-    },
-    {
-     "term": "oeo",
-     "tools": 4
-    },
-    {
-     "term": "rs485",
-     "tools": 4
-    },
-    {
-     "term": "frictionless",
-     "tools": 2
-    },
-    {
-     "term": "hoymiles",
-     "tools": 2
-    },
-    {
-     "term": "openadr",
-     "tools": 2
-    },
-    {
-     "term": "avrswap",
-     "tools": 1
-    },
-    {
-     "term": "brick",
-     "tools": 1
-    },
-    {
-     "term": "iec61850",
-     "tools": 1
-    },
-    {
-     "term": "sunspec",
-     "tools": 1
-    }
-   ],
-   "none": [
-    "dlms",
-    "dnp3",
-    "haystack",
-    "iec104",
-    "ieee2030_5",
-    "knx",
-    "lorawan",
-    "ocpi",
-    "opcua",
-    "openpaygo",
-    "sensorthings",
-    "sts",
-    "zigbee"
-   ]
+   "with_code_pattern": 10,
+   "detectable": {
+    "in_code": [
+     {
+      "term": "mcp",
+      "tools": 7,
+      "found": {
+       "code": 7,
+       "code_other": 0,
+       "dependency": 6,
+       "readme": 2
+      }
+     },
+     {
+      "term": "mqtt",
+      "tools": 7,
+      "found": {
+       "code": 7,
+       "code_other": 1,
+       "dependency": 4,
+       "readme": 5
+      }
+     },
+     {
+      "term": "modbus",
+      "tools": 4,
+      "found": {
+       "code": 4,
+       "code_other": 1,
+       "dependency": 3,
+       "readme": 8
+      }
+     },
+     {
+      "term": "cim",
+      "tools": 3,
+      "found": {
+       "code": 3,
+       "code_other": 1,
+       "dependency": 4,
+       "readme": 7
+      }
+     },
+     {
+      "term": "bacnet",
+      "tools": 1,
+      "found": {
+       "code": 1,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 0
+      }
+     },
+     {
+      "term": "canbus",
+      "tools": 1,
+      "found": {
+       "code": 1,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 1
+      }
+     },
+     {
+      "term": "i2c",
+      "tools": 1,
+      "found": {
+       "code": 1,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 2
+      }
+     },
+     {
+      "term": "iamc",
+      "tools": 1,
+      "found": {
+       "code": 1,
+       "code_other": 1,
+       "dependency": 1,
+       "readme": 3
+      }
+     },
+     {
+      "term": "ocpp",
+      "tools": 1,
+      "found": {
+       "code": 1,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 0
+      }
+     }
+    ],
+    "only_elsewhere": [],
+    "nowhere": [
+     "opcua"
+    ]
+   },
+   "not_detectable": {
+    "in_dependency": [
+     {
+      "term": "gym",
+      "tools": 11,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 11,
+       "readme": 11
+      }
+     },
+     {
+      "term": "grpc",
+      "tools": 4,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 4,
+       "readme": 1
+      }
+     },
+     {
+      "term": "fmi",
+      "tools": 3,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 3,
+       "readme": 2
+      }
+     },
+     {
+      "term": "linked_data",
+      "tools": 3,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 3,
+       "readme": 2
+      }
+     },
+     {
+      "term": "oeo",
+      "tools": 2,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 2,
+       "readme": 3
+      }
+     },
+     {
+      "term": "brick",
+      "tools": 1,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 1,
+       "readme": 0
+      }
+     }
+    ],
+    "readme_only": [
+     {
+      "term": "rs485",
+      "tools": 4,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 4
+      }
+     },
+     {
+      "term": "frictionless",
+      "tools": 2,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 2
+      }
+     },
+     {
+      "term": "hoymiles",
+      "tools": 2,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 2
+      }
+     },
+     {
+      "term": "openadr",
+      "tools": 2,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 2
+      }
+     },
+     {
+      "term": "avrswap",
+      "tools": 1,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 1
+      }
+     },
+     {
+      "term": "iec61850",
+      "tools": 1,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 1
+      }
+     },
+     {
+      "term": "sunspec",
+      "tools": 1,
+      "found": {
+       "code": 0,
+       "code_other": 0,
+       "dependency": 0,
+       "readme": 1
+      }
+     }
+    ],
+    "nowhere": [
+     "dlms",
+     "dnp3",
+     "haystack",
+     "iec104",
+     "ieee2030_5",
+     "knx",
+     "lorawan",
+     "ocpi",
+     "openpaygo",
+     "sensorthings",
+     "sts",
+     "zigbee"
+    ]
+   }
   }
  }
 }

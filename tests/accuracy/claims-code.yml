@@ -53,9 +53,9 @@ items:
   count: 118
   evidence: reserve_margin_df = pd.read_csv(get_file('reserve_margin.csv'), header=None)
   url: https://gitlab.com/sesit/copper/-/blob/cb61d47a47e82cb56d0bbc4deefdd70079bb6d80/COPPER.py#L126
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of reserve_margin.csv (via get_file), turned into a dict below
+  checked_by: agent
   confirmed_by: null
 - id: c-62330eec65
   repo: https://github.com/pypsa/pypsa-china
@@ -69,9 +69,9 @@ items:
   count: 6
   evidence: n.export_to_netcdf(snakemake.output.network_name, compression=compression)
   url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L164
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: n.export_to_netcdf of the brownfield PyPSA network to a snakemake output
+  checked_by: agent
   confirmed_by: null
 - id: c-cbac039348
   repo: https://github.com/natlabrockies/pv_ice
@@ -85,9 +85,9 @@ items:
   count: 256
   evidence: dffoo.to_csv(os.path.join(savefolder, titlecsv))
   url: https://github.com/natlabrockies/pv_ice/blob/378a012a0602062ad52f14120d672f362dcc018a/PV_ICE/main.py#L509
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_csv of per-scenario result tables into savefolder
+  checked_by: agent
   confirmed_by: null
 - id: c-44162b814f
   repo: https://github.com/natlabrockies/sam
@@ -101,9 +101,9 @@ items:
   count: 1
   evidence: df = pd.read_excel(xlsx_file, skiprows=list(range(0, 16)) + [17])
   url: https://github.com/natlabrockies/sam/blob/3cd4af6142cca586ec04d8f4e11c13be6d347b88/samples/CEC Module and Inverter Libraries/CEC Modules/CEC Modules 2026-6-23/SixParSolve.py#L668
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_excel of the CEC module database workbook; note the script sits under samples/ (a library-maintenance script), so where=main is doubtful
+  checked_by: agent
   confirmed_by: null
 - id: c-ad212c3cfa
   repo: https://github.com/PyPSA/247-cfe
@@ -117,9 +117,9 @@ items:
   count: 3
   evidence: df = pd.read_csv(snakemake.input.summary, index_col=0, header=[0, 1])
   url: https://github.com/PyPSA/247-cfe/blob/7d4c55f8874f0a1217a51ed50f3bf723c212c6c1/scripts/plot_summary.py#L732
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of the summary CSV given as snakemake input
+  checked_by: agent
   confirmed_by: null
 - id: c-e0ae5a711c
   repo: https://github.com/chrisyeh96/sustaingym
@@ -133,9 +133,9 @@ items:
   count: 3
   evidence: sheet_to_df_map_2021 = pd.read_excel(bytesio, sheet_name=None)
   url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/sustaingym/data/cogen/load_ambients.py#L53
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_excel(sheet_name=None) of an ERCOT price .xlsx read into a BytesIO (line 52)
+  checked_by: agent
   confirmed_by: null
 - id: c-0471a1dcb3
   repo: https://github.com/NatLabRockies/BLAST-Lite
@@ -149,9 +149,9 @@ items:
   count: 8
   evidence: climate = pd.read_csv("climates/nsrdb_honolulu.csv")
   url: https://github.com/NatLabRockies/BLAST-Lite/blob/b093495b47dc40dd96dba865d91f553619501e94/blast/utils/demo.py#L99
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of an NSRDB climate CSV in the package's demo-input helper
+  checked_by: agent
   confirmed_by: null
 - id: c-e64ad6d37c
   repo: https://github.com/openenergyplatform/open-mastr
@@ -165,9 +165,9 @@ items:
   count: 2
   evidence: filenames = yaml.safe_load(filename_fh)
   url: https://github.com/openenergyplatform/open-mastr/blob/22d0db6cab8141ec6afe86b739b3f49346d82f88/open_mastr/utils/config.py#L80
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: yaml.safe_load of config/filenames.yml opened on lines 77-79
+  checked_by: agent
   confirmed_by: null
 - id: c-59dd6d9c13
   repo: https://github.com/pybamm-team/pybamm
@@ -181,9 +181,9 @@ items:
   count: 99
   evidence: return pybamm.Symbol.to_json(self)
   url: https://github.com/pybamm-team/pybamm/blob/33a690568fd46cc1218eb9355ee3935b84986b1c/packages/pybamm/src/pybamm/expression_tree/averages.py#L41
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: not_io
+  reason: PyBaMM's own Symbol.to_json returns a plain dict (symbol.py:1596-1606); no JSON is written here, the file is written by json.dump in expression_tree/operations/serialise.py:247
+  checked_by: agent
   confirmed_by: null
 - id: c-4b1bd1d1b4
   repo: https://github.com/rebase-energy/emflow
@@ -197,9 +197,9 @@ items:
   count: 2
   evidence: xl = pd.ExcelFile(ROOT / "Provisional_Leaderboard_V2.xlsx")
   url: https://github.com/rebase-energy/emflow/blob/843bbdc7ac372b7b4a735ed0f000d8bef3db0847/scripts/build_gefcom2014.py#L227
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.ExcelFile of Provisional_Leaderboard_V2.xlsx, parsed per sheet on line 230
+  checked_by: agent
   confirmed_by: null
 - id: c-28e9fdd5c1
   repo: https://github.com/bramstroker/homeassistant-powercalc
@@ -213,9 +213,9 @@ items:
   count: 9
   evidence: writer = csv.DictWriter(lut_file, fieldnames=fieldnames)
   url: https://github.com/bramstroker/homeassistant-powercalc/blob/87a8129c0299345691c0da24a70a3003e1cdf46f/utils/library/scan_lut_quality.py#L296
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: csv.DictWriter writing LUT rows to a .csv or .csv.gz file opened for writing (lines 301-305)
+  checked_by: agent
   confirmed_by: null
 - id: c-56f67c8eaa
   repo: https://github.com/openclimatefix/pvnet
@@ -229,9 +229,9 @@ items:
   count: 5
   evidence: ds_abs_all.to_zarr(output_zarr_path, consolidated=False, **save_kwrgs)
   url: https://github.com/openclimatefix/pvnet/blob/e984b2036ab590a99d915624b2843c3e6eef82ed/scripts/backtest.py#L496
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: Dataset.to_zarr of backtest forecasts, appending along init_time_utc
+  checked_by: agent
   confirmed_by: null
 - id: c-576ff1e502
   repo: https://github.com/sandialabs/hyram
@@ -262,9 +262,9 @@ items:
   count: 2
   evidence: overpass_url = "https://overpass-api.de/api/interpreter"
   url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/retrieve_osm_boundaries.py#L47
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: Overpass API URL, sent the OSM query with requests.post(overpass_url, ...) on line 73
+  checked_by: agent
   confirmed_by: null
 - id: c-868b3c45e9
   repo: https://github.com/dsgrid/dsgrid
@@ -278,9 +278,9 @@ items:
   count: 2
   evidence: .to_json(orient="split", index=False)
   url: https://github.com/dsgrid/dsgrid/blob/6d8c0bdc07db22119a118c1aac463546a77d23f0/dsgrid/api/app.py#L343
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_json(orient='split') of a Parquet result, returned as the API response body (JSON over HTTP, not a file)
+  checked_by: agent
   confirmed_by: null
 - id: c-9b307ddb61
   repo: https://github.com/cristobal-gc/pypsa-spain
@@ -311,9 +311,9 @@ items:
   count: 4
   evidence: df = pd.read_csv(file_path, sep=",", low_memory=False)
   url: https://gitlab.com/prospect-energy/prospect-server/-/blob/9e3f63b1f71bd04210a035f5db17238baa7bfa86/ad-hoc/data_prep_grid_extension.py#L24
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of a CSV picked in a file dialog; note it's an ad-hoc data-prep script (ad-hoc/), so where=main is doubtful
+  checked_by: agent
   confirmed_by: null
 - id: c-a22172f934
   repo: https://github.com/WEC-Sim/WEC-Sim
@@ -327,9 +327,9 @@ items:
   count: 19
   evidence: info = ncinfo(filename);
   url: https://github.com/WEC-Sim/WEC-Sim/blob/0753b2e47f2457c078751dcfe5d251d1767b80ab/source/functions/BEMIO/readCAPYTAINE.m#L45
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: ncinfo on a Capytaine NetCDF output file; its variables are read with ncread below
+  checked_by: agent
   confirmed_by: null
 - id: c-7eddd8b8a8
   repo: https://github.com/pypsa-meets-earth/pypsa-asean
@@ -343,9 +343,9 @@ items:
   count: 16
   evidence: 'with xr.open_dataset(getattr(input_files, "profile_" + carrier)) as ds:'
   url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_electricity.py#L545
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: xr.open_dataset of profile_<carrier> NetCDF inputs
+  checked_by: agent
   confirmed_by: null
 - id: c-f382a18da8
   repo: https://github.com/IIT-EnergySystemModels/openTEPES
@@ -359,9 +359,9 @@ items:
   count: 1
   evidence: json.dump(status, _f, indent=2)
   url: https://github.com/IIT-EnergySystemModels/openTEPES/blob/628a1b1fb288c55fcc8b9d3df4e6c890ce184208/openTEPES/openTEPES.py#L549
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.dump of the run status to openTEPES_run_status_<case>.json opened on line 548
+  checked_by: agent
   confirmed_by: null
 - id: c-5a5816d417
   repo: https://github.com/rte-antares-rpackage/antaresread
@@ -375,9 +375,9 @@ items:
   count: 1
   evidence: res <- read_parquet(file = response, as_data_frame = TRUE)
   url: https://github.com/rte-antares-rpackage/antaresread/blob/65d72556911dd41d7dd62262f3cb14c045082736/R/importOutput.R#L508
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: arrow::read_parquet of an aggregated result downloaded from the Antares web API (api_get, lines 500-503)
+  checked_by: agent
   confirmed_by: null
 - id: c-d03a9521a3
   repo: https://github.com/sandialabs/hyram
@@ -391,9 +391,9 @@ items:
   count: 33
   evidence: state_dict = json.load(f)
   url: https://github.com/sandialabs/hyram/blob/b45abf9a6d995951311be6aad836f1874e4d420b/gui/src/hyramgui/hygu/models/models.py#L185
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.load of a saved GUI state file opened on line 184
+  checked_by: agent
   confirmed_by: null
 - id: c-93997a7275
   repo: https://github.com/stidjaco/gmseus
@@ -407,9 +407,9 @@ items:
   count: 2
   evidence: xl = pd.ExcelFile(f)
   url: https://github.com/stidjaco/gmseus/blob/e915d3e22886b190948a52ff0aa150cb45b2ae83/utils/gmseusUtils.py#L378
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.ExcelFile of EIA-860 solar workbooks, read per sheet with pd.read_excel on line 382
+  checked_by: agent
   confirmed_by: null
 - id: c-29ca0b9866
   repo: https://github.com/openclimatefix/solar-consumer
@@ -457,9 +457,9 @@ items:
   count: 11
   evidence: df_vars = pd.read_excel(filename, sheet_name='Variables',
   url: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox/-/blob/65d314f40f85f9d49e683748112e5ea7cc75b5ef/wetb/dlb/iec61400_1.py#L367
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_excel of the Variables and DLC sheets of a DLB workbook
+  checked_by: agent
   confirmed_by: null
 - id: c-aff4fbba4d
   repo: https://github.com/open-source-spatial-clean-cooking-tool/onstove
@@ -473,9 +473,9 @@ items:
   count: 10
   evidence: 'with rasterio.open(base_layer) as src:'
   url: https://github.com/open-source-spatial-clean-cooking-tool/onstove/blob/d6fe5cfbddc613b31a1924daf61a280706ab05a2/onstove/layer.py#L357
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: rasterio.open of a base raster layer to take its width, height and transform
+  checked_by: agent
   confirmed_by: null
 - id: c-b0f2552720
   repo: https://github.com/climatecompatiblegrowth/geoh2
@@ -489,9 +489,9 @@ items:
   count: 2
   evidence: n.import_from_csv_folder("Parameters/Basic_H2_plant")
   url: https://github.com/climatecompatiblegrowth/geoh2/blob/b2d2c3299265c065d6ea9a0b63323c962da5b155/Scripts/optimize_hydrogen_plant.py#L144
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: n.import_from_csv_folder of the PyPSA CSV folder Parameters/Basic_H2_plant
+  checked_by: agent
   confirmed_by: null
 - id: c-63398e98e3
   repo: https://github.com/open-energy-transition/demandcast
@@ -522,9 +522,9 @@ items:
   count: 7
   evidence: yaml.safe_dump(root_doc, fh, sort_keys=False)
   url: https://github.com/pvcaptest/pvcaptest/blob/1057e83129d080d4f3b9229386f6163c9f024b65/src/captest/captest.py#L2095
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: yaml.safe_dump of the config document to a path opened for writing on line 2094
+  checked_by: agent
   confirmed_by: null
 - id: c-def403d85e
   repo: https://gitee.com/lichgang/steps
@@ -538,9 +538,9 @@ items:
   count: 2
   evidence: df = pd.read_csv("ieee39.csv")
   url: https://gitee.com/lichgang/steps/blob/79bea28d73b026cb1e6b5b0793d9e478b79b2ed1/python/stepspy_test_ieee39.py#L103
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of the ieee39.csv simulation output; note the file is a test/demo script (stepspy_test_ieee39.py), so where=main is doubtful
+  checked_by: agent
   confirmed_by: null
 - id: c-075abceb4d
   repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
@@ -571,9 +571,9 @@ items:
   count: 12
   evidence: df = pd.read_csv(f, compression="gzip", engine="pyarrow")
   url: https://github.com/centre-for-ai-and-climate/weave/blob/cd72f69467a02649b168437b4703594e4005bcc2/weave/assets/ssen_substation_locations.py#L43
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of a gzip CSV (lv_feeder_postcode_mapping.csv.gz) downloaded just above
+  checked_by: agent
   confirmed_by: null
 - id: c-e072461654
   repo: https://github.com/betsrg/ghedesigner
@@ -587,9 +587,9 @@ items:
   count: 27
   evidence: df_inlet = pd.read_csv(csv_path)
   url: https://github.com/betsrg/ghedesigner/blob/dda975f2a87d4f11f3de8a1044c5ac211f6effad/ghedesigner/horizontal_component_simulation.py#L217
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of an inlet-temperature CSV whose path comes from the config
+  checked_by: agent
   confirmed_by: null
 - id: c-8596724516
   repo: https://github.com/tdcosim/SolarPV-DER-simulation-tool
@@ -603,9 +603,9 @@ items:
   count: 3
   evidence: confDict = utility_functions.read_json(configFile)
   url: https://github.com/tdcosim/SolarPV-DER-simulation-tool/blob/52337c452b1d82816276e2af6c9aadffad3dbd39/pvder/DER_components.py#L157
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: utility_functions.read_json (utility_functions.py:333) loads a .json config file
+  checked_by: agent
   confirmed_by: null
 - id: c-ac3eef9ff6
   repo: https://github.com/NatLabRockies/reVX
@@ -619,9 +619,9 @@ items:
   count: 57
   evidence: out_stats.to_json(out_fpath)
   url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/reVX/hybrid_stats/hybrid_stats.py#L689
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_json(out_fpath) when the output path ends in .json
+  checked_by: agent
   confirmed_by: null
 - id: c-64f0e48a98
   repo: https://github.com/PyPSA/whobs-server
@@ -635,9 +635,9 @@ items:
   count: 15
   evidence: json.dump(assumptions,fp)
   url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/hash_from_assumptions.py#L131
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.dump of assumptions to data/weather-assumptions-<hex>.json opened for writing
+  checked_by: agent
   confirmed_by: null
 - id: c-44e53ccb3d
   repo: https://github.com/pypsa-meets-earth/pypsa-earth
@@ -668,9 +668,9 @@ items:
   count: 4
   evidence: ccl <- terra::rast("g100_06.tif")
   url: https://github.com/YsoSirius/windfarmGA/blob/e969baac4135049a955d59caf9917856bfcd4cf1/R/terrain_model.R#L50
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: terra::rast of the CORINE land cover GeoTIFF g100_06.tif
+  checked_by: agent
   confirmed_by: null
 - id: c-fb6f9113c8
   repo: https://github.com/BEMRosetta/BEMRosetta
@@ -701,9 +701,9 @@ items:
   count: 2
   evidence: return pd.read_csv(file, sep='\t', encoding='utf-8-sig')
   url: https://github.com/EnergieID/entsoe-py/blob/0cae4006c5fc81952c4717323417a3dbe94a8222/entsoe/files/entsoe_files.py#L122
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv with sep='\t' of the file inside a zip downloaded from the ENTSO-E file library
+  checked_by: agent
   confirmed_by: null
 - id: c-c64a3472b7
   repo: https://github.com/richard-weinhold/pomato
@@ -717,9 +717,9 @@ items:
   count: 1
   evidence: xls = pd.ExcelFile(xls_filepath, engine=engine)
   url: https://github.com/richard-weinhold/pomato/blob/3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27/pomato/data/worker.py#L135
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.ExcelFile of the input workbook, parsed per sheet
+  checked_by: agent
   confirmed_by: null
 - id: c-1aa32a86ab
   repo: https://github.com/optimal2050/energyRt
@@ -767,9 +767,9 @@ items:
   count: 14
   evidence: return pd.read_csv(
   url: https://github.com/pyaf/load_forecasting/blob/6525815ff162e4551f59febe8bc9b94c695e9222/models/aws_arima.py#L43
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of monthdata.csv load data
+  checked_by: agent
   confirmed_by: null
 - id: c-531c9ad19e
   repo: https://github.com/nmstreethran/WindTurbineClassification
@@ -783,9 +783,9 @@ items:
   count: 5
   evidence: merged.to_csv("data/processed/SCADA_downtime_merged.csv", index=False)
   url: https://github.com/nmstreethran/WindTurbineClassification/blob/3115b58d91146e14884446717e0af247884b1f55/scripts/processing/SCADA_downtime_merge.py#L126
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_csv of merged SCADA and downtime data
+  checked_by: agent
   confirmed_by: null
 - id: c-5d837d0796
   repo: https://github.com/natlabrockies/pysam
@@ -799,9 +799,9 @@ items:
   count: 1
   evidence: df.to_csv(file_path, index=False)
   url: https://github.com/natlabrockies/pysam/blob/fa7ec34c4d0f9398db8f04a26ca0fd739be2d2ab/PySAM/ResourceTools.py#L571
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_csv of a downloaded resource file to file_path
+  checked_by: agent
   confirmed_by: null
 - id: c-23c15051f6
   repo: https://github.com/NatLabRockies/reVX
@@ -832,9 +832,9 @@ items:
   count: 5
   evidence: URL = os.getenv("ENTSOE_ENDPOINT_URL") or "https://web-api.tp.entsoe.eu/api"
   url: https://github.com/EnergieID/entsoe-py/blob/0cae4006c5fc81952c4717323417a3dbe94a8222/entsoe/entsoe.py#L32
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: ENTSO-E Transparency API base URL; requests go to it via self.session.get(url=URL, ...) on line 106
+  checked_by: agent
   confirmed_by: null
 - id: c-522db64423
   repo: https://github.com/sei-international/nemomod.jl
@@ -848,9 +848,9 @@ items:
   count: 1
   evidence: YAML.load_file(config_path)
   url: https://github.com/sei-international/nemomod.jl/blob/57dc98d54db5979721085c43796006463d641d4a/src/osemosys_converter.jl#L281
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: YAML.load_file of an otoole config file
+  checked_by: agent
   confirmed_by: null
 reserve:
 - id: c-5879fb99dd

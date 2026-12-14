@@ -53,11 +53,11 @@ items:
   count: 5
   evidence: 'df2 = pd.read_hdf(''tests/test_main.hd5'', ''hist'').head(100)  # noqa'
   url: https://github.com/upb-lea/openmodelica-microgrid-gym/blob/a81e522594c4048aa63ae0cfdc2ea4682ca98307/tests/test_runner.py#L128
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_hdf of a stored .hd5 reference file to compare runner history in a test
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-f671661cbf
   repo: https://github.com/spine-tools/SpineOpt.jl
   commit: 926649aaaa751150c2ac3effbf28ecad37413f09
@@ -88,11 +88,11 @@ items:
   count: 138
   evidence: case = parse_file("../test/data/matgas/case-6.m")
   url: https://github.com/lanl-ansi/GasModels.jl/blob/16ee27c996c2178957b836090c6c3866b5e943be/test/contingency.jl#L31
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: wrong_term
+  reason: parse_file on a .m file calls parse_matgas (src/io/common.jl:8); MATGAS is GasModels' gas-network format in MATPOWER-like syntax, not a MATPOWER power case
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'yes'
 - id: c-10a679ce13
   repo: https://github.com/natlabrockies/pv_ice
   commit: 378a012a0602062ad52f14120d672f362dcc018a
@@ -141,11 +141,11 @@ items:
   count: 1
   evidence: df = pd.read_csv(file_url, index_col=0, parse_dates=True)
   url: https://github.com/natlabrockies/rdtools/blob/b5eb6e2d76f18b07fbb61bc3901c2a3b06612073/rdtools/test/analysis_chains_test.py#L145
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of a PVDAQ data URL in a test, cached as a pickle
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-a976dc1f10
   repo: https://github.com/FZJ-IEK3-VSA/FINE
   commit: 2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b
@@ -158,11 +158,11 @@ items:
   count: 2
   evidence: long_table[["value"]].to_csv(buffer, index=False)
   url: https://github.com/FZJ-IEK3-VSA/FINE/blob/2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b/test/IOManagement/test_xarrayio.py#L287
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_csv into a StringIO buffer to normalise values the way the golden file is written, in a test
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-5b289f143e
   repo: https://github.com/EnergySystemsModellingLab/MUSE_OS
   commit: bc1454f4140b5427ff183f5357d909c7d0125a04
@@ -175,11 +175,11 @@ items:
   count: 1
   evidence: xr.open_dataset(result[0])
   url: https://github.com/EnergySystemsModellingLab/MUSE_OS/blob/bc1454f4140b5427ff183f5357d909c7d0125a04/tests/test_outputs.py#L123
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: xr.open_dataset of the .nc file MUSE's output sink wrote, to check it opens; shows the tool writes NetCDF, not that it reads it
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-5bb1de6715
   repo: https://github.com/centre-for-ai-and-climate/weave
   commit: cd72f69467a02649b168437b4703594e4005bcc2
@@ -192,11 +192,11 @@ items:
   count: 6
   evidence: day_df.to_csv(
   url: https://github.com/centre-for-ai-and-climate/weave/blob/cd72f69467a02649b168437b4703594e4005bcc2/weave_tests/assets/test_dno_lv_feeder_monthly_parquet.py#L143
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: DataFrame.to_csv of gzip CSV input fixtures in a test
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-814e932888
   repo: https://github.com/Electa-Git/FlexPlan.jl
   commit: 9c2e99030032bbabc3a8a69b54b6a8eb92ca62af
@@ -209,11 +209,11 @@ items:
   count: 19
   evidence: results = CSV.read(results_file, DataFrame; pool=false, stringtype=String)
   url: https://github.com/Electa-Git/FlexPlan.jl/blob/9c2e99030032bbabc3a8a69b54b6a8eb92ca62af/test/benders/perf.jl#L135
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: CSV.read of results.csv in a benchmark harness under test/benders
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-ea28e8cd84
   repo: https://github.com/eigenergy/powerio
   commit: d5f937631a4f7c60460c610a02eb949e35812252
@@ -226,11 +226,11 @@ items:
   count: 1
   evidence: net.import_from_csv_folder(tmp)
   url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L40
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: PyPSA's import_from_csv_folder reading what powerio.emit wrote, in a validation script; shows the tool writes PyPSA CSV, not that it reads it
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-f5bdae380a
   repo: https://github.com/pvlib/pvanalytics
   commit: 06fd59694b2a9461ff29c5d22d691bb23c4f956e
@@ -243,11 +243,11 @@ items:
   count: 4
   evidence: time_series = pd.read_parquet(file)
   url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/docs/examples/pvfleets-qa-pipeline/pvfleets-irradiance-qa.py#L36
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_parquet of bundled sample data in a docs example script
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-3cc2bd8427
   repo: https://github.com/pypsa/technology-data
   commit: fa9645b159ab14686ab32c0d06eafff8b006375a
@@ -260,11 +260,11 @@ items:
   count: 1
   evidence: config_dict = yaml.safe_load(file)
   url: https://github.com/pypsa/technology-data/blob/fa9645b159ab14686ab32c0d06eafff8b006375a/test/conftest.py#L27
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: yaml.safe_load of config.yaml in a pytest fixture
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-6534804528
   repo: https://github.com/YsoSirius/windfarmGA
   commit: e969baac4135049a955d59caf9917856bfcd4cf1
@@ -277,11 +277,11 @@ items:
   count: 1
   evidence: write.csv(
   url: https://github.com/YsoSirius/windfarmGA/blob/e969baac4135049a955d59caf9917856bfcd4cf1/tests/testthat/test_coverage_offline.R#L212
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: write.csv of a power-curve fixture to a tempfile, then read by read_power_curve (line 217); the test writes it, the tool reads it
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-5b82930ca8
   repo: https://github.com/antaressimulatorteam/antares_simulator
   commit: de4bd5c900e69da1cb0f8edf7dc7816231b80110
@@ -294,11 +294,11 @@ items:
   count: 1
   evidence: config = yaml.safe_load(f)
   url: https://github.com/antaressimulatorteam/antares_simulator/blob/de4bd5c900e69da1cb0f8edf7dc7816231b80110/src/tests/cucumber/features/steps/common_steps/modeler_steps.py#L217
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: yaml.safe_load of a study's optim-config.yml in a cucumber test step
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-08663a8127
   repo: https://github.com/JuliaEnergy/PowerDynamics.jl
   commit: 93792632ae7862f9c0fdaf681763c9c89b4cece4
@@ -329,11 +329,11 @@ items:
   count: 2
   evidence: exp_results_1 = JSON3.read(joinpath(exp_location_1, "pras_results.json"), PRASFiles.SystemResult)
   url: https://github.com/natlabrockies/pras/blob/0deb4353b7c81215f317206a13778b36d24f2628/PRASFiles.jl/test/runtests.jl#L121
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: JSON3.read of the pras_results.json that PRASFiles.saveshortfall wrote (line 119), in a test; shows the tool writes JSON, not that it reads it
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-a56356cb73
   repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
   commit: e9ade9059c419ccbd55250748910f74cb7063b7e
@@ -346,11 +346,11 @@ items:
   count: 1
   evidence: json.dump(self.nb, fid, indent=4)
   url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/py_wake/tests/notebook.py#L41
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.dump of a Jupyter notebook in a test utility for running notebooks
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-039660f73b
   repo: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2
   commit: fdc275bf351e991432010f716e0ba77e0314398b
@@ -381,11 +381,11 @@ items:
   count: 1
   evidence: report_dict = json.load(f)
   url: https://github.com/mzy2240/ESA/blob/0c24c608313e316cb80e44c6555e1dca8ee45bca/docs/rst/coverage_to_rst.py#L49
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.load of a coverage.py JSON report in a docs-generation script
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 reserve:
 - id: c-045059e01a
   repo: https://gitlab.com/SmartGridToolbox/SmartGridToolbox

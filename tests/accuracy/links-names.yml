@@ -5,62 +5,76 @@ seed: 20261214
 drawn: '2026-12-14'
 snapshot:
   data:
-    energy-storage: '2026-10-11'
-    energy-systems: '2026-10-11'
-    renewable-energy: '2026-10-11'
-  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+    energy-storage:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    energy-systems:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    renewable-energy:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
   sha256:
-    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
-    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
-    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
-    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
+    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
+    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
-    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
-    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
-    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
-    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
-    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
-    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
-    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
-population: 20
+    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
+    data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
+    data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
+    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
+    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
+    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
+    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
+    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
+population: 21
 size: 20
 items:
-- id: l-f042813cfb
+- id: l-d5aa58a993
   tier: names
   writer:
-    name: Solar Forecast Arbiter
-    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
-    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
-  reader:
     name: Electricity Planning Model
     repo: https://github.com/esmap-world-bank-group/epm
     commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
+  reader:
+    name: feedinlib
+    repo: https://github.com/oemof/feedinlib
+    commit: 4c7300a85206f0a0fdb62af363df02fc09347f37
   terms:
   - term: netcdf
     basis: true
     writer:
-      file: solarforecastarbiter/io/fetch/nwp.py
-      line: 562
-      role: writes
-      evidence: ds.to_netcdf(out_path, format='NETCDF4',
-      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
-    reader:
       file: pre-analysis/pipelines/climate_pipeline.py
-      line: 113
+      line: 724
+      role: writes
+      evidence: ds.to_netcdf(nc_path)
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
+    reader:
+      file: src/feedinlib/era5.py
+      line: 380
       role: reads
-      evidence: ds_avgid = xr.open_dataset(
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L113
+      evidence: ds = xr.open_dataset(era5_netcdf_filename)
+      url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/src/feedinlib/era5.py#L380
     shared:
     - era5:t2m
-  stated: wrong
+  stated: correct
   fit: 'no'
-  evidence_ok: false
-  reason: 'reader line is xr.open_dataset(grib_path, engine="cfgrib"): EPM reads ERA5-Land GRIB, and no NetCDF read exists in its main code; SFA writes NOAA NWP forecasts (wgrib2 names t2m, si10, dswrf), so the shared "t2m" is a name collision'
+  evidence_ok: true
+  reason: feedinlib needs hourly ERA5 wind (u100, v100, fsr, sp) or radiation (fdir, ssrd); EPM writes monthly ERA5-Land t2m (degC), precipitation, runoff, evaporation
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: l-01d1ffe5c5
   tier: names
   writer:
@@ -93,6 +107,553 @@ items:
   evidence_ok: true
   reason: SFA writes NOAA GFS/NAM/HRRR forecast grids converted by wgrib2 (t2m, si10, dswrf, tcdc); feedinlib's weather_df_from_era5 needs ERA5 u100/v100/fsr or fdir/ssrd, absent from SFA output; only the name t2m coincides
   checked_by: agent
+  confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: l-9998e3bf21
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: atlite
+    repo: https://github.com/pypsa/atlite
+    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: atlite/datasets/era5.py
+      line: 547
+      role: reads
+      evidence: ds = xr.open_dataset(target, chunks=sanitize_chunks(chunks))
+      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/datasets/era5.py#L547
+    shared:
+    - era5:d2m
+    - era5:fdir
+    - era5:ssrd
+    - era5:t2m
+    - era5:u10
+    - era5:u100
+    - era5:v10
+    - era5:v100
+  - term: zarr
+    basis: false
+    writer:
+      file: scripts/make_era5_zarr_test_data.py
+      line: 147
+      role: writes
+      evidence: dataset.to_zarr(
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/scripts/make_era5_zarr_test_data.py#L147
+    reader:
+      file: atlite/datasets/era5_edh.py
+      line: 189
+      role: reads
+      evidence: ds = xr.open_dataset(ObjectStore(store, read_only=True), chunks={}, engine="zarr")
+      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/datasets/era5_edh.py#L189
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-3362813ff2
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: OpenOA
+    repo: https://github.com/natlabrockies/openoa
+    commit: bf2dacd44e0a54ad818b1a7691988d0b004f4496
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: openoa/utils/downloader.py
+      line: 311
+      role: reads
+      evidence: ds_nc = xr.open_mfdataset(str(save_pathname / f"{save_filename}*.nc"))
+      url: https://github.com/natlabrockies/openoa/blob/bf2dacd44e0a54ad818b1a7691988d0b004f4496/openoa/utils/downloader.py#L311
+    shared:
+    - era5:t2m
+    - era5:u100
+    - era5:v100
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-b8103f5a54
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: GlobalEnergyGIS
+    repo: https://github.com/niclasmattsson/GlobalEnergyGIS
+    commit: 2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: src/makesolarera5.jl
+      line: 47
+      role: reads
+      evidence: ncdataset = Dataset(erafile)
+      url: https://github.com/niclasmattsson/GlobalEnergyGIS/blob/2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412/src/makesolarera5.jl#L47
+    shared:
+    - era5:fdir
+    - era5:ssrd
+    - era5:t2m
+    - era5:u100
+    - era5:v100
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-88c40a0c8f
+  tier: names
+  writer:
+    name: Electricity Planning Model
+    repo: https://github.com/esmap-world-bank-group/epm
+    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
+  reader:
+    name: Electricity Demand Data
+    repo: https://github.com/open-energy-transition/demandcast
+    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: pre-analysis/pipelines/climate_pipeline.py
+      line: 724
+      role: writes
+      evidence: ds.to_netcdf(nc_path)
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
+    reader:
+      file: demandcast/retrievals/temperature.py
+      line: 182
+      role: reads
+      evidence: dataset = xarray.open_mfdataset(temperature_data_file_paths)
+      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/temperature.py#L182
+    shared:
+    - era5:t2m
+  - term: vector_gis
+    basis: false
+    writer:
+      file: epm/geodata/zone_layers.py
+      line: 216
+      role: writes
+      evidence: lines_gdf.to_file(str(lines_path), driver='GeoJSON')
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/epm/geodata/zone_layers.py#L216
+    reader:
+      file: demandcast/shapes/cenace.py
+      line: 46
+      role: reads
+      evidence: states = geopandas.read_file(
+      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/shapes/cenace.py#L46
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-4f3d15c634
+  tier: names
+  writer:
+    name: Solar Forecast Arbiter
+    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
+    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
+  reader:
+    name: GlobalEnergyGIS
+    repo: https://github.com/niclasmattsson/GlobalEnergyGIS
+    commit: 2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: solarforecastarbiter/io/fetch/nwp.py
+      line: 562
+      role: writes
+      evidence: ds.to_netcdf(out_path, format='NETCDF4',
+      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
+    reader:
+      file: src/makesolarera5.jl
+      line: 47
+      role: reads
+      evidence: ncdataset = Dataset(erafile)
+      url: https://github.com/niclasmattsson/GlobalEnergyGIS/blob/2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412/src/makesolarera5.jl#L47
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-3d9a63482c
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: feedinlib
+    repo: https://github.com/oemof/feedinlib
+    commit: 4c7300a85206f0a0fdb62af363df02fc09347f37
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: src/feedinlib/era5.py
+      line: 380
+      role: reads
+      evidence: ds = xr.open_dataset(era5_netcdf_filename)
+      url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/src/feedinlib/era5.py#L380
+    shared:
+    - era5:fdir
+    - era5:ssrd
+    - era5:t2m
+    - era5:u10
+    - era5:u100
+    - era5:v10
+    - era5:v100
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-b4313a11fc
+  tier: names
+  writer:
+    name: Electricity Planning Model
+    repo: https://github.com/esmap-world-bank-group/epm
+    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
+  reader:
+    name: GlobalEnergyGIS
+    repo: https://github.com/niclasmattsson/GlobalEnergyGIS
+    commit: 2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: pre-analysis/pipelines/climate_pipeline.py
+      line: 724
+      role: writes
+      evidence: ds.to_netcdf(nc_path)
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
+    reader:
+      file: src/makesolarera5.jl
+      line: 47
+      role: reads
+      evidence: ncdataset = Dataset(erafile)
+      url: https://github.com/niclasmattsson/GlobalEnergyGIS/blob/2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412/src/makesolarera5.jl#L47
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-9837a4aeaf
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: Electricity Demand Data
+    repo: https://github.com/open-energy-transition/demandcast
+    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: demandcast/retrievals/temperature.py
+      line: 182
+      role: reads
+      evidence: dataset = xarray.open_mfdataset(temperature_data_file_paths)
+      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/temperature.py#L182
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-f444312f07
+  tier: names
+  writer:
+    name: Solar Forecast Arbiter
+    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
+    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
+  reader:
+    name: Electricity Demand Data
+    repo: https://github.com/open-energy-transition/demandcast
+    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: solarforecastarbiter/io/fetch/nwp.py
+      line: 562
+      role: writes
+      evidence: ds.to_netcdf(out_path, format='NETCDF4',
+      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
+    reader:
+      file: demandcast/retrievals/temperature.py
+      line: 182
+      role: reads
+      evidence: dataset = xarray.open_mfdataset(temperature_data_file_paths)
+      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/temperature.py#L182
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-fd1a929aa3
+  tier: names
+  writer:
+    name: Solar Forecast Arbiter
+    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
+    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
+  reader:
+    name: atlite
+    repo: https://github.com/pypsa/atlite
+    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: solarforecastarbiter/io/fetch/nwp.py
+      line: 562
+      role: writes
+      evidence: ds.to_netcdf(out_path, format='NETCDF4',
+      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
+    reader:
+      file: atlite/datasets/era5.py
+      line: 547
+      role: reads
+      evidence: ds = xr.open_dataset(target, chunks=sanitize_chunks(chunks))
+      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/datasets/era5.py#L547
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-183fd8baa2
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: pvcompare
+    repo: https://github.com/greco-project/pvcompare
+    commit: 5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: pvcompare/era5.py
+      line: 231
+      role: reads
+      evidence: ds = xr.open_dataset(era5_netcdf_filename)
+      url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/pvcompare/era5.py#L231
+    shared:
+    - era5:fdir
+    - era5:ssrd
+    - era5:u10
+    - era5:v10
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-91a988bbcb
+  tier: names
+  writer:
+    name: Solar Forecast Arbiter
+    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
+    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
+  reader:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: solarforecastarbiter/io/fetch/nwp.py
+      line: 562
+      role: writes
+      evidence: ds.to_netcdf(out_path, format='NETCDF4',
+      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
+    reader:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 39
+      role: reads
+      evidence: ds = xr.open_dataset(nc_path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L39
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-8581503313
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: Solar Forecast Arbiter
+    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
+    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: solarforecastarbiter/io/nwp.py
+      line: 119
+      role: reads
+      evidence: 'with xr.open_dataset(filepath) as ds:'
+      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/nwp.py#L119
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-6b1582c4b7
+  tier: names
+  writer:
+    name: Electricity Planning Model
+    repo: https://github.com/esmap-world-bank-group/epm
+    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
+  reader:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: pre-analysis/pipelines/climate_pipeline.py
+      line: 724
+      role: writes
+      evidence: ds.to_netcdf(nc_path)
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
+    reader:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 39
+      role: reads
+      evidence: ds = xr.open_dataset(nc_path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L39
+    shared:
+    - era5:t2m
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: l-4c16c852f9
+  tier: names
+  writer:
+    name: RESKit
+    repo: https://github.com/FZJ-IEK3-VSA/RESKit
+    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  reader:
+    name: windfarmGA
+    repo: https://github.com/YsoSirius/windfarmGA
+    commit: e969baac4135049a955d59caf9917856bfcd4cf1
+  terms:
+  - term: netcdf
+    basis: true
+    writer:
+      file: reskit/weather/era5_source/era5_prepare.py
+      line: 121
+      role: writes
+      evidence: ds.to_netcdf(path)
+      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+    reader:
+      file: experimental/download_ERA5_historic.R
+      line: 125
+      role: reads
+      evidence: nc <- ncdf4::nc_open(nc_file)
+      url: https://github.com/YsoSirius/windfarmGA/blob/e969baac4135049a955d59caf9917856bfcd4cf1/experimental/download_ERA5_historic.R#L125
+    shared:
+    - era5:u100
+    - era5:v100
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: l-bd418c38db
   tier: names
@@ -127,40 +688,53 @@ items:
   reason: EPM writes ERA5-Land monthly means per country with t2m converted to degC and tp/ro; OpenOA reads its own CDS download cache of ERA5 single-level monthly means and renames si10, t2m, sp, which EPM never writes
   checked_by: agent
   confirmed_by: null
-- id: l-3362813ff2
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: l-54c1c83059
   tier: names
   writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+    name: Electricity Planning Model
+    repo: https://github.com/esmap-world-bank-group/epm
+    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
   reader:
-    name: OpenOA
-    repo: https://github.com/natlabrockies/openoa
-    commit: bf2dacd44e0a54ad818b1a7691988d0b004f4496
+    name: atlite
+    repo: https://github.com/pypsa/atlite
+    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
   terms:
   - term: netcdf
     basis: true
     writer:
-      file: reskit/workflow_manager.py
-      line: 1180
+      file: pre-analysis/pipelines/climate_pipeline.py
+      line: 724
       role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
+      evidence: ds.to_netcdf(nc_path)
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
     reader:
-      file: openoa/utils/downloader.py
-      line: 311
+      file: atlite/datasets/era5.py
+      line: 547
       role: reads
-      evidence: ds_nc = xr.open_mfdataset(str(save_pathname / f"{save_filename}*.nc"))
-      url: https://github.com/natlabrockies/openoa/blob/bf2dacd44e0a54ad818b1a7691988d0b004f4496/openoa/utils/downloader.py#L311
+      evidence: ds = xr.open_dataset(target, chunks=sanitize_chunks(chunks))
+      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/datasets/era5.py#L547
     shared:
     - era5:t2m
-    - era5:u100
-    - era5:v100
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: RESKit writes simulation results on (time, location) with RESKit variable names; OpenOA reads its own ERA5 monthly download (si10, t2m, sp on a lat/lon grid); ERA5 names come from RESKit's input handling, not its output
-  checked_by: agent
+  - term: vector_gis
+    basis: false
+    writer:
+      file: epm/geodata/zone_layers.py
+      line: 216
+      role: writes
+      evidence: lines_gdf.to_file(str(lines_path), driver='GeoJSON')
+      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/epm/geodata/zone_layers.py#L216
+    reader:
+      file: atlite/gis.py
+      line: 712
+      role: reads
+      evidence: geometry = gpd.read_file(geometry)
+      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/gis.py#L712
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: l-d7f0f0f3cf
   tier: names
@@ -195,444 +769,8 @@ items:
   reason: SFA NWP forecast files lack sp and are per-run forecasts; OpenOA reads its own ERA5 monthly-mean download and renames si10/t2m/sp
   checked_by: agent
   confirmed_by: null
-- id: l-fd1a929aa3
-  tier: names
-  writer:
-    name: Solar Forecast Arbiter
-    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
-    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
-  reader:
-    name: atlite
-    repo: https://github.com/pypsa/atlite
-    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: solarforecastarbiter/io/fetch/nwp.py
-      line: 562
-      role: writes
-      evidence: ds.to_netcdf(out_path, format='NETCDF4',
-      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
-    reader:
-      file: atlite/cutout.py
-      line: 174
-      role: reads
-      evidence: data = xr.open_dataset(str(path))
-      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/cutout.py#L174
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: atlite opens an existing atlite cutout (its own x/y grid and variable names); SFA's wgrib2 NWP NetCDF is not a cutout
-  checked_by: agent
-  confirmed_by: null
-- id: l-54c1c83059
-  tier: names
-  writer:
-    name: Electricity Planning Model
-    repo: https://github.com/esmap-world-bank-group/epm
-    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
-  reader:
-    name: atlite
-    repo: https://github.com/pypsa/atlite
-    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: pre-analysis/pipelines/climate_pipeline.py
-      line: 724
-      role: writes
-      evidence: ds.to_netcdf(nc_path)
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
-    reader:
-      file: atlite/cutout.py
-      line: 174
-      role: reads
-      evidence: data = xr.open_dataset(str(path))
-      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/cutout.py#L174
-    shared:
-    - era5:t2m
-  - term: vector_gis
-    basis: false
-    writer:
-      file: epm/geodata/zone_layers.py
-      line: 216
-      role: writes
-      evidence: lines_gdf.to_file(str(lines_path), driver='GeoJSON')
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/epm/geodata/zone_layers.py#L216
-    reader:
-      file: atlite/gis.py
-      line: 712
-      role: reads
-      evidence: geometry = gpd.read_file(geometry)
-      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/gis.py#L712
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: atlite reads its own cutout files; EPM's per-country ERA5-Land monthly means (degC) are not a cutout and lack wind and radiation
-  checked_by: agent
-  confirmed_by: null
-- id: l-d5aa58a993
-  tier: names
-  writer:
-    name: Electricity Planning Model
-    repo: https://github.com/esmap-world-bank-group/epm
-    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
-  reader:
-    name: feedinlib
-    repo: https://github.com/oemof/feedinlib
-    commit: 4c7300a85206f0a0fdb62af363df02fc09347f37
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: pre-analysis/pipelines/climate_pipeline.py
-      line: 724
-      role: writes
-      evidence: ds.to_netcdf(nc_path)
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
-    reader:
-      file: src/feedinlib/era5.py
-      line: 380
-      role: reads
-      evidence: ds = xr.open_dataset(era5_netcdf_filename)
-      url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/src/feedinlib/era5.py#L380
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: feedinlib needs hourly ERA5 wind (u100, v100, fsr, sp) or radiation (fdir, ssrd); EPM writes monthly ERA5-Land t2m (degC), precipitation, runoff, evaporation
-  checked_by: agent
-  confirmed_by: null
-- id: l-3d9a63482c
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: feedinlib
-    repo: https://github.com/oemof/feedinlib
-    commit: 4c7300a85206f0a0fdb62af363df02fc09347f37
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: src/feedinlib/era5.py
-      line: 380
-      role: reads
-      evidence: ds = xr.open_dataset(era5_netcdf_filename)
-      url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/src/feedinlib/era5.py#L380
-    shared:
-    - era5:fdir
-    - era5:ssrd
-    - era5:t2m
-    - era5:u10
-    - era5:u100
-    - era5:v10
-    - era5:v100
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: RESKit output is per-location simulation time series, not an ERA5 lat/lon grid; feedinlib selects latitude/longitude and needs ERA5 variables
-  checked_by: agent
-  confirmed_by: null
-- id: l-9998e3bf21
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: atlite
-    repo: https://github.com/pypsa/atlite
-    commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: atlite/cutout.py
-      line: 174
-      role: reads
-      evidence: data = xr.open_dataset(str(path))
-      url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/cutout.py#L174
-    shared:
-    - era5:d2m
-    - era5:fdir
-    - era5:ssrd
-    - era5:t2m
-    - era5:u10
-    - era5:u100
-    - era5:v10
-    - era5:v100
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: RESKit simulation output is not an atlite cutout; atlite reads cutouts it built itself
-  checked_by: agent
-  confirmed_by: null
-- id: l-91a988bbcb
-  tier: names
-  writer:
-    name: Solar Forecast Arbiter
-    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
-    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
-  reader:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: solarforecastarbiter/io/fetch/nwp.py
-      line: 562
-      role: writes
-      evidence: ds.to_netcdf(out_path, format='NETCDF4',
-      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
-    reader:
-      file: reskit/geothermal/preprocessing.py
-      line: 97
-      role: reads
-      evidence: 'with xr.open_dataset(path, decode_times=False) as source:'
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/geothermal/preprocessing.py#L97
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: RESKit's cited read (geothermal preprocessing) requires NASA POWER TS(time, lat, lon) and raises otherwise; its ERA5 reads go through its own preprocessed Era5Source tiles; SFA NWP fits neither
-  checked_by: agent
-  confirmed_by: null
-- id: l-f444312f07
-  tier: names
-  writer:
-    name: Solar Forecast Arbiter
-    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
-    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
-  reader:
-    name: Electricity Demand Data
-    repo: https://github.com/open-energy-transition/demandcast
-    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: solarforecastarbiter/io/fetch/nwp.py
-      line: 562
-      role: writes
-      evidence: ds.to_netcdf(out_path, format='NETCDF4',
-      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/fetch/nwp.py#L562
-    reader:
-      file: demandcast/retrievals/gridded_gdp_ppp.py
-      line: 100
-      role: reads
-      evidence: global_gdp_ppp = xarray.open_dataarray(file_path)
-      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/gridded_gdp_ppp.py#L100
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: partly
-  evidence_ok: false
-  reason: cited reader line opens a GDP .tif, not NetCDF; demandcast does read NetCDF elsewhere (retrievals/temperature.py:182 takes t2m or tas from gridded files), and SFA grids carry t2m, but they are per-run NWP forecasts, not the year of reanalysis per country demandcast downloads itself
-  checked_by: agent
-  confirmed_by: null
-- id: l-ebfd931e41
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: Electricity Planning Model
-    repo: https://github.com/esmap-world-bank-group/epm
-    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: pre-analysis/pipelines/climate_pipeline.py
-      line: 113
-      role: reads
-      evidence: ds_avgid = xr.open_dataset(
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L113
-    shared:
-    - era5:t2m
-  stated: wrong
-  fit: 'no'
-  evidence_ok: false
-  reason: EPM only reads GRIB via cfgrib (cited line and all other xr.open_dataset calls); RESKit writes simulation results
-  checked_by: agent
-  confirmed_by: null
-- id: l-88c40a0c8f
-  tier: names
-  writer:
-    name: Electricity Planning Model
-    repo: https://github.com/esmap-world-bank-group/epm
-    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
-  reader:
-    name: Electricity Demand Data
-    repo: https://github.com/open-energy-transition/demandcast
-    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: pre-analysis/pipelines/climate_pipeline.py
-      line: 724
-      role: writes
-      evidence: ds.to_netcdf(nc_path)
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
-    reader:
-      file: demandcast/retrievals/gridded_gdp_ppp.py
-      line: 100
-      role: reads
-      evidence: global_gdp_ppp = xarray.open_dataarray(file_path)
-      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/gridded_gdp_ppp.py#L100
-    shared:
-    - era5:t2m
-  - term: vector_gis
-    basis: false
-    writer:
-      file: epm/geodata/zone_layers.py
-      line: 216
-      role: writes
-      evidence: lines_gdf.to_file(str(lines_path), driver='GeoJSON')
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/epm/geodata/zone_layers.py#L216
-    reader:
-      file: demandcast/shapes/cenace.py
-      line: 46
-      role: reads
-      evidence: states = geopandas.read_file(
-      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/shapes/cenace.py#L46
-  stated: correct
-  fit: partly
-  evidence_ok: false
-  reason: cited reader line opens a GDP .tif; demandcast reads gridded t2m NetCDF in retrievals/temperature.py:182, and EPM writes ERA5-Land t2m, but as monthly means in degC where demandcast works with hourly temperature
-  checked_by: agent
-  confirmed_by: null
-- id: l-8581503313
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: Solar Forecast Arbiter
-    repo: https://github.com/SolarArbiter/solarforecastarbiter-core
-    commit: b8a9abe842788b147d9ecb0e9494b0b0ea586939
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: solarforecastarbiter/io/nwp.py
-      line: 119
-      role: reads
-      evidence: 'with xr.open_dataset(filepath) as ds:'
-      url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/nwp.py#L119
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: SFA reads only its own NWP files at base_path/model/init_time/model.nc and renames wgrib2 variables (t2m, dswrf...); RESKit simulation output has none of these
-  checked_by: agent
-  confirmed_by: null
-- id: l-6b1582c4b7
-  tier: names
-  writer:
-    name: Electricity Planning Model
-    repo: https://github.com/esmap-world-bank-group/epm
-    commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
-  reader:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: pre-analysis/pipelines/climate_pipeline.py
-      line: 724
-      role: writes
-      evidence: ds.to_netcdf(nc_path)
-      url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L724
-    reader:
-      file: reskit/geothermal/preprocessing.py
-      line: 97
-      role: reads
-      evidence: 'with xr.open_dataset(path, decode_times=False) as source:'
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/geothermal/preprocessing.py#L97
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: RESKit's cited reader requires NASA POWER TS; EPM writes ERA5-Land monthly means; RESKit's ERA5 path reads its own preprocessed tiles
-  checked_by: agent
-  confirmed_by: null
-- id: l-4c16c852f9
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: windfarmGA
-    repo: https://github.com/YsoSirius/windfarmGA
-    commit: e969baac4135049a955d59caf9917856bfcd4cf1
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: experimental/download_ERA5_historic.R
-      line: 125
-      role: reads
-      evidence: nc <- ncdf4::nc_open(nc_file)
-      url: https://github.com/YsoSirius/windfarmGA/blob/e969baac4135049a955d59caf9917856bfcd4cf1/experimental/download_ERA5_historic.R#L125
-    shared:
-    - era5:u100
-    - era5:v100
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: windfarmGA's experimental ERA5 script reads u100/v100 from a CDS download; RESKit output has no u100/v100 grid
-  checked_by: agent
-  confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+reserve:
 - id: l-585a38291d
   tier: names
   writer:
@@ -660,80 +798,10 @@ items:
       url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/nwp.py#L119
     shared:
     - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: SFA reads only its own NWP layout (t2m, dswrf, si10... per init time); EPM monthly ERA5-Land means lack radiation and wind
-  checked_by: agent
+  stated: null
+  fit: null
+  evidence_ok: null
+  reason: null
+  checked_by: null
   confirmed_by: null
-- id: l-9837a4aeaf
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: Electricity Demand Data
-    repo: https://github.com/open-energy-transition/demandcast
-    commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: demandcast/retrievals/gridded_gdp_ppp.py
-      line: 100
-      role: reads
-      evidence: global_gdp_ppp = xarray.open_dataarray(file_path)
-      url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/gridded_gdp_ppp.py#L100
-    shared:
-    - era5:t2m
-  stated: correct
-  fit: 'no'
-  evidence_ok: false
-  reason: cited reader line opens a GDP .tif; demandcast's NetCDF reads want t2m/tas grids, which RESKit's per-location simulation output doesn't have
-  checked_by: agent
-  confirmed_by: null
-- id: l-183fd8baa2
-  tier: names
-  writer:
-    name: RESKit
-    repo: https://github.com/FZJ-IEK3-VSA/RESKit
-    commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
-  reader:
-    name: pvcompare
-    repo: https://github.com/greco-project/pvcompare
-    commit: 5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e
-  terms:
-  - term: netcdf
-    basis: true
-    writer:
-      file: reskit/workflow_manager.py
-      line: 1180
-      role: writes
-      evidence: xds.to_netcdf(output_netcdf_path, encoding=encoding)
-      url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/workflow_manager.py#L1180
-    reader:
-      file: pvcompare/era5.py
-      line: 231
-      role: reads
-      evidence: ds = xr.open_dataset(era5_netcdf_filename)
-      url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/pvcompare/era5.py#L231
-    shared:
-    - era5:fdir
-    - era5:ssrd
-    - era5:u10
-    - era5:v10
-  stated: correct
-  fit: 'no'
-  evidence_ok: true
-  reason: pvcompare reads hourly ERA5 (fdir, ssrd, u10, v10, t2m on lat/lon) as feedinlib does; RESKit writes per-location simulation results
-  checked_by: agent
-  confirmed_by: null
-reserve: []
 skipped: []

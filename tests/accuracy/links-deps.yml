@@ -5,26 +5,39 @@ seed: 20261214
 drawn: '2026-12-14'
 snapshot:
   data:
-    energy-storage: '2026-10-11'
-    energy-systems: '2026-10-11'
-    renewable-energy: '2026-10-11'
-  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+    energy-storage:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    energy-systems:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    renewable-energy:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
   sha256:
-    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
-    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
-    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
-    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
+    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
+    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
-    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
-    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
-    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
-    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
-    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
-    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
-    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
+    data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
+    data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
+    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
+    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
+    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
+    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
+    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
 scopes:
   runtime: 16
   optional: 10
@@ -50,11 +63,23 @@ items:
     scope: runtime
     line: 16
     url: https://github.com/open-pv/website/blob/106496a4fc72d29be9bcf4a588bc4c2dfbe299fe/package.json#L16
+  import:
+    imported: main
+    names:
+    - '@openpv/simshady'
+    names_from: package.json
+    evidence:
+      file: src/features/simulation/core/main.js
+      line: 1
+      text: import { ShadingScene, colormaps } from '@openpv/simshady'
+      url: https://github.com/open-pv/website/blob/106496a4fc72d29be9bcf4a588bc4c2dfbe299fe/src/features/simulation/core/main.js#L1
   stated: correct
   fit: fits
+  import_ok: null
   reason: '@openpv/simshady in package.json dependencies; imported in src/features/simulation/core/main.js:1 (ShadingScene)'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-81e75935e2
   scope: runtime
   from:
@@ -73,11 +98,26 @@ items:
     scope: runtime
     line: 7
     url: https://github.com/slacgismo/StatisticalClearSky/blob/f827df9688f761a37dc190a4b65eeb534e6650e9/requirements.txt#L7
+  import:
+    imported: main
+    names:
+    - anomalydetector
+    - pvsystemprofiler
+    - sdt_dask
+    - solardatatools
+    names_from: source tree
+    evidence:
+      file: statistical_clear_sky/algorithm/initialization/weight_setting.py
+      line: 23
+      text: from solardatatools.clear_day_detection import find_clear_days
+      url: https://github.com/slacgismo/StatisticalClearSky/blob/f827df9688f761a37dc190a4b65eeb534e6650e9/statistical_clear_sky/algorithm/initialization/weight_setting.py#L23
   stated: correct
   fit: fits
+  import_ok: null
   reason: solar-data-tools in requirements.txt; imported in statistical_clear_sky/algorithm/initialization/weight_setting.py:23
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-107da52520
   scope: runtime
   from:
@@ -111,11 +151,23 @@ items:
     url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/requirements-min.txt#L3
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: pvanalytics/metrics.py
+      line: 3
+      text: from pvlib.temperature import sapm_cell
+      url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/pvanalytics/metrics.py#L3
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib in pyproject dependencies; imported in pvanalytics/metrics.py:3 and system.py:7
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-f8b2149866
   scope: runtime
   from:
@@ -134,11 +186,23 @@ items:
     scope: runtime
     line: 28
     url: https://gitlab.windenergy.dtu.dk/sys/windgym/-/blob/b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70/pyproject.toml#L28
+  import:
+    imported: main
+    names:
+    - wetb
+    names_from: pyproject.toml
+    evidence:
+      file: WindGym/agent_eval.py
+      line: 8
+      text: from wetb.gtsdf import (
+      url: https://gitlab.windenergy.dtu.dk/sys/windgym/-/blob/b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70/WindGym/agent_eval.py#L8
   stated: correct
   fit: fits
+  import_ok: null
   reason: wetb in pyproject dependencies; imported in WindGym/core/derating.py:40 (HTCFile) and evaluation/hawc2_loads.py:14
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-cfae5e078c
   scope: runtime
   from:
@@ -159,11 +223,23 @@ items:
     url: https://github.com/tumftm/revol-e-tion/blob/02c3c6fa5095277329f715eecbd8a2a53762172d/pyproject.toml#L22
   terms:
   - oemof
+  import:
+    imported: main
+    names:
+    - oemof.solph
+    names_from: source tree
+    evidence:
+      file: revoletion/run.py
+      line: 20
+      text: from oemof import solph as solph
+      url: https://github.com/tumftm/revol-e-tion/blob/02c3c6fa5095277329f715eecbd8a2a53762172d/revoletion/run.py#L20
   stated: correct
   fit: fits
+  import_ok: null
   reason: oemof.solph==0.6.3 in pyproject dependencies; imported in revoletion/run.py:20 and optimization/constraints.py:6
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-bf5adf767e
   scope: runtime
   from:
@@ -188,11 +264,23 @@ items:
     scope: runtime
     line: 24
     url: https://github.com/wouterpeere/GHEtool/blob/2dd430248ce64ac55df3a282afc7678469330c43/setup.cfg#L24
+  import:
+    imported: main
+    names:
+    - pygfunction
+    names_from: source tree
+    evidence:
+      file: Articles/IEA_HPT_magazine_2023/IEA_HPT_magazine.py
+      line: 10
+      text: import pygfunction as gt
+      url: https://github.com/wouterpeere/GHEtool/blob/2dd430248ce64ac55df3a282afc7678469330c43/Articles/IEA_HPT_magazine_2023/IEA_HPT_magazine.py#L10
   stated: correct
   fit: fits
+  import_ok: null
   reason: pygfunction in requirements.txt and setup.cfg; imported in GHEtool/Borefield.py:14
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-44fd948872
   scope: runtime
   from:
@@ -211,11 +299,23 @@ items:
     scope: runtime
     line: 19
     url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/pyproject.toml#L19
+  import:
+    imported: main
+    names:
+    - floris
+    names_from: source tree
+    evidence:
+      file: hopp/simulation/technologies/wind/floris.py
+      line: 7
+      text: from floris import FlorisModel, TimeSeries
+      url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/hopp/simulation/technologies/wind/floris.py#L7
   stated: correct
   fit: fits
+  import_ok: null
   reason: floris==4.3 in pyproject dependencies; imported in hopp/simulation/technologies/wind/floris.py:7
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-a992df4a2e
   scope: runtime
   from:
@@ -236,11 +336,23 @@ items:
     url: https://github.com/mtress/mtress/blob/ef94fdf4ed543a5f905cd03d8f58a966753f0503/pyproject.toml#L43
   terms:
   - oemof
+  import:
+    imported: main
+    names:
+    - oemof.solph
+    names_from: source tree
+    evidence:
+      file: src/mtress/_oemof_storage_multiplexer.py
+      line: 13
+      text: from oemof.solph import Bus, Model
+      url: https://github.com/mtress/mtress/blob/ef94fdf4ed543a5f905cd03d8f58a966753f0503/src/mtress/_oemof_storage_multiplexer.py#L13
   stated: correct
   fit: fits
+  import_ok: null
   reason: oemof.solph in pyproject dependencies; imported throughout src/mtress (e.g. _solph_model.py:15)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-b30869e92d
   scope: runtime
   from:
@@ -261,11 +373,23 @@ items:
     url: https://github.com/sunpower/pvfactors/blob/21d48655ce6acd3ab1955f98212cbdd3e3cc8351/requirements.txt#L1
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: pvfactors/geometry/base.py
+      line: 14
+      text: from pvlib.tools import cosd, sind
+      url: https://github.com/sunpower/pvfactors/blob/21d48655ce6acd3ab1955f98212cbdd3e3cc8351/pvfactors/geometry/base.py#L14
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib in requirements.txt; imported in pvfactors/geometry/pvrow.py:10 and irradiance/models.py:3
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-74dd04ad99
   scope: runtime
   from:
@@ -284,11 +408,18 @@ items:
     scope: runtime
     line: 89
     url: https://github.com/oemof/oemof/blob/d2d7502862c8eec6963de97d9710bc27e4a41a5c/setup.py#L89
+  import:
+    imported: 'no'
+    names:
+    - windpowerlib
+    names_from: setup.py
   stated: correct
   fit: 'no'
+  import_ok: null
   reason: windpowerlib is in install_requires of the oemof meta-package, whose code is only a CLI stub (src/oemof/cli.py); nothing imports windpowerlib. It installs the library for users rather than using it
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-f7f6a7e519
   scope: runtime
   from:
@@ -307,11 +438,23 @@ items:
     scope: runtime
     line: 10
     url: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2/-/blob/fdc275bf351e991432010f716e0ba77e0314398b/pyproject.toml#L10
+  import:
+    imported: main
+    names:
+    - py_wake
+    names_from: source tree
+    evidence:
+      file: topfarm/wind_farm_cluster.py
+      line: 13
+      text: from py_wake.wind_turbines.power_ct_functions import SimpleYawModel, PowerCtTabular
+      url: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2/-/blob/fdc275bf351e991432010f716e0ba77e0314398b/topfarm/wind_farm_cluster.py#L13
   stated: correct
   fit: fits
+  import_ok: null
   reason: py-wake in pyproject dependencies; imported in topfarm/wind_farm_cluster.py:13-15
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-f56263c074
   scope: runtime
   from:
@@ -330,11 +473,23 @@ items:
     scope: runtime
     line: 33
     url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/pyproject.toml#L33
+  import:
+    imported: main
+    names:
+    - pysolar
+    names_from: setup.py
+    evidence:
+      file: hopp/simulation/technologies/clustering.py
+      line: 6
+      text: import pysolar
+      url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/hopp/simulation/technologies/clustering.py#L6
   stated: correct
   fit: fits
+  import_ok: null
   reason: pysolar in pyproject dependencies; imported in hopp/simulation/technologies/layout/shadow_flicker.py:11 and clustering.py:6
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-717206dca0
   scope: runtime
   from:
@@ -355,11 +510,23 @@ items:
     url: https://gitlab.com/elenia1/elenia-energy-library/-/blob/785ce905e892a099606ff77bb1053ad6dcad195a/requirements.txt#L21
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: eelib/core/devices/pv/pv_lib_model.py
+      line: 26
+      text: from pvlib import iotools, pvsystem
+      url: https://gitlab.com/elenia1/elenia-energy-library/-/blob/785ce905e892a099606ff77bb1053ad6dcad195a/eelib/core/devices/pv/pv_lib_model.py#L26
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib==0.10.2 in requirements.txt; imported in eelib/core/devices/pv/pv_lib_model.py:26-28
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-855a436dbf
   scope: runtime
   from:
@@ -380,11 +547,23 @@ items:
     url: https://github.com/sesmg/sesmg/blob/8f1344d5112452661fab48cf7443d2c71c092747/requirements.txt#L19
   terms:
   - oemof
+  import:
+    imported: main
+    names:
+    - oemof.thermal
+    names_from: source tree
+    evidence:
+      file: program_files/preprocessing/components/Source.py
+      line: 634
+      text: from oemof.thermal.solar_thermal_collector import flat_plate_precalc
+      url: https://github.com/sesmg/sesmg/blob/8f1344d5112452661fab48cf7443d2c71c092747/program_files/preprocessing/components/Source.py#L634
   stated: correct
   fit: fits
+  import_ok: null
   reason: oemof.thermal pinned to an oemof-thermal release archive in requirements.txt; imported in program_files/preprocessing/components/Storage.py:194
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-b530df1ab5
   scope: runtime
   from:
@@ -405,11 +584,23 @@ items:
     url: https://github.com/PyPSA/powerplantmatching/blob/2889ad9d1754a7ee4368b9282d7af835bf572ca2/pyproject.toml#L48
   terms:
   - entsoe
+  import:
+    imported: main
+    names:
+    - entsoe
+    names_from: source tree
+    evidence:
+      file: analysis/compare-with-entsoe-stats.py
+      line: 14
+      text: from entsoe import EntsoePandasClient
+      url: https://github.com/PyPSA/powerplantmatching/blob/2889ad9d1754a7ee4368b9282d7af835bf572ca2/analysis/compare-with-entsoe-stats.py#L14
   stated: correct
   fit: fits
+  import_ok: null
   reason: entsoe-py in pyproject dependencies; imported in powerplantmatching/data.py:15
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-744c5ee9b0
   scope: runtime
   from:
@@ -430,11 +621,23 @@ items:
     url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/setup.py#L35
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: pvcompare/era5.py
+      line: 5
+      text: import pvlib
+      url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/pvcompare/era5.py#L5
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib in setup.py install_requires; imported in pvcompare/pv_feedin.py:14 and era5.py:5
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-8549bda73a
   scope: optional
   from:
@@ -461,11 +664,23 @@ items:
     extra: docs
     line: 66
     url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pyproject.toml#L66
+  import:
+    imported: main
+    names:
+    - tsam
+    names_from: pyproject.toml
+    evidence:
+      file: pypsa/clustering/temporal.py
+      line: 657
+      text: 'import tsam  # noqa: PLC0415'
+      url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/clustering/temporal.py#L657
   stated: correct
   fit: fits
+  import_ok: null
   reason: tsam in the tsam extra; imported lazily in main code, pypsa/clustering/temporal.py:657
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-3b553c9b04
   scope: optional
   from:
@@ -485,11 +700,23 @@ items:
     extra: pyprobe
     line: 54
     url: https://github.com/pybop-team/pybop/blob/87f1bd566587249ce02fb3d6c84115c33400c276/pyproject.toml#L54
+  import:
+    imported: main
+    names:
+    - pyprobe
+    names_from: pyproject.toml
+    evidence:
+      file: pybop/applications/utils.py
+      line: 36
+      text: import pyprobe
+      url: https://github.com/pybop-team/pybop/blob/87f1bd566587249ce02fb3d6c84115c33400c276/pybop/applications/utils.py#L36
   stated: correct
   fit: fits
+  import_ok: null
   reason: PyProBE-Data in the pyprobe extra; imported in pybop/pybamm/synthetic_utils.py:391 and applications/utils.py:36
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-a568494ebf
   scope: optional
   from:
@@ -509,11 +736,23 @@ items:
     extra: flicker
     line: 77
     url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/pyproject.toml#L77
+  import:
+    imported: main
+    names:
+    - hopp
+    names_from: source tree
+    evidence:
+      file: reVX/exclusions/turbine_flicker/turbine_flicker.py
+      line: 771
+      text: from hopp.simulation.technologies.layout.flicker_mismatch import (
+      url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/reVX/exclusions/turbine_flicker/turbine_flicker.py#L771
   stated: correct
   fit: fits
+  import_ok: null
   reason: HOPP in the flicker extra; imported in reVX/exclusions/turbine_flicker/turbine_flicker.py:771
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-545c536cab
   scope: optional
   from:
@@ -535,11 +774,23 @@ items:
     url: https://github.com/pvcaptest/pvcaptest/blob/1057e83129d080d4f3b9229386f6163c9f024b65/pyproject.toml#L45
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: src/captest/calcparams.py
+      line: 17
+      text: import pvlib
+      url: https://github.com/pvcaptest/pvcaptest/blob/1057e83129d080d4f3b9229386f6163c9f024b65/src/captest/calcparams.py#L17
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib in the optional extra; imported in src/captest/calcparams.py:17 and clearsky.py:15
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-2d129fd36a
   scope: optional
   from:
@@ -568,11 +819,23 @@ items:
     url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L62
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: assume/scenario/oeds/infrastructure.py
+      line: 12
+      text: from pvlib.irradiance import erbs
+      url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/assume/scenario/oeds/infrastructure.py#L12
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib in the oeds extra (and test); imported in assume/scenario/oeds/infrastructure.py:12-14
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-96a2afce3c
   scope: optional
   from:
@@ -601,11 +864,23 @@ items:
     url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/pyproject.toml#L34
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: sustaingym/envs/building/utils.py
+      line: 36
+      text: import pvlib
+      url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/sustaingym/envs/building/utils.py#L36
   stated: correct
   fit: fits
+  import_ok: null
   reason: pvlib in the all/building extras; imported in sustaingym/envs/building/utils.py:36
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-2ae35c16ba
   scope: optional
   from:
@@ -632,11 +907,23 @@ items:
     extra: dev
     line: 74
     url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/pyproject.toml#L74
+  import:
+    imported: main
+    names:
+    - tsam
+    names_from: pyproject.toml
+    evidence:
+      file: flixopt/transform_accessor.py
+      line: 23
+      text: from tsam import ClusterConfig, ExtremeConfig, SegmentConfig
+      url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/flixopt/transform_accessor.py#L23
   stated: correct
   fit: fits
+  import_ok: null
   reason: tsam in the full extra; imported in flixopt/transform_accessor.py:23 and clustering/__init__.py:9
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-15620cafa3
   scope: optional
   from:
@@ -658,11 +945,18 @@ items:
     url: https://github.com/reegis/deflex/blob/a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd/setup.py#L100
   terms:
   - oemof
+  import:
+    imported: 'no'
+    names:
+    - oemof
+    names_from: source tree
   stated: correct
   fit: 'no'
+  import_ok: null
   reason: '"oemof" is listed only in an extra called dummy; it resolves to the oemof meta-package (no library code of its own). deflex''s imports (from oemof import solph, oemof.network) come from oemof.solph and oemof.network, which it declares separately'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-5b9a279aa0
   scope: optional
   from:
@@ -691,11 +985,23 @@ items:
     url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L56
   terms:
   - pypsa
+  import:
+    imported: main
+    names:
+    - pypsa
+    names_from: source tree
+    evidence:
+      file: assume/common/grid_utils.py
+      line: 10
+      text: import pypsa
+      url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/assume/common/grid_utils.py#L10
   stated: correct
   fit: fits
+  import_ok: null
   reason: pypsa in the network extra (and the docs conda env); imported in assume/common/grid_utils.py:10 and scenario/loader_pypsa.py:8
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-dde6007899
   scope: optional
   from:
@@ -717,11 +1023,23 @@ items:
     url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/pyproject.toml#L76
   terms:
   - pandapower
+  import:
+    imported: main
+    names:
+    - pandapower
+    names_from: source tree
+    evidence:
+      file: andes/interop/pandapower.py
+      line: 598
+      text: from pandapower.pypower.makePTDF import makePTDF
+      url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/andes/interop/pandapower.py#L598
   stated: correct
   fit: fits
+  import_ok: null
   reason: pandapower in the interop extra; lazily imported in andes/shared.py:102 and used by andes/interop/pandapower.py
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-fb8c72c508
   scope: dev
   from:
@@ -741,11 +1059,24 @@ items:
     extra: dev
     line: 102
     url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/pyproject.toml#L102
+  import:
+    imported: examples_or_tests
+    names:
+    - tsam
+    names_from: pyproject.toml
+    evidence:
+      file: examples/time_series_aggragation/invest_optimize_all_technologies_using_mp_and_tsam.py
+      line: 91
+      text: import tsam
+      where: examples
+      url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/examples/time_series_aggragation/invest_optimize_all_technologies_using_mp_and_tsam.py#L91
   stated: correct
   fit: partly
+  import_ok: null
   reason: tsam in the dev dependency group; imported only in examples and tutorials (e.g. tutorials/advanced/time_index/timeindex_2_typical_periods.py:9), not in src
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-314630cd57
   scope: dev
   from:
@@ -764,11 +1095,18 @@ items:
     scope: dev
     line: 55
     url: https://gitlab.com/mosaik/mosaik/-/blob/e15a7bdd881ea16574316c390e51aa30cb1f8694/pyproject.toml#L55
+  import:
+    imported: 'no'
+    names:
+    - simbench
+    names_from: source tree
   stated: correct
   fit: 'no'
+  import_ok: null
   reason: simbench in the tutorial dependency group; no import in the scanned sources (tutorial notebooks, if any, are not in the clone)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-7115c5da6c
   scope: dev
   from:
@@ -789,11 +1127,18 @@ items:
     url: https://gitlab.com/mosaik/mosaik/-/blob/e15a7bdd881ea16574316c390e51aa30cb1f8694/pyproject.toml#L53
   terms:
   - pandapower
+  import:
+    imported: 'no'
+    names:
+    - pandapower
+    names_from: source tree
   stated: correct
   fit: partly
+  import_ok: null
   reason: pandapower in the tutorial dependency group; not imported directly, but the tutorial scenarios (docs/tutorials/code/scenario_1.py:13) run the mosaik_components.pandapower simulator
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: d-926d1a8640
   scope: dev
   from:
@@ -815,11 +1160,18 @@ items:
     url: https://github.com/pvlib/twoaxistracking/blob/64592bceca0b6cbae79a69b7334133aae2b6ba00/pyproject.toml#L54
   terms:
   - pvlib
+  import:
+    imported: 'no'
+    names:
+    - pvlib
+    names_from: source tree
   stated: correct
   fit: 'no'
+  import_ok: null
   reason: pvlib in the doc extra; only an intersphinx entry in docs/source/conf.py:76, no import in the scanned sources
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 reserve:
 - id: d-427f1159d4
   scope: runtime
@@ -841,8 +1193,19 @@ reserve:
     url: https://github.com/renewables-ninja/gsee/blob/b2988a12fa5c85195e4fe723dc3eaadf77eee75e/requirements.txt#L3
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: src/gsee/cec_tools.py
+      line: 2
+      text: import pvlib
+      url: https://github.com/renewables-ninja/gsee/blob/b2988a12fa5c85195e4fe723dc3eaadf77eee75e/src/gsee/cec_tools.py#L2
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -872,8 +1235,19 @@ reserve:
     url: https://github.com/sandialabs/pvOps/blob/28f304133bc6c83034ddc00a8a28a4fab2af799e/setup.py#L49
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: pvops/iv/simulator.py
+      line: 12
+      text: import pvlib
+      url: https://github.com/sandialabs/pvOps/blob/28f304133bc6c83034ddc00a8a28a4fab2af799e/pvops/iv/simulator.py#L12
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -903,8 +1277,19 @@ reserve:
     url: https://github.com/natlabrockies/bifacial_radiance/blob/aac0f884484c64d7454471b63d33c9b2d2ce5bbb/requirements.txt#L14
   terms:
   - pvlib
+  import:
+    imported: main
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: bifacial_radiance/main.py
+      line: 1369
+      text: import pvlib
+      url: https://github.com/natlabrockies/bifacial_radiance/blob/aac0f884484c64d7454471b63d33c9b2d2ce5bbb/bifacial_radiance/main.py#L1369
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -928,8 +1313,19 @@ reserve:
     url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/pyproject.toml#L48
   terms:
   - pandapower
+  import:
+    imported: main
+    names:
+    - pandapower
+    names_from: source tree
+    evidence:
+      file: omf/transmission.py
+      line: 139
+      text: from pandapower.converter.cim.cim2pp.from_cim import from_cim
+      url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/omf/transmission.py#L139
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -951,8 +1347,19 @@ reserve:
     scope: runtime
     line: 60
     url: https://github.com/natlabrockies/h2integrate/blob/c18b053889ce6e24433a489a6370b1ed0b85848b/pyproject.toml#L60
+  import:
+    imported: main
+    names:
+    - floris
+    names_from: source tree
+    evidence:
+      file: h2integrate/converters/wind/floris.py
+      line: 5
+      text: from floris import TimeSeries, FlorisModel
+      url: https://github.com/natlabrockies/h2integrate/blob/c18b053889ce6e24433a489a6370b1ed0b85848b/h2integrate/converters/wind/floris.py#L5
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -976,8 +1383,19 @@ reserve:
     url: https://github.com/oemof/oemof-thermal/blob/e0c3c6dc68daca7df7f893c52bb0de2585b60cf4/pyproject.toml#L42
   terms:
   - oemof
+  import:
+    imported: main
+    names:
+    - oemof.solph
+    names_from: source tree
+    evidence:
+      file: src/oemof/thermal/facades.py
+      line: 34
+      text: from oemof.solph import Flow
+      url: https://github.com/oemof/oemof-thermal/blob/e0c3c6dc68daca7df7f893c52bb0de2585b60cf4/src/oemof/thermal/facades.py#L34
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -999,8 +1417,19 @@ reserve:
     scope: runtime
     line: 25
     url: https://github.com/rte-antares-rpackage/antaresviz/blob/6ac91d654df6ca2f9558101e9c7f7aff543150f3/DESCRIPTION#L25
+  import:
+    imported: main
+    names:
+    - antaresRead
+    names_from: DESCRIPTION
+    evidence:
+      file: R/map.R
+      line: 1024
+      text: tmp <- capture.output({cur_alias <- antaresRead::showAliases()})
+      url: https://github.com/rte-antares-rpackage/antaresviz/blob/6ac91d654df6ca2f9558101e9c7f7aff543150f3/R/map.R#L1024
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1036,8 +1465,19 @@ reserve:
     url: https://github.com/Breakthrough-Energy/PowerSimData/blob/42c8a804d7d093eed2754e0a754127e9734b2355/setup.cfg#L35
   terms:
   - pypsa
+  import:
+    imported: main
+    names:
+    - pypsa
+    names_from: source tree
+    evidence:
+      file: powersimdata/input/converter/pypsa_to_profiles.py
+      line: 2
+      text: import pypsa
+      url: https://github.com/Breakthrough-Energy/PowerSimData/blob/42c8a804d7d093eed2754e0a754127e9734b2355/powersimdata/input/converter/pypsa_to_profiles.py#L2
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1059,8 +1499,19 @@ reserve:
     scope: runtime
     line: 43
     url: https://github.com/tum-ens/entise/blob/efc8e571ff0f0a47dba512e3fe94443f56a1f110/pyproject.toml#L43
+  import:
+    imported: main
+    names:
+    - windpowerlib
+    names_from: setup.py
+    evidence:
+      file: entise/methods/wind/wplib.py
+      line: 4
+      text: from windpowerlib import ModelChain, WindTurbine
+      url: https://github.com/tum-ens/entise/blob/efc8e571ff0f0a47dba512e3fe94443f56a1f110/entise/methods/wind/wplib.py#L4
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1082,8 +1533,20 @@ reserve:
     scope: runtime
     line: 15
     url: https://github.com/NatLabRockies/WAVES/blob/cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30/pyproject.toml#L15
+  import:
+    imported: main
+    names:
+    - library
+    - wombat
+    names_from: source tree
+    evidence:
+      file: waves/project.py
+      line: 26
+      text: from wombat import Simulation
+      url: https://github.com/NatLabRockies/WAVES/blob/cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30/waves/project.py#L26
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1108,8 +1571,14 @@ reserve:
     url: https://github.com/Grid2op/grid2op/blob/a1736886d18c14f6e19520813d2b3e432179e3b9/pyproject.toml#L118
   terms:
   - pypsa
+  import:
+    imported: 'no'
+    names:
+    - pypsa
+    names_from: source tree
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1139,8 +1608,19 @@ reserve:
     extra: test
     line: 63
     url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L63
+  import:
+    imported: main
+    names:
+    - windpowerlib
+    names_from: setup.py
+    evidence:
+      file: assume/scenario/oeds/infrastructure.py
+      line: 17
+      text: from windpowerlib import ModelChain, WindTurbine
+      url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/assume/scenario/oeds/infrastructure.py#L17
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1165,8 +1645,20 @@ reserve:
     url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/pyproject.toml#L48
   terms:
   - pypsa
+  import:
+    imported: examples_or_tests
+    names:
+    - pypsa
+    names_from: source tree
+    evidence:
+      file: evals/validation/validate_pypsa.py
+      line: 24
+      text: import pypsa
+      where: examples
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L24
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1191,8 +1683,20 @@ reserve:
     url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/pyproject.toml#L45
   terms:
   - pandapower
+  import:
+    imported: examples_or_tests
+    names:
+    - pandapower
+    names_from: source tree
+    evidence:
+      file: evals/performance/bench_parse.py
+      line: 139
+      text: from pandapower.converter import from_mpc
+      where: examples
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/performance/bench_parse.py#L139
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1217,8 +1721,14 @@ reserve:
     url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/pyproject.toml#L78
   terms:
   - cim
+  import:
+    imported: 'no'
+    names:
+    - pypowsybl
+    names_from: source tree
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1243,8 +1753,19 @@ reserve:
     url: https://github.com/powsybl/pypowsybl/blob/dcafc496da4da621e8c36a139e473c02321d6887/setup.cfg#L37
   terms:
   - pandapower
+  import:
+    imported: main
+    names:
+    - pandapower
+    names_from: source tree
+    evidence:
+      file: pypowsybl/network/impl/pandapower_converter.py
+      line: 19
+      text: from pandapower import pandapowerNet
+      url: https://github.com/powsybl/pypowsybl/blob/dcafc496da4da621e8c36a139e473c02321d6887/pypowsybl/network/impl/pandapower_converter.py#L19
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1267,8 +1788,20 @@ reserve:
     extra: bench
     line: 47
     url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/pyproject.toml#L47
+  import:
+    imported: examples_or_tests
+    names:
+    - egret
+    names_from: source tree
+    evidence:
+      file: evals/validation/validate_egret.py
+      line: 24
+      text: from egret.data.model_data import ModelData
+      where: examples
+      url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_egret.py#L24
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1293,8 +1826,19 @@ reserve:
     url: https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pyproject.toml#L85
   terms:
   - cim
+  import:
+    imported: main
+    names:
+    - pypowsybl
+    names_from: source tree
+    evidence:
+      file: pandapower/converter/pypowsybl/pypowsybl_converter.py
+      line: 57
+      text: import pypowsybl as pyp
+      url: https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pandapower/converter/pypowsybl/pypowsybl_converter.py#L57
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1317,8 +1861,20 @@ reserve:
     extra: dev
     line: 94
     url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/pyproject.toml#L94
+  import:
+    imported: examples_or_tests
+    names:
+    - oemof.demand
+    names_from: source tree
+    evidence:
+      file: tutorials/advanced/time_index/input_data.py
+      line: 13
+      text: from oemof.demand.bdew import HeatBuilding
+      where: examples
+      url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/tutorials/advanced/time_index/input_data.py#L13
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1343,8 +1899,20 @@ reserve:
     url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/pyproject.toml#L129
   terms:
   - pvlib
+  import:
+    imported: examples_or_tests
+    names:
+    - pvlib
+    names_from: source tree
+    evidence:
+      file: docs/notebooks/data/generate_realistic_profiles.py
+      line: 25
+      text: import pvlib
+      where: examples
+      url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/docs/notebooks/data/generate_realistic_profiles.py#L25
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1369,8 +1937,19 @@ reserve:
     url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pyproject.toml#L79
   terms:
   - pandapower
+  import:
+    imported: main
+    names:
+    - pandapower
+    names_from: source tree
+    evidence:
+      file: pypsa/network/io.py
+      line: 50
+      text: from pandapower.auxiliary import pandapowerNet
+      url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/network/io.py#L50
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1393,8 +1972,14 @@ reserve:
     extra: docs
     line: 71
     url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/pyproject.toml#L71
+  import:
+    imported: 'no'
+    names:
+    - topfarm
+    names_from: pyproject.toml
   stated: null
   fit: null
+  import_ok: null
   reason: null
   checked_by: null
   confirmed_by: null

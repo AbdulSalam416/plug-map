@@ -50,7 +50,8 @@ STRATA = {
 DEP_SCOPES = {"runtime": (16, 10), "optional": (10, 10), "dev": (4, 4)}
 
 # Files the sample is drawn from. site/data/index.json is left out: it carries a build time, and
-# the vocabulary it holds is reflected in the category files.
+# the vocabulary it holds is reflected in the category files. site/data/accuracy.json is left out
+# too: it is computed from the verdicts, so it changes after the draw.
 INPUTS = ["data/claims/*.jsonl", "data/tools/*.json", "data/deps/*.json", "data/deplinks.json",
           "data/snapshots.json", "site/data/*.json"]
 
@@ -60,7 +61,8 @@ def rel(p):
 
 
 def snapshot():
-    files = sorted({rel(p) for g in INPUTS for p in glob.glob(os.path.join(ROOT, g))} - {"site/data/index.json"})
+    files = sorted({rel(p) for g in INPUTS for p in glob.glob(os.path.join(ROOT, g))}
+                   - {"site/data/index.json", "site/data/accuracy.json"})
     hashes = {}
     for p in files:
         with open(os.path.join(ROOT, p), "rb") as f:
@@ -207,7 +209,7 @@ def link_population(tier):
         vocab = json.load(f)["vocab"]
     tools = {}
     for p in sorted(glob.glob(os.path.join(ROOT, "site/data/*.json"))):
-        if os.path.basename(p) in ("index.json", "links.json"):
+        if os.path.basename(p) in ("index.json", "links.json", "converters.json", "accuracy.json"):
             continue
         with open(p, encoding="utf-8") as f:
             for t in json.load(f)["tools"]:
@@ -253,6 +255,15 @@ def link_check(cache):
     return check
 
 
+def _import(l):
+    """The link's import evidence (data/deplinks.json `import`), with a link to the line."""
+    imp = dict(l["import"])
+    ev = imp.get("evidence")
+    if ev:
+        imp["evidence"] = dict(ev, url=evidence_url(l["from"], l["commit"], ev["file"], ev["line"]))
+    return imp
+
+
 def deplink_population(cache):
     with open(os.path.join(ROOT, "data/deplinks.json"), encoding="utf-8") as f:
         links = json.load(f)["links"]
@@ -274,7 +285,9 @@ def deplink_population(cache):
                     "evidence": ev,
                     **({"terms": l["terms"]} if l.get("terms") else {}),
                     **({"shared_name": l["shared_name"]} if l.get("shared_name") else {}),
-                    "stated": None, "fit": None, "reason": None, "checked_by": None, "confirmed_by": None})
+                    **({"import": _import(l)} if l.get("import") else {}),
+                    "stated": None, "fit": None, "import_ok": None, "reason": None, "checked_by": None,
+                    "confirmed_by": None})
     return out
 
 

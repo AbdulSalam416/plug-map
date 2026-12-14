@@ -332,7 +332,7 @@
     if (m.s === 'examples_or_tests' && m.f) {
       return h('span', { class: 'muted' }, ' · declared, not imported in main code (only in examples or tests: ', place(), ')');
     }
-    if (m.s === 'no') { return h('span', { class: 'muted' }, ' · declared, not imported in main code'); }
+    if (m.s === 'no') { return h('span', { class: 'muted' }, ' · declared; no import statement found (a lazy or dynamic import isn’t seen)'); }
     return h('span', { class: 'muted' }, ' · imports not checked');
   }
   // Every directed link in the mapped data (one tool declares another's package as a dependency, or
@@ -1261,11 +1261,18 @@
   // ---------- report ----------
   // #/report: how far the evidence that these tools connect goes. Every number comes from
   // site/data/report.json (plugmap/report.py, docs/report.md); this code only lays them out and words
-  // them. Charts are inline SVG made with h('svg:…'). Widths are in percent, so a chart fits any screen
-  // without its text being scaled, and colours are CSS classes on the theme tokens.
+  // them, and every sentence that states a result has a branch for an empty or missing sample. Charts
+  // are inline SVG made with h('svg:…'). Widths are in percent, so a chart fits any screen without its
+  // text being scaled, and colours are CSS classes on the theme tokens.
   function pc(x) { return x == null ? '–' : Math.round(x * 100) + '%'; }
   function ci(r) { return r && r.wilson95 ? Math.round(r.wilson95[0] * 100) + '–' + Math.round(r.wilson95[1] * 100) + '%' : '–'; }
   function share(k, n) { return !n ? '–' : k && k / n < 0.005 ? 'under 1%' : pc(k / n); }
+  function checked(r) { return !!(r && r.n); }
+  // 5 of 30 -> "about 1 in 6"; null when there is nothing to say.
+  function oneIn(r) { return checked(r) && r.k ? 'about 1 in ' + Math.round(r.n / r.k) : null; }
+  // "almost always", "mostly", …: how often declared dependencies are imported.
+  function howOften(rate) { return rate == null ? null : rate >= 0.85 ? 'almost always' : rate >= 0.6 ? 'mostly' : rate >= 0.3 ? 'often' : 'seldom'; }
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   // ["a", "b", "c"] -> ["a", ", ", "b", " and ", "c"]: words or nodes, for sentences.
   function andJoin(items) {
     var out = [];
@@ -1279,8 +1286,18 @@
   }
   function termRef(k) { return D.V[k] ? termLink(k) : h('span', null, k); }
   function termLabel(k) { return D.V[k] ? D.V[k].l : k; }
+  // Who made the fit verdicts, said next to every fit figure.
+  function agentNote(smp) {
+    if (!smp.checked) { return 'no verdicts yet'; }
+    return 'AI-agent verdicts, ' + (smp.confirmed_by_person ? fmt(smp.confirmed_by_person) + ' of ' + fmt(smp.checked) + ' confirmed by a person'
+      : 'none of ' + fmt(smp.checked || 0) + ' confirmed by a person');
+  }
+  // The verdict file of a sampled tier on Plug Map's repository, or the About page's tables without one.
+  function verdictHref(tier) {
+    return D.raw.repo ? D.raw.repo + '/blob/main/tests/accuracy/links-' + tier + '.yml' : '#/about';
+  }
 
-  // Chart parts. Rows are ROW px tall: a label line, then the mark, then (optionally) a small note.
+  // Chart parts. Rows are ROW3 px tall: a label line, the mark, and a small note under it.
   var ROW = 44, ROW3 = 62, chartSeq = 0;
   function stext(x, y, text, cls, anchor, extra) {
     return h('svg:text', Object.assign({ x: x, y: y, 'class': cls || null, 'text-anchor': anchor || null }, extra || {}), text);
@@ -1296,64 +1313,76 @@
     return h('svg:svg', { x: from + '%', y: y, width: '100%', height: hh, overflow: 'visible' },
       h('svg:g', { transform: gap ? 'translate(' + gap + ',0)' : null }, kids));
   }
+  // Parts of one stacked bar, left to right, scaled by `s` percent per unit: [[value, class, tip], …].
+  function stack(parts, y, hh, s) {
+    var x = 0, nz = parts.filter(function (p) { return p[0]; });
+    return nz.map(function (p, j) {
+      var w = p[0] * s, bar = hbar(x, w, y, hh, p[1], j === nz.length - 1 ? 'right' : null, 2 * j, p[2]);
+      x += w;
+      return bar;
+    });
+  }
   function legend(items) {
     return h('ul', { class: 'rp-legend' }, items.map(function (it) {
       return h('li', null, h('span', { class: 'rp-key ' + it[0], 'aria-hidden': 'true' }), it[1]);
     }));
   }
-  // A figure: legend, the SVG (named by its title, summarised by its desc), a caption, and the same
-  // numbers as a table behind a disclosure. `links`: the chart holds links, so it is a group, not an image.
+  // A figure: its title (visible, and the SVG's accessible name), legend, the SVG (summarised by its
+  // desc), a caption, and the same numbers as a table behind a disclosure. `links`: the chart holds
+  // links, so it is a group, not an image.
   function chart(o) {
     var id = 'rp-chart-' + (++chartSeq);
     return h('figure', { class: 'rp-figure' },
+      h('p', { class: 'rp-chart-title', id: id + '-t' }, o.title),
       o.legend ? legend(o.legend) : null,
       h('svg:svg', { 'class': 'rp-svg', width: '100%', height: o.height, role: o.links ? 'group' : 'img',
         'aria-labelledby': id + '-t', 'aria-describedby': id + '-d' },
-        h('svg:title', { id: id + '-t' }, o.title), h('svg:desc', { id: id + '-d' }, o.desc), o.body),
+        h('svg:desc', { id: id + '-d' }, o.desc), o.body),
       o.caption ? h('figcaption', { class: 'small muted' }, o.caption) : null,
       o.table ? h('details', { class: 'rp-table' }, h('summary', null, 'The numbers as a table'),
         accTable(o.table.caption, o.table.head, o.table.rows)) : null);
   }
-  // A row's name on its label line: a link (to a tool or term page) when there is one.
+  // A row's name on its label line: a link (to a tool or term page, or to evidence) when there is one.
   function rowName(y, text, href, label) {
     var t = stext(0, y + 15, text, 'rp-name');
-    return href ? h('svg:a', { href: href, 'aria-label': label || text }, t) : t;
+    if (!href) { return t; }
+    var ext = /^https?:/.test(href);
+    return h('svg:a', { href: href, 'aria-label': label || text, target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, t);
   }
-  function rowValue(y, text) { return stext('100%', y + 15, text, 'rp-val', 'end', { 'aria-hidden': 'true' }); }
+  function rowNote(y, text) { return stext(0, y + 52, text, 'rp-small', null, { 'aria-hidden': 'true' }); }
 
+  var NO_IMPORT = 'no import statement found';
   // Finding 1: the tools most others depend on, split by whether the dependents import them.
   function directChart(d) {
     var max = d.top.reduce(function (m, t) { return Math.max(m, t.dependents); }, 1), s = 96 / max;
     var anyUnknown = d.top.some(function (t) { return t.unknown; });
     var body = [];
     d.top.forEach(function (t, i) {
-      var y = i * ROW, tool = D.byKey[t.key], x = 0;
-      var said = t.name + ': ' + plural(t.dependents, 'tool') + ' depend on it; ' + t.main + ' import it in their own code' +
-        (t.examples_or_tests ? ', ' + t.examples_or_tests + ' only in examples or tests' : '') +
-        (t.no + t.unknown ? ', ' + (t.no + t.unknown) + ' not at all' + (t.unknown ? ' or not checked' : '') : '');
-      body.push(rowName(y, t.name, tool ? toolHref(tool) : null, said), rowValue(y, t.main + ' of ' + t.dependents + ' import it'));
-      var parts = [[t.main, 'rp-ink', 'imported in main code'], [t.examples_or_tests, 'rp-grey', 'only in examples or tests'],
-        [t.no + t.unknown, 'rp-weak', 'not imported']].filter(function (p) { return p[0]; });
-      body.push(h('svg:g', { 'aria-hidden': 'true' }, parts.map(function (p, j) {
-        var bar = hbar(x, p[0] * s, y + 22, 12, p[1], j === parts.length - 1 ? 'right' : null, 2 * j, t.name + ': ' + p[0] + ' ' + p[2]);
-        x += p[0] * s;
-        return bar;
-      })));
+      var y = i * ROW3, tool = D.byKey[t.key], none = t.no + t.unknown;
+      // The short note fits a phone; the full split is in the link's name, the tooltips and the table.
+      var note = t.main + ' of ' + t.dependents + ' import it in main code';
+      var said = note + (t.examples_or_tests ? ', ' + t.examples_or_tests + ' only in examples or tests' : '') +
+        (none ? ', ' + none + ' ' + (anyUnknown ? 'with no import statement found or not checked' : 'with ' + NO_IMPORT) : '');
+      body.push(rowName(y, t.name, tool ? toolHref(tool) : null, t.name + ': ' + plural(t.dependents, 'tool') + ' depend on it; ' + said),
+        h('svg:g', { 'aria-hidden': 'true' }, stack([[t.main, 'rp-ink', t.name + ': ' + t.main + ' imported in main code'],
+          [t.examples_or_tests, 'rp-grey', t.name + ': ' + t.examples_or_tests + ' only in examples or tests'],
+          [none, 'rp-weak', t.name + ': ' + none + ' ' + NO_IMPORT]], y + 22, 12, s)),
+        rowNote(y, note));
     });
     return chart({
       title: 'Catalog tools that at least ' + d.top_min + ' others depend on',
       desc: d.top.map(function (t) { return t.name + ' ' + t.dependents + ' (' + t.main + ' imported)'; }).join(', ') + '.',
-      height: d.top.length * ROW, links: true, body: body,
+      height: d.top.length * ROW3, links: true, body: body,
       legend: [['rp-ink', 'Imported in the dependent’s main code'], ['rp-grey', 'Only in its examples or tests'],
-        ['rp-weak', anyUnknown ? 'Not imported, or not checked' : 'Not imported']],
+        ['rp-weak', anyUnknown ? 'No import statement found, or not checked' : 'No import statement found']],
       caption: 'Tools that at least ' + d.top_min + ' catalog tools declare as a runtime or optional dependency. Each bar is one tool’s dependents; its page lists them, with the manifest line and the import line of each.',
-      table: { caption: 'Dependents per tool', head: ['Tool', 'Dependents', 'Imported in main code', 'Only in examples or tests', 'Not imported'],
+      table: { caption: 'Dependents per tool', head: ['Tool', 'Dependents', 'Imported in main code', 'Only in examples or tests', 'No import statement found'],
         rows: d.top.map(function (t) { return [toolRef(t.key, t.name), t.dependents, t.main, t.examples_or_tests, t.no + t.unknown]; }) }
     });
   }
 
   // Finding 2: links per domain format, with what the sample found for each.
-  function domainChart(dm) {
+  function domainChart(dm, smp) {
     var max = dm.by_term.reduce(function (m, r) { return Math.max(m, r.links); }, 1), s = 84 / max;
     var body = [];
     dm.by_term.forEach(function (r, i) {
@@ -1361,68 +1390,76 @@
       var note = r.sampled ? r.fit.fits + ' of ' + r.sampled + ' sampled fit' + (r.fit.partly ? ', ' + r.fit.partly + ' partly' : '') : 'none sampled';
       body.push(rowName(y, termLabel(r.term), D.V[r.term] ? termHref(r.term) : null, termLabel(r.term) + ': ' + plural(r.links, 'link') + '; ' + note),
         h('svg:g', { 'aria-hidden': 'true' }, hbar(0, w, y + 22, 12, 'rp-blue', 'right', 0, termLabel(r.term) + ': ' + plural(r.links, 'link')),
-          stext(w + '%', y + 32, fmt(r.links), 'rp-val', null, { dx: 6 }),
-          stext(0, y + 52, note, 'rp-small')));
+          stext(w + '%', y + 32, fmt(r.links), 'rp-val', null, { dx: 6 })),
+        rowNote(y, note));
     });
+    var other = function (f) { return (f.format_only || 0) + (f.unknown || 0); };
+    var anyOther = dm.by_term.some(function (r) { return other(r.fit); });
     return chart({
-      title: 'Links through each domain format',
+      title: 'Links through each domain format, with the sampled ones that fit (' + agentNote(smp) + ')',
       desc: dm.by_term.map(function (r) { return termLabel(r.term) + ' ' + r.links + ' links, ' + r.fit.fits + ' of ' + r.sampled + ' sampled fit'; }).join('; ') + '.',
       height: dm.by_term.length * ROW3, links: true, body: body,
-      caption: 'Links whose tier comes from a domain format, by format; a link through two counts under each. Each format’s page lists its links with the lines of code at both ends.',
-      table: { caption: 'Domain links and the sample, by format', head: ['Format', 'Links', 'Sampled', 'Fit', 'Partly', 'No'],
-        rows: dm.by_term.map(function (r) { return [termRef(r.term), fmt(r.links), r.sampled, r.fit.fits, r.fit.partly, r.fit.no + (r.fit.format_only || 0) + (r.fit.unknown || 0)]; }) }
+      caption: 'Links whose label comes from a domain format, by format; a link through two counts under each. Each format’s page lists its links with the lines of code at both ends.',
+      table: { caption: 'Domain links and the sample, by format', head: ['Format', 'Links', 'Sampled', 'Fit', 'Partly', 'No'].concat(anyOther ? ['Format only or unknown'] : []),
+        rows: dm.by_term.map(function (r) { return [termRef(r.term), fmt(r.links), r.sampled, r.fit.fits, r.fit.partly, r.fit.no].concat(anyOther ? [other(r.fit)] : []); }) }
     });
   }
 
-  // Finding 3: links per tier, and next to it, as a separate chart, the sampled share that fits.
-  function tierCharts(T) {
-    var n = T.tiers.length, H = n * ROW3;
+  // Finding 3: links per label, and next to it, as a separate chart, the sampled share of format links
+  // that fit. A direct dependency isn't in the second chart: whether a package is imported is a
+  // different question from whether two tools' data fit.
+  function tierCharts(T, smp) {
     var counts = [], fits = [];
     T.tiers.forEach(function (r, i) {
       var y = i * ROW3, ti = tierInfo(r.tier), w = T.total ? 96 * r.links / T.total : 0;
-      counts.push(stext(0, y + 15, ti.name, 'rp-name'),
-        hbar(0, w, y + 22, 12, 'rp-' + ti.tone, 'right', 0, ti.name + ': ' + plural(r.links, 'link')),
-        stext(0, y + 52, plural(r.links, 'link') + ' · ' + share(r.links, T.total) + ' of all', 'rp-small'));
+      counts.push(rowName(y, ti.name, '#/about', ti.name + ': ' + plural(r.links, 'link') + ', ' + share(r.links, T.total) + ' of all; the About page shows how strong each label is'),
+        h('svg:g', { 'aria-hidden': 'true' }, hbar(0, w, y + 22, 12, 'rp-' + ti.tone, 'right', 0, ti.name + ': ' + plural(r.links, 'link'))),
+        rowNote(y, plural(r.links, 'link') + ' · ' + share(r.links, T.total) + ' of all'));
     });
+    var fmtRows = T.tiers.filter(function (r) { return r.measure === 'fits'; }), H = fmtRows.length * ROW3;
     var px = function (p) { return (2 + 94 * p) + '%'; };
     [0, 0.5, 1].forEach(function (p) {
       fits.push(stext(px(p), H + 16, pc(p), 'rp-small', p === 0 ? 'start' : p === 1 ? 'end' : 'middle', { 'aria-hidden': 'true' }));
     });
-    T.tiers.forEach(function (r, i) {
+    var fitText = function (r) {
+      var sm = r.sample;
+      if (!checked(sm)) { return 'not sampled'; }
+      return sm.k + ' of ' + sm.n + ' fit' + (r.whole ? ' · ' + sm.n + ' of all ' + fmt(r.population) + ' checked' : ' · 95% interval ' + ci(sm));
+    };
+    fmtRows.forEach(function (r, i) {
       var y = i * ROW3, ti = tierInfo(r.tier), sm = r.sample;
-      var what = r.measure === 'imported' ? 'imported' : 'fit';
       // Gridlines at 0, 50% and 100%, only across the mark, so they don't run through the labels.
       fits.push(h('svg:g', { 'aria-hidden': 'true' }, [0, 0.5, 1].map(function (p) {
         return h('svg:line', { x1: px(p), x2: px(p), y1: y + 20, y2: y + 36, 'class': 'rp-grid' });
       })));
-      fits.push(stext(0, y + 15, ti.name, 'rp-name'));
-      if (sm && sm.n) {
+      fits.push(rowName(y, ti.name, verdictHref(r.tier), ti.name + ': ' + fitText(r) + '. Opens the verdict of each sampled link.'));
+      if (checked(sm)) {
         fits.push(h('svg:g', { 'aria-hidden': 'true' },
           h('svg:line', { x1: px(sm.wilson95[0]), x2: px(sm.wilson95[1]), y1: y + 28, y2: y + 28, 'class': 'rp-ci' }),
-          h('svg:circle', { cx: px(sm.rate), cy: y + 28, r: 5, 'class': 'rp-dot' + (r.measure === 'imported' ? ' rp-open' : '') },
-            h('svg:title', null, ti.name + ': ' + sm.k + ' of ' + sm.n + ' ' + (r.measure === 'imported' ? 'imported in main code' : 'fit') + ', 95% interval ' + ci(sm)))),
-          stext(0, y + 52, sm.k + ' of ' + sm.n + ' ' + what + ' · 95% interval ' + ci(sm), 'rp-small'));
-      } else {
-        fits.push(stext(0, y + 52, 'not sampled', 'rp-small'));
+          h('svg:circle', { cx: px(sm.rate), cy: y + 28, r: 5, 'class': 'rp-dot' },
+            h('svg:title', null, ti.name + ': ' + sm.k + ' of ' + sm.n + ' fit, 95% interval ' + ci(sm)))));
       }
+      fits.push(rowNote(y, fitText(r)));
     });
-    var tierRows = T.tiers.map(function (r) {
-      var sm = r.sample;
-      return [tierInfo(r.tier).name, fmt(r.links), share(r.links, T.total),
-        sm && sm.n ? sm.k + ' of ' + sm.n + (r.measure === 'imported' ? ' (imported)' : '') : '–', ci(sm)];
-    });
+    var whole = fmtRows.filter(function (r) { return r.whole; });
     return h('div', { class: 'rp-pair' },
-      chart({ title: 'Links between tools, by label', height: H,
+      chart({ title: 'Links between tools, by label', height: T.tiers.length * ROW3, links: true,
         desc: T.tiers.map(function (r) { return tierInfo(r.tier).name + ' ' + r.links + ' (' + share(r.links, T.total) + ')'; }).join(', ') + ', of ' + T.total + ' links.',
-        body: counts, caption: 'All ' + fmt(T.total) + ' links, each under the strongest label its evidence supports.' }),
-      chart({ title: 'Sampled links that fit, by label, with 95% intervals', height: H + 20,
-        desc: T.tiers.map(function (r) { return tierInfo(r.tier).name + ': ' + (r.sample && r.sample.n ? r.sample.k + ' of ' + r.sample.n + ', interval ' + ci(r.sample) : 'not sampled'); }).join('; ') + '.',
+        body: counts, caption: 'All ' + fmt(T.total) + ' links, each under the strongest label its evidence supports. Each label leads to the About page, which explains it.' }),
+      chart({ title: 'Sampled format links that fit, by label, with 95% intervals (' + agentNote(smp) + ')', height: H + 20, links: true,
+        desc: fmtRows.map(function (r) { return tierInfo(r.tier).name + ': ' + fitText(r); }).join('; ') + '.',
         body: fits,
-        caption: 'Dot: the share in the sample; line: its 95% interval. For a format link the question was whether the writer’s output would be meaningful input for the reader. For a direct dependency (hollow dot) it was whether the dependent imports the package in its main code.',
-        table: { caption: 'Links and sampled fit, by label', head: ['Label', 'Links', 'Share of links', 'Sampled, fit', '95% interval'], rows: tierRows } }));
+        caption: ['Dot: the share of sampled links whose writer’s output would plausibly be meaningful input for the reader; line: its 95% interval. Each label opens its verdict file. ' +
+          (whole.length ? andJoin(whole.map(function (r) { return '“' + tierInfo(r.tier).name + '”'; })).join('') + ' was checked nearly in full, so its interval only matters for later releases.' : '')],
+        table: { caption: 'Sampled fit of format links, by label', head: ['Label', 'Links', 'Checked', 'Fit', '95% interval'],
+          rows: fmtRows.map(function (r) {
+            var sm = r.sample;
+            return [h('a', { href: verdictHref(r.tier), target: D.raw.repo ? '_blank' : null, rel: D.raw.repo ? 'noopener' : null }, tierInfo(r.tier).name), fmt(r.links),
+              checked(sm) ? sm.n + (r.whole ? ' (' + fmt(r.population) + ' in all)' : '') : '–', checked(sm) ? sm.k : '–', ci(sm)];
+          }) } }));
   }
 
-  // Finding 4: specific formats by how many tools read and write them in their own code.
+  // Finding 4: formats by how many tools read and write them in their own code.
   function readWriteChart(rows) {
     // Bars reach at most 40% each way, leaving room for the count at each outer end.
     var max = rows.reduce(function (m, r) { return Math.max(m, r.reads, r.writes); }, 1), s = 40 / max;
@@ -1437,38 +1474,49 @@
           stext((50 + r.writes * s) + '%', y + 32, String(r.writes), 'rp-val', null, { dx: 6 })));
     });
     return chart({
-      title: 'Tools that read and that write each specific format in their own code',
+      title: 'Tools that read and that write each format in their own code',
       desc: rows.map(function (r) { return termLabel(r.term) + ' ' + r.reads + ' read, ' + r.writes + ' write'; }).join('; ') + '.',
       height: rows.length * ROW, links: true, body: body,
       legend: [['rp-blue', 'Tools that read it'], ['rp-green', 'Tools that write it']],
-      caption: 'Calls in each tool’s own code (not tests or examples), specific formats and standards only: general ones such as CSV and JSON are left out. Fewest writers for their readers first.',
-      table: { caption: 'Readers and writers per format', head: ['Format', 'Tools that read it', 'Tools that write it'],
-        rows: rows.map(function (r) { return [termRef(r.term), r.reads, r.writes]; }) }
+      caption: 'Calls in each tool’s own code (not tests or examples). Only specific formats and standards the vocabulary has both read and write patterns for; general ones such as CSV and JSON are left out. Fewest writers for their readers first.',
+      table: { caption: 'Readers and writers per format', head: ['Format', 'Tools that read it', 'Tools that write it', 'Read / write patterns'],
+        rows: rows.map(function (r) { return [termRef(r.term), r.reads, r.writes, r.patterns.reads + ' / ' + r.patterns.writes]; }) }
     });
   }
-  // Finding 4, second part: the protocols and standards of the vocabulary by what the claims show.
+  // Finding 4, second part: the protocols and standards of the vocabulary by what could be detected
+  // and where they were found. Two bars: terms with a code pattern, and terms without one.
   function protocolChart(p) {
-    var parts = [[p.in_code.length, 'rp-ink', 'In some tool’s own code'], [p.mentioned.length, 'rp-grey', 'Only mentioned: dependency, README, tests or examples'],
-      [p.none.length, 'rp-weak', 'Nowhere']];
-    var x = 0, nz = parts.filter(function (q) { return q[0]; });
-    var body = nz.map(function (q, j) {
-      var w = p.total ? 98 * q[0] / p.total : 0, bar = hbar(x, w, 0, 12, q[1], j === nz.length - 1 ? 'right' : null, 2 * j, q[2] + ': ' + q[0]);
-      x += w;
-      return bar;
+    var dt = p.detectable, nd = p.not_detectable;
+    var bars = [
+      ['Code pattern (' + p.with_code_pattern + ')', [[dt.in_code.length, 'rp-ink', 'found in tools’ own code'],
+        [dt.only_elsewhere.length, 'rp-grey', 'found only in a dependency, README, tests or examples'], [dt.nowhere.length, 'rp-weak', 'not found']]],
+      ['No code pattern (' + (p.total - p.with_code_pattern) + ')', [[nd.in_dependency.length, 'rp-ink', 'declared as a dependency'],
+        [nd.readme_only.length, 'rp-grey', 'named only in a README'], [nd.nowhere.length, 'rp-weak', 'not found']]]
+    ];
+    var s = p.total ? 98 / p.total : 0, body = [];
+    bars.forEach(function (b, i) {
+      var y = i * ROW;
+      body.push(stext(0, y + 15, b[0], 'rp-name'),
+        h('svg:g', { 'aria-hidden': 'true' }, stack(b[1].map(function (q) { return [q[0], q[1], q[2] + ': ' + q[0]]; }), y + 22, 12, s)));
     });
     var group = function (title, list) {
+      if (!list.length) { return null; }
       return h('div', { class: 'stack', style: 'gap:6px' }, h('h3', { class: 'nb-tier' }, title, h('span', { class: 'chip-count' }, list.length)),
-        list.length ? h('p', { class: 'small' }, andJoin(list.map(function (r) {
+        h('p', { class: 'small' }, andJoin(list.map(function (r) {
           return typeof r === 'string' ? termRef(r) : h('span', null, termRef(r.term), ' (' + r.tools + ')');
-        }))) : h('p', { class: 'small muted' }, 'None.'));
+        }))));
     };
     return h('div', { class: 'stack', style: 'gap:16px' },
-      chart({ title: 'Protocols and standards in the vocabulary, by what the claims show', height: 12,
-        desc: parts.map(function (q) { return q[2] + ': ' + q[0]; }).join('; ') + ', of ' + p.total + '.', body: body,
-        legend: parts.map(function (q) { return [q[1], q[2] + ' (' + q[0] + ')']; }) }),
-      group('In some tool’s own code (number of tools)', p.in_code),
-      group('Only mentioned (number of tools)', p.mentioned),
-      group('Not seen in any mapped tool', p.none));
+      chart({ title: 'Protocols and standards in the vocabulary, by what could be detected and where they were found', height: bars.length * ROW,
+        desc: bars.map(function (b) { return b[0] + ': ' + b[1].map(function (q) { return q[2] + ' ' + q[0]; }).join(', '); }).join('; ') + '.', body: body,
+        legend: [['rp-ink', 'Found in tools’ own code, or declared as a dependency'], ['rp-grey', 'Found only elsewhere: README, tests or examples'], ['rp-weak', 'Not found in any mapped tool']],
+        caption: 'Bar length is the number of terms. The lists below name each term, with the number of tools, and link to its page.' }),
+      group('Code pattern · found in tools’ own code (tools)', dt.in_code),
+      group('Code pattern · found only in a dependency, README, tests or examples (tools)', dt.only_elsewhere),
+      group('Code pattern · not found in any mapped tool', dt.nowhere),
+      group('No code pattern · declared as a dependency (tools)', nd.in_dependency),
+      group('No code pattern · named only in a README (tools)', nd.readme_only),
+      group('No code pattern · not found in any mapped tool', nd.nowhere));
   }
 
   // The page loads without data/report.json (an older build, or a failed request); say so on #/report.
@@ -1483,136 +1531,183 @@
   function renderReport() {
     var R = D.report, d = R.direct, dm = R.domain, T = R.tiers, g = R.gaps, smp = R.sample || {};
     var tier = function (id) { return T.tiers.filter(function (r) { return r.tier === id; })[0] || { links: 0 }; };
-    var cont = tier('container'), contS = cont.sample || { k: 0, n: 0 }, domS = dm.sample.fit_rate || { k: 0, n: 0 };
+    var cont = tier('container'), contS = cont.sample, domS = dm.sample.fit_rate, contName = tierInfo('container').name;
     var repo = D.raw.repo;
     var doc = function (path, label) {
       return repo ? h('a', { href: repo + '/blob/main/' + path, target: '_blank', rel: 'noopener' }, label) : h('code', null, path);
     };
-    var finding = function (key, title, parts) {
-      return h('section', { class: 'section rp-finding', 'aria-labelledby': 'r-' + key },
-        h('h2', { id: 'r-' + key, tabindex: '-1' }, title), parts);
+    var often = howOften(d.links ? d.imported_rate.rate : null);
+    var domOneIn = oneIn(domS);
+    var ds = d.sample || {};
+    var importOk = ds.import_ok && ds.import_ok.n ? ds.import_ok.k + ' of ' + ds.import_ok.n : null;
+    var titles = {
+      direct: !d.links ? 'No declared dependencies between mapped tools were found.'
+        : often ? 'Declared dependencies are ' + often + ' used in code.' : 'Declared dependencies: whether they are used isn’t known yet.',
+      domain: !checked(domS) ? 'Links through a domain format haven’t been sampled yet.'
+        : domOneIn ? capFirst(domOneIn) + ' sampled links through a domain format fit.' : 'None of the sampled links through a domain format fit.',
+      container: 'A shared container format is not, by itself, evidence that tools connect.',
+      gaps: 'Gaps: formats more tools read than write, and protocols not found in any mapped tool.'
     };
-    var findings = [
-      ['direct', 'Direct dependencies are real connections.'],
-      ['domain', 'Domain formats connect where the reader is a general importer.'],
-      ['container', 'A shared container format doesn’t show that tools connect.'],
-      ['gaps', 'Gaps: formats more tools read than write, and protocols no tool speaks.']
-    ];
-    var title = function (key) { return findings.filter(function (f) { return f[0] === key; })[0][1]; };
+    var finding = function (key, parts) {
+      return h('section', { class: 'section rp-finding', 'aria-labelledby': 'r-' + key },
+        h('h2', { id: 'r-' + key, tabindex: '-1' }, titles[key]), parts);
+    };
 
     add(main, crumbs([{ label: 'Report' }]));
-    // The headline: the claim the evidence supports, then the three numbers it rests on.
+    // The headline: what the evidence supports, each part led by its number, then three figures.
+    var claim = [
+      !d.links ? 'No declared dependencies between mapped tools were found.'
+        : often ? 'Declared dependencies between catalog tools are ' + often + ' used: in ' + fmt(d.imported.main) + ' of ' + fmt(d.links) + ' the dependent’s own code imports the package.'
+        : 'Whether declared dependencies are used hasn’t been checked.',
+      !checked(domS) ? 'Links through a shared domain format haven’t been sampled.'
+        : domOneIn ? capFirst(domOneIn) + ' sampled links through a shared domain format fit.' : 'None of the ' + domS.n + ' sampled links through a shared domain format fit.',
+      !checked(contS) ? 'Links through a shared container format alone haven’t been sampled.'
+        : contS.k ? contS.k + ' of ' + contS.n + ' sampled links through a shared container format alone fit.'
+        : 'None of the ' + contS.n + ' sampled links through a shared container format alone fit.'
+    ].join(' ');
+    var tile = function (href, value, label) {
+      return h('a', { class: 'rp-tile', href: href }, h('span', { class: 'rp-tile-value' }, value), h('span', { class: 'rp-tile-label' }, label));
+    };
     add(main, h('section', { class: 'page-head rp-head' },
       h('p', { class: 'rp-eyebrow' }, 'Report · data read ' + snapshotText(R.snapshot && R.snapshot.read)),
       h('h1', null, 'Do the tools in this catalog connect?'),
-      h('p', { class: 'rp-claim' }, 'Where one tool declares another as a dependency, ' +
-        (d.imported_rate.rate >= 0.85 ? 'almost always' : 'often') + ': the dependent imports it in its own code. Through a domain format, where the reader is a general importer. Through a shared container format alone, the sample shows ' +
-        (contS.k ? 'few connections' : 'no connection') + '.'),
+      h('p', { class: 'rp-claim' }, claim),
       h('div', { class: 'rp-tiles' },
-        h('a', { class: 'rp-tile', href: '#/report/direct' }, h('span', { class: 'rp-tile-value' }, fmt(d.imported.main) + ' of ' + fmt(d.links)),
-          h('span', { class: 'rp-tile-label' }, 'declared dependencies between catalog tools are imported in the dependent’s main code')),
-        h('a', { class: 'rp-tile', href: '#/report/domain' }, h('span', { class: 'rp-tile-value' }, domS.k + ' of ' + domS.n),
-          h('span', { class: 'rp-tile-label' }, 'sampled domain-format links fit, all into a general importer (95% interval ' + ci(domS) + ')')),
-        h('a', { class: 'rp-tile', href: '#/report/container' }, h('span', { class: 'rp-tile-value' }, contS.k + ' of ' + contS.n),
-          h('span', { class: 'rp-tile-label' }, 'sampled container-format links fit (95% interval ' + ci(contS) + '); they are ' + fmt(cont.links) + ' of ' + fmt(T.total) + ' links'))),
-      h('p', { class: 'small' }, 'Fit was judged by AI agents reading the code at both ends; ' +
-        (smp.confirmed_by_person ? fmt(smp.confirmed_by_person) + ' of ' + fmt(smp.checked) + ' verdicts are confirmed by a person.' : 'none of the ' + fmt(smp.checked) + ' verdicts is confirmed by a person yet.') +
-        ' A link shows a shared format or a declared dependency, not verified compatibility. ', h('a', { href: '#/report/caveats' }, 'What this doesn’t show'), '.')));
+        tile('#/report/direct', fmt(d.imported.main) + ' of ' + fmt(d.links),
+          'declared dependencies are imported in the dependent’s main code' + (importOk ? ' (import check, right on ' + importOk + ' sampled links)' : '')),
+        tile('#/report/domain', checked(domS) ? domS.k + ' of ' + domS.n : 'Not sampled',
+          (checked(domS) ? 'sampled “' + tierInfo('domain').name + '” links fit' + (domOneIn ? ', ' + domOneIn : '') + ' · ' : '') + agentNote(smp)),
+        tile('#/report/container', checked(contS) ? contS.k + ' of ' + contS.n : 'Not sampled',
+          (checked(contS) ? 'sampled “' + contName + '” links fit; such links are ' + fmt(cont.links) + ' of ' + fmt(T.total) + ' · ' : '') + agentNote(smp))),
+      h('p', { class: 'small' }, 'A link shows a shared format or a declared dependency, not tested compatibility. Nothing was run. ',
+        h('a', { href: '#/report/caveats' }, 'What this doesn’t show'), '.')));
 
     add(main, h('nav', { class: 'rp-summary', 'aria-label': 'Findings' },
       h('h2', { class: 'nb-tier' }, 'Findings'),
-      h('ol', null, findings.map(function (f) { return h('li', null, h('a', { href: '#/report/' + f[0] }, f[1])); }))));
+      h('ol', null, ['direct', 'domain', 'container', 'gaps'].map(function (k) { return h('li', null, h('a', { href: '#/report/' + k }, titles[k])); }))));
 
     // 1. Direct dependencies.
     var top3 = d.top.slice(0, 3);
     var rt = d.by_scope.runtime || { links: 0 }, op = d.by_scope.optional || { links: 0 };
-    var ds = d.sample || {};
-    add(main, finding('direct', title('direct'), [
+    var noImp = d.imported.no + d.imported.unknown;
+    add(main, finding('direct', [
       h('p', null, fmt(d.links) + ' links are dependencies one catalog tool declares on another, to run (' + fmt(rt.links) + ') or for an optional feature (' + fmt(op.links) +
-        '); ' + plural(d.dev_not_counted, 'dependency', 'dependencies') + ' for tests or docs only are left out. In ' + fmt(d.imported.main) + ' of them (' + pc(d.imported_rate.rate) +
-        ') the dependent imports the package in its own code, in ' + d.imported.examples_or_tests + ' only in examples or tests, and in ' + (d.imported.no + d.imported.unknown) + ' not at all' +
-        (d.imported.unknown ? ' or not checked' : '') + '.'),
-      h('p', null, fmt(d.dependents) + ' tools depend on ' + fmt(d.depended_on) + ' others, most often on ',
-        andJoin(top3.map(function (t) { return h('span', null, toolRef(t.key, t.name), ' (' + plural(t.dependents, 'tool') + ')'); })), '.'),
-      directChart(d),
-      ds.imported && ds.imported.n ? h('p', null, 'The import check reads both repositories at the recorded commits. In the checked sample it was right for ' +
-        (ds.import_ok ? ds.import_ok.k + ' of ' + ds.import_ok.n + ' links' : 'the links checked') + ', and ' + ds.imported.k + ' of ' + ds.imported.n +
-        ' sampled runtime and optional dependencies were imported in main code (95% interval ' + ci(ds.imported) + ').') : null,
-      h('p', { class: 'small muted' }, 'A dependency shows that one tool runs another’s code, not which data passes between them. Only tools that publish a package name can be depended on this way.'),
+        '); ' + plural(d.dev_not_counted, 'dependency', 'dependencies') + ' for tests or docs only are left out. ' +
+        (d.links ? 'For ' + fmt(d.imported.main) + ' of them (' + pc(d.imported_rate.rate) + ') the dependent’s own code has an import statement for the package, for ' +
+          d.imported.examples_or_tests + ' only its examples or tests do, and for ' + noImp + ' no import statement was found' + (d.imported.unknown ? ' or it wasn’t checked' : '') + '.' : '')),
+      h('p', null, 'A dependency shows that one tool runs another’s code, not which data passes between them.'),
+      top3.length ? h('p', null, fmt(d.dependents) + ' tools depend on ' + fmt(d.depended_on) + ' others, most often on ',
+        andJoin(top3.map(function (t) { return h('span', null, toolRef(t.key, t.name), ' (' + plural(t.dependents, 'tool') + ')'); })), '.') : null,
+      d.top.length ? directChart(d) : null,
+      h('p', null, 'The import check reads both repositories at the recorded commits' +
+        (importOk ? '; in the checked sample its result was right for ' + importOk + ' links' : '') +
+        (checked(ds.imported) ? ', and ' + ds.imported.k + ' of ' + ds.imported.n + ' sampled runtime and optional dependencies were imported in main code' : '') +
+        '. It sees import statements only: a package imported through a string or at run time (a lazy or dynamic import) isn’t seen, so a link marked “' + NO_IMPORT +
+        '” may still be used. Some import evidence sits in scripts outside the package, such as a scripts/ folder, which count as the tool’s own code.'),
       d.not_imported.length ? h('details', { class: 'rp-table' },
-        h('summary', null, 'The ' + plural(d.not_imported.length, 'dependency', 'dependencies') + ' not imported in main code'),
+        h('summary', null, 'The ' + plural(d.not_imported.length, 'dependency', 'dependencies') + ' without an import statement in main code'),
         h('ul', { class: 'small rp-list' }, d.not_imported.map(function (r) {
           return h('li', null, toolRef(r.from, r.from_name), ' declares ', toolRef(r.to, r.to_name),
-            h('span', { class: 'muted' }, ' · ' + r.scope + ' · ' + (r.imported === 'examples_or_tests' ? 'imported only in examples or tests' : r.imported === 'no' ? 'not imported' : 'not checked')));
+            h('span', { class: 'muted' }, ' · ' + r.scope + ' · ' + (r.imported === 'examples_or_tests' ? 'imported only in examples or tests' : r.imported === 'no' ? NO_IMPORT : 'not checked')));
         }))) : null]));
 
     // 2. Domain formats.
     var big = dm.by_term[0], rest = dm.by_term.slice(1);
     var restS = rest.reduce(function (a, r) { return { k: a.k + r.fit.fits, n: a.n + r.sampled }; }, { k: 0, n: 0 });
     var f = dm.sample.fit || {};
-    add(main, finding('domain', title('domain'), [
-      h('p', null, fmt(dm.links) + ' links run through a domain format, one that fixes what the data means and not only how it is stored: ',
-        andJoin(dm.by_term.map(function (r) { return h('span', null, termRef(r.term), ' (' + fmt(r.links) + ')'); })),
-        '. The sample suggests most don’t fit as they stand: ' + domS.k + ' of ' + domS.n + ' fit (95% interval ' + ci(domS) + '), ' + (f.partly || 0) + ' partly and ' + (f.no || 0) +
-        ' not. All ' + domS.k + ' that fit lead into a reader that takes such files from any tool: an importer or a converter.'),
-      big ? h('p', null, termLabel(big.term) + ' links are ' + share(big.links, dm.links) + ' of the tier, and ' +
-        (big.fit.fits ? big.fit.fits + ' of ' + big.sampled : 'none of the ' + big.sampled) + ' sampled fit' +
-        (big.fit.partly ? ' (' + big.fit.partly + ' partly)' : '') + ': the reader is usually one step of its own pipeline, loading a network its earlier steps made. ' +
-        (restS.n ? 'Links through the other domain formats fit in ' + restS.k + ' of ' + restS.n + ' sampled, too few to say more.' : '')) : null,
-      domainChart(dm),
+    var fitCounts = [['partly', 'partly'], ['format_only', 'format only'], ['no', 'not'], ['unknown', 'unknown']]
+      .filter(function (x) { return f[x[0]]; }).map(function (x) { return f[x[0]] + ' ' + x[1]; });
+    add(main, finding('domain', [
+      h('p', null, fmt(dm.links) + ' links run through a domain format, one that fixes what the data means and not only how it is stored' +
+        (dm.by_term.length ? ': ' : '.'), dm.by_term.length ? andJoin(dm.by_term.map(function (r) { return h('span', null, termRef(r.term), ' (' + fmt(r.links) + ')'); })) : null,
+        dm.by_term.length ? '.' : '',
+        checked(domS) ? ' In the sample, ' + domS.k + ' of ' + domS.n + ' fit (95% interval ' + ci(domS) + ')' + (fitCounts.length ? ', ' + andJoin(fitCounts).join('') : '') + '.' : ' None has been sampled.'),
+      h('p', null, 'A link fits when the writer’s output would plausibly be meaningful input for the reader and the reader takes such files as general input, as an importer or converter does (the definition in ',
+        doc('docs/accuracy.md', 'docs/accuracy.md'), ').', checked(domS) && domS.k < domS.n ? [' Why the others don’t: ', doc('docs/findings.md#accuracy-sample', 'findings.md'),
+          ' describes them item by item; in most, the reader loads only files its own pipeline made.'] : ''),
+      big && dm.links ? h('p', null, termLabel(big.term) + ' links are ' + share(big.links, dm.links) + ' of the label; ' +
+        (big.sampled ? (big.fit.fits ? big.fit.fits + ' of ' + big.sampled : 'none of the ' + big.sampled) + ' sampled fit' + (big.fit.partly ? ' (' + big.fit.partly + ' partly)' : '') + '.' : 'none was sampled.') +
+        (restS.n ? ' Links through the other domain formats fit in ' + restS.k + ' of ' + restS.n + ' sampled, too few to say more.' : '')) : null,
+      dm.by_term.length ? domainChart(dm, smp) : null,
       dm.fits.length ? [h('h3', null, 'The sampled links that fit'),
         h('div', { class: 'rows' }, dm.fits.map(function (x) {
+          var line = function (role, url) {
+            return url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, role + ': cited line') : role;
+          };
           return h('div', { class: 'trow' },
             h('span', { class: 'trow-head' }, toolRef(x.writer.key, x.writer.name), h('span', { 'aria-hidden': 'true' }, '→'),
               h('span', { class: 'sr-only' }, ' writes for '), toolRef(x.reader.key, x.reader.name),
               h('span', { class: 'small muted' }, andJoin(x.terms.map(termLabel)).join(''))),
-            x.reason ? h('span', { class: 'small muted' }, x.reason) : null);
+            h('span', { class: 'small' }, line(x.writer.name + ' writes', x.writer.url), ' · ', line(x.reader.name + ' reads', x.reader.url)),
+            x.reason ? h('span', { class: 'small muted' }, 'Verdict: ' + x.reason) : null);
         })),
-        h('p', { class: 'small muted' }, 'Each verdict, with the lines read at both ends: ', doc('tests/accuracy/links-domain.yml', 'tests/accuracy/links-domain.yml'), '.')] : null]));
+        h('p', { class: 'small muted' }, 'Every sampled domain link, with its verdict and the lines read at both ends: ', doc('tests/accuracy/links-domain.yml', 'tests/accuracy/links-domain.yml'), '.')] : null]));
 
-    // 3. Container formats, against the other tiers.
-    var cf = cont.fit || {}, fl = T.format_links_fit || { k: 0, n: 0 };
-    add(main, finding('container', title('container'), [
-      h('p', null, fmt(cont.links) + ' of ' + fmt(T.total) + ' links (' + share(cont.links, T.total) + ') rest only on a shared container format, most often ',
-        andJoin((cont.terms || []).map(function (r) { return h('span', null, termRef(r.term), ' (' + fmt(r.links) + ')'); })),
-        '. ' + (contS.k ? contS.k + ' of ' + contS.n : 'None of the ' + contS.n) + ' sampled fit (95% interval ' + ci(contS) + '). In ' + (cf.no || 0) +
-        ' the contents don’t line up: different kinds of data, or a reader that needs what the writer never produces. ' + (cf.partly || 0) + ' fit partly, and in ' + (cf.format_only || 0) +
-        ' nothing in the code shows what the files hold.'),
-      h('p', null, 'Across all sampled format links, every label but a direct dependency, ' + fl.k + ' of ' + fl.n + ' fit (95% interval ' + ci(fl) +
-        '). So two tools sharing a format is not evidence that they connect; the label of a link says how much more there is.'),
-      tierCharts(T)]));
+    // 3. Container formats, against the other labels.
+    var cf = cont.fit || {}, fl = T.format_links_fit || { k: 0, n: 0 }, est = T.format_links_estimate;
+    var fmtTiers = T.tiers.filter(function (r) { return r.measure === 'fits' && checked(r.sample); });
+    var w = function (id) { var x = est && est.weights.filter(function (v) { return v.tier === id; })[0]; return x ? share(x.links, est.links) : null; };
+    var estPct = est ? (est.rate && est.rate < 0.005 ? 'under 1%' : 'about ' + pc(est.rate)) : null;
+    add(main, finding('container', [
+      h('p', null, fmt(cont.links) + ' of ' + fmt(T.total) + ' links (' + share(cont.links, T.total) + ') are labelled “' + contName + '”: the two tools share only a container format, most often ',
+        andJoin((cont.terms || []).map(function (r) { return h('span', null, termRef(r.term), ' (' + fmt(r.links) + ')'); })), '. ',
+        !checked(contS) ? 'None has been sampled.' : (contS.k ? contS.k + ' of ' + contS.n : 'None of the ' + contS.n) + ' sampled fit (95% interval ' + ci(contS) + '; ' + agentNote(smp) + ').' +
+          (cf.no ? ' In ' + cf.no + ' the contents don’t line up: different kinds of data, or a reader that needs what the writer never produces.' : '') +
+          (cf.partly ? ' ' + cf.partly + ' fit partly.' : '') + (cf.format_only ? ' In ' + cf.format_only + ' nothing in the code shows what the files hold.' : '')),
+      fl.n ? h('p', null, fl.k + ' of the ' + fl.n + ' sampled format links fit, across the ' + fmtTiers.length + ' format labels. That count isn’t a share of all format links: the labels were sampled at very different rates (' +
+        fmtTiers.map(function (r) { return r.sample.n + ' of ' + fmt(r.links); }).join(', ') + ').' +
+        (est ? ' Weighting each label by its number of links gives an estimate of ' + estPct + ' of all format links that fit (weights: ' +
+          est.weights.slice().sort(function (a, b) { return b.links - a.links; }).map(function (v) { return w(v.tier) + ' “' + tierInfo(v.tier).name + '”'; }).join(', ') + ')' +
+          '. The estimate rests mostly on the “' + contName + '” label' + (checked(contS) ? ', where ' + contS.k + ' of ' + contS.n + ' fit and the 95% interval reaches ' + pc(contS.wilson95[1]) : '') + '.' : '')) : null,
+      h('p', null, 'So two tools sharing a format is not, by itself, evidence that they connect; a link’s label says how much more there is.'),
+      tierCharts(T, smp),
+      h('p', { class: 'small' }, h('b', null, tierInfo('direct').name + ': '), d.links ? fmt(d.imported.main) + ' of ' + fmt(d.links) + ' imported in the dependent’s main code, from the import check' +
+        (importOk ? ', which was right on ' + importOk + ' sampled links' : '') + '. Whether a package is imported is a different question from whether two tools’ data fit, so it isn’t in the chart.' : 'none found.')]));
 
     // 4. Gaps.
     var rw = g.read_write, moreRead = rw.filter(function (r) { return r.reads > r.writes; }),
-      moreWrite = rw.filter(function (r) { return r.writes > r.reads; }), noWriter = rw.filter(function (r) { return !r.writes; }),
-      noReader = rw.filter(function (r) { return !r.reads; }), p = g.protocols;
-    var named = function (list) { return andJoin(list.map(function (r) { return termRef(r.term); })); };
-    add(main, finding('gaps', title('gaps'), [
-      h('p', null, 'Of ' + rw.length + ' specific formats and standards read or written in tools’ own code, ' + moreRead.length + ' are read by more tools than write them' +
-        (noWriter.length ? ', and ' + noWriter.length + ' are read but written by none: ' : '.'), noWriter.length ? named(noWriter) : null,
-        noWriter.length ? '. Their readers depend on files no mapped tool makes.' : '',
-        moreWrite.length ? [' Only ', named(moreWrite), (moreWrite.length === 1 ? ' is' : ' are') + ' written by more tools than read ' + (moreWrite.length === 1 ? 'it' : 'them') +
-          (moreWrite.length === 1 ? ' (' + moreWrite[0].writes + ' against ' + moreWrite[0].reads + ')' : '') + '.'] : ' None is written by more tools than read it.',
-        noReader.length ? [' Written but read by none: ', named(noReader), '.'] : ''),
-      readWriteChart(rw),
-      h('p', null, 'Of the ' + p.total + ' protocols and standards in the vocabulary, ' + p.in_code.length + ' appear in some tool’s own code, ' + p.mentioned.length +
-        ' only in a dependency file, a README, tests or examples, and ' + p.none.length + ' nowhere. That suggests the mapped tools mostly work at the modelling layer rather than with devices, or that device software is missing from the catalog.'),
+      moreWrite = rw.filter(function (r) { return r.writes > r.reads; }), lop = rw.filter(function (r) { return r.lopsided; }),
+      oneWay = g.one_way || [], noWrite = oneWay.filter(function (r) { return r.missing === 'writes'; }),
+      noRead = oneWay.filter(function (r) { return r.missing === 'reads'; }), p = g.protocols, dt = p.detectable, nd = p.not_detectable;
+    var named = function (list, n) { return andJoin(list.map(function (r) { return h('span', null, termRef(r.term), n ? ' (' + n(r) + ')' : ''); })); };
+    add(main, finding('gaps', [
+      !rw.length ? h('p', null, 'No format that the vocabulary can find being both read and written is read or written in tools’ own code.') :
+      h('p', null, 'Counting only the ' + rw.length + ' specific formats and standards that the vocabulary can find being both read and written, and that some tool reads or writes in its own code: ' +
+        moreRead.length + ' are read by more tools than write them. ',
+        moreWrite.length ? [moreWrite.length === 1 ? 'Only ' : 'Only these are written by more tools than read them: ', named(moreWrite, function (r) { return r.writes + ' write, ' + r.reads + ' read'; }),
+          moreWrite.length === 1 ? ' is written by more tools than read it.' : '.'] : 'None is written by more tools than read it.',
+        lop.length ? [' For ', named(lop, function (r) { return plural(r.patterns.reads, 'read pattern') + ', ' + plural(r.patterns.writes, 'write pattern'); }),
+          ', the vocabulary has more patterns one way than the other, so part of the gap may come from the vocabulary.'] : ''),
+      noWrite.length || noRead.length ? h('p', null,
+        noWrite.length ? [noWrite.length + ' more ' + (noWrite.length === 1 ? 'is' : 'are') + ' read in tools’ own code but ' + (noWrite.length === 1 ? 'has' : 'have') + ' no write pattern in the vocabulary yet, so how many tools write them is unknown: ',
+          named(noWrite, function (r) { return 'read by ' + plural(r.reads, 'tool'); }), '. '] : '',
+        noRead.length ? [noRead.length + ' are written but have no read pattern yet: ', named(noRead, function (r) { return 'written by ' + plural(r.writes, 'tool'); }), '.'] : '') : null,
+      rw.length ? readWriteChart(rw) : null,
+      h('p', null, 'Of the ' + p.total + ' protocols and standards in the vocabulary, ' + p.with_code_pattern + ' have a code pattern; the other ' + (p.total - p.with_code_pattern) +
+        ' can only be found in dependency files and READMEs. Of those with a code pattern, ' + dt.in_code.length + ' appear in some tool’s own code' +
+        (dt.only_elsewhere.length ? ', ' + dt.only_elsewhere.length + ' only elsewhere' : '') + ' and ' + dt.nowhere.length + ' in no mapped tool. Of those without, ' +
+        nd.in_dependency.length + ' are declared as a dependency, ' + nd.readme_only.length + ' are named only in a README, and ' + nd.nowhere.length + ' are not found.'),
+      h('p', null, 'Not finding a term is weak evidence that no tool uses it, above all for the ' + (p.total - p.with_code_pattern) + ' without a code pattern: a tool that speaks such a protocol in its code is only found if it also declares a matching library or names the protocol in its README. So these lists can’t tell whether few mapped tools speak device protocols or the vocabulary misses them.'),
       protocolChart(p)]));
 
     // Caveats, on the page itself.
     var rd = R.snapshot || {};
-    var sizes = T.tiers.map(function (r) { return r.sample && r.sample.n; }).filter(Boolean);
+    var sampled = T.tiers.filter(function (r) { return r.measure === 'fits' && checked(r.sample) && !r.whole; }).map(function (r) { return r.sample.n; });
+    var wholeT = T.tiers.filter(function (r) { return r.measure === 'fits' && r.whole && checked(r.sample); });
     add(main, h('section', { class: 'section rp-finding', 'aria-labelledby': 'r-caveats' },
       h('h2', { id: 'r-caveats', tabindex: '-1' }, 'What this doesn’t show'),
       h('ul', { class: 'rp-caveats' },
-        h('li', null, h('b', null, 'The verdicts are AI agents’ readings. '), 'Every fit and import verdict in the sample was made by an AI agent reading the code at the pinned commits. ' +
-          fmt(smp.confirmed_by_person || 0) + ' of ' + fmt(smp.checked || 0) + ' have been confirmed by a person. Whether a reader fits “partly” or not at all is a judgement, and a second judge read several domain links differently.'),
+        h('li', null, h('b', null, 'The verdicts are AI agents’ readings. '), !smp.checked ? 'No sampled item has a verdict yet. Whether' : 'Every fit and import verdict in the sample was made by an AI agent reading the code at the pinned commits; ' +
+          fmt(smp.confirmed_by_person || 0) + ' of ' + fmt(smp.checked) + ' have been confirmed by a person. Whether a reader fits “partly” or not at all is a judgement: ',
+          doc('docs/findings.md', 'findings.md'), ' compares two judges’ readings of the domain sample.'),
         h('li', null, h('b', null, 'Dates. '), 'The repositories were read ' + snapshotText(rd.read) + '; the claims were extracted ' + snapshotText(rd.extracted) +
           ' from those commits' + (smp.drawn ? ', and the sample drawn ' + fmtDay(smp.drawn) + (smp.seed != null ? ' (seed ' + smp.seed + ')' : '') : '') + '. Tools have changed since.'),
         h('li', null, h('b', null, 'Links are not tested compatibility. '), 'A link shows a shared format, written by one tool and read by another, or a declared dependency. Nothing was run: fit is a judgement from reading the code at both ends.'),
-        h('li', null, h('b', null, 'Samples are small. '), (sizes.length ? Math.min.apply(null, sizes) + ' to ' + Math.max.apply(null, sizes) : 'Few') +
-          ' links per label. The 95% intervals shown are Wilson intervals, which assume independent items; links share writers and readers, so the real uncertainty is larger.'),
-        h('li', null, h('b', null, 'Coverage. '), 'Only what the vocabulary names and the code readers find is counted: notebooks aren’t read, languages beyond the twelve scanned get only dependency and README claims, and a tool that publishes no package name can’t be depended on.')),
+        sampled.length ? h('li', null, h('b', null, 'Samples are small. '), (Math.min.apply(null, sampled) === Math.max.apply(null, sampled) ? Math.min.apply(null, sampled) : Math.min.apply(null, sampled) + ' to ' + Math.max.apply(null, sampled)) +
+          ' links per sampled label. The 95% intervals are Wilson intervals, which assume independent items; links share writers and readers, so the real uncertainty is larger.' +
+          (wholeT.length ? ' ' + andJoin(wholeT.map(function (r) { return '“' + tierInfo(r.tier).name + '” (' + r.sample.n + ' of ' + fmt(r.population) + ')'; })).join('') + ' was checked nearly in full.' : '')) : null,
+        h('li', null, h('b', null, 'Import statements, not use. '), 'The import check finds import statements; lazy or dynamic imports aren’t seen, and an imported module may go unused.'),
+        h('li', null, h('b', null, 'Coverage. '), 'Only what the vocabulary names and the code readers find is counted: notebooks aren’t read, languages beyond the twelve scanned get only dependency and README claims, a term without a code pattern is never found in code, and a tool that publishes no package name can’t be depended on.')),
       h('p', { class: 'small' }, 'How the numbers are made and how to regenerate them: ', doc('docs/report.md', 'docs/report.md'),
         '. The full accuracy sample, by kind of claim and link: ', h('a', { href: '#/about' }, 'About'), '.')));
   }

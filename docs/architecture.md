@@ -74,7 +74,7 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 
 - `#/`: a lookup first ("What do you have?": one box over term labels and ids and tool names and repositories, results as links to the term or tool page, Enter opens the first, arrow keys move through them), then the most common terms and the category list
 - `#/category/<slug>`: coverage, read/write chart, sources, ecosystems, protocols, filterable tool list
-- `#/tool/<host/owner/repo>`: claims grouped by role, each linking to the exact file and line at the commit that was read; upstream and downstream tools
+- `#/tool/<host/owner/repo>`: claims grouped by role, each linking to the exact file and line at the commit that was read and to a pre-filled "This claim is wrong" issue form; a "Report a missing plug" link; upstream and downstream tools
 - `#/term/<term id>`: one term: its kind, layer and whether it is a domain format; the tools that read, write, speak or pull it (main code first, calls only in tests or examples apart) and the ones that only mention it in a dependency or README, each with its evidence; the categories that use it; the converters from and to it; the links between tools that run through it, by tier. Every term name on the site links here
 - `#/converters`: format pairs A → B with the tools that read A and write B in their own code, most tools first, filterable by format or tool, each tool with the two evidence lines
 - `#/vocabulary`: proposals and every term per layer with usage counts

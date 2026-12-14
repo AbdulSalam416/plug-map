@@ -594,6 +594,38 @@
       return label + ': ' + shown + (names.length > (max || 6) ? ' +' + (names.length - (max || 6)) : '');
     }).join(' · ');
   }
+  // ---------- corrections ----------
+  // Pre-filled GitHub issue forms (docs/corrections.md), on Plug Map's own repository (`repo` in
+  // index.json). An issue is a report for a maintainer; it changes nothing by itself. No repo, no links.
+  var ROLE_VERB = { reads: 'reads', writes: 'writes', speaks: 'speaks', pulls: 'pulls data from', uses: 'uses' };
+  var REPORT_NOTE = 'opens a GitHub issue for a maintainer to review; nothing on the map changes until they do';
+  function issueUrl(template, params) {
+    var q = ['template=' + encodeURIComponent(template)];
+    Object.keys(params).forEach(function (k) { if (params[k]) { q.push(k + '=' + encodeURIComponent(params[k])); } });
+    return D.raw.repo + '/issues/new?' + q.join('&');
+  }
+  function wrongClaimUrl(t, c) {
+    return issueUrl('wrong-claim.yml', { title: '[claim] ' + t.n + ' ' + c.r + ' ' + c.i, tool: t.u, term: c.i, role: c.r,
+      evidence: c.m === 'dependency' ? null : evidenceLink(t, c), commit: t.k });
+  }
+  function reportClaim(t, c) {
+    if (!D.raw.repo) { return null; }
+    return h('a', { class: 'report', href: wrongClaimUrl(t, c), target: '_blank', rel: 'noopener',
+      title: 'Opens a pre-filled GitHub issue for a maintainer to review. Nothing on the map changes until they do.' },
+      'Report a problem', h('span', { class: 'sr-only' }, ' with “' + t.n + ' ' + (ROLE_VERB[c.r] || c.r) + ' ' + (D.V[c.i] ? D.V[c.i].l : c.i) + '” (' + REPORT_NOTE + ')'),
+      h('span', { 'aria-hidden': 'true' }, ' ↗'));
+  }
+  function reportMissing(t, hasClaims) {
+    if (!D.raw.repo) { return null; }
+    return h('section', { class: 'section' },
+      h('h2', null, 'Something wrong or missing?'),
+      h('p', { class: 'small muted' }, (hasClaims ? 'Each claim above has a “Report a problem” link, and the link below is for something this tool reads, writes, speaks or pulls that the map doesn’t show. '
+        : 'If this tool reads, writes, speaks or pulls something the map doesn’t show, report it below. ') +
+        'Both open a pre-filled GitHub issue for a maintainer to review. The map doesn’t change by itself: if the report holds up, the vocabulary or the rules are fixed and the change shows on the next re-map.'),
+      h('a', { class: 'btn ghost', href: issueUrl('missing-plug.yml', { title: '[missing] ' + t.n, tool: t.u }), target: '_blank', rel: 'noopener' },
+        'Report a missing plug for ' + t.n, h('span', { class: 'sr-only' }, ' (' + REPORT_NOTE + ')'), h('span', { 'aria-hidden': 'true' }, '\u00a0↗')));
+  }
+
   function evidence(t, c) {
     var where = c.f ? c.f + (c.l ? ':' + c.l : '') : '';
     var href = evidenceLink(t, c);
@@ -637,14 +669,16 @@
           return h('div', { class: 'claim', title: 'Found in ' + Object.keys(byItem[k].methods).join(', ') }, mark(k),
             h('div', { class: 'claim-body' },
               h('span', { class: 'claim-head' }, termLink(k, { class: 'label' }),
-                c.x ? h('span', { class: 'tag aux', title: 'Not counted as a direction: the call is not in the tool’s own code' }, 'only in ' + c.x) : null),
+                c.x ? h('span', { class: 'tag aux', title: 'Not counted as a direction: the call is not in the tool’s own code' }, 'only in ' + c.x) : null,
+                reportClaim(t, c)),
               evidence(t, c),
               c.pf ? h('span', { class: 'ev', title: 'Variable names and conventions in the code of the files that make this call' },
                 'In files with this call: ' + profileText(c.pf)) : null));
         }));
     }).filter(Boolean);
     var left = h('section', { class: 'grow stack', style: 'gap:40px' },
-      groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'));
+      groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'),
+      reportMissing(t, groups.length > 0));
 
     // Every link is a shared format with the direction found in code, but the evidence differs; its
     // tier comes with it from data/links.json. Strongest tier first, then rarer formats, then more stars.
@@ -724,7 +758,7 @@
   function toolRow(t, c, tag) {
     return h('div', { class: 'trow' },
       h('span', { class: 'trow-head' }, h('a', { class: 'name', href: toolHref(t) }, t.n),
-        h('span', { class: 'small muted' }, t.c), tag || null),
+        h('span', { class: 'small muted' }, t.c), tag || null, reportClaim(t, c)),
       evidence(t, c));
   }
   function byStars(a, b) { return (b.t.st - a.t.st) || a.t.n.localeCompare(b.t.n); }
@@ -796,7 +830,8 @@
         growList(mentions, function (r) { return toolRow(r.t, r.c, h('span', { class: 'tag' }, r.c.m === 'readme' ? 'README' : r.c.m)); }, 10, 50, 'tool')));
     }
     add(main, h('div', { class: 'stack', style: 'gap:40px' }, sections.length ? sections
-      : h('p', { class: 'muted' }, 'No mapped tool has a claim about this term yet.')));
+      : h('p', { class: 'muted' }, 'No mapped tool has a claim about this term yet.'),
+      sections.length && D.raw.repo ? h('p', { class: 'tiny muted' }, '“Report a problem” ' + REPORT_NOTE + '.') : null));
     var convs = termConverters(k);
     if (convs) { add(main, convs); }
     var through = termLinks(k);

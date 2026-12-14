@@ -65,6 +65,12 @@ def _report_links(found, vocab):
           f"{s['shared_name']} go to a name more than one tool declares")
 
 
+def cmd_changes(a):
+    from . import changes
+    changes.run(a.before, a.after, from_git=a.from_git, write_file=a.write, as_json=a.json,
+                limit=a.limit, max_chars=a.max_chars)
+
+
 def cmd_validate(a):
     from .vocab import validate
     problems = validate()
@@ -137,6 +143,17 @@ def main(argv=None):
     s.add_argument("--category", action="append", help="mapped category (repeatable)")
     s.add_argument("--all", action="store_true", help="every mapped category")
     s.set_defaults(func=cmd_deps)
+    s = sub.add_parser("changes", help="what changed per tool between two copies of data/ (Markdown, or JSON)",
+                       description="Compare two data folders tool by tool: claims per (term, role), read status, "
+                                   "commits and direct dependency links. Prints a Markdown summary.")
+    s.add_argument("before", nargs="?", help="data folder before (or, with --from-git, the folder after)")
+    s.add_argument("after", nargs="?", help="data folder after (default: data/)")
+    s.add_argument("--from-git", metavar="REF", help="read the before data from data/ at this git ref (e.g. main, HEAD~3)")
+    s.add_argument("--write", action="store_true", help="also write <after>/changes/<after snapshot date>.json")
+    s.add_argument("--json", action="store_true", help="print the JSON record instead of Markdown")
+    s.add_argument("--limit", type=int, default=30, help="items per Markdown section (default 30)")
+    s.add_argument("--max-chars", type=int, default=12000, help="cap on the Markdown length (default 12000)")
+    s.set_defaults(func=cmd_changes)
     s = sub.add_parser("validate", help="check the vocabulary files")
     s.set_defaults(func=cmd_validate)
     s = sub.add_parser("propose", help="AI step: propose new vocabulary terms from READMEs")

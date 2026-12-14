@@ -1,0 +1,62 @@
+[
+ {
+  "name": "pvlib",
+  "repo": "https://github.com/pvlib/pvlib-python",
+  "category": "Renewable Energy",
+  "sub_category": "Photovoltaics and Solar Energy",
+  "description": "Synthetic pvlib",
+  "stars": 10,
+  "last_commit": "2026-09-01",
+  "read": true,
+  "error": null,
+  "commit": "dddddddddddddddddddddddddddddddddddddddd",
+  "source_files": 3,
+  "purl": "pkg:pypi/pvlib",
+  "purl_basis": "declared in pyproject.toml"
+ },
+ {
+  "name": "PyPSA",
+  "repo": "https://github.com/PyPSA/PyPSA",
+  "category": "Renewable Energy",
+  "sub_category": "Photovoltaics and Solar Energy",
+  "description": "Synthetic PyPSA",
+  "stars": 10,
+  "last_commit": "2026-09-01",
+  "read": false,
+  "error": "fatal: unable to access: timed out",
+  "commit": null,
+  "source_files": 0,
+  "purl": "pkg:pypi/pypsa",
+  "purl_basis": "declared in pyproject.toml"
+ },
+ {
+  "name": "feedinlib",
+  "repo": "https://github.com/wind-python/feedinlib",
+  "category": "Renewable Energy",
+  "sub_category": "Photovoltaics and Solar Energy",
+  "description": "Synthetic feedinlib",
+  "stars": 10,
+  "last_commit": "2026-09-01",
+  "read": true,
+  "error": null,
+  "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "source_files": 3,
+  "purl": "pkg:pypi/feedinlib",
+  "purl_basis": "declared in pyproject.toml"
+ },
+ {
+  "name": "newtool",
+  "repo": "https://github.com/example/newtool",
+  "category": "Renewable Energy",
+  "sub_category": "Photovoltaics and Solar Energy",
+  "description": "Synthetic newtool",
+  "stars": 10,
+  "last_commit": "2026-09-01",
+  "read": true,
+  "error": null,
+  "commit": "ffffffffffffffffffffffffffffffffffffffff",
+  "source_files": 3,
+  "purl": "pkg:github/example/newtool",
+  "purl_basis": "repository"
+ }
+]

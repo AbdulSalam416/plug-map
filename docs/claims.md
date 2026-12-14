@@ -118,6 +118,46 @@ To link to the evidence on GitHub: `{from}/blob/{commit}/{file}`.
 
 Limits: a tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read: an environment file in a subfolder (such as `envs/environment.yaml`) isn't in the sparse checkout. A conda→pypi match assumes the conda-forge package of that name is the PyPI project's; that isn't checked either. Scopes come from section and extra names, so an extra called `all` or `full` counts as optional even when it bundles test tools.
 
+## `data/changes/<date>.json`
+
+What changed per tool in one re-map, named after the latest snapshot date after it. Written by `python -m plugmap changes BEFORE AFTER --write` (the monthly re-map workflow does this), from two copies of `data/`. `python -m plugmap changes --from-git REF` compares the current `data/` with `data/` at any git ref without writing anything, e.g. `--from-git main` or `--from-git HEAD~5`.
+
+```json
+{
+ "before": {"snapshots": {"renewable-energy": "2026-10-11"}},
+ "after": {"snapshots": {"energy-storage": "2026-11-01", "renewable-energy": "2026-11-01"}},
+ "categories": {"compared": ["renewable-energy"], "added": ["energy-storage"], "removed": []},
+ "summary": {"tools": {"newly_read": 1, "no_longer_read": 1, "added": 1, "removed": 1, "new_commit": 1},
+             "claims": {"code": {"added": 2, "removed": 1, "moved": 1}, "code_other": {…}, "dependency": {…}, "readme": {…}},
+             "links": {"added": 1, "removed": 1, "rescoped": 1}},
+ "tools": [
+  {"repo": "https://github.com/pvlib/pvlib-python", "name": "pvlib", "categories": ["renewable-energy"],
+   "commit": ["aaaa…", "dddd…"], "added": {"code": [["parquet", "writes"]]}, "removed": {"code": [["hdf5", "writes"]]},
+   "moved": 1, "links": {"rescoped": [{"to": "https://github.com/PyPSA/PyPSA", "scope": ["dev", "runtime"]}]}},
+  {"repo": "https://github.com/PyPSA/PyPSA", "name": "PyPSA", "categories": ["renewable-energy"],
+   "read": "no_longer_read", "error": "fatal: unable to access: timed out", "claims": 2}]}
+```
+
+Only categories mapped on both sides (`categories.compared`) are compared tool by tool; the others are listed under `categories.added` or `categories.removed`. Tools are matched by repository URL. A tool is listed only if something about it changed.
+
+| field | always | meaning |
+|---|---|---|
+| `before`, `after` | yes | `snapshots`: `data/snapshots.json` on each side |
+| `categories` | yes | `compared`, `added` (mapped only after), `removed` (mapped only before): category slugs |
+| `summary.tools` | yes | number of tools `newly_read`, `no_longer_read`, `added` to and `removed` from the catalog, and read at a `new_commit` |
+| `summary.claims` | yes | per claim group, the number of (tool, term, role) keys `added`, `removed`, and `moved` (kept, but with another file, line or evidence line) |
+| `summary.links` | yes | direct dependency links `added`, `removed`, `rescoped`; `null` when either side has no `data/deplinks.json` (not compared, rather than "all new") |
+| `tools[].repo`, `name`, `categories` | yes | the tool, as in `data/tools/` |
+| `tools[].read` | when it changed | `newly_read`, `no_longer_read`, `added` (new in the catalog), `removed` (gone from the catalog) |
+| `tools[].error` | when `no_longer_read` | why, from `data/tools/`, cut to 200 characters |
+| `tools[].claims` | when `read` is set | number of (group, term, role) keys on the side where the tool was read. Its claims aren't listed as added or removed: a failed clone isn't a tool that stopped writing everything |
+| `tools[].commit` | when it changed | `[before, after]` |
+| `tools[].added`, `removed` | when any | claim group → list of `[term, role]` |
+| `tools[].moved` | when > 0 | number of claim keys whose evidence moved |
+| `tools[].links` | when any | `added`, `removed`: `{to, scope}`; `rescoped`: `{to, scope: [before, after]}`. Links are listed under the dependent tool (`from`) |
+
+Claim groups: `code` (`method: code`, `where: main`: the tool's own code), `code_other` (code calls found only in tests or examples), `dependency`, `readme`. Weak claims are left out, as on the site. Changes in `count` or `profile` alone aren't recorded. The file has one line per tool, so a diff shows which tools changed.
+
 ## `data/snapshots.json`
 
 The date each category was last mapped, i.e. when its repositories were read: `{"<slug>": "YYYY-MM-DD"}`. Written by `python -m plugmap run`. The site shows it as the data snapshot. Cite this date, not the date the site files were generated.

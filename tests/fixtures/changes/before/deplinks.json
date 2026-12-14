@@ -1,0 +1,40 @@
+{
+ "links": [
+  {
+   "from": "https://github.com/PyPSA/PyPSA",
+   "from_purl": "pkg:pypi/pypsa",
+   "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {
+     "registry": "pypi",
+     "name": "pvlib",
+     "file": "pyproject.toml",
+     "scope": "runtime"
+    }
+   ],
+   "scope": "runtime"
+  },
+  {
+   "from": "https://github.com/pvlib/pvlib-python",
+   "from_purl": "pkg:pypi/pvlib",
+   "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {
+     "registry": "pypi",
+     "name": "pypsa",
+     "file": "pyproject.toml",
+     "scope": "dev"
+    }
+   ],
+   "scope": "dev"
+  }
+ ]
+}

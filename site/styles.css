@@ -35,6 +35,10 @@
   --color-fill-write: #067949;
   --color-fill-neutral: #4e6a9a;
   --color-fill-ink: #101620;
+  /* The light end of the ink → neutral ramp, for "weakest" parts in the report's charts
+     (validated as an ordinal ramp with ink and neutral; 3.4:1 against the light surface, 3.7:1 against
+     the dark one, so the part reads as a mark). */
+  --color-fill-weak: #7d8da6;
   /* Term marks: logo tiles stay light in both themes so brand colours read as intended.
      Drawn fallbacks are tinted by kind: formats blue, sources green, standards amber, the rest slate. */
   --mark-bg: #ffffff;
@@ -81,6 +85,7 @@
   --color-fill-write: #47f6ad;
   --color-fill-neutral: #94a3b8;
   --color-fill-ink: #e2e8f0;
+  --color-fill-weak: #5f6f86;
   --mark-bg: #f1f5f9;
   --mark-border: #334155;
   --mark-format-bg: rgba(59, 130, 246, 0.16); --mark-format-ink: #93c5fd;
@@ -415,6 +420,57 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .acc-table tbody th { font-weight: 400; }
 .acc-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* Report: the headline, three figures, then one section per finding with its chart. */
+.rp-head p.small { font-size: 14px; }
+.rp-chart-title { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--color-black); }
+.page-head .rp-eyebrow { font-family: var(--font-heading); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--color-link); }
+.rp-head { max-width: 80ch; gap: 18px; }
+.page-head .rp-claim { max-width: 62ch; font-size: 22px; line-height: 1.45; font-weight: 500; color: var(--color-text); }
+.rp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 28px; margin-top: 4px; }
+.rp-tile { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 2px solid var(--color-black); color: inherit; text-decoration: none; }
+.rp-tile-value { font-family: var(--font-heading); font-size: 34px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: var(--color-black); }
+.page-head .rp-tile-label, .rp-tile-label { font-size: 14px; line-height: 1.45; color: var(--color-text-secondary); }
+.rp-tile:hover .rp-tile-label { color: var(--color-link); }
+.rp-summary { display: flex; flex-direction: column; gap: 4px; }
+.rp-summary ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.rp-summary li::marker { color: var(--color-link); font-weight: 700; }
+.rp-finding { max-width: 80ch; gap: 16px; }
+/* Room for the sticky header when #/report/<finding> scrolls a heading into view. */
+.rp-finding h2 { line-height: 1.15; scroll-margin-top: 104px; }
+.rp-finding h2:focus { outline: none; }
+.rp-finding h3 { margin-top: 8px; }
+.rp-finding > p { max-width: 72ch; }
+.rp-figure { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 8px 0 0; }
+.rp-svg { display: block; width: 100%; }
+.rp-svg text { font-family: var(--font-heading); font-size: 14px; fill: var(--color-text); }
+.rp-svg .rp-name { font-weight: 700; fill: var(--color-black); }
+.rp-svg a .rp-name { fill: var(--color-link); }
+.rp-svg a:hover .rp-name, .rp-svg a:focus .rp-name { text-decoration: underline; }
+.rp-svg a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.rp-svg .rp-val { font-size: 13px; fill: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.rp-svg .rp-small { font-size: 12px; fill: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.rp-svg .rp-grid { stroke: var(--color-border); stroke-width: 1; }
+.rp-svg .rp-spine { stroke: var(--color-black); stroke-width: 2; }
+.rp-svg .rp-ci { stroke: var(--color-fill-ink); stroke-width: 2; stroke-linecap: round; }
+.rp-svg .rp-dot { fill: var(--color-fill-ink); stroke: var(--color-bg); stroke-width: 2; }
+/* Series colours: a fill in the SVG, a background on the legend key. */
+.rp-ink { fill: var(--color-fill-ink); background: var(--color-fill-ink); }
+.rp-grey { fill: var(--color-fill-neutral); background: var(--color-fill-neutral); }
+.rp-weak { fill: var(--color-fill-weak); background: var(--color-fill-weak); }
+.rp-blue { fill: var(--color-fill-read); background: var(--color-fill-read); }
+.rp-green { fill: var(--color-fill-write); background: var(--color-fill-write); }
+.rp-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--color-text-secondary); }
+.rp-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.rp-key { flex: none; display: inline-block; width: 10px; height: 10px; }
+.rp-pair { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.rp-pair > .rp-figure { flex: 1 1 300px; }
+.rp-table summary { min-height: 24px; cursor: pointer; font-size: 14px; color: var(--color-link); }
+.rp-table[open] summary { margin-bottom: 8px; }
+.rp-list { margin: 0; padding-left: 20px; }
+.rp-list li + li { margin-top: 4px; }
+.rp-caveats { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.rp-caveats li::marker { color: var(--color-link); }
+
 .error { color: var(--color-error); }
 
 /* A term's name links to its page: quiet underline, link colour on hover. */
@@ -469,6 +525,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .matrix-row { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px 12px; }
   .matrix-row > [role="rowheader"] { grid-column: 1 / -1; }
   .matrix-head > :first-child { display: none; }
+  .page-head .rp-claim { font-size: 19px; }
+  .rp-tile-value { font-size: 30px; }
+  /* Long term names ("Vector GIS (Shapefile / GeoPackage)") keep clear of the chart's edge. */
+  .rp-svg .rp-name { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

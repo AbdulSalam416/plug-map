@@ -8,6 +8,7 @@
     site/data/converters.json   tools that read one format and write another (see converters.py)
     site/data/accuracy.json     a copy of data/accuracy.json (written by `plugmap accuracy` from the
                                 verdict files), for the About page; never edited by hand
+    site/data/report.json       the report page's numbers (see report.py)
 """
 import json
 import os
@@ -16,7 +17,7 @@ from collections import Counter, defaultdict
 
 import yaml
 
-from . import converters, snapshots
+from . import converters, report, snapshots
 from .accuracy import ACCURACY
 from .catalog import category_counts
 from .links import TIERS, build_links, compact, tool_key
@@ -115,6 +116,8 @@ def build_site_data(log=print):
         log("  site/data/accuracy.json: copied from data/accuracy.json")
     elif os.path.exists(site_accuracy):
         os.remove(site_accuracy)
+    # The report page's numbers, from the files written above and data/ (report.py).
+    has_report = report.build_report(vocab.terms, report.applied_layers(cfg), log=log) is not None
     proposals = []
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:
@@ -138,6 +141,7 @@ def build_site_data(log=print):
         "profiles": {p["id"]: p["label"] for p in load_profiles()},
         "tiers": list(TIERS),  # link tiers in links.json, strongest first
         "accuracy": os.path.exists(ACCURACY),  # site/data/accuracy.json is there for the About page
+        "report": has_report,  # site/data/report.json is there for the report page
         "layers": [{"id": "core", "title": "Core · every category", "file": "vocab/core.yml"}]
                   + [{"id": p, "title": p.replace("_", " ").title() + " pack", "file": f"vocab/packs/{p}.yml",
                       "used_by": [c["name"] for c in cfg["categories"] if p in c.get("pack", [])]}

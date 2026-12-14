@@ -6,6 +6,8 @@ The repositories were read on 11 October 2026 (the second run of that day, which
 
 The [accuracy sample](#accuracy-sample) below was re-drawn on the 14 December extraction; the first sample, on the 11 October extraction, is compared there.
 
+The site's report page (`#/report`) draws these findings together with a chart each, from numbers computed by a script: see [report.md](report.md).
+
 ## Coverage
 
 | Category | Catalog | Read | Any claim | Shows a specific plug | Read/write direction known |
@@ -63,7 +65,7 @@ Seed 20261214, drawn 14 December 2026 from the 14 December extraction (repositor
 | Dependency claims | 48 / 50 | 96% | 86–99% | 48 / 50 (same items) |
 | README claims | 48 / 50 | 96% | 86–99% | 44 / 50 |
 | Code claims only in tests or examples | 19 / 20 real I/O | 95% | 76–99% | 20 / 20 |
-| Links, tier `names` (all 20) | 20 / 20 | 100% | 84–100% | 18 / 20 |
+| Links, tier `names` (20 of 21) | 20 / 20 | 100% | 84–100% | 18 / 20 |
 | Links, tier `domain` | 30 / 30 | 100% | 89–100% | 29 / 30 |
 | Links, tier `container` | 30 / 30 | 100% | 89–100% | 28 / 30 |
 | Direct dependency links | 30 / 30 | 100% | 89–100% | 30 / 30 (same items) |

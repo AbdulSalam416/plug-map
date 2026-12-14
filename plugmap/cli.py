@@ -147,13 +147,20 @@ class _NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class _SiteServer(socketserver.ThreadingTCPServer):
+    """Threaded, with a longer listen queue: the site fetches its data files in parallel (eight at
+    once with the report), and a single-threaded server with a queue of 5 drops some of them."""
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 64
+
+
 def cmd_serve(a):
     site = os.path.join(ROOT, "site")
     if not os.path.exists(os.path.join(SITE_DATA, "index.json")):
         sys.exit("No site data yet: run `python -m plugmap site` first.")
     handler = partial(_NoCacheHandler, directory=site)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", a.port), handler) as httpd:
+    with _SiteServer(("127.0.0.1", a.port), handler) as httpd:
         print(f"Plug Map on http://localhost:{a.port}  (Ctrl+C to stop)")
         try:
             httpd.serve_forever()

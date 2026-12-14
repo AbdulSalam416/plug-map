@@ -55,6 +55,10 @@ FIXED_FORM = {".f", ".for", ".f77", ".F", ".FOR"}
 # A string literal that could be a variable name, for profiles ("t2m", 'air_temperature').
 NAME_LITERAL = re.compile(r"""["']([A-Za-z][A-Za-z0-9_]{1,100})["']""")
 MAX_PROFILE = 100  # names kept per claim
+# A call's arguments are followed over at most this many code lines; a bare-name first argument
+# is looked up as far back.
+SPAN_LINES = 30
+FIRST_NAME = re.compile(r"\(\s*([A-Za-z_]\w*)\s*[,)]")
 
 
 def norm_dir(name):
@@ -213,6 +217,70 @@ def source_files(repo_dir, exts):
             yield path
 
 
+def _balanced(rows, k, col):
+    """Code from rows[k] at col until the brackets opened after col close again, or until the
+    end of a line with none open; continued over at most SPAN_LINES lines. String literals are
+    skipped, so a ")" in a path doesn't end the call."""
+    depth, out, quote = 0, [], None
+    for j in range(k, min(len(rows), k + SPAN_LINES)):
+        text = rows[j][2]
+        start = col if j == k else 0
+        for p in range(start, len(text)):
+            ch = text[p]
+            if quote:
+                if ch == quote and text[p - 1] != "\\":
+                    quote = None
+            elif ch in "\"'":
+                quote = ch
+            elif ch in "([{":
+                depth += 1
+            elif ch in ")]}":
+                depth -= 1
+                if depth <= 0:
+                    out.append(text[start:p + 1])
+                    return "".join(out)
+        out.append(text[start:])
+        quote = None
+        if depth <= 0:
+            break
+    return "".join(out)
+
+
+def call_args(rows, k, m):
+    """The argument list of the call a code pattern matched (m, in rows[k]), from "(" to the
+    matching ")", over several lines if needed. When the first argument is a bare name, the
+    right-hand side of its last assignment in the SPAN_LINES lines above is added on a line of
+    its own, so `path = f"{d}/gdp.tif"` ... `open_dataarray(path)` shows the path."""
+    code = rows[k][2]
+    col = m.end() - 1 if code[m.end() - 1:m.end()] == "(" else code.find("(", m.end())
+    if col < 0:
+        return ""
+    args = _balanced(rows, k, col)
+    first = FIRST_NAME.match(args)
+    if first:
+        assign = re.compile(r"\s*" + re.escape(first.group(1)) + r"\s*(=(?!=)|<-)")
+        for j in range(k - 1, max(-1, k - SPAN_LINES), -1):
+            a = assign.match(rows[j][2])
+            if a:
+                args += "\n" + _balanced(rows, j, a.end())
+                break
+    return args
+
+
+def conditions_hold(when, rows, k, m, file_code):
+    """Whether a match meets its pattern's conditions (vocab: if_args, unless_args, if_file)."""
+    if_args, unless_args, if_file = when
+    if if_file and not if_file.search(file_code):
+        return False
+    if if_args or unless_args:
+        args = call_args(rows, k, m)
+        if if_args and not if_args.search(args):
+            return False
+        if unless_args and unless_args.search(args):
+            return False
+    return True
+
+
 def file_profile(vocab, term, code):
     """Profile entries for one format in one file's code: "cf:air_temperature", "cf_conventions"…"""
     literals = set(NAME_LITERAL.findall(code))
@@ -248,11 +316,17 @@ def claims(vocab, repo_dir):
                 lines = f.readlines()
         except OSError:
             continue
-        code_parts, here = [], set()
-        for i, s, code in code_lines(lines, ext):
-            code_parts.append(code)
-            for term, role, term_exts, rx in vocab.code:
-                if ext in term_exts and rx.search(code):
+        rows = list(code_lines(lines, ext))
+        code_parts, here, joined = [code for _, _, code in rows], set(), None
+        for k, (i, s, code) in enumerate(rows):
+            for n, (term, role, term_exts, rx) in enumerate(vocab.code):
+                m = rx.search(code) if ext in term_exts else None
+                if m and vocab.code_when[n]:
+                    if joined is None:
+                        joined = "".join(code_parts)
+                    if not conditions_hold(vocab.code_when[n], rows, k, m, joined):
+                        continue
+                if m:
                     c = found.get((term, role))
                     if not c:
                         c = found[(term, role)] = {"term": term, "role": role, "method": "code", "weak": False,
@@ -262,7 +336,6 @@ def claims(vocab, repo_dir):
                     if "where" not in c or PRIORITY[place] < PRIORITY[c["where"]]:
                         c.update(evidence=s[:180], file=rel, line=i, where=place)
         if place == "main":
-            joined = None
             for term, role in here:
                 if term in vocab.profiles and role in ("reads", "writes"):
                     joined = joined if joined is not None else "".join(code_parts)

@@ -34,6 +34,8 @@ terms:
     languages:
     - python
     pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\(|netCDF4\.Dataset\s*\((?![^)]*[''\"](w|a)[''\"])'
+    # xarray also opens GRIB, GeoTIFF and Zarr: not NetCDF when the engine or the path says so
+    unless_args: 'engine\s*=\s*[''"](cfgrib|rasterio|zarr|pynio)[''"]|[''"][^''"\n]*\.(tiff?|grib2?|grb2?|zarr)/?[''"]'
   - role: reads
     languages:
     - julia
@@ -273,6 +275,11 @@ terms:
     languages:
     - python
     pattern: '\bopen_zarr\s*\('
+  - role: reads
+    languages:
+    - python
+    pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\('
+    if_args: 'engine\s*=\s*[''"]zarr[''"]|[''"][^''"\n]*\.zarr/?[''"]'
   - role: writes
     languages:
     - python
@@ -377,6 +384,11 @@ terms:
     languages:
     - python
     pattern: '\brasterio\.open\s*\((?![^)]*[''\"]w)|\bopen_rasterio\s*\('
+  - role: reads
+    languages:
+    - python
+    pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\('
+    if_args: 'engine\s*=\s*[''"]rasterio[''"]|[''"][^''"\n]*\.tiff?[''"]'
   - role: reads
     languages:
     - r

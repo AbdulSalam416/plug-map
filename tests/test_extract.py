@@ -1,13 +1,15 @@
 import os
+import re
 import tempfile
 import unittest
 from unittest import mock
 
+from plugmap import vocab as vocab_module
 from plugmap.extract import code, deps
 from plugmap.harvest import top_files
 from plugmap.pipeline import extract_tool, home_terms
 from plugmap.purl import from_repo_url, purl_for
-from plugmap.vocab import Vocabulary, pack_names
+from plugmap.vocab import Vocabulary, pack_names, validate
 
 REPO = os.path.join(os.path.dirname(__file__), "fixtures", "sample_repo")
 
@@ -182,6 +184,62 @@ class MultiLanguageTest(unittest.TestCase):
                          "names in comments don't count")
         self.assertNotIn("profile", self.by[("netcdf", "reads")])
 
+
+
+def claims_for(files, vocab=None):
+    """Code claims for a throwaway repository: {relative path: source}."""
+    with tempfile.TemporaryDirectory() as d:
+        for rel, src in files.items():
+            os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+            with open(os.path.join(d, rel), "w") as f:
+                f.write(src)
+        found, _ = code.claims(vocab or Vocabulary(pack_names()), d)
+    return {(c["term"], c["role"]): c for c in found}
+
+
+class CallConditionsTest(unittest.TestCase):
+    """Conditions on code patterns (if_args, unless_args, if_file in the vocabulary)."""
+
+    def test_call_args_span_lines_and_follow_a_bare_name(self):
+        src = ('p = os.path.join(\n    d,\n    f"GDP{y}.tif",\n)\n'
+               'ds = xr.open_dataset(\n    p,  # the path\n    engine="cfgrib",\n)\nnext_line(1)\n')
+        rows = list(code.code_lines(src.splitlines(True), ".py"))
+        k = next(n for n, r in enumerate(rows) if "open_dataset" in r[2])
+        m = re.search(r"open_dataset\s*\(", rows[k][2])
+        args = code.call_args(rows, k, m)
+        self.assertIn('engine="cfgrib"', args)
+        self.assertNotIn("next_line", args)
+        self.assertIn('f"GDP{y}.tif"', args, "the bare first argument's assignment is added")
+
+    def test_xarray_opens_of_other_formats_are_not_netcdf(self):
+        by = claims_for({"pkg/grib.py": 'ds = xr.open_dataset(\n    grib_path,\n    engine="cfgrib",\n)\n',
+                         "pkg/gdp.py": 'path = os.path.join(d, "downloads", f"GDP{y}.tif")\n'
+                                       'gdp = xarray.open_dataarray(path)\n',
+                         "pkg/store.py": 'ds = xr.open_dataset(store, chunks={}, engine="zarr")\n'})
+        self.assertNotIn(("netcdf", "reads"), by)
+        self.assertEqual(by[("raster_gis", "reads")]["file"], "pkg/gdp.py")
+        self.assertEqual(by[("zarr", "reads")]["file"], "pkg/store.py")
+        by = claims_for({"pkg/era5.py": 'ds = xr.open_dataset(path, engine="h5netcdf")\n'})
+        self.assertIn(("netcdf", "reads"), by)
+        self.assertNotIn(("raster_gis", "reads"), by)
+
+    def test_conditions_are_checked_by_validate(self):
+        with mock.patch("plugmap.vocab._load", side_effect=self._vocab_with({"if_args": "(", "when": "x"})):
+            problems = validate()
+        self.assertTrue(any("if_args must be a regex" in p for p in problems), problems)
+        self.assertTrue(any("unknown code field" in p for p in problems), problems)
+
+    @staticmethod
+    def _vocab_with(extra):
+        real = vocab_module._load
+
+        def load(path):
+            data = real(path)
+            if path.endswith("core.yml"):
+                data = dict(data, terms=[dict(t) for t in data["terms"]])
+                data["terms"][0]["code"] = [dict(data["terms"][0]["code"][0], **extra)]
+            return data
+        return load
 
 
 class ManifestTest(unittest.TestCase):

@@ -80,6 +80,25 @@ pattern: '\.to_netcdf\s*\(|netCDF4\.Dataset\s*\([^)]*[''"](w|a)[''"]'
 
 Add a case to `tests/test_vocab.py` for each fix like this, so it stays fixed.
 
+**Conditions, when one line isn't enough.** A pattern is matched line by line, but a call's arguments often run over several lines, and a method name can belong to another library or to the project itself. Three optional fields on a code pattern, each a regex (case-sensitive, `^`/`$` per line), narrow it down:
+
+| field | the match counts only if |
+|---|---|
+| `if_args` | the call's arguments match |
+| `unless_args` | the call's arguments don't match |
+| `if_file` | the code of the file with the call (comments and docstrings left out) matches somewhere, e.g. it imports the library |
+
+The arguments are the text from the call's `(` to its matching `)`, over up to 30 lines, comments left out. When the first argument is a bare name, the right-hand side of its last assignment in the 30 lines above is added on a line of its own, so a path built just before the call counts:
+
+```yaml
+- role: reads                     # xarray opens GRIB, GeoTIFF and Zarr too
+  languages: [python]
+  pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\('
+  unless_args: 'engine\s*=\s*[''"](cfgrib|rasterio|zarr|pynio)[''"]|[''"][^''"\n]*\.(tiff?|grib2?|grb2?|zarr)/?[''"]'
+```
+
+`python -m plugmap validate` checks that the conditions compile and that a code pattern has no other fields.
+
 **README patterns** run per line on cleaned text (badges, images, HTML and code blocks removed). Keep them specific: `\beia\b` rather than `eia`. For `kind: ecosystem`, a match also needs a usage word on the same line ("based on", "uses", "export", "compatible", …; see `settings.ecosystem_usage_words` in `core.yml`). That keeps "thanks to the PyPSA community" from counting.
 
 **Other languages.** Fortran is case-insensitive, so start Fortran patterns with `(?i)`. C and C++ share most I/O libraries (netCDF-C, HDF5, GDAL), so list both: `languages: [c, cpp]`. Data-source patterns that match an API host or dataset name, such as `api\.eia\.gov`, work in every language. General formats (CSV, JSON, Excel, YAML) are only scanned in Python, Julia and R.

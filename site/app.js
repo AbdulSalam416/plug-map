@@ -155,7 +155,7 @@
     } else if (view === 'about') {
       renderAbout();
     } else if (view === 'report') {
-      if (D.report) { renderReport(); } else { reportMissing(); }
+      if (D.report) { renderReport(); } else { reportPageMissing(); }
     } else {
       renderOverview();
     }
@@ -1600,7 +1600,7 @@
   }
 
   // The page loads without data/report.json (an older build, or a failed request); say so on #/report.
-  function reportMissing() {
+  function reportPageMissing() {
     add(main, crumbs([{ label: 'Report' }]));
     add(main, h('section', { class: 'page-head' }, h('h1', null, 'Report'),
       h('p', null, D.raw.report ? 'The report’s numbers (data/report.json) could not be loaded. Reload the page to try again.'

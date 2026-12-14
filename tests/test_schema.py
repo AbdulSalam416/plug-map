@@ -99,9 +99,36 @@ class OtherSchemasTest(unittest.TestCase):
 
     def test_snapshots(self):
         v = validator("snapshots.schema.json")
-        self.assertEqual(v.errors({"energy-storage": "2026-10-11"}), [])
-        self.assertTrue(v.errors({"Energy Storage": "2026-10-11"}))
-        self.assertTrue(v.errors({"energy-storage": "11.10.2026"}))
+        day = {"read": "2026-10-11", "read_from": "2026-10-11", "extracted": "2026-10-11"}
+        self.assertEqual(v.errors({"energy-storage": day}), [])
+        self.assertEqual(v.errors({"energy-storage": dict(day, extracted="2026-12-20", extractor="0123456789ab")}), [])
+        self.assertTrue(v.errors({"Energy Storage": day}))
+        self.assertTrue(v.errors({"energy-storage": dict(day, read="11.10.2026")}))
+        self.assertTrue(v.errors({"energy-storage": {"read": "2026-10-11"}}), "all three dates")
+        self.assertTrue(v.errors({"energy-storage": dict(day, extractor="v1")}))
+        self.assertTrue(v.errors({"energy-storage": "2026-10-11"}), "the older format is read, not written")
+
+    def test_snapshot_dates_agree(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        os.makedirs(os.path.join(tmp, "tools"))
+        os.makedirs(os.path.join(tmp, "claims"))
+        tool = {"name": "x", "repo": "https://github.com/x/y", "category": "c", "sub_category": "s", "description": "",
+                "stars": 0, "last_commit": "", "read": True, "error": None, "commit": "a" * 40, "source_files": 0,
+                "purl": None, "purl_basis": None}
+        with open(os.path.join(tmp, "tools", "c.json"), "w", encoding="utf-8") as f:
+            json.dump([dict(tool, read_on="2026-10-11"), dict(tool, read_on="2026-12-01")], f)
+        open(os.path.join(tmp, "claims", "c.jsonl"), "w").close()
+
+        def problems(entry):
+            with open(os.path.join(tmp, "snapshots.json"), "w", encoding="utf-8") as f:
+                json.dump({"c": entry}, f)
+            return [p for p in schema.validate_data(tmp) if "snapshots.json" in p]
+
+        good = {"read": "2026-12-01", "read_from": "2026-10-11", "extracted": "2026-12-20"}
+        self.assertEqual(problems(good), [])
+        self.assertTrue(problems(dict(good, read_from="2026-12-01")), "read_from is the earliest read_on")
+        self.assertTrue(problems(dict(good, extracted="2026-11-01")), "claims can't be extracted before the read")
 
     def test_changes_output_matches_its_schema(self):
         rec = changes.compare(changes.load(changes.DirSource(os.path.join(FIXTURES, "before"))),

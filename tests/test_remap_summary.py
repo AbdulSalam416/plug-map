@@ -43,16 +43,27 @@ class RemapSummaryTest(unittest.TestCase):
         _write(self.before, "renewable-energy", "2026-10-11", [{"read": True}, {"read": False}],
                [WRITES, TEST_ONLY, README, WEAK])
         stats = category_stats(self.before)["renewable-energy"]
-        self.assertEqual(stats, {"snapshot": "2026-10-11", "tools": 2, "read": 1, "claims": 3, "rw": 1},
-                         "weak claims and test-only calls are left out, as on the site")
+        self.assertEqual(stats, {"snapshot": "2026-10-11", "extracted": "2026-10-11", "tools": 2, "read": 1,
+                                 "claims": 3, "rw": 1},
+                         "weak claims and test-only calls are left out, as on the site; one date reads as both")
 
     def test_changes_per_category(self):
         _write(self.before, "renewable-energy", "2026-10-11", [{"read": True}], [WRITES])
-        _write(self.after, "renewable-energy", "2026-11-01", [{"read": True}, {"read": True}], [WRITES, README])
-        _write(self.after, "energy-storage", "2026-11-01", [{"read": True}], [README])
+        _write(self.after, "renewable-energy", {"read": "2026-11-01", "read_from": "2026-11-01", "extracted": "2026-11-01"},
+               [{"read": True}, {"read": True}], [WRITES, README])
+        _write(self.after, "energy-storage", {"read": "2026-11-01", "read_from": "2026-11-01", "extracted": "2026-11-01"},
+               [{"read": True}], [README])
         table = summary(self.before, self.after)
-        self.assertIn("| Renewable Energy | 2026-10-11 → 2026-11-01 | 1 → 2 (+1) / 2 | 1 → 2 (+1) | 1 |", table)
-        self.assertIn("| Energy Storage | 2026-11-01 (new) | 1 (new) / 1 | 1 (new) | 0 (new) |", table)
+        self.assertIn("| Renewable Energy | 2026-10-11 → 2026-11-01 | 2026-10-11 → 2026-11-01 | 1 → 2 (+1) / 2 "
+                      "| 1 → 2 (+1) | 1 |", table)
+        self.assertIn("| Energy Storage | 2026-11-01 (new) | 2026-11-01 (new) | 1 (new) / 1 | 1 (new) | 0 (new) |", table)
+
+    def test_reextraction_keeps_the_read_date(self):
+        _write(self.before, "renewable-energy", "2026-10-11", [{"read": True}], [WRITES])
+        _write(self.after, "renewable-energy", {"read": "2026-10-11", "read_from": "2026-10-11", "extracted": "2026-12-20"},
+               [{"read": True}], [WRITES, README])
+        self.assertIn("| Renewable Energy | 2026-10-11 | 2026-10-11 → 2026-12-20 | 1 / 1 | 1 → 2 (+1) | 1 |",
+                      summary(self.before, self.after))
 
 
 if __name__ == "__main__":

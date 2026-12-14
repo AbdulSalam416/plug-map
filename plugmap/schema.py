@@ -218,4 +218,28 @@ def validate_data(data_dir=DATA_DIR, max_per_file=20):
         problems.append(f"data/: {slug} has {'claims but no tools' if slug in claims else 'tools but no claims'} file")
     for slug in sorted((claims | tools) - set(snaps)):
         problems.append(f"data/snapshots.json: no date for {slug}")
+    problems += _check_dates(data_dir, snaps, tools)
+    return problems
+
+
+def _check_dates(data_dir, snaps, slugs):
+    """Read dates agree: read_from <= read <= extracted, and where the tools record `read_on`,
+    `read` and `read_from` are its latest and earliest value."""
+    problems = []
+    for slug, s in sorted(snaps.items()):
+        if not isinstance(s, dict) or not all(isinstance(s.get(k), str) for k in ("read", "read_from", "extracted")):
+            continue  # the schema reports it
+        if not s["read_from"] <= s["read"] <= s["extracted"]:
+            problems.append(f"data/snapshots.json: {slug}: expected read_from <= read <= extracted")
+        if slug not in slugs:
+            continue
+        with open(os.path.join(data_dir, "tools", slug + ".json"), encoding="utf-8") as f:
+            try:
+                tools = [t for t in json.load(f) if isinstance(t, dict) and t.get("read")]
+            except json.JSONDecodeError:
+                continue
+        days = sorted(t["read_on"] for t in tools if isinstance(t.get("read_on"), str))
+        if days and len(days) == len(tools) and (days[0], days[-1]) != (s["read_from"], s["read"]):
+            problems.append(f"data/snapshots.json: {slug}: read_from/read should be {days[0]}/{days[-1]}, "
+                            f"the earliest and latest read_on in data/tools/{slug}.json")
     return problems

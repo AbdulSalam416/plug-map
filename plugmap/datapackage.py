@@ -28,7 +28,8 @@ PACKAGE = {
         "(file and line of code, declared dependency, or README sentence) pinned to a commit; plus every "
         "declared dependency and the direct dependency links between tools. Plug Map shows shared formats, "
         "not verified compatibility.\n\n"
-        "Cite the snapshot date of each category in data/snapshots.json. Field documentation: docs/claims.md. "
+        "Cite the date each category's repositories were read: `read` in data/snapshots.json (`extracted` "
+        "is when the claims were made from them). Field documentation: docs/claims.md. "
         "The data is CC BY 4.0, except fields that keep their source's licence: `stars` and `last_commit` "
         "in data/tools come from ecosyste.ms (CC BY-SA 4.0) through the catalog, and evidence quotes come "
         "from each tool's repository under its own licence. See LICENSE-DATA.md."),
@@ -55,11 +56,13 @@ KINDS = {
     "deplinks.schema.json": ("deplinks", "Direct dependency links",
                              "Tool A declares tool B's package as a dependency, across every mapped category."),
     "snapshots.schema.json": ("snapshots", "Snapshot dates",
-                              "The date each category was last mapped. Cite this date."),
+                              "Per category: when its repositories were read (`read`; cite this date) and when "
+                              "its claims were extracted from them (`extracted`)."),
     "catalog_counts.schema.json": ("catalog-counts", "Catalog counts",
                                    "Number of catalog projects per category at the last catalog fetch."),
     "changes.schema.json": ("changes", "Changes in the re-map of {name}",
-                            "What changed per tool between the previous snapshot and this one."),
+                            "What changed per tool between the previous snapshot and this one (named after the "
+                            "read date; a re-extraction from the same commits adds `.extracted-<date>`)."),
 }
 
 

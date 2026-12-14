@@ -24,13 +24,15 @@
         "error": {"type": ["string", "null"], "description": "Why not, if read is false."},
         "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$", "description": "Commit hash read."},
         "source_files": {"type": "integer", "minimum": 0},
+        "read_on": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Day the recorded commit was obtained from the repository (kept while the commit stays the same). Absent in data mapped before it was recorded: then the category's `read` date in data/snapshots.json applies."},
         "purl": {"type": ["string", "null"], "pattern": "^pkg:[a-z]+/", "description": "Package-URL; null when none could be made."},
         "purl_basis": {"type": ["string", "null"], "pattern": "^(declared in .+|repository)$"},
         "warning": {"type": "string", "description": "Read, but possibly with fewer source files than the current sparse checkout list."}
       },
       "if": {"properties": {"read": {"const": true}}},
       "then": {"properties": {"commit": {"type": "string"}, "error": {"type": "null"}}},
-      "else": {"properties": {"commit": {"type": "null"}, "error": {"type": "string"}, "source_files": {"const": 0}}}
+      "else": {"properties": {"commit": {"type": "null"}, "error": {"type": "string"}, "source_files": {"const": 0}, "read_on": false}}
     }
   }
 }

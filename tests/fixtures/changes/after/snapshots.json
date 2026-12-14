@@ -1,4 +1,4 @@
 {
- "energy-storage": "2026-11-01",
- "renewable-energy": "2026-11-01"
+ "energy-storage": {"extracted": "2026-11-01", "read": "2026-11-01", "read_from": "2026-11-01"},
+ "renewable-energy": {"extracted": "2026-11-01", "read": "2026-11-01", "read_from": "2026-11-01"}
 }

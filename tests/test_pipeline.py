@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from plugmap import aggregate, cli, datapackage, deplinks, harvest, pipeline
+from plugmap import aggregate, cli, datapackage, deplinks, harvest, pipeline, schema, snapshots
 from plugmap import catalog as cli_catalog
 from plugmap.harvest import repo_dir, top_files
 from plugmap.paths import load_config, project_repo
@@ -118,6 +118,202 @@ class PipelineTest(unittest.TestCase):
             links = json.load(f)["links"]
         self.assertEqual([(x["from"], x["to"], x["commit"]) for x in links],
                          [(URL, pvlib["repo"], commit)], "links cross into categories not re-mapped")
+
+    # ------------------------------------------------ read and extraction dates, --reextract
+
+    def clone(self, commit, sparse=True):
+        """A cached clone of the fixture at `commit` (HEAD written as git would), used as the
+        cache folder of every repository URL."""
+        clone = os.path.join(self.tmp, "clone")
+        if os.path.isdir(clone):
+            shutil.rmtree(clone)
+        shutil.copytree(REPO, clone)
+        os.makedirs(os.path.join(clone, ".git", "info"))
+        with open(os.path.join(clone, ".git", "HEAD"), "w") as f:
+            f.write(commit + "\n")
+        if sparse:
+            with open(os.path.join(clone, ".git", "info", "sparse-checkout"), "w") as f:
+                f.write("\n".join(harvest.SPARSE) + "\n")
+        self.rec.update(dir=clone, commit=commit)
+        return clone
+
+    def map_on(self, day, **kw):
+        with mock.patch.object(snapshots, "today", lambda: day):
+            pipeline.run_category("Renewable Energy", log=lambda *a: None, **kw)
+        with open(os.path.join(self.tmp, "snapshots.json"), encoding="utf-8") as f:
+            snap = json.load(f)["renewable-energy"]
+        with open(os.path.join(self.d["tools"], "renewable-energy.json"), encoding="utf-8") as f:
+            tool = json.load(f)[0]
+        with open(os.path.join(self.d["claims"], "renewable-energy.jsonl"), encoding="utf-8") as f:
+            claims = f.read()
+        return snap, tool, claims
+
+    def first_map(self, commit="a" * 40):
+        """Mapped on 11 Oct 2026, cloning the repository that day."""
+        clone = self.clone(commit)
+        self.rec["fetched"] = True
+        snap, tool, claims = self.map_on("2026-10-11")
+        del self.rec["fetched"]
+        self.assertEqual((snap["read"], snap["read_from"], snap["extracted"], tool["read_on"]),
+                         ("2026-10-11",) * 4)
+        return clone, claims
+
+    def test_reextraction_keeps_the_read_date(self):
+        clone, claims = self.first_map()
+        with mock.patch.object(harvest, "repo_dir", lambda url: clone):
+            snap, tool, again = self.map_on("2026-12-20", reextract=True)
+        self.assertEqual((snap["read"], snap["read_from"]), ("2026-10-11", "2026-10-11"),
+                         "the repositories weren't read again")
+        self.assertEqual(snap["extracted"], "2026-12-20")
+        self.assertEqual(snap["extractor"], snapshots.extractor_state())
+        self.assertRegex(snap["extractor"], r"^[0-9a-f]{12}$")
+        self.assertEqual((tool["read_on"], tool["commit"]), ("2026-10-11", "a" * 40))
+        self.assertNotIn("warning", tool)
+        self.assertEqual(again, claims, "same commit, same rules, same claims")
+        self.assertEqual(schema.Validator(schema.load_schema("snapshots.schema.json")).errors(
+            {"renewable-energy": snap}), [])
+
+    def test_cached_clone_at_the_recorded_commit_keeps_the_read_date(self):
+        """A run without --refresh or --reextract that reuses the cache is a re-extraction too."""
+        self.first_map()
+        snap, tool, _ = self.map_on("2026-12-20")
+        self.assertEqual((snap["read"], snap["extracted"], tool["read_on"]), ("2026-10-11", "2026-12-20", "2026-10-11"))
+
+    def test_older_data_without_read_on(self):
+        """Tools mapped before read_on was recorded take the category's date."""
+        self.first_map()
+        path = os.path.join(self.d["tools"], "renewable-energy.json")
+        with open(path, encoding="utf-8") as f:
+            tools = json.load(f)
+        for t in tools:
+            del t["read_on"]
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(tools, f)
+        with open(os.path.join(self.tmp, "snapshots.json"), "w", encoding="utf-8") as f:
+            json.dump({"renewable-energy": "2026-10-11"}, f)  # the older format
+        snap, tool, _ = self.map_on("2026-12-20")
+        self.assertEqual((snap["read"], snap["extracted"], tool["read_on"]), ("2026-10-11", "2026-12-20", "2026-10-11"))
+
+    def test_new_commit_updates_the_read_date(self):
+        self.first_map()
+        self.rec["fetched"] = True  # cloned again (--refresh, or no cached clone)
+        self.clone("b" * 40)
+        snap, tool, _ = self.map_on("2026-12-20")
+        self.assertEqual((snap["read"], snap["read_from"], snap["extracted"]), ("2026-12-20",) * 3)
+        self.assertEqual((tool["read_on"], tool["commit"]), ("2026-12-20", "b" * 40))
+
+    def test_refetched_at_the_same_commit(self):
+        """--refresh clones again: the commit was obtained (again) that day."""
+        self.first_map()
+        self.rec["fetched"] = True
+        snap, tool, _ = self.map_on("2026-12-20", refresh=True)
+        self.assertEqual((snap["read"], tool["read_on"]), ("2026-12-20", "2026-12-20"))
+
+    def test_cache_moved_by_another_category(self):
+        """The cache is at a new commit because another category's run cloned it: that run's date,
+        not today. Unknown elsewhere: today."""
+        self.first_map()
+        self.clone("c" * 40)  # cached, not fetched in this run
+        with open(os.path.join(self.d["tools"], "energy-systems.json"), "w", encoding="utf-8") as f:
+            json.dump([{"repo": URL, "read": True, "commit": "c" * 40, "read_on": "2026-11-01"}], f)
+        snap, tool, _ = self.map_on("2026-12-20")
+        self.assertEqual((snap["read"], tool["read_on"]), ("2026-11-01", "2026-11-01"))
+        self.clone("e" * 40)
+        snap, tool, _ = self.map_on("2026-12-21")
+        self.assertEqual((snap["read"], tool["read_on"]), ("2026-12-21", "2026-12-21"))
+
+    def test_reextract_refuses_without_the_recorded_clone(self):
+        clone, claims = self.first_map()
+        tools_path = os.path.join(self.d["tools"], "renewable-energy.json")
+        with open(tools_path, encoding="utf-8") as f:
+            tools_before = f.read()
+        missing = os.path.join(self.tmp, "no-such-clone")
+        for repo_dir_, why in ((missing, "no cached clone"), (clone, "cached clone is at " + "b" * 40)):
+            if repo_dir_ == clone:
+                self.clone("b" * 40)
+            with mock.patch.object(harvest, "repo_dir", lambda url: repo_dir_), \
+                    mock.patch.object(harvest, "harvest_many", side_effect=AssertionError("cloned")), \
+                    self.assertRaises(SystemExit) as stop:
+                self.map_on("2026-12-20", reextract=True)
+            self.assertIn(URL, str(stop.exception))
+            self.assertIn(why, str(stop.exception))
+            self.assertIn("a" * 40, str(stop.exception), "names the recorded commit")
+        with open(os.path.join(self.d["claims"], "renewable-energy.jsonl"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), claims, "nothing written")
+        with open(tools_path, encoding="utf-8") as f:
+            self.assertEqual(f.read(), tools_before)
+        with open(os.path.join(self.tmp, "snapshots.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["renewable-energy"]["extracted"], "2026-10-11")
+
+    def test_reextract_refuses_unmapped_tools(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.map_on("2026-12-20", reextract=True)
+        self.assertIn("not mapped yet", str(stop.exception))
+        self.first_map()
+        with open(os.path.join(self.d["tools"], "renewable-energy.json"), "w", encoding="utf-8") as f:
+            json.dump([], f)  # the catalog now lists a tool that was never mapped
+        got, problems = pipeline.cached_harvest("Renewable Energy")
+        self.assertEqual(problems, [f"Renewable Energy: {URL}: new in the catalog, no recorded commit"])
+
+    def test_reextract_keeps_unread_tools_unread(self):
+        self.first_map()
+        path = os.path.join(self.d["tools"], "renewable-energy.json")
+        with open(path, encoding="utf-8") as f:
+            tools = json.load(f)
+        tools[0].update(read=False, error="fatal: repository not found", commit=None)
+        del tools[0]["read_on"]
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(tools, f)
+        with mock.patch.object(harvest, "from_cache", side_effect=AssertionError("read")):
+            snap, tool, claims = self.map_on("2026-12-20", reextract=True)
+        self.assertEqual((tool["read"], tool["error"], claims), (False, "fatal: repository not found", ""))
+        self.assertEqual((snap["read"], snap["extracted"]), ("2026-10-11", "2026-12-20"), "no tool read: kept")
+
+    def test_reextract_with_an_older_sparse_list(self):
+        """Updating the sparse checkout would download files, so it isn't done: a warning instead."""
+        self.first_map()
+        clone = self.clone("a" * 40, sparse=False)
+        with mock.patch.object(harvest, "repo_dir", lambda url: clone):
+            snap, tool, _ = self.map_on("2026-12-20", reextract=True)
+        self.assertIn("not run", tool["warning"])
+
+    def test_run_reextract_command(self):
+        """`run --reextract` checks every category first, clones nothing, and still refreshes
+        data/deps from the cache."""
+        clone, _ = self.first_map()
+        deps_dir, deplinks_path = os.path.join(self.tmp, "deps"), os.path.join(self.tmp, "deplinks.json")
+
+        def run(*args):
+            with mock.patch.object(cli_catalog, "fetch", side_effect=AssertionError("fetched the catalog")), \
+                    mock.patch.object(cli_catalog, "catalog_path", lambda: REPO), \
+                    mock.patch.object(harvest, "harvest_many", side_effect=AssertionError("cloned")), \
+                    mock.patch.object(deplinks, "TOOLS_DIR", self.d["tools"]), \
+                    mock.patch.object(deplinks, "DEPS_DIR", deps_dir), \
+                    mock.patch.object(deplinks, "DEPLINKS", deplinks_path), \
+                    mock.patch.object(harvest, "repo_dir", lambda url: clone), \
+                    mock.patch.object(snapshots, "today", lambda: "2026-12-20"), \
+                    mock.patch.object(datapackage, "write"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                cli.main(["run", "--category", "Renewable Energy", *args])
+
+        run("--reextract")
+        with open(os.path.join(deps_dir, "renewable-energy.json"), encoding="utf-8") as f:
+            tool = json.load(f)["tools"][0]
+        self.assertEqual(tool["commit"], "a" * 40)
+        self.assertNotIn("skipped", tool, "dependencies recorded from the cache")
+        with open(os.path.join(self.d["site"], "index.json"), encoding="utf-8") as f:
+            index = json.load(f)
+        self.assertEqual(index["snapshot"], {"first": "2026-10-11", "last": "2026-10-11"}, "the read date, as before")
+        self.assertEqual(index["extracted"], {"first": "2026-12-20", "last": "2026-12-20"})
+        cat = next(c for c in index["cats"] if c["slug"] == "renewable-energy")
+        self.assertEqual((cat["mapped"], cat["extracted"]), ("2026-10-11", "2026-12-20"))
+
+        self.clone("b" * 40)
+        with self.assertRaises(SystemExit) as stop:
+            run("--reextract")
+        self.assertIn("Nothing was written", str(stop.exception))
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            run("--reextract", "--refresh")
 
     def test_repo_url_comes_from_config(self):
         pipeline.run_category("Renewable Energy", log=lambda *a: None)

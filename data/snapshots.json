@@ -1,5 +1,5 @@
 {
- "energy-storage": {"extracted": "2026-10-11", "read": "2026-10-11", "read_from": "2026-10-11"},
- "energy-systems": {"extracted": "2026-10-11", "read": "2026-10-11", "read_from": "2026-10-11"},
- "renewable-energy": {"extracted": "2026-10-11", "read": "2026-10-11", "read_from": "2026-10-11"}
+ "energy-storage": {"extracted": "2026-12-14", "extractor": "b954f800a727", "read": "2026-10-11", "read_from": "2026-10-11"},
+ "energy-systems": {"extracted": "2026-12-14", "extractor": "b954f800a727", "read": "2026-10-11", "read_from": "2026-10-11"},
+ "renewable-energy": {"extracted": "2026-12-14", "extractor": "b954f800a727", "read": "2026-10-11", "read_from": "2026-10-11"}
 }

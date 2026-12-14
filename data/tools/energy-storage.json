@@ -11,6 +11,7 @@
   "error": null,
   "commit": "87f1bd566587249ce02fb3d6c84115c33400c276",
   "source_files": 176,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pybop",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -26,6 +27,7 @@
   "error": null,
   "commit": "7bad220b57f49ba95d1632c3a1160de50de311d5",
   "source_files": 21,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/bradyplanden/liibra.jl",
   "purl_basis": "repository"
  },
@@ -41,6 +43,7 @@
   "error": null,
   "commit": "f2b984e4bbf54554d9514c1defc81d09ac2a3dee",
   "source_files": 75,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/beep",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -56,6 +59,7 @@
   "error": null,
   "commit": "e71fe2daada7ec3e8c7a26eb897c63063060c679",
   "source_files": 603,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/simses",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -71,6 +75,7 @@
   "error": null,
   "commit": "ab2529bcfaab70940d8266062f098512bc449b85",
   "source_files": 163,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pandapipes",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -86,6 +91,7 @@
   "error": null,
   "commit": "19961e6bbb2d0cfe0bff9c129144fcf8f3dd3be6",
   "source_files": 47,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/battery-data-toolkit",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -101,6 +107,7 @@
   "error": null,
   "commit": "638a72a12f0e1405f44e5f8fc6ad8dba9698864d",
   "source_files": 15,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/him",
   "purl_basis": "declared in setup.py"
  },
@@ -116,6 +123,7 @@
   "error": null,
   "commit": "ff49b292fc6a54d289a3b1ba079e5eb858fe14bd",
   "source_files": 94,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/mpet",
   "purl_basis": "declared in setup.py"
  },
@@ -131,6 +139,7 @@
   "error": null,
   "commit": "d1cf29a4dcfa8e7824fc2416ac3e6ec760bb9b66",
   "source_files": 72,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/lionsimbatoolbox/lionsimba",
   "purl_basis": "repository"
  },
@@ -146,6 +155,7 @@
   "error": null,
   "commit": "daf72c927d4134cad95bb57da6d85807adf948b0",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ennoidme/ennoid-bms",
   "purl_basis": "repository"
  },
@@ -161,6 +171,7 @@
   "error": null,
   "commit": "e8d0f5b9240649bac14f536479b91a48136dd77c",
   "source_files": 752,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -176,6 +187,7 @@
   "error": null,
   "commit": "79b66264a95067094418d52bb793ffa8840fd0fe",
   "source_files": 454,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/dalathegreat/battery-emulator",
   "purl_basis": "repository"
  },
@@ -191,6 +203,7 @@
   "error": null,
   "commit": "55e64db74eb05cd9f0541a243bb540c0deba7d60",
   "source_files": 56,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/samuel-buteau/universal-battery-database",
   "purl_basis": "repository"
  },
@@ -206,6 +219,7 @@
   "error": null,
   "commit": "6f23ff050f6ba99dd1549c043787a6545ea627bb",
   "source_files": 29,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/emobpy",
   "purl_basis": "declared in setup.py"
  },
@@ -221,6 +235,7 @@
   "error": null,
   "commit": "ff2c66521acaf560ce381ad943d0db4d671ade40",
   "source_files": 384,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/cellpy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -236,6 +251,7 @@
   "error": null,
   "commit": "02365eb2f2ae4ad413e80fcd0ee8079897159a37",
   "source_files": 44,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/liionpack",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -251,6 +267,7 @@
   "error": null,
   "commit": "008e64e01c2281af05694117cf905b1cd8cf687b",
   "source_files": 10,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -266,6 +283,7 @@
   "error": null,
   "commit": "35150a838a5043a3bf8abec3ba158885450b583e",
   "source_files": 2,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ecsim/pem-dataset1",
   "purl_basis": "repository"
  },
@@ -281,6 +299,7 @@
   "error": null,
   "commit": "abf9af9acb682300a2a30004b0897f49b298b2a0",
   "source_files": 86,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sandialabs/snl-quest",
   "purl_basis": "repository"
  },
@@ -296,6 +315,7 @@
   "error": null,
   "commit": "fc59744f2058a0b30ce35067ce9022e56912f849",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/hyphae/apis",
   "purl_basis": "repository"
  },
@@ -311,6 +331,7 @@
   "error": null,
   "commit": "b45abf9a6d995951311be6aad836f1874e4d420b",
   "source_files": 124,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/hyram",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -326,6 +347,7 @@
   "error": null,
   "commit": "b9a3c0a62b334e23c477605d766d4054ff3bf847",
   "source_files": 586,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/battmoteam/battmo",
   "purl_basis": "repository"
  },
@@ -341,6 +363,7 @@
   "error": null,
   "commit": "a808ae3d606c3e62bc8a5fd14404bd65aeb72339",
   "source_files": 113,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/galv-team/galv-backend",
   "purl_basis": "repository"
  },
@@ -356,6 +379,7 @@
   "error": null,
   "commit": "26670d83d9d29b4c6fec38145d5753e808755aaa",
   "source_files": 2,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -371,6 +395,7 @@
   "error": null,
   "commit": "7f4091810d56ad4cd031897d58dd5e438b4d979f",
   "source_files": 50,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/batterypass/batterypassdatamodel",
   "purl_basis": "repository"
  },
@@ -386,6 +411,7 @@
   "error": null,
   "commit": "33a690568fd46cc1218eb9355ee3935b84986b1c",
   "source_files": 800,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pybamm-team/pybamm",
   "purl_basis": "repository"
  },
@@ -401,6 +427,7 @@
   "error": null,
   "commit": "f43f782be47c3b6b7fd8a9ae4dfee7981aec4627",
   "source_files": 2,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/rlogiacco/batterysense",
   "purl_basis": "repository"
  },
@@ -416,6 +443,7 @@
   "error": null,
   "commit": "27d343fb966361a4e6cc99650241f651778fc50f",
   "source_files": 39,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/opem",
   "purl_basis": "declared in setup.py"
  },
@@ -431,6 +459,7 @@
   "error": null,
   "commit": "22c1832f2f291b06f119d1009f14853e370d26bf",
   "source_files": 29,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/galpynostatic",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -446,6 +475,7 @@
   "error": null,
   "commit": "3b17bb53202e10711deae0448c91f84144bb3dd9",
   "source_files": 86,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ruifeng-tan/batterylife",
   "purl_basis": "repository"
  },
@@ -461,6 +491,7 @@
   "error": null,
   "commit": "df1aa5ac25cc4e27cff3be210cba22babf8e9f03",
   "source_files": 123,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/virtual-fcs/virtualfcs",
   "purl_basis": "repository"
  },
@@ -476,6 +507,7 @@
   "error": null,
   "commit": "5e32cdf651a90e914ceb51c37fc60a5a65672474",
   "source_files": 149,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/fl4p/batmon-ha",
   "purl_basis": "repository"
  },
@@ -491,6 +523,7 @@
   "error": null,
   "commit": "b98f64dd427143eaa0369cc7587b24258a71be59",
   "source_files": 9,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/mathworks/fuel-cell-vehicle-model-simscape",
   "purl_basis": "repository"
  },
@@ -506,6 +539,7 @@
   "error": null,
   "commit": "d0ad5a9b722c3b599d30a7b61cd88f74c5207630",
   "source_files": 65,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pyprobe-data",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -521,6 +555,7 @@
   "error": null,
   "commit": "b093495b47dc40dd96dba865d91f553619501e94",
   "source_files": 32,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/blast-lite",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -536,6 +571,7 @@
   "error": null,
   "commit": "16ee27c996c2178957b836090c6c3866b5e943be",
   "source_files": 142,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/lanl-ansi/gasmodels.jl",
   "purl_basis": "repository"
  },
@@ -551,6 +587,7 @@
   "error": null,
   "commit": "847fec7aaeaefb916c51e5264aa8aa0dcfe72b20",
   "source_files": 187,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/battery-intelligence-lab/slide",
   "purl_basis": "repository"
  },
@@ -566,6 +603,7 @@
   "error": null,
   "commit": "6a269c4ef79b27cf52d1773fa6a8041af497cce1",
   "source_files": 19,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/impedance",
   "purl_basis": "declared in setup.py"
  },
@@ -596,6 +634,7 @@
   "error": null,
   "commit": "3f0bdfaaaf8987409347311e5ce62a07101f40d4",
   "source_files": 40,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/openbea",
   "purl_basis": "declared in setup.py"
  },
@@ -611,6 +650,7 @@
   "error": null,
   "commit": "c269d0c38ada1f19e2e94284faa7af8c9d3b76e9",
   "source_files": 118,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sanlifaez/fair-battery",
   "purl_basis": "repository"
  },
@@ -626,6 +666,7 @@
   "error": null,
   "commit": "2861ae3b8c79938c7fc8e6fe9986b799ca71c7dd",
   "source_files": 73,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/batteryml",
   "purl_basis": "declared in setup.py"
  },
@@ -641,6 +682,7 @@
   "error": null,
   "commit": "0ca09706f49906bdc73f6ccf99635de349d47474",
   "source_files": 1,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/libresolar/bms-c1",
   "purl_basis": "repository"
  },
@@ -656,6 +698,7 @@
   "error": null,
   "commit": "a84360a1df72f7b8c5e97e2ed3e3b554c39b04a6",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gopem",
   "purl_basis": "declared in setup.py"
  },
@@ -671,6 +714,7 @@
   "error": null,
   "commit": "75fa9c34940a71ef865eb98b551b4a4a27da96c3",
   "source_files": 48,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/ampere",
   "purl_basis": "declared in setup.py"
  },
@@ -686,6 +730,7 @@
   "error": null,
   "commit": "93c7f7e4a975559cdcea09e8cc9774ba99c45519",
   "source_files": 14,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/big-map/big-map-registry",
   "purl_basis": "repository"
  },
@@ -716,6 +761,7 @@
   "error": null,
   "commit": "f64f34775984c123ac5e727903c371b0fb344e19",
   "source_files": 108,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/elektrikakar/3d_milp",
   "purl_basis": "repository"
  },
@@ -731,6 +777,7 @@
   "error": null,
   "commit": "0f4e822b7f005e3d0ed61e0376d0d6ba921ec3d9",
   "source_files": 12,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/bslib",
   "purl_basis": "declared in setup.cfg"
  },
@@ -746,6 +793,7 @@
   "error": null,
   "commit": "b2d2c3299265c065d6ea9a0b63323c962da5b155",
   "source_files": 11,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/climatecompatiblegrowth/geoh2",
   "purl_basis": "repository"
  },
@@ -761,6 +809,7 @@
   "error": null,
   "commit": "34752e72792dfeeb703d483b3c1469e4ae517c46",
   "source_files": 39,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/ecm",
   "purl_basis": "declared in setup.py"
  }

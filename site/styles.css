@@ -345,6 +345,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .nb-via { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
 
+/* Term page */
+.term-title { display: flex; align-items: center; gap: 16px; }
+.rows { display: flex; flex-direction: column; }
+.trow { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 0; border-top: 1px solid var(--color-border); }
+.trow-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.trow-head .name { font-weight: 700; color: var(--color-link); text-decoration: none; }
+.trow-head .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ev-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.ev-role { flex: none; width: 3.6rem; font-family: var(--font-heading); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-secondary); }
+.hero-mark { display: inline-flex; border-radius: 8px; }
+.hero-mark:hover .mark { border-color: var(--color-link); }
+
 /* Vocabulary */
 .prop { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--color-border); padding: 12px 0; }
 .prop-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
@@ -365,6 +377,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .prose li::marker { color: var(--color-link); }
 
 .error { color: var(--color-error); }
+
+/* A term's name links to its page: quiet underline, link colour on hover. */
+.term-link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.term-link:hover { color: var(--color-link); text-decoration-color: currentColor; }
 
 /* --- Footer: dark in both themes, so its ink is fixed. --- */
 .site-footer { padding: 80px 0; background: var(--color-footer-bg); color: #ffffff; }

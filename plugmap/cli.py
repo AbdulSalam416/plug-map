@@ -21,15 +21,27 @@ def cmd_catalog(a):
 
 def cmd_run(a):
     from . import aggregate, catalog, datapackage, deplinks, pipeline
-    catalog.fetch()
     if a.all:
         names = [c["name"] for c in load_config()["categories"] if c.get("pack")]
     elif a.category:
         names = a.category
     else:
         sys.exit("Give --category NAME (repeatable) or --all.")
+    if a.reextract:
+        # Nothing is cloned or fetched, not even the catalog; every category is checked before
+        # any is written, so a problem in the last one doesn't leave the first ones re-extracted.
+        if not os.path.exists(catalog.catalog_path()):
+            sys.exit("--reextract needs the cached catalog (cache/catalog); none found.")
+        problems = [p for name in names for p in pipeline.cached_harvest(name)[1]]
+        if problems:
+            sys.exit(f"Can't re-extract from the cache: {len(problems)} problem(s). Nothing was written.\n  "
+                     + "\n  ".join(problems)
+                     + "\nRe-map these categories without --reextract (that reads the repositories again), "
+                       "or restore the clones.")
+    else:
+        catalog.fetch()
     for name in names:
-        pipeline.run_category(name, refresh=a.refresh, workers=a.workers)
+        pipeline.run_category(name, refresh=a.refresh, workers=a.workers, reextract=a.reextract)
     # The clones are now at the commits just recorded: record their dependencies too, so
     # data/deps and data/deplinks.json don't stay pinned to the previous snapshot.
     print("Recording dependencies…")
@@ -156,7 +168,12 @@ def main(argv=None):
     s = sub.add_parser("run", help="map one or more categories, then rebuild the site data")
     s.add_argument("--category", action="append", help='catalog category, e.g. "Renewable Energy" (repeatable)')
     s.add_argument("--all", action="store_true", help="every category that has a vocabulary pack in config")
-    s.add_argument("--refresh", action="store_true", help="re-clone repositories instead of reusing the cache")
+    how = s.add_mutually_exclusive_group()
+    how.add_argument("--refresh", action="store_true", help="re-clone repositories instead of reusing the cache")
+    how.add_argument("--reextract", action="store_true",
+                     help="extract claims again from the cached clones at the recorded commits, without cloning "
+                          "or fetching anything; stops if a clone is missing or at another commit. "
+                          "Keeps the read dates; updates the extraction date")
     s.add_argument("--workers", type=int, default=12, help="parallel clones (default 12)")
     s.set_defaults(func=cmd_run)
     s = sub.add_parser("site", help="rebuild site/data from data/claims and data/tools")
@@ -172,7 +189,7 @@ def main(argv=None):
     s.add_argument("before", nargs="?", help="data folder before (or, with --from-git, the folder after)")
     s.add_argument("after", nargs="?", help="data folder after (default: data/)")
     s.add_argument("--from-git", metavar="REF", help="read the before data from data/ at this git ref (e.g. main, HEAD~3)")
-    s.add_argument("--write", action="store_true", help="also write <after>/changes/<after snapshot date>.json")
+    s.add_argument("--write", action="store_true", help="also write <after>/changes/<after read date>.json (see docs/claims.md)")
     s.add_argument("--json", action="store_true", help="print the JSON record instead of Markdown")
     s.add_argument("--limit", type=int, default=30, help="items per Markdown section (default 30)")
     s.add_argument("--max-chars", type=int, default=12000, help="cap on the Markdown length (default 12000)")

@@ -34,7 +34,7 @@ The site uses relative paths and hash routing, so it works at the project URL (`
 
 1. runs `python -m plugmap run --all --refresh`, then `python -m plugmap site`. `run` also records each tool's dependencies at the commit it just read (`data/deps/`) and rebuilds `data/deplinks.json`, so the dependency data moves with the claims. The runner has no `cache/`, so every repository is cloned fresh: about 530 clones and 1 GB. Locally that takes 10–20 minutes; the time on a GitHub runner hasn't been measured yet, and the job times out after 2 hours;
 2. opens a pull request from a branch `remap/<date>` with the changes to `data/` and `site/data/`. It never pushes to `main`;
-3. writes a per-category table into the pull request (snapshot date, tools read, claims, read/write claims in the tools' own code, each before → after), made by `python -m plugmap.remap_summary <before> <after>`, and the top changes per tool (capped in length), made by `python -m plugmap changes <before> data --write`, which also commits every change per tool as `data/changes/<date>.json` (see [claims.md](claims.md#datachangesdatejson)). The body lists what to check before merging; a sharp drop in tools read usually means clones failed, not that tools went away.
+3. writes a per-category table into the pull request (when the repositories were read, when the claims were extracted, tools read, claims, read/write claims in the tools' own code, each before → after), made by `python -m plugmap.remap_summary <before> <after>`, and the top changes per tool (capped in length), made by `python -m plugmap changes <before> data --write`, which also commits every change per tool as `data/changes/<read date>.json` (see [claims.md](claims.md#datachangesdatejson)). The body lists what to check before merging; a sharp drop in tools read usually means clones failed, not that tools went away.
 
 It needs no API key: the AI step isn't run. It uses only `GITHUB_TOKEN`, with `contents: write` and `pull-requests: write`.
 
@@ -57,6 +57,21 @@ git push                           # the host redeploys
 ```
 
 CI checks that `site/data` is in sync with `data/`. If it fails, run `python -m plugmap site` and commit.
+
+`run` without `--refresh` reuses the cached clones. Tools whose clone is still at the recorded commit keep the date that commit was obtained, so `read` in `data/snapshots.json` (the date people cite) only moves for repositories actually cloned in the run; `extracted` is always the day of the run. See [claims.md](claims.md#datasnapshotsjson).
+
+### Extracting again at the same commits
+
+After a fix to the vocabulary or the extractors, make the claims again from exactly the commits already recorded, without reading any repository again:
+
+```bash
+cp -r data /tmp/data-before                         # to compare afterwards
+python -m plugmap run --all --reextract             # or --category "…"
+python -m plugmap changes /tmp/data-before data --write   # data/changes/<read date>.extracted-<today>.json
+python -m plugmap validate
+```
+
+`--reextract` clones and fetches nothing, not even the catalog (it uses `cache/catalog`). Before writing anything it checks every category: each tool read before must have a cached clone whose `.git/HEAD` is the recorded commit. If one is missing or at another commit, or the catalog lists a tool that was never mapped, it stops, lists those tools and writes nothing; then either restore the clones or re-map with a plain `run` (which reads those repositories again and gives them a new `read_on`). Tools that couldn't be read before stay unread with their recorded error. The sparse checkout of an older clone isn't updated, since that would download files; such tools get a `warning`. The run keeps `read` and `read_from`, sets `extracted` to today and records `extractor`; it also rewrites `data/deps/`, `data/deplinks.json`, `datapackage.json` and `site/data/` as a normal `run` does.
 
 ## Size
 

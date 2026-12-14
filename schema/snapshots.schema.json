@@ -1,8 +1,27 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Plug Map snapshot dates",
-  "description": "data/snapshots.json: the date each category was last mapped (its repositories read), by category slug. Cite this date.",
+  "description": "data/snapshots.json: per category slug, when its repositories were read (cite `read`) and when its claims were extracted from them. Fields as documented in docs/claims.md.",
   "type": "object",
   "propertyNames": {"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-  "additionalProperties": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+  "additionalProperties": {"$ref": "#/$defs/snapshot"},
+  "$defs": {
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "snapshot": {
+      "title": "Dates of one category",
+      "type": "object",
+      "required": ["read", "read_from", "extracted"],
+      "additionalProperties": false,
+      "properties": {
+        "read": {"$ref": "#/$defs/date",
+                 "description": "The latest day on which a commit recorded for the category's tools was obtained from its repository (the latest `read_on` in data/tools). Cite this date."},
+        "read_from": {"$ref": "#/$defs/date",
+                      "description": "The earliest such day; equal to `read` unless some tools were last fetched in an earlier run."},
+        "extracted": {"$ref": "#/$defs/date",
+                      "description": "When the claims were last produced from those commits. Later than `read` after a re-extraction from the cache."},
+        "extractor": {"type": "string", "pattern": "^[0-9a-f]{12}$",
+                      "description": "Short hash of the vocabulary and extraction code used (plugmap/snapshots.py); equal hashes mean the same rules. Absent for data extracted before it was recorded."}
+      }
+    }
+  }
 }

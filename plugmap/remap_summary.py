@@ -4,23 +4,22 @@
     python -m plugmap run --all --refresh
     python -m plugmap.remap_summary "$RUNNER_TEMP/before" data > body.md
 
-Compares two copies of data/ (before and after) category by category: snapshot date, tools read,
-claims, and read/write claims in the tools' own code. Counts only; what changed per tool is plugmap/changes.py (`python -m plugmap changes`).
+Compares two copies of data/ (before and after) category by category: when the repositories were
+read and when the claims were extracted (data/snapshots.json), tools read, claims, and read/write
+claims in the tools' own code. Counts only; what changed per tool is plugmap/changes.py (`python -m plugmap changes`).
 """
 import json
 import os
 import sys
 
+from . import snapshots
 from .paths import load_config, slugify
 
 
 def category_stats(data_dir):
-    """{slug: {snapshot, tools, read, claims, rw}} for every category with claims in data_dir."""
-    snaps = {}
-    path = os.path.join(data_dir, "snapshots.json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            snaps = json.load(f)
+    """{slug: {snapshot, extracted, tools, read, claims, rw}} for every category with claims in
+    data_dir. `snapshot` is the `read` date; either format of snapshots.json is read."""
+    snaps = snapshots.load(os.path.join(data_dir, "snapshots.json"))
     stats = {}
     claims_dir = os.path.join(data_dir, "claims")
     if not os.path.isdir(claims_dir):
@@ -38,7 +37,8 @@ def category_stats(data_dir):
             with open(tools_path, encoding="utf-8") as f:
                 tools = json.load(f)
         stats[slug] = {
-            "snapshot": snaps.get(slug),
+            "snapshot": snaps.get(slug, {}).get("read"),
+            "extracted": snaps.get(slug, {}).get("extracted"),
             "tools": len(tools),
             "read": sum(1 for t in tools if t.get("read")),
             "claims": len(claims),
@@ -69,12 +69,12 @@ def summary(before_dir, after_dir):
         names = {slugify(c["name"]): c["name"] for c in load_config()["categories"]}
     except (OSError, KeyError):
         names = {}
-    rows = ["| Category | Snapshot | Tools read / in catalog | Claims | Read/write in own code |",
-            "|---|---|---|---|---|"]
+    rows = ["| Category | Repositories read | Claims extracted | Tools read / in catalog | Claims | Read/write in own code |",
+            "|---|---|---|---|---|---|"]
     for slug in sorted(set(before) | set(after)):
         b, a = before.get(slug, {}), after.get(slug, {})
-        rows.append("| {} | {} | {} / {} | {} | {} |".format(
-            names.get(slug, slug), *(_cell(b.get(k), a.get(k)) for k in ("snapshot", "read")),
+        rows.append("| {} | {} | {} | {} / {} | {} | {} |".format(
+            names.get(slug, slug), *(_cell(b.get(k), a.get(k)) for k in ("snapshot", "extracted", "read")),
             a.get("tools", b.get("tools")), *(_cell(b.get(k), a.get(k)) for k in ("claims", "rw"))))
     return "\n".join(rows)
 

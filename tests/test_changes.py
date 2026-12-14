@@ -131,6 +131,27 @@ class OutputTest(unittest.TestCase):
         with open(path, encoding="utf-8") as f:
             self.assertEqual(len(f.read().splitlines()), 6 + len(rec["tools"]) + 2, "one line per tool")
 
+    def test_reextraction_is_filed_apart(self):
+        """Same commits, new extraction: filed under the read date plus the extraction date, so it
+        doesn't overwrite the record of the re-map that read those commits."""
+        after = os.path.join(self.tmp, "data")
+        shutil.copytree(AFTER, after)
+        with open(os.path.join(after, "snapshots.json"), "w", encoding="utf-8") as f:
+            json.dump({"renewable-energy": {"read": "2026-11-01", "read_from": "2026-10-11", "extracted": "2026-12-20"},
+                       "energy-storage": {"read": "2026-11-01", "read_from": "2026-11-01", "extracted": "2026-11-01"}}, f)
+        changes.run(BEFORE, after, write_file=True, out=io.StringIO(), err=io.StringIO())
+        self.assertEqual(os.listdir(os.path.join(after, "changes")), ["2026-11-01.extracted-2026-12-20.json"])
+
+    def test_reads_the_older_snapshot_format(self):
+        """data/ at an older git ref has one date per category: it is read as read = extracted."""
+        before = os.path.join(self.tmp, "before")
+        shutil.copytree(BEFORE, before)
+        with open(os.path.join(before, "snapshots.json"), "w", encoding="utf-8") as f:
+            json.dump({"renewable-energy": "2026-10-11"}, f)
+        self.assertEqual(changes.load(changes.DirSource(before))["snapshots"],
+                         {"renewable-energy": {"read": "2026-10-11", "read_from": "2026-10-11", "extracted": "2026-10-11"}})
+        self.assertEqual(compare(before), compare())
+
     def test_needs_a_before(self):
         with self.assertRaises(SystemExit):
             changes.run(None, AFTER, out=io.StringIO(), err=io.StringIO())

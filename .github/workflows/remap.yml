@@ -44,7 +44,7 @@ jobs:
       - name: Rebuild site data
         run: python -m plugmap site
 
-      # Writes data/changes/<snapshot date>.json (committed with the data) and a capped Markdown
+      # Writes data/changes/<read date>.json (committed with the data) and a capped Markdown
       # summary of the top changes for the pull request body.
       - name: Record what changed per tool
         run: |
@@ -73,7 +73,7 @@ jobs:
             echo
             echo "## Before merging, check"
             echo
-            echo "- The snapshot date changed to the run date for each category (\`data/snapshots.json\`)."
+            echo "- \`read\`, \`read_from\` and \`extracted\` are the run date for each category (\`data/snapshots.json\`): every repository was cloned fresh. An earlier \`read_from\` means some tools weren't fetched in this run."
             echo "- *Tools read* didn't drop sharply. A large drop usually means clones failed (rate limits, network), not that tools vanished; the reason per tool is \`error\` in \`data/tools/<slug>.json\`. Re-run the workflow rather than merge."
             echo "- Claim counts moved by plausible amounts. Spot-check a few changed claims in \`data/claims/\` at their pinned commit; every change per tool is in \`data/changes/\`."
             echo "- CI passes. A pull request opened by this workflow doesn't start CI on its own (GitHub doesn't trigger workflows from \`GITHUB_TOKEN\` events); close and reopen it to run the checks."

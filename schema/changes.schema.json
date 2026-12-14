@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Plug Map changes between two snapshots",
-  "description": "data/changes/<date>.json: what changed per tool in the re-map of that date, written by `python -m plugmap changes --write`. Fields as documented in docs/claims.md.",
+  "description": "data/changes/<date>.json: what changed per tool in the re-map whose repositories were read on that date (<read date>.extracted-<date>.json for a re-extraction from the same commits), written by `python -m plugmap changes --write`. Fields as documented in docs/claims.md.",
   "type": "object",
   "required": ["before", "after", "categories", "summary", "tools"],
   "additionalProperties": false,
@@ -67,6 +67,19 @@
     "slugs": {"type": "array", "items": {"$ref": "#/$defs/slug"}},
     "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
     "scope": {"enum": ["runtime", "optional", "dev", null], "description": "null: not recorded in older data."},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "snapshot": {
+      "type": "object",
+      "description": "As in schema/snapshots.schema.json.",
+      "required": ["read", "read_from", "extracted"],
+      "additionalProperties": false,
+      "properties": {
+        "read": {"$ref": "#/$defs/date"},
+        "read_from": {"$ref": "#/$defs/date"},
+        "extracted": {"$ref": "#/$defs/date"},
+        "extractor": {"type": "string", "pattern": "^[0-9a-f]{12}$"}
+      }
+    },
     "side": {
       "type": "object",
       "required": ["snapshots"],
@@ -74,8 +87,9 @@
       "properties": {
         "snapshots": {
           "type": "object",
+          "description": "data/snapshots.json on that side; a side from before read and extracted dates were recorded separately has its one date as all three.",
           "propertyNames": {"$ref": "#/$defs/slug"},
-          "additionalProperties": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+          "additionalProperties": {"$ref": "#/$defs/snapshot"}
         }
       }
     },

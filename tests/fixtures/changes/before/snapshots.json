@@ -1,3 +1,3 @@
 {
- "renewable-energy": "2026-10-11"
+ "renewable-energy": {"extracted": "2026-10-11", "read": "2026-10-11", "read_from": "2026-10-11"}
 }

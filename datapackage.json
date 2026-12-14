@@ -2,7 +2,7 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "plug-map",
   "title": "Plug Map: which open-source sustainability tools share data formats",
-  "description": "Which data formats, protocols, standards, data sources and code ecosystems the tools in the OpenSustain.tech catalog read, write, speak, pull or use, one claim per line with its evidence (file and line of code, declared dependency, or README sentence) pinned to a commit; plus every declared dependency and the direct dependency links between tools. Plug Map shows shared formats, not verified compatibility.\n\nCite the snapshot date of each category in data/snapshots.json. Field documentation: docs/claims.md. The data is CC BY 4.0, except fields that keep their source's licence: `stars` and `last_commit` in data/tools come from ecosyste.ms (CC BY-SA 4.0) through the catalog, and evidence quotes come from each tool's repository under its own licence. See LICENSE-DATA.md.",
+  "description": "Which data formats, protocols, standards, data sources and code ecosystems the tools in the OpenSustain.tech catalog read, write, speak, pull or use, one claim per line with its evidence (file and line of code, declared dependency, or README sentence) pinned to a commit; plus every declared dependency and the direct dependency links between tools. Plug Map shows shared formats, not verified compatibility.\n\nCite the date each category's repositories were read: `read` in data/snapshots.json (`extracted` is when the claims were made from them). Field documentation: docs/claims.md. The data is CC BY 4.0, except fields that keep their source's licence: `stars` and `last_commit` in data/tools come from ecosyste.ms (CC BY-SA 4.0) through the catalog, and evidence quotes come from each tool's repository under its own licence. See LICENSE-DATA.md.",
   "homepage": "https://plug-map.onrender.com",
   "keywords": [
     "open source",
@@ -129,7 +129,7 @@
     {
       "name": "snapshots",
       "title": "Snapshot dates",
-      "description": "The date each category was last mapped. Cite this date.",
+      "description": "Per category: when its repositories were read (`read`; cite this date) and when its claims were extracted from them (`extracted`).",
       "path": "data/snapshots.json",
       "format": "json",
       "mediatype": "application/json",

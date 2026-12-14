@@ -4,6 +4,7 @@ Only top-level docs and dependency manifests, plus source files in the languages
 reader knows (vocab.LANGUAGES), are checked out. Jupyter notebooks are not: saved outputs make
 them large, and calls in them would only count as examples. Nothing from a repository is ever executed; files are only read as text.
 Clones are cached in cache/repos/ and reused on later runs unless refresh=True.
+from_cache() reads a cached clone as it is, without git or the network (`run --reextract`).
 """
 import hashlib
 import os
@@ -86,7 +87,8 @@ def read_head(dest):
 
 
 def harvest_one(url, refresh=False):
-    """Clone (or reuse) one repository. Returns {ok, dir, files, commit, error}."""
+    """Clone (or reuse) one repository. Returns {ok, dir, files, commit, error}, plus
+    fetched=True when the repository was cloned in this call (not reused from the cache)."""
     dest = repo_dir(url)
     rec = {"url": url, "dir": dest, "ok": False, "files": [], "commit": None, "error": None}
     if not dest:
@@ -114,6 +116,7 @@ def harvest_one(url, refresh=False):
             if r.returncode != 0:
                 rec["error"] = (r.stderr.strip().splitlines() or ["clone failed"])[-1][:200]
                 return rec
+            rec["fetched"] = True
             _git(["sparse-checkout", "set", "--no-cone"] + SPARSE, cwd=dest)
             r = _git(["checkout", "--quiet"], cwd=dest, timeout=300)
             if r.returncode != 0:
@@ -125,6 +128,41 @@ def harvest_one(url, refresh=False):
         rec["error"] = "timeout"
     except OSError as e:
         rec["error"] = str(e)[:200]
+    return rec
+
+
+def sparse_list(dest):
+    """The clone's sparse checkout patterns, read from .git/info/sparse-checkout as text; None if
+    they can't be read."""
+    p = os.path.join(dest, ".git", "info", "sparse-checkout")
+    if not os.path.isfile(p) or os.path.islink(p):
+        return None
+    try:
+        with open(p, encoding="utf-8", errors="replace") as f:
+            return f.read().splitlines()
+    except OSError:
+        return None
+
+
+def from_cache(url):
+    """The cached clone of a repository as it is: no git process, no network, nothing updated.
+    Returns the same record as harvest_one; ok is False when there is no clone or its commit
+    can't be read. A clone made with an older SPARSE list is read with the files it has, with a
+    warning, since updating it would download files."""
+    dest = repo_dir(url)
+    rec = {"url": url, "dir": dest, "ok": False, "files": [], "commit": None, "error": None}
+    if not dest:
+        rec["error"] = "not a repository URL"
+    elif not os.path.isdir(os.path.join(dest, ".git")):
+        rec["error"] = "no cached clone"
+    else:
+        head = read_head(dest)
+        if head is None:
+            rec["error"] = "cached clone has no readable commit"
+        else:
+            rec.update(ok=True, files=top_files(dest), commit=head)
+            if sparse_list(dest) != SPARSE:
+                rec["warning"] = "sparse update: not run (re-extraction from the cache)"
     return rec
 
 

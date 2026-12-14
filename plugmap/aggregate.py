@@ -1,6 +1,7 @@
 """Build the site's data files from the committed claims and tool records.
 
     site/data/index.json        categories, vocabulary, proposals, headline numbers, snapshot dates
+                                (read and extracted)
     site/data/<slug>.json       one per mapped category: tools with their claims (compact keys)
     site/data/links.json        every link between tools, across categories, including declared
                                 dependencies from data/deplinks.json (see links.py)
@@ -12,7 +13,7 @@ from collections import Counter, defaultdict
 
 import yaml
 
-from . import converters
+from . import converters, snapshots
 from .catalog import category_counts
 from .links import TIERS, build_links, compact, tool_key
 from .paths import CLAIMS_DIR, DEPLINKS, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
@@ -41,10 +42,7 @@ def build_site_data(log=print):
         if os.path.exists(counts_path):
             with open(counts_path, encoding="utf-8") as f:
                 totals = json.load(f)
-    snapshots = {}
-    if os.path.exists(SNAPSHOTS):
-        with open(SNAPSHOTS, encoding="utf-8") as f:
-            snapshots = json.load(f)
+    snaps = snapshots.load(SNAPSHOTS)
     os.makedirs(SITE_DATA, exist_ok=True)
     cats, methods = [], Counter()
     linkable = []  # (tool key, its non-weak claims in site order) for every tool read, in site order
@@ -55,8 +53,13 @@ def build_site_data(log=print):
                  "pack": ", ".join(p.title() for p in c.get("pack", [])) or c.get("planned_pack", "Core only"),
                  "total": totals.get(c["name"], 0)}
         if has_data:
-            if snapshots.get(slug):
-                entry["mapped"] = snapshots[slug]
+            snap = snaps.get(slug)
+            if snap:
+                # `mapped` keeps its meaning: when the repositories were read (the latest date).
+                entry["mapped"] = snap["read"]
+                if snap["read_from"] != snap["read"]:
+                    entry["mapped_from"] = snap["read_from"]
+                entry["extracted"] = snap["extracted"]
             with open(os.path.join(TOOLS_DIR, slug + ".json"), encoding="utf-8") as f:
                 tools = json.load(f)
             entry["total"] = entry["total"] or len(tools)
@@ -105,11 +108,16 @@ def build_site_data(log=print):
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:
             proposals = (yaml.safe_load(f) or {}).get("proposals", [])
-    mapped_on = sorted(c["mapped"] for c in cats if c.get("mapped"))
+    shown = [snaps[c["slug"]] for c in cats if c.get("mapped")]
+    read_on = sorted([s["read_from"] for s in shown] + [s["read"] for s in shown])
+    extracted = sorted(s["extracted"] for s in shown)
     index = {
-        # "snapshot" is when the data was read, from data/snapshots.json; "built" is only when this
-        # file was generated, which changes on every rebuild even if the data didn't.
-        "snapshot": {"first": mapped_on[0], "last": mapped_on[-1]} if mapped_on else None,
+        # "snapshot" is when the repositories were read, from data/snapshots.json; "extracted" is
+        # when the claims were made from them (later than "snapshot" after a re-extraction);
+        # "built" is only when this file was generated, which changes on every rebuild even if
+        # the data didn't.
+        "snapshot": {"first": read_on[0], "last": read_on[-1]} if read_on else None,
+        "extracted": {"first": extracted[0], "last": extracted[-1]} if extracted else None,
         "built": __import__("datetime").date.today().isoformat(),
         "repo": project_repo(cfg),  # Plug Map's own repository, for issue links; null hides them
         "catalog_total": sum(totals.values()) or None,

@@ -2,7 +2,7 @@
 
     python -m plugmap changes BEFORE_DIR AFTER_DIR            # Markdown summary
     python -m plugmap changes --from-git main                 # before = data/ at a git ref, after = data/
-    python -m plugmap changes BEFORE_DIR data --write         # also write data/changes/<date>.json
+    python -m plugmap changes BEFORE_DIR data --write         # also write data/changes/<read date>.json
 
 Compared per tool (by repository URL), in categories mapped on both sides:
 
@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 
+from . import snapshots
 from .paths import DATA_DIR, ROOT
 
 GROUPS = ("code", "code_other", "dependency", "readme")
@@ -95,7 +96,8 @@ def load(source):
         cats[slug] = {"tools": _json(source, f"tools/{slug}.json") or [],
                       "claims": [json.loads(line) for line in text.splitlines() if line.strip()]}
     links = _json(source, "deplinks.json")
-    return {"snapshots": _json(source, "snapshots.json") or {}, "categories": cats,
+    # Either format of snapshots.json (one date per category in older commits), as {read, read_from, extracted}.
+    return {"snapshots": snapshots.parse(source.read("snapshots.json")), "categories": cats,
             "links": None if links is None else links.get("links", [])}
 
 
@@ -128,9 +130,15 @@ def _tools_by_repo(cats, slugs):
     return out
 
 
-def _after_date(after):
-    dates = sorted(d for d in after["snapshots"].values() if d)
-    return dates[-1] if dates else None
+def file_stem(snaps):
+    """The changes file's name: the latest `read` date after the run, so a re-map is filed under
+    the day its repositories were read. When the claims were extracted later than that (a
+    re-extraction from the cache, `run --reextract`), `.extracted-<date>` is added, so the record
+    of a re-extraction doesn't overwrite the record of the re-map that read those commits."""
+    read, extracted = snapshots.latest(snaps, "read"), snapshots.latest(snaps, "extracted")
+    if not read:
+        return None
+    return read if not extracted or extracted <= read else f"{read}.extracted-{extracted}"
 
 
 def compare(before, after):
@@ -335,11 +343,11 @@ def dumps(rec):
 
 
 def write(rec, data_dir):
-    """Write <data_dir>/changes/<after snapshot date>.json; returns the path."""
-    day = _after_date({"snapshots": rec["after"]["snapshots"]})
-    if not day:
-        raise SystemExit("The after data has no snapshot date (data/snapshots.json).")
-    path = os.path.join(data_dir, "changes", day + ".json")
+    """Write <data_dir>/changes/<file_stem>.json; returns the path."""
+    stem = file_stem(rec["after"]["snapshots"])
+    if not stem:
+        raise SystemExit("The after data has no read date (data/snapshots.json).")
+    path = os.path.join(data_dir, "changes", stem + ".json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(dumps(rec))

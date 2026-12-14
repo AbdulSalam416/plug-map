@@ -160,8 +160,10 @@
       renderOverview();
     }
     window.scrollTo(0, 0);
-    // #/report/<finding>: the report's summary links to each finding's chart this way.
-    var target = view === 'report' && parts[1] ? document.getElementById('r-' + parts[1]) : null;
+    // #/report/<finding>: the report's summary links to each finding's chart this way; #/about/<part>
+    // goes to a part of the About page (#/about/corrections).
+    var target = (view === 'report' || view === 'about') && parts[1]
+      ? document.getElementById((view === 'report' ? 'r-' : 'about-') + parts[1]) : null;
     if (target) {
       if (target.scrollIntoView) { target.scrollIntoView(); }
       target.focus();
@@ -238,7 +240,8 @@
         }
         // Whether r's own code imports w's package: main, examples_or_tests, no or unknown, with the
         // first import line (file, line) when there is one. Absent in data from before it was recorded.
-        l.imp = row[4] ? { s: row[4][0], f: row[4][1] || null, l: row[4][2] || null } : null;
+        // A fourth item is the id of a reviewed correction (config/corrections.yml) that set the result.
+        l.imp = row[4] ? { s: row[4][0], f: row[4][1] || null, l: row[4][2] || null, fix: row[4][3] || null } : null;
         links.push(l); w.down.push(l); r.up.push(l);
       });
     });
@@ -256,9 +259,17 @@
     });
     var layerTitle = {};
     (index.layers || []).forEach(function (l) { layerTitle[l.id] = l.id === 'core' ? 'core' : l.title.toLowerCase(); });
+    // Reviewed corrections that applied (config/corrections.yml; docs/corrections.md), by id and by the
+    // tool they belong to (the dependent, for an import). Removed claims are already gone from `cl`.
+    var fixById = {}, fixesOf = {};
+    (index.corrections || []).forEach(function (e) {
+      fixById[e.id] = e;
+      var key = e.u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      (fixesOf[key] = fixesOf[key] || []).push(e);
+    });
     return { raw: index, V: V, spec: spec, sem: function (k) { return !!(V[k] && V[k].sem); }, tools: tools, N: N, df: df, anyCount: anyCount, idf: idf,
       byTerm: byTerm, tiers: tiers, links: links, conv: conv, convFrom: convFrom, convTo: convTo, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
-      layerTitle: layerTitle,
+      layerTitle: layerTitle, fixById: fixById, fixesOf: fixesOf,
       mapped: index.cats.filter(function (c) { return c.s === 'mapped'; }) };
   }
   // "2026-10-11" -> "11 Oct 2026", without Date(), which can shift the day across time zones.
@@ -328,11 +339,11 @@
       var at = m.f + (m.l ? ':' + m.l : ''), href = evidenceLink(l.r, { f: m.f, l: m.l });
       return h('span', { class: 'mono' }, href ? h('a', { href: href, target: '_blank', rel: 'noopener' }, at) : at);
     };
-    if (m.s === 'main' && m.f) { return h('span', null, ' · imported in ', place()); }
+    if (m.s === 'main' && m.f) { return h('span', null, ' · imported in ', place(), fixNote(m.fix)); }
     if (m.s === 'examples_or_tests' && m.f) {
-      return h('span', { class: 'muted' }, ' · declared, not imported in main code (only in examples or tests: ', place(), ')');
+      return h('span', { class: 'muted' }, ' · declared, not imported in main code (only in examples or tests: ', place(), ')', fixNote(m.fix));
     }
-    if (m.s === 'no') { return h('span', { class: 'muted' }, ' · declared; no import statement found (a lazy or dynamic import isn’t seen)'); }
+    if (m.s === 'no') { return h('span', { class: 'muted' }, ' · declared; no import statement found' + (m.fix ? '' : ' (a lazy or dynamic import isn’t seen)'), fixNote(m.fix)); }
     return h('span', { class: 'muted' }, ' · imports not checked');
   }
   // Every directed link in the mapped data (one tool declares another's package as a dependency, or
@@ -702,6 +713,59 @@
         'Report a missing plug for ' + t.n, h('span', { class: 'sr-only' }, ' (' + REPORT_NOTE + ')'), h('span', { 'aria-hidden': 'true' }, '\u00a0↗')));
   }
 
+  // A reviewed correction (config/corrections.yml) as the site shows it. Its source is an issue in
+  // Plug Map's repository or a file there (e.g. the accuracy sample's verdict); `reviewed_by` is the
+  // person who confirmed it, null while nobody has (the entries an AI agent's check found).
+  function fixSourceHref(e) {
+    if (!D.raw.repo) { return null; }
+    if (typeof e.source === 'number') { return D.raw.repo + '/issues/' + e.source; }
+    var p = String(e.source).split('#'), path = p[0].split('/').map(encodeURIComponent).join('/');
+    return D.raw.repo + '/blob/main/' + path + (p[1] && /\.md$/.test(p[0]) ? '#' + encodeURIComponent(p[1]) : '');
+  }
+  function fixSource(e) {
+    var label = typeof e.source === 'number' ? 'issue #' + e.source : String(e.source), href = fixSourceHref(e);
+    return href ? h('a', { href: href, target: '_blank', rel: 'noopener', class: 'mono' }, label) : h('span', { class: 'mono' }, label);
+  }
+  var FIX_UNREVIEWED = 'found by an AI agent’s check, not yet reviewed';
+  function fixReview(e) { return e.reviewed_by ? 'reviewed by ' + e.reviewed_by : FIX_UNREVIEWED; }
+  // The small "corrected" note on a corrected claim or import line, linking to the correction's source.
+  function fixNote(id) {
+    var e = id && D.fixById[id];
+    if (!e) { return null; }
+    var href = fixSourceHref(e);
+    var attrs = { class: 'tag fix', title: 'Corrected: ' + e.reason + ' (' + fixReview(e) + ')' };
+    return [' ', href ? h('a', Object.assign({ href: href, target: '_blank', rel: 'noopener' }, attrs), 'corrected') : h('span', attrs, 'corrected')];
+  }
+  // What one correction changed, in words.
+  function fixWhat(e) {
+    var V = D.V, term = function (k) { return V[k] ? V[k].l : k; };
+    var how = { code: 'code', dependency: 'a dependency', readme: 'the README' }[e.method] || '';
+    var at = e.file ? ' (' + e.file + (e.line ? ':' + e.line : '') + ')' : '';
+    if (e.kind === 'import') {
+      var dep = D.byKey[e.dependency.replace(/^https?:\/\//, '').replace(/\/$/, '')];
+      var name = dep ? dep.n : e.dependency;
+      var ev = e.evidence ? ' (' + e.evidence.file + ':' + e.evidence.line + ')' : '';
+      return e.imported === 'no' ? 'Doesn’t import ' + name + ', though the import check found an import'
+        : 'Imports ' + name + (e.imported === 'main' ? ' in its own code' : ' only in examples or tests') + ev + ', which the import check didn’t see';
+    }
+    if (e.action === 'remove') { return 'Removed: ' + (ROLE_VERB[e.role] || e.role) + ' ' + term(e.term) + (how ? ', from ' + how : '') + at; }
+    return term(e.term) + ': ' + (ROLE_VERB[e.role] || e.role) + ' corrected to ' + (ROLE_VERB[e.to] || e.to) + at;
+  }
+  function fixSection(t) {
+    var list = D.fixesOf[toolKey(t)] || [];
+    if (!list.length) { return null; }
+    return h('section', { class: 'section', style: 'gap:8px' },
+      h('h2', null, 'Corrections'),
+      h('p', { class: 'small muted' }, 'Claims the extraction got wrong, corrected by hand in the file of corrections. ' +
+        'A removed claim no longer shows on the map or makes links. ', h('a', { href: '#/about/corrections' }, 'How corrections work')),
+      list.map(function (e) {
+        return h('div', { class: 'fix-row' },
+          h('span', { class: 'claim-head' }, h('b', null, fixWhat(e))),
+          h('span', { class: 'small' }, e.reason),
+          h('span', { class: 'tiny muted' }, 'Source: ', fixSource(e), ' · ', fixReview(e), ' · checked at ', h('span', { class: 'mono' }, e.commit.slice(0, 10))));
+      }));
+  }
+
   function evidence(t, c) {
     var where = c.f ? c.f + (c.l ? ':' + c.l : '') : '';
     var href = evidenceLink(t, c);
@@ -746,6 +810,7 @@
             h('div', { class: 'claim-body' },
               h('span', { class: 'claim-head' }, termLink(k, { class: 'label' }),
                 c.x ? h('span', { class: 'tag aux', title: 'Not counted as a direction: the call is not in the tool’s own code' }, 'only in ' + c.x) : null,
+                fixNote(c.cr),
                 reportClaim(t, c)),
               evidence(t, c),
               c.pf ? h('span', { class: 'ev', title: 'Variable names and conventions in the code of the files that make this call' },
@@ -754,6 +819,7 @@
     }).filter(Boolean);
     var left = h('section', { class: 'grow stack', style: 'gap:40px' },
       groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'),
+      fixSection(t),
       reportMissing(t, groups.length > 0));
 
     // A link is a declared dependency (the dependency is upstream) or a shared format with the
@@ -1221,6 +1287,19 @@
       h('p', { class: 'small muted' }, 'Samples are small, and the intervals are 95% Wilson intervals, which assume independent items. Links share writers and readers, so the real uncertainty is larger. Fit is a judgement from reading the code at both ends; nothing was run.'));
   }
 
+  // How reviewed corrections work (docs/corrections.md), with how many apply now and how many no
+  // person has confirmed yet.
+  function aboutCorrections() {
+    var all = D.raw.corrections || [], open = all.filter(function (e) { return !e.reviewed_by; }).length;
+    return [h('h2', { id: 'about-corrections', tabindex: '-1' }, 'Corrections'),
+      h('p', null, 'Every claim comes from the extraction rules. When one is wrong, the first fix is to the vocabulary or the rules, so every tool gets it on the next re-map. ' +
+        'When no general rule can fix it without naming one tool, the correction goes into a file of corrections (config/corrections.yml), with its reason, where the error was found and who reviewed it. ' +
+        'A removed claim disappears from the map and makes no links; a claim whose direction or import was corrected is marked “corrected”, linked to where the error was found, and each tool page lists its corrections with the reason.'),
+      h('p', null, 'The data files keep the raw extraction, so the accuracy sample below measures the rules, not the corrections. Each correction is pinned to the commit that was read: when a tool is read again at a new commit, a person checks the correction again before it applies.' +
+        (all.length ? ' ' + (all.length === 1 ? 'One correction applies' : fmt(all.length) + ' corrections apply') + ' now' +
+          (open ? '; ' + (open === all.length ? (open === 1 ? 'it was' : 'all were') : fmt(open) + ' of them were') + ' found by an AI agent’s check, and no person has reviewed ' + (open === 1 ? 'it' : 'them') + ' yet' : '') + '.'
+          : ' No corrections apply now.'))];
+  }
   function renderAbout() {
     add(main, crumbs([{ label: 'About' }]));
     add(main, h('section', { class: 'prose' },
@@ -1247,6 +1326,7 @@
         h('li', null, h('b', null, 'Data snapshot'), ': the day a category’s repositories were read. Each claim links to the commit read that day, so it stays checkable after the tool changes. Categories are re-mapped from time to time, so the date can differ between categories. When the extraction rules improve, claims can be extracted again from the same commits: the snapshot date stays and the extraction date moves.'),
         h('li', null, h('b', null, tierInfo('names').name), ': for NetCDF, Zarr and HDF5, Plug Map also records the CF standard names, ERA5 variable names and CF conventions in the code of the file that reads or writes. ' + namesFinding() + ' Names elsewhere in a tool’s code are not seen.'),
         h('li', null, 'Claims are machine-made. Each claim shows its evidence so you can judge.' + (D.acc ? ' How often they are right, in a checked sample, is below.' : ''))),
+      aboutCorrections(),
       h('h2', null, 'Licence and citation'),
       h('p', null, 'The data is published under ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/' }, 'CC BY 4.0'),
         ' and the code under the MIT licence. Star counts and last-commit dates come from ', h('a', { href: 'https://ecosyste.ms' }, 'ecosyste.ms'),

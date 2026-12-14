@@ -401,6 +401,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .prose li + li { margin-top: 8px; }
 .prose li::marker { color: var(--color-link); }
 
+/* About: the accuracy sample. Tables scroll sideways on narrow screens instead of the page. */
+.prose.acc { max-width: 96ch; }
+.prose.acc h3 { font-size: 18px; margin-top: 8px; }
+.acc-callout { display: flex; flex-direction: column; gap: 6px; background: var(--color-warning-bg); padding: 12px 14px; border-radius: 2px;
+  border: 1px solid var(--color-border-strong); border: 1px solid color-mix(in srgb, var(--color-warning) 35%, transparent); }
+.acc-callout p { margin: 0; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.acc-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.acc-table caption { text-align: left; font-weight: 600; padding-bottom: 6px; color: var(--color-black); }
+.acc-table th, .acc-table td { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--color-border); vertical-align: top; }
+.acc-table thead th { font-weight: 500; color: var(--color-text-secondary); border-top: 0; }
+.acc-table tbody th { font-weight: 400; }
+.acc-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 .error { color: var(--color-error); }
 
 /* A term's name links to its page: quiet underline, link colour on hover. */

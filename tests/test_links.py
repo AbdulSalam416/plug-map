@@ -57,10 +57,19 @@ class LinkRulesTest(unittest.TestCase):
         domain = pairs([("w", [code("box", "writes"), code("dom", "writes")]),
                         ("r", [code("box", "reads"), code("dom", "reads")])])[("w", "r")]
         self.assertEqual(domain["tier"], "domain", "one domain format is enough")
-        names = pairs([("w", [code("dom", "writes"), code("box", "writes", profile=["cf:x"])]),
-                       ("r", [code("dom", "reads"), code("box", "reads", profile=["cf:x"])])])[("w", "r")]
-        self.assertEqual(names["tier"], "names", "a profile match beats a domain format")
-        self.assertEqual(TIERS, ("direct", "names", "domain", "container"), "strongest first")
+        both = pairs([("w", [code("dom", "writes"), code("box", "writes", profile=["cf:x"])]),
+                      ("r", [code("dom", "reads"), code("box", "reads", profile=["cf:x"])])])[("w", "r")]
+        self.assertEqual(both["tier"], "domain", "a domain format beats a profile match")
+        self.assertEqual([v["shared"] for v in both["terms"]], [["cf:x"], []], "the shared names are kept on the link")
+        names = pairs([("w", [code("box2", "writes"), code("box", "writes", profile=["cf:x"])]),
+                       ("r", [code("box2", "reads"), code("box", "reads", profile=["cf:x"])])])[("w", "r")]
+        self.assertEqual(names["tier"], "names", "a profile match beats a container format")
+
+    def test_tier_order(self):
+        # Strongest first, as measured in the accuracy sample (docs/accuracy.md): shared variable
+        # names didn't show that files fit, so `names` ranks below `domain`, above `container`.
+        self.assertEqual(TIERS, ("direct", "domain", "names", "container"))
+        self.assertEqual(list(compact([])["links"]), list(TIERS), "links.json lists tiers in that order")
 
     def test_profile_match(self):
         def link(w_pf, r_pf):

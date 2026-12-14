@@ -5,8 +5,9 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
-from plugmap import accuracy
+from plugmap import accuracy, aggregate
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures", "accuracy")
 
@@ -141,6 +142,45 @@ class BuildTest(unittest.TestCase):
         a = json.dumps(accuracy.summarize([fixture(n) for n in ("links-x", "claims-x")]))
         b = json.dumps(accuracy.summarize([fixture(n) for n in ("claims-x", "links-x")]))
         self.assertEqual(a, b)
+
+
+class SiteCopyTest(unittest.TestCase):
+    """The site reads the numbers from site/data/accuracy.json, a copy that `plugmap site` makes of
+    data/accuracy.json, so there is one source and nothing to edit by hand."""
+
+    def build(self, tmp, source):
+        site = os.path.join(tmp, "site")
+        patches = [mock.patch.object(aggregate, name, os.path.join(tmp, path)) for name, path in
+                   (("CLAIMS_DIR", "claims"), ("TOOLS_DIR", "tools"), ("SITE_DATA", "site"),
+                    ("SNAPSHOTS", "snapshots.json"), ("PROPOSALS", "proposals.yml"), ("DEPLINKS", "deplinks.json"))]
+        patches += [mock.patch.object(aggregate, "ACCURACY", source),
+                    mock.patch.object(aggregate, "load_config", lambda: {"categories": []}),
+                    mock.patch.object(aggregate, "category_counts", lambda: {})]
+        for p in patches:
+            p.start()
+        try:
+            return aggregate.build_site_data(log=lambda *a: None), os.path.join(site, "accuracy.json")
+        finally:
+            for p in patches:
+                p.stop()
+
+    def test_copied_as_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = os.path.join(tmp, "accuracy.json")
+            accuracy.build(FIXTURES, source)
+            index, copy_path = self.build(tmp, source)
+            with open(source, "rb") as a, open(copy_path, "rb") as b:
+                self.assertEqual(a.read(), b.read())
+            self.assertIs(index["accuracy"], True)
+            os.remove(source)
+            index, copy_path = self.build(tmp, source)
+            self.assertFalse(os.path.exists(copy_path), "no source, no stale copy")
+            self.assertIs(index["accuracy"], False)
+
+    def test_site_copy_is_in_sync(self):
+        site_copy = os.path.join(aggregate.SITE_DATA, "accuracy.json")
+        with open(accuracy.ACCURACY, "rb") as a, open(site_copy, "rb") as b:
+            self.assertEqual(a.read(), b.read(), "run python -m plugmap site")
 
 
 if __name__ == "__main__":

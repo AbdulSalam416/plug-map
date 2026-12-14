@@ -8,7 +8,7 @@ snapshot:
     energy-storage: '2026-10-11'
     energy-systems: '2026-10-11'
     renewable-energy: '2026-10-11'
-  plugmap_commit: a197e239aec7ffdaadad3b2173bd06ec247a5eed
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
   sha256:
     data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
     data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20

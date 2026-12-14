@@ -8,7 +8,7 @@ snapshot:
     energy-storage: '2026-10-11'
     energy-systems: '2026-10-11'
     renewable-energy: '2026-10-11'
-  plugmap_commit: a197e239aec7ffdaadad3b2173bd06ec247a5eed
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
   sha256:
     data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
     data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
@@ -55,10 +55,11 @@ items:
       url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L113
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: wrong
+  fit: 'no'
+  evidence_ok: false
+  reason: 'reader line is xr.open_dataset(grib_path, engine="cfgrib"): EPM reads ERA5-Land GRIB, and no NetCDF read exists in its main code; SFA writes NOAA NWP forecasts (wgrib2 names t2m, si10, dswrf), so the shared "t2m" is a name collision'
+  checked_by: agent
   confirmed_by: null
 - id: l-01d1ffe5c5
   tier: names
@@ -87,10 +88,11 @@ items:
       url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/src/feedinlib/era5.py#L380
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: SFA writes NOAA GFS/NAM/HRRR forecast grids converted by wgrib2 (t2m, si10, dswrf, tcdc); feedinlib's weather_df_from_era5 needs ERA5 u100/v100/fsr or fdir/ssrd, absent from SFA output; only the name t2m coincides
+  checked_by: agent
   confirmed_by: null
 - id: l-bd418c38db
   tier: names
@@ -119,10 +121,11 @@ items:
       url: https://github.com/natlabrockies/openoa/blob/bf2dacd44e0a54ad818b1a7691988d0b004f4496/openoa/utils/downloader.py#L311
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: EPM writes ERA5-Land monthly means per country with t2m converted to degC and tp/ro; OpenOA reads its own CDS download cache of ERA5 single-level monthly means and renames si10, t2m, sp, which EPM never writes
+  checked_by: agent
   confirmed_by: null
 - id: l-3362813ff2
   tier: names
@@ -153,10 +156,11 @@ items:
     - era5:t2m
     - era5:u100
     - era5:v100
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: RESKit writes simulation results on (time, location) with RESKit variable names; OpenOA reads its own ERA5 monthly download (si10, t2m, sp on a lat/lon grid); ERA5 names come from RESKit's input handling, not its output
+  checked_by: agent
   confirmed_by: null
 - id: l-d7f0f0f3cf
   tier: names
@@ -185,10 +189,11 @@ items:
       url: https://github.com/natlabrockies/openoa/blob/bf2dacd44e0a54ad818b1a7691988d0b004f4496/openoa/utils/downloader.py#L311
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: SFA NWP forecast files lack sp and are per-run forecasts; OpenOA reads its own ERA5 monthly-mean download and renames si10/t2m/sp
+  checked_by: agent
   confirmed_by: null
 - id: l-fd1a929aa3
   tier: names
@@ -217,10 +222,11 @@ items:
       url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/cutout.py#L174
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: atlite opens an existing atlite cutout (its own x/y grid and variable names); SFA's wgrib2 NWP NetCDF is not a cutout
+  checked_by: agent
   confirmed_by: null
 - id: l-54c1c83059
   tier: names
@@ -263,10 +269,11 @@ items:
       role: reads
       evidence: geometry = gpd.read_file(geometry)
       url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/gis.py#L712
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: atlite reads its own cutout files; EPM's per-country ERA5-Land monthly means (degC) are not a cutout and lack wind and radiation
+  checked_by: agent
   confirmed_by: null
 - id: l-d5aa58a993
   tier: names
@@ -295,10 +302,11 @@ items:
       url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/src/feedinlib/era5.py#L380
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: feedinlib needs hourly ERA5 wind (u100, v100, fsr, sp) or radiation (fdir, ssrd); EPM writes monthly ERA5-Land t2m (degC), precipitation, runoff, evaporation
+  checked_by: agent
   confirmed_by: null
 - id: l-3d9a63482c
   tier: names
@@ -333,10 +341,11 @@ items:
     - era5:u100
     - era5:v10
     - era5:v100
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: RESKit output is per-location simulation time series, not an ERA5 lat/lon grid; feedinlib selects latitude/longitude and needs ERA5 variables
+  checked_by: agent
   confirmed_by: null
 - id: l-9998e3bf21
   tier: names
@@ -372,10 +381,11 @@ items:
     - era5:u100
     - era5:v10
     - era5:v100
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: RESKit simulation output is not an atlite cutout; atlite reads cutouts it built itself
+  checked_by: agent
   confirmed_by: null
 - id: l-91a988bbcb
   tier: names
@@ -404,10 +414,11 @@ items:
       url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/geothermal/preprocessing.py#L97
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: RESKit's cited read (geothermal preprocessing) requires NASA POWER TS(time, lat, lon) and raises otherwise; its ERA5 reads go through its own preprocessed Era5Source tiles; SFA NWP fits neither
+  checked_by: agent
   confirmed_by: null
 - id: l-f444312f07
   tier: names
@@ -436,10 +447,11 @@ items:
       url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/gridded_gdp_ppp.py#L100
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: false
+  reason: cited reader line opens a GDP .tif, not NetCDF; demandcast does read NetCDF elsewhere (retrievals/temperature.py:182 takes t2m or tas from gridded files), and SFA grids carry t2m, but they are per-run NWP forecasts, not the year of reanalysis per country demandcast downloads itself
+  checked_by: agent
   confirmed_by: null
 - id: l-ebfd931e41
   tier: names
@@ -468,10 +480,11 @@ items:
       url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pre-analysis/pipelines/climate_pipeline.py#L113
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: wrong
+  fit: 'no'
+  evidence_ok: false
+  reason: EPM only reads GRIB via cfgrib (cited line and all other xr.open_dataset calls); RESKit writes simulation results
+  checked_by: agent
   confirmed_by: null
 - id: l-88c40a0c8f
   tier: names
@@ -514,10 +527,11 @@ items:
       role: reads
       evidence: states = geopandas.read_file(
       url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/shapes/cenace.py#L46
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: false
+  reason: cited reader line opens a GDP .tif; demandcast reads gridded t2m NetCDF in retrievals/temperature.py:182, and EPM writes ERA5-Land t2m, but as monthly means in degC where demandcast works with hourly temperature
+  checked_by: agent
   confirmed_by: null
 - id: l-8581503313
   tier: names
@@ -546,10 +560,11 @@ items:
       url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/nwp.py#L119
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: SFA reads only its own NWP files at base_path/model/init_time/model.nc and renames wgrib2 variables (t2m, dswrf...); RESKit simulation output has none of these
+  checked_by: agent
   confirmed_by: null
 - id: l-6b1582c4b7
   tier: names
@@ -578,10 +593,11 @@ items:
       url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/geothermal/preprocessing.py#L97
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: RESKit's cited reader requires NASA POWER TS; EPM writes ERA5-Land monthly means; RESKit's ERA5 path reads its own preprocessed tiles
+  checked_by: agent
   confirmed_by: null
 - id: l-4c16c852f9
   tier: names
@@ -611,10 +627,11 @@ items:
     shared:
     - era5:u100
     - era5:v100
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: windfarmGA's experimental ERA5 script reads u100/v100 from a CDS download; RESKit output has no u100/v100 grid
+  checked_by: agent
   confirmed_by: null
 - id: l-585a38291d
   tier: names
@@ -643,10 +660,11 @@ items:
       url: https://github.com/SolarArbiter/solarforecastarbiter-core/blob/b8a9abe842788b147d9ecb0e9494b0b0ea586939/solarforecastarbiter/io/nwp.py#L119
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: SFA reads only its own NWP layout (t2m, dswrf, si10... per init time); EPM monthly ERA5-Land means lack radiation and wind
+  checked_by: agent
   confirmed_by: null
 - id: l-9837a4aeaf
   tier: names
@@ -675,10 +693,11 @@ items:
       url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/retrievals/gridded_gdp_ppp.py#L100
     shared:
     - era5:t2m
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: false
+  reason: cited reader line opens a GDP .tif; demandcast's NetCDF reads want t2m/tas grids, which RESKit's per-location simulation output doesn't have
+  checked_by: agent
   confirmed_by: null
 - id: l-183fd8baa2
   tier: names
@@ -710,10 +729,11 @@ items:
     - era5:ssrd
     - era5:u10
     - era5:v10
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: pvcompare reads hourly ERA5 (fdir, ssrd, u10, v10, t2m on lat/lon) as feedinlib does; RESKit writes per-location simulation results
+  checked_by: agent
   confirmed_by: null
 reserve: []
 skipped: []

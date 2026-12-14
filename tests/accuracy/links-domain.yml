@@ -8,7 +8,7 @@ snapshot:
     energy-storage: '2026-10-11'
     energy-systems: '2026-10-11'
     renewable-energy: '2026-10-11'
-  plugmap_commit: a197e239aec7ffdaadad3b2173bd06ec247a5eed
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
   sha256:
     data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
     data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
@@ -67,10 +67,11 @@ items:
       role: reads
       evidence: network.import_from_netcdf(file_path)
       url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/others/pypsa_parser.py#L522
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: fits
+  evidence_ok: true
+  reason: PyPSA-ASEAN exports a PyPSA network to NetCDF; VeraGrid's pypsa_parser imports any PyPSA NetCDF (buses, generators, loads, lines, links, storage, transformers) into its grid model. A sector-coupled network would bring non-electric buses along
+  checked_by: agent
   confirmed_by: null
 - id: l-b81f88aeeb
   tier: domain
@@ -111,10 +112,11 @@ items:
       role: reads
       evidence: gdf = gpd.read_file(data_dir("clean", "voivodeships.geojson"))
       url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/plot_outputs.py#L1345
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-Spain writes a PyPSA NetCDF; PyPSA-PL's load_network reads its own run output as a CSV folder into a custom network. Same data model, different serialization, and the reader expects its own runs
+  checked_by: agent
   confirmed_by: null
 - id: l-6e790724cb
   tier: domain
@@ -169,10 +171,11 @@ items:
       role: reads
       evidence: onshore = gpd.read_file(snakemake.input.regions_onshore)
       url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_cutout.py#L68
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-GB writes a PyPSA network (cited line is in scripts/archive); PyPSA-China's add_brownfield loads the previous-horizon network of its own Snakemake pipeline. Same data model, but the step assumes its own buses, carriers and planning horizons
+  checked_by: agent
   confirmed_by: null
 - id: l-a0b48c1e5a
   tier: domain
@@ -199,10 +202,11 @@ items:
       role: reads
       evidence: ExaPowerIO.parse_matpower(path)
       url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/performance/bench_julia.jl#L77
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: fits
+  evidence_ok: false
+  reason: PowerModels.export_matpower writes standard MATPOWER .m; the cited reader line is a benchmark of ExaPowerIO in evals/performance, but PowerIO's own parser reads MATPOWER in main code (powerio-tx/src/format/matpower/mod.rs:30)
+  checked_by: agent
   confirmed_by: null
 - id: l-fec6ed21e3
   tier: domain
@@ -229,10 +233,11 @@ items:
       role: reads
       evidence: net = pandapower.from_json(tmp_grid_path_str)
       url: https://github.com/eliagroup/toop/blob/f6ebc41e2e771459a4d64d91571196555240b38c/packages/grid_helpers_pkg/src/toop_engine_grid_helpers/pandapower/pandapower_helpers.py#L713
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: fits
+  evidence_ok: true
+  reason: HAMLET saves its grid with pandapower.to_json; ToOp loads .json grids with pandapower.from_json as a general input path
+  checked_by: agent
   confirmed_by: null
 - id: l-5c4c2c1bac
   tier: domain
@@ -259,10 +264,11 @@ items:
       role: reads
       evidence: return PowerModels.parse_matpower(io; validate)
       url: https://github.com/lanl-ansi/PowerModels.jl/blob/d973c4f48300cd139c09315d126c1bc3e70a4ccd/src/io/common.jl#L22
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: wrong
+  fit: 'no'
+  evidence_ok: false
+  reason: OMF's to_mpc call converts a pandapower net in memory into OMF's own OMT JSON (transmission.py:150-180); OMF never writes a MATPOWER file (transmission.write relies on _dictToString, which returns ''), so PowerModels has nothing to read
+  checked_by: agent
   confirmed_by: null
 - id: l-6309e32ef2
   tier: domain
@@ -317,10 +323,11 @@ items:
       role: reads
       evidence: class_regions = gpd.read_file(fn)
       url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_electricity.py#L824
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-GB writes a PyPSA network; PyPSA-Wal's add_brownfield loads its own pipeline's previous-horizon network
+  checked_by: agent
   confirmed_by: null
 - id: l-b52827a327
   tier: domain
@@ -361,10 +368,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(fn)
       url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/server.py#L407
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: pypsa-usa writes a PyPSA network; whobs-server reads only networks it solved itself (networks/<hash>.nc) to export overview CSVs. Same data model, own results only
+  checked_by: agent
   confirmed_by: null
 - id: l-1b5aa0a8e7
   tier: domain
@@ -433,10 +441,11 @@ items:
       role: reads
       evidence: regions = gpd.read_file(regions).set_index("name").reindex(substation_lv_i)
       url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_electricity.py#L284
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-Spain writes a PyPSA-Eur-style network; PyPSA-FES's add_brownfield loads its own pipeline's network with override attributes
+  checked_by: agent
   confirmed_by: null
 - id: l-3cf29c2d92
   tier: domain
@@ -505,10 +514,11 @@ items:
       role: reads
       evidence: return gpd.read_file(fn)
       url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/_helpers.py#L1424
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-GB writes a PyPSA network; PyPSA-Earth's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-e92d8ae58e
   tier: domain
@@ -535,10 +545,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network)
       url: https://github.com/pypsa-meets-earth/pypsa-kz-data/blob/363a18b86d48df4af4f4215abeef9f50f80ee214/scripts/add_exports.py#L104
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-Wal writes a brownfield network; PyPSA-KZ's add_exports loads its own pipeline's network and adds export demand from its own data
+  checked_by: agent
   confirmed_by: null
 - id: l-5445aee1bc
   tier: domain
@@ -579,10 +590,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network)
       url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_brownfield.py#L320
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: whobs-server writes its solved single-node results; PyPSA-ASEAN's add_brownfield loads its own pipeline's previous-horizon network. Same data model, unlike contents
+  checked_by: agent
   confirmed_by: null
 - id: l-1ba5bc86bb
   tier: domain
@@ -651,10 +663,11 @@ items:
       role: reads
       evidence: gdf = gpd.read_file(geojson_path)
       url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/_helpers.py#L79
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-GB writes a PyPSA network (archive script); pypsa-usa's add_demand loads its own pipeline's network and attaches US demand by bus
+  checked_by: agent
   confirmed_by: null
 - id: l-896e650b57
   tier: domain
@@ -681,10 +694,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network)
       url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_brownfield.py#L320
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: tza-google-cfe writes a brownfield PyPSA network; PyPSA-ASEAN's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-a0fb2ebb1d
   tier: domain
@@ -711,10 +725,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(f'resources/market/{SCENARIO}_wholesale.nc')
       url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/analysis/analyze_merit_order.py#L40
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-SPICE writes an unsolved base-year network; PyPSA-GB's merit-order analysis reads its own solved wholesale results at a fixed path and needs dispatch (generators_t.p)
+  checked_by: agent
   confirmed_by: null
 - id: l-bacc2c7bd2
   tier: domain
@@ -741,10 +756,11 @@ items:
       role: reads
       evidence: case = ppow.converter.from_mpc(pJoin(modelDir, matFileName))
       url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/omf/models/transmission.py#L47
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: fits
+  evidence_ok: true
+  reason: PowerModels writes MATPOWER .m; OMF parses .m uploads into its network (web.py:1768, transmission._dictConversion reads mpc.bus/gen/branch) and the cited model runs pandapower.from_mpc on a .m case
+  checked_by: agent
   confirmed_by: null
 - id: l-2f9ac58ca0
   tier: domain
@@ -813,10 +829,11 @@ items:
       role: reads
       evidence: return gpd.read_file(fn)
       url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/_helpers.py#L1360
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-Eur writes a PyPSA network; PyPSA-ASEAN's add_brownfield loads its own pipeline's network. Shared PyPSA-Eur conventions, but a pipeline-internal step
+  checked_by: agent
   confirmed_by: null
 - id: l-497e0e75f7
   tier: domain
@@ -843,10 +860,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(f'resources/market/{SCENARIO}_wholesale.nc')
       url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/analysis/analyze_merit_order.py#L40
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: 247-cfe writes a solved network; PyPSA-GB's merit-order analysis reads its own solved results at a fixed path; the dispatch analysis would run on any solved network
+  checked_by: agent
   confirmed_by: null
 - id: l-f2de5717f5
   tier: domain
@@ -915,10 +933,11 @@ items:
       role: reads
       evidence: onshore = gpd.read_file(snakemake.input.regions_onshore)
       url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/build_cutout.py#L68
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: pypsa-usa writes a PyPSA network; PyPSA-China's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-05d82a38ca
   tier: domain
@@ -987,10 +1006,11 @@ items:
       role: reads
       evidence: '".geopandas": lambda path: gpd.read_file(path).to_dict(),'
       url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L271
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-DE writes an intermediate base network; PyPSA-AT (a PyPSA-DE derivative) reads solved yearly networks for evaluation in evals/fileio.py. Same conventions, wrong pipeline stage
+  checked_by: agent
   confirmed_by: null
 - id: l-5616e1ffd1
   tier: domain
@@ -1073,10 +1093,11 @@ items:
       role: reads
       evidence: gdf = gpd.read_file(geojson_path)
       url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/_helpers.py#L79
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-Earth writes a brownfield network; pypsa-usa's add_demand loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-e54533397f
   tier: domain
@@ -1145,10 +1166,11 @@ items:
       role: reads
       evidence: '".geopandas": lambda path: gpd.read_file(path).to_dict(),'
       url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L271
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: Open-TYNDP writes a brownfield network before solving; PyPSA-AT's evals read solved yearly networks
+  checked_by: agent
   confirmed_by: null
 - id: l-bf1498b66b
   tier: domain
@@ -1189,10 +1211,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network)
       url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L153
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: whobs-server writes solved single-node results; PyPSA-China's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-7d1d16cb82
   tier: domain
@@ -1247,10 +1270,11 @@ items:
       role: reads
       evidence: class_regions = gpd.read_file(fn)
       url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_electricity.py#L824
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-China writes a brownfield network; PyPSA-Wal's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-df24f27ab0
   tier: domain
@@ -1277,10 +1301,11 @@ items:
       role: reads
       evidence: def from_mpc(
       url: https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pandapower/converter/matpower/from_mpc.py#L26
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: fits
+  evidence_ok: true
+  reason: ToOp saves nets as MATPOWER with pandapower's to_mpc; pandapower's from_mpc (the reader's library function) reads that .mat format
+  checked_by: agent
   confirmed_by: null
 - id: l-134f78752b
   tier: domain
@@ -1307,10 +1332,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network, override_component_attrs=overrides)
       url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L151
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-KZ writes a network with exports added; PyPSA-FES's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-eac823c2fb
   tier: domain
@@ -1379,10 +1405,11 @@ items:
       role: reads
       evidence: class_regions = gpd.read_file(fn)
       url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_electricity.py#L1048
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-DE writes an intermediate network; Open-TYNDP's add_brownfield loads its own pipeline's network. Shared PyPSA-Eur conventions
+  checked_by: agent
   confirmed_by: null
 - id: l-787ab06b33
   tier: domain
@@ -1423,10 +1450,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network)
       url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/add_brownfield.py#L625
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: whobs-server writes solved single-node results; Open-TYNDP's add_brownfield loads its own pipeline's network
+  checked_by: agent
   confirmed_by: null
 - id: l-2355eea3db
   tier: domain
@@ -1453,10 +1481,11 @@ items:
       role: reads
       evidence: n = pypsa.Network(snakemake.input.network)
       url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/workflow/scripts/add_demand.py#L50
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: PyPSA-PL writes its input network as a CSV folder; pypsa-usa's add_demand loads its own pipeline's NetCDF network
+  checked_by: agent
   confirmed_by: null
 - id: l-5f4675a3b9
   tier: domain
@@ -1483,10 +1512,11 @@ items:
       role: reads
       evidence: mpc = loadcase('RTS_GMLC.m')
       url: https://github.com/gridmod/rts-gmlc/blob/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/FormattedData/MATPOWER/run.m#L1
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: pandapower's to_mpc writes MATPOWER .mat (version 2); RTS-GMLC's run.m loads its own fixed RTS_GMLC.m case with loadcase. Same format, but the reader is a dataset's demo script for its own case
+  checked_by: agent
   confirmed_by: null
 reserve:
 - id: l-992682fef2
@@ -1516,6 +1546,7 @@ reserve:
       url: https://github.com/gridmod/rts-gmlc/blob/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/FormattedData/MATPOWER/run.m#L1
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1546,6 +1577,7 @@ reserve:
       url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/src/pypsa_pl/build_network.py#L325
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1604,6 +1636,7 @@ reserve:
       url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/mods/utils.py#L271
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1634,6 +1667,7 @@ reserve:
       url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/io/ding0_import.py#L90
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1664,6 +1698,7 @@ reserve:
       url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L40
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1736,6 +1771,7 @@ reserve:
       url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_electricity.py#L824
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1766,6 +1802,7 @@ reserve:
       url: https://github.com/transition-zero/tza-google-cfe/blob/955f828e6273eb7204003f377e5ddb6a2ae20cba/src/get.py#L187
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1796,6 +1833,7 @@ reserve:
       url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L361
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1826,6 +1864,7 @@ reserve:
       url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/add_brownfield.py#L151
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1856,6 +1895,7 @@ reserve:
       url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L40
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null

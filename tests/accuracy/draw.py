@@ -111,12 +111,15 @@ class Cache:
         return None
 
     def find_line(self, repo, file, name):
-        """First line of a manifest that names the dependency (case, -, _ and . equivalent)."""
+        """First line of a manifest that names the dependency as an entry (case, -, _ and .
+        equivalent): the name stands alone, followed by a version, extra, quote, separator or the
+        end of the line, so `pvlib-admin@…`, `oemof.solph` and `(wraps tsam)` don't count.
+        A pointer for the person checking, not evidence in itself."""
         p = os.path.join(harvest.repo_dir(repo), file)
         if os.path.islink(p) or not os.path.isfile(p):
             return None
-        pat = re.compile(r"(?<![A-Za-z0-9_.\-])" + r"[-_.]".join(map(re.escape, re.split(r"[-_.]", name)))
-                         + r"(?![A-Za-z0-9_])", re.I)
+        pat = re.compile(r"(?<![A-Za-z0-9_.\-/@(])" + r"[-_.]".join(map(re.escape, re.split(r"[-_.]", name)))
+                         + r"(?=\s*(?:[\"'\[;,=<>~!:]|$)|\s+[\"'=<>~!(@])", re.I)
         with open(p, encoding="utf-8", errors="replace") as f:
             for i, line in enumerate(f, 1):
                 if line.lstrip().startswith("#"):
@@ -230,7 +233,7 @@ def link_population(tier):
                     "writer": {"name": tw["n"], "repo": tw["u"], "commit": tw["k"]},
                     "reader": {"name": tr["n"], "repo": tr["u"], "commit": tr["k"]},
                     "terms": rows,
-                    "stated": None, "fit": None, "reason": None, "checked_by": None, "confirmed_by": None})
+                    "stated": None, "fit": None, "evidence_ok": None, "reason": None, "checked_by": None, "confirmed_by": None})
     return out
 
 

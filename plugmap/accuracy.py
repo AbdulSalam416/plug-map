@@ -33,6 +33,9 @@ ABOUT_TOOL = ("yes", "no", "unclear")
 
 # Stratum kinds: `claim` items have `verdict`; `link` and `deplink` items have `stated` and `fit`.
 KINDS = ("claim", "link", "deplink")
+# Display order of the strata drawn by tests/accuracy/draw.py; other strata follow by name.
+ORDER = ("claims-code", "claims-dependency", "claims-readme", "claims-code-nonmain",
+         "links-names", "links-domain", "links-container", "links-deps")
 
 
 def wilson(k, n, z=1.96):
@@ -93,6 +96,8 @@ def validate(stratum):
                 out.append(f"{name} {iid}: stated {it.get('stated')!r} not in {STATED}")
             if it.get("fit") not in fits + (None,):
                 out.append(f"{name} {iid}: fit {it.get('fit')!r} not in {fits}")
+            if it.get("evidence_ok") not in (True, False, None):
+                out.append(f"{name} {iid}: evidence_ok must be true, false or null")
         checked = it.get("verdict") if kind == "claim" else it.get("stated")
         if checked is not None and not it.get("reason"):
             out.append(f"{name} {iid}: a verdict needs a reason")
@@ -148,6 +153,9 @@ def summarize_stratum(s):
         out["fit_rate"] = rate(out["fit"]["fits"], m)
         if kind == "link":
             out["fit_or_partly_rate"] = rate(out["fit"]["fits"] + out["fit"]["partly"], m)
+            # The cited claim lines themselves, apart from whether the tools do the I/O elsewhere.
+            ev = [it["evidence_ok"] for it in checked if it.get("evidence_ok") is not None]
+            out["evidence_ok"] = rate(sum(ev), len(ev))
         if kind == "deplink":
             by = {}
             for scope in ("runtime", "optional", "dev"):
@@ -164,8 +172,10 @@ def summarize_stratum(s):
 
 def summarize(strata):
     """data/accuracy.json content from loaded verdict files."""
+    rank = {name: i for i, name in enumerate(ORDER)}
+    strata = sorted(strata, key=lambda s: (rank.get(s["stratum"], len(ORDER)), s["stratum"]))
     names = [s["stratum"] for s in strata]
-    per = {s["stratum"]: summarize_stratum(s) for s in strata}
+    per ={s["stratum"]: summarize_stratum(s) for s in strata}
     seeds = sorted({s.get("seed") for s in strata if s.get("seed") is not None})
     drawn = sorted({s.get("drawn") for s in strata if s.get("drawn")})
     snapshot = next((s.get("snapshot") for s in strata if s.get("snapshot")), None)

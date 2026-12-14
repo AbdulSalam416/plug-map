@@ -8,7 +8,7 @@ snapshot:
     energy-storage: '2026-10-11'
     energy-systems: '2026-10-11'
     renewable-energy: '2026-10-11'
-  plugmap_commit: a197e239aec7ffdaadad3b2173bd06ec247a5eed
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
   sha256:
     data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
     data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
@@ -53,10 +53,11 @@ items:
       role: reads
       evidence: 'with xr.open_dataset(dataset_file) as ds:'
       url: https://github.com/ijbd/assetra/blob/a742d2af9c481ca395aac710920aad6869ecb887/assetra/system.py#L136
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: partly
+  evidence_ok: true
+  reason: whobs-server writes per-location capacity-factor profiles (time series) to NetCDF; ASSETRA reloads only the unit datasets it saved itself (<Unit>.assetra.nc), but its units take hourly capacity series, so the profiles are the right kind of data after conversion
+  checked_by: agent
   confirmed_by: null
 - id: l-36d653bc85
   tier: container
@@ -83,10 +84,11 @@ items:
       role: reads
       evidence: self.rooftop_gdf = gpd.read_file(
       url: https://github.com/kdmayer/3D-PV-Locator/blob/b5d5cdca3a77d9ee29237c642bafc7ddb5cb2775/src/pipeline_components/registry_creator.py#L78
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: ElexonDataPortal writes GB transmission routes as GeoJSON; 3D-PV-Locator reads rooftop polygons per county
+  checked_by: agent
   confirmed_by: null
 - id: l-fc70ab3e29
   tier: container
@@ -113,10 +115,11 @@ items:
       role: reads
       evidence: use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
       url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/powerio/src/gridfm.rs#L21
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: false
+  reason: GridFM-graphkit writes model predictions (<grid>_predictions.parquet); PowerIO's gridfm.rs reads gridfm-datakit datasets (bus_data/gen_data/branch_data.parquet), the input graphkit trains on, not its predictions. The cited reader line is a Rust use statement; the read is at line 117
+  checked_by: agent
   confirmed_by: null
 - id: l-f9e532459d
   tier: container
@@ -143,10 +146,11 @@ items:
       role: reads
       evidence: 'with h5py.File(filepath, ''r'') as lt_h5_file:'
       url: https://github.com/pvlib/pvlib-python/blob/88fb562455a43da38329dfc3fe6d5039659a5225/pvlib/clearsky.py#L208
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: ReEDS writes Augur input tables with pandas to_hdf; pvlib reads its bundled Linke turbidity HDF5 lookup table
+  checked_by: agent
   confirmed_by: null
 - id: l-c2bab33959
   tier: container
@@ -173,10 +177,11 @@ items:
       role: reads
       evidence: return HDF5.h5open(storage.file_path, "r") do file
       url: https://github.com/sienna-platform/infrastructuresystems.jl/blob/573445064e33e05724613fa5bae0429303360acb/src/hdf5_time_series_storage.jl#L142
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: pyconturb writes a turbulence coherence array; InfrastructureSystems.jl opens its own time-series storage HDF5
+  checked_by: agent
   confirmed_by: null
 - id: l-8ef9cafb65
   tier: container
@@ -203,10 +208,11 @@ items:
       role: reads
       evidence: gdf = gpd.read_file(spatial_path)
       url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/FES/gsp_metadata.py#L209
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: GMSEUS writes OSM solar panel and array shapefiles; PyPSA-GB reads a GSP boundary file and requires GSPs/GSPGroup columns
+  checked_by: agent
   confirmed_by: null
 - id: l-71d203579a
   tier: container
@@ -233,10 +239,11 @@ items:
       role: reads
       evidence: ds = xr.open_mfdataset(cutout_files)
       url: https://github.com/dea-ge/lava/blob/43fdfd8b4683094d50a577bbd8a2ab780766ee5f/energy_profiles.py#L123
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: sup3r writes Vortex mean wind speed converted from GeoTIFF; LAVA reads atlite weather cutouts
+  checked_by: agent
   confirmed_by: null
 - id: l-311883de34
   tier: container
@@ -263,10 +270,11 @@ items:
       role: reads
       evidence: world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
       url: https://github.com/PyPSA/247-cfe/blob/7d4c55f8874f0a1217a51ed50f3bf723c212c6c1/scripts/plot_maps.py#L265
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: entsoe-py writes bidding-zone GeoJSON; 247-cfe reads geopandas' bundled naturalearth_lowres world map
+  checked_by: agent
   confirmed_by: null
 - id: l-79dd57300c
   tier: container
@@ -293,10 +301,11 @@ items:
       role: reads
       evidence: parquet = arrow::read_parquet(path),
       url: https://github.com/optimal2050/energyRt/blob/c1121fb064fd4d98decb73fade9b40319a0a6713/R/exchange.R#L62
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: emflow caches grid time series fetched from an API; energyRt reads its own model exchange tables
+  checked_by: agent
   confirmed_by: null
 - id: l-db5b33d5da
   tier: container
@@ -337,10 +346,11 @@ items:
       role: reads
       evidence: return pd.read_parquet(path)
       url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L176
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PREP-SHOT writes model results (NetCDF) and production-cost tables (Parquet); PyPSA-GB reads a COP NetCDF that must contain 'cop' and an Elexon bid-offer cache
+  checked_by: agent
   confirmed_by: null
 - id: l-9974e75068
   tier: container
@@ -367,10 +377,11 @@ items:
       role: reads
       evidence: regions = gpd.read_file(name)
       url: https://github.com/reegis/deflex/blob/a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd/src/deflex/geometries.py#L123
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: HIM writes polygon intersections for hydrogen infrastructure; deflex reads its own region maps indexed by a 'region' column
+  checked_by: agent
   confirmed_by: null
 - id: l-b8b598c51d
   tier: container
@@ -397,10 +408,11 @@ items:
       role: reads
       evidence: int ierr = nc_open(rst_filename.c_str(), NC_NOWRITE, &ncid);
       url: https://github.com/openfast/openfast/blob/2895884d2be01862173c88d70f86b358d2f1a50a/glue-codes/openfast-cpp/src/OpenFAST.cpp#L68
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PyPSA-FES writes heat-pump COP profiles; OpenFAST's C++ glue reads its own restart file (<name>_rst.nc)
+  checked_by: agent
   confirmed_by: null
 - id: l-2c95b5a9e4
   tier: container
@@ -427,10 +439,11 @@ items:
       role: reads
       evidence: dk = gpd.read_file(f)
       url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/py_wake/utils/maps.py#L13
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: entsoe-py writes bidding-zone GeoJSON; PyWake reads a downloaded Danish coastline shapefile
+  checked_by: agent
   confirmed_by: null
 - id: l-f5ada1d924
   tier: container
@@ -471,10 +484,11 @@ items:
       role: reads
       evidence: return gpd.read_file(fn)
       url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/_helpers.py#L1424
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: GMSEUS's raster write is a generic mosaic helper (mergeRaster, never called in its main code) and its vector output is OSM solar polygons; PyPSA-Earth reads the Copernicus land-cover raster and its own GeoJSON shapes
+  checked_by: agent
   confirmed_by: null
 - id: l-f807c88616
   tier: container
@@ -501,10 +515,11 @@ items:
       role: reads
       evidence: ds = xr.open_dataset(path, engine=engine)
       url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/prepshot/pcm.py#L162
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: atlite writes weather cutouts; PREP-SHOT reads a capacity baseline NetCDF with an install(year, zone, tech) array
+  checked_by: agent
   confirmed_by: null
 - id: l-f76d567ddf
   tier: container
@@ -531,10 +546,11 @@ items:
       role: reads
       evidence: ds_tech = xr.open_dataset(snakemake.input["profile_" + tech])
       url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L99
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: format_only
+  evidence_ok: true
+  reason: welib's weio NetCDF writer saves whatever dataset it holds (generic file I/O library); PyPSA-China reads atlite-built renewable profiles with p_nom_max per bus. Nothing in welib points to such contents
+  checked_by: agent
   confirmed_by: null
 - id: l-bd3ea1c4d7
   tier: container
@@ -561,10 +577,11 @@ items:
       role: reads
       evidence: dh_res_mun = gpd.read_parquet(io.BytesIO(resp_mun.content))
       url: https://gitlab.com/diw-evu/oet/openenergytracker/-/blob/98cabf0a89d105936a9ebc95f4bdef7153dd2507/scripts/DE/create_res_dh.py#L68
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PyPSA-Eur writes onshore/offshore bus regions; Open Energy Tracker downloads a district-heating GeoParquet from a URL
+  checked_by: agent
   confirmed_by: null
 - id: l-6f44542eba
   tier: container
@@ -591,10 +608,11 @@ items:
       role: reads
       evidence: 'with pd.HDFStore(filename, mode=''r'') as store:'
       url: https://github.com/tum-ens/urbs/blob/37487e67e905af3a21360f72c7075be20c533ad9/urbs/saveload.py#L63
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: wrong
+  fit: 'no'
+  evidence_ok: true
+  reason: the only HDF5 write in openmodelica-microgrid-gym is in an experiments/model_validation script (a plotting cache), not in the package; urbs reloads its own saved results with HDFStore
+  checked_by: agent
   confirmed_by: null
 - id: l-695f2d01a8
   tier: container
@@ -621,10 +639,11 @@ items:
       role: reads
       evidence: gdf = gpd.read_file(path / f)
       url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/io/electromobility_import.py#L340
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: earth-osm exports OSM power features as GeoJSON; eDisGo's electromobility import reads charging-park files from TracBEV
+  checked_by: agent
   confirmed_by: null
 - id: l-a489082b1a
   tier: container
@@ -651,10 +670,11 @@ items:
       role: reads
       evidence: data = gpd.read_file(mv_lines_path)
       url: https://github.com/OnSSET/onsset/blob/486c26039ecbf8614d68da90c7b4968b2f4a5b13/onsset/onsset.py#L1536
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: wrong
+  fit: 'no'
+  evidence_ok: false
+  reason: spectral_alb.to_file is bifacial_radiance's own spectral_property.to_file (spectral_utils.py:127), which writes spectral irradiance data, not vector GIS
+  checked_by: agent
   confirmed_by: null
 - id: l-50dba56803
   tier: container
@@ -681,10 +701,11 @@ items:
       role: reads
       evidence: return pd.read_parquet(path)
       url: https://github.com/andrewlyden/pypsa-gb/blob/8e084afe4fb2d4be86f270d3f12ad3315eee2a3a/scripts/market/elexon_data.py#L176
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PyProBE writes battery cycling data; PyPSA-GB reads a cached Elexon bid-offer file
+  checked_by: agent
   confirmed_by: null
 - id: l-c184a7e52e
   tier: container
@@ -711,10 +732,11 @@ items:
       role: reads
       evidence: weather_ds_accum = xr.open_dataset(file_accum, engine="netcdf4")
       url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/omf/weather.py#L1483
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PyPSA-GB writes a normalized heat demand profile; OMF reads ERA5 monthly downloads (accum and instant streams) that it fetched itself
+  checked_by: agent
   confirmed_by: null
 - id: l-58599d0ec3
   tier: container
@@ -741,10 +763,11 @@ items:
       role: reads
       evidence: demcast_full_load = pd.read_parquet(load_paths)
       url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/build_demand_profiles.py#L253
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: Weave writes SSEN substation locations; PyPSA-ASEAN reads DemandCast load series with a "Time (UTC)" column
+  checked_by: agent
   confirmed_by: null
 - id: l-a00e5e0ee3
   tier: container
@@ -771,10 +794,11 @@ items:
       role: reads
       evidence: states = geopandas.read_file(
       url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/shapes/cenace.py#L46
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: FlexiGIS writes building footprints; DemandCast reads Mexican state boundaries from a downloaded archive
+  checked_by: agent
   confirmed_by: null
 - id: l-cafff860eb
   tier: container
@@ -801,10 +825,11 @@ items:
       role: reads
       evidence: 'with xr.open_dataset(getattr(input_profiles, "profile_" + carrier)) as ds:'
       url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/add_brownfield.py#L236
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PREP-SHOT writes model results; PyPSA-Wal reads renewable profiles indexed by bus and year
+  checked_by: agent
   confirmed_by: null
 - id: l-f7bc9cfd9b
   tier: container
@@ -831,10 +856,11 @@ items:
       role: reads
       evidence: pd.read_parquet(CACHE / f"gen_{n}_{y}.parquet")["mw"]
       url: https://github.com/openclimatefix/solar-consumer/blob/e4bb97e244b0e32987457a803ea3298eb7298995/scripts/de/build_zarr.py#L45
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: Antares writes simulation result tables (C++ Arrow/Parquet); solar-consumer reads its own cached German generation files with an mw column
+  checked_by: agent
   confirmed_by: null
 - id: l-2d24f599d9
   tier: container
@@ -861,10 +887,11 @@ items:
       role: reads
       evidence: store = pd.HDFStore(file_path)
       url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/veragrid/h5_interface.py#L53
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: JulES writes raw arrays with HDF5.jl; VeraGrid reads its own pandas HDFStore project format
+  checked_by: agent
   confirmed_by: null
 - id: l-6e4b29d1d7
   tier: container
@@ -891,10 +918,11 @@ items:
       role: reads
       evidence: gdf = gpd.read_file(path / f)
       url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/io/electromobility_import.py#L340
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: pyGRETA filters OSM extracts to a vector file; eDisGo's electromobility import reads charging-park files
+  checked_by: agent
   confirmed_by: null
 - id: l-3047febe60
   tier: container
@@ -921,10 +949,11 @@ items:
       role: reads
       evidence: 'with xr.open_dataset(dataset_file) as ds:'
       url: https://github.com/ijbd/assetra/blob/a742d2af9c481ca395aac710920aad6869ecb887/assetra/system.py#L136
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: format_only
+  evidence_ok: true
+  reason: foxes' write_nc is a generic xarray save helper; ASSETRA reloads only the unit datasets it saved itself. Nothing shows foxes producing that structure
+  checked_by: agent
   confirmed_by: null
 - id: l-a4eab584f4
   tier: container
@@ -951,10 +980,11 @@ items:
       role: reads
       evidence: lmps_df = pd.read_parquet(Path(__file__).parent / "data" / "303_LMPs_15_reserve_500_shortfall.parquet")
       url: https://github.com/gmlc-dispatches/dispatches/blob/a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37/dispatches/case_studies/renewables_case/run_pricetaker_battery_ratio_size.py#L62
-  stated: null
-  fit: null
-  reason: null
-  checked_by: null
+  stated: correct
+  fit: 'no'
+  evidence_ok: true
+  reason: PyPSA-GB caches Elexon bid-offer data; DISPATCHES reads a bundled LMP series ('LMP DA') for a case study
+  checked_by: agent
   confirmed_by: null
 reserve:
 - id: l-38a089802d
@@ -984,6 +1014,7 @@ reserve:
       url: https://github.com/nlrwindsystems/wombat/blob/3249f188c0569e399b9f95676511a2178ce1fc41/wombat/core/environment.py#L705
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1042,6 +1073,7 @@ reserve:
       url: https://github.com/calliope-project/euro-calliope/blob/e9cb908a5b4c6274148a16b59e5dd0b412aaf560/scripts/demand/load.py#L17
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1072,6 +1104,7 @@ reserve:
       url: https://github.com/rewiringamerica/api.rewiringamerica.org/blob/361023256b1bfee80988797d70e4c5555c7e432c/scripts/zcta-to-geography/zcta-to-geography.py#L54
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1102,6 +1135,7 @@ reserve:
       url: https://github.com/microsoft/batteryml/blob/2861ae3b8c79938c7fc8e6fe9986b799ca71c7dd/batteryml/preprocess/preprocess_MATR.py#L46
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1132,6 +1166,7 @@ reserve:
       url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/py_wake/deficit_models/rans_lut.py#L37
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1162,6 +1197,7 @@ reserve:
       url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/src/VeraGridEngine/IO/veragrid/h5_interface.py#L53
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1192,6 +1228,7 @@ reserve:
       url: https://github.com/pnnl/exago/blob/d1a4298ca2a88f3e40166d612f641586ec0a49f1/viz/data/jsontocsv.py#L23
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1222,6 +1259,7 @@ reserve:
       url: https://github.com/niclasmattsson/GlobalEnergyGIS/blob/2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412/src/GISwind.jl#L194
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1252,6 +1290,7 @@ reserve:
       url: https://github.com/hydro-python/hydropowerlib/blob/395a153031fba6319706b3c7426e5e79869bacfd/hydropowerlib/estimate.py#L200
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null
@@ -1282,6 +1321,7 @@ reserve:
       url: https://github.com/catalyst-cooperative/pudl/blob/ec371523b084b07e76ed8878962992232ff2b655/devtools/check_against_nightly.py#L56
   stated: null
   fit: null
+  evidence_ok: null
   reason: null
   checked_by: null
   confirmed_by: null

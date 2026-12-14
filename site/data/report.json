@@ -1,0 +1,775 @@
+{
+ "about": "Numbers for the report page (#/report), computed by plugmap/report.py from data/ and site/data/. Rates are {k, n, rate, wilson95}. See docs/report.md.",
+ "snapshot": {
+  "read": {
+   "first": "2026-10-11",
+   "last": "2026-10-11"
+  },
+  "extracted": {
+   "first": "2026-12-14",
+   "last": "2026-12-14"
+  }
+ },
+ "sample": {
+  "drawn": "2026-12-14",
+  "seed": 20261214,
+  "checked": 280,
+  "confirmed_by_person": 0,
+  "agent_only": 280
+ },
+ "direct": {
+  "links": 152,
+  "by_scope": {
+   "runtime": {
+    "links": 134,
+    "main": 126,
+    "examples_or_tests": 0,
+    "no": 8,
+    "unknown": 0
+   },
+   "optional": {
+    "links": 18,
+    "main": 12,
+    "examples_or_tests": 3,
+    "no": 3,
+    "unknown": 0
+   }
+  },
+  "dev_not_counted": 8,
+  "dependents": 99,
+  "depended_on": 51,
+  "imported": {
+   "main": 138,
+   "examples_or_tests": 3,
+   "no": 11,
+   "unknown": 0
+  },
+  "imported_rate": {
+   "k": 138,
+   "n": 152,
+   "rate": 0.908,
+   "wilson95": [
+    0.851,
+    0.944
+   ]
+  },
+  "top_min": 3,
+  "top": [
+   {
+    "key": "github.com/pvlib/pvlib-python",
+    "name": "pvlib-python",
+    "dependents": 34,
+    "main": 33,
+    "examples_or_tests": 0,
+    "no": 1,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/e2niee/pandapower",
+    "name": "pandapower",
+    "dependents": 11,
+    "main": 10,
+    "examples_or_tests": 1,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/PyPSA/PyPSA",
+    "name": "PyPSA",
+    "dependents": 11,
+    "main": 8,
+    "examples_or_tests": 1,
+    "no": 2,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/oemof/oemof-solph",
+    "name": "oemof-solph",
+    "dependents": 8,
+    "main": 7,
+    "examples_or_tests": 0,
+    "no": 1,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/wind-python/windpowerlib",
+    "name": "windpowerlib",
+    "dependents": 7,
+    "main": 6,
+    "examples_or_tests": 0,
+    "no": 1,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/EnergieID/entsoe-py",
+    "name": "entsoe-py",
+    "dependents": 5,
+    "main": 5,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/lanl-ansi/PowerModels.jl",
+    "name": "PowerModels.jl",
+    "dependents": 4,
+    "main": 4,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/fzj-iek3-vsa/tsam",
+    "name": "tsam",
+    "dependents": 4,
+    "main": 4,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/pypsa/atlite",
+    "name": "atlite",
+    "dependents": 3,
+    "main": 3,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/natlabrockies/floris",
+    "name": "floris",
+    "dependents": 3,
+    "main": 3,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/sienna-platform/infrastructuresystems.jl",
+    "name": "InfrastructureSystems.jl",
+    "dependents": 3,
+    "main": 3,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/oemof/oemof-thermal",
+    "name": "oemof-thermal",
+    "dependents": 3,
+    "main": 3,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/MassimoCimmino/pygfunction",
+    "name": "pygfunction",
+    "dependents": 3,
+    "main": 3,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/nlrwindsystems/wombat",
+    "name": "WOMBAT",
+    "dependents": 3,
+    "main": 3,
+    "examples_or_tests": 0,
+    "no": 0,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/oemof/feedinlib",
+    "name": "feedinlib",
+    "dependents": 3,
+    "main": 2,
+    "examples_or_tests": 0,
+    "no": 1,
+    "unknown": 0
+   },
+   {
+    "key": "github.com/nlrwindsystems/orbit",
+    "name": "ORBIT",
+    "dependents": 3,
+    "main": 2,
+    "examples_or_tests": 0,
+    "no": 1,
+    "unknown": 0
+   }
+  ],
+  "not_imported": [
+   {
+    "from": "github.com/eigenergy/powerio",
+    "from_name": "PowerIO",
+    "to": "github.com/grid-parity-exchange/Egret",
+    "to_name": "Egret",
+    "scope": "optional",
+    "imported": "examples_or_tests"
+   },
+   {
+    "from": "github.com/eigenergy/powerio",
+    "from_name": "PowerIO",
+    "to": "github.com/e2niee/pandapower",
+    "to_name": "pandapower",
+    "scope": "optional",
+    "imported": "examples_or_tests"
+   },
+   {
+    "from": "github.com/eigenergy/powerio",
+    "from_name": "PowerIO",
+    "to": "github.com/PyPSA/PyPSA",
+    "to_name": "PyPSA",
+    "scope": "optional",
+    "imported": "examples_or_tests"
+   },
+   {
+    "from": "github.com/oemof/oemof",
+    "from_name": "oemof",
+    "to": "github.com/oemof/feedinlib",
+    "to_name": "feedinlib",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/reegis/deflex",
+    "from_name": "deflex",
+    "to": "github.com/oemof/oemof",
+    "to_name": "oemof",
+    "scope": "optional",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/oemof/oemof",
+    "from_name": "oemof",
+    "to": "github.com/oemof/oemof-solph",
+    "to_name": "oemof-solph",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/natlabrockies/h2integrate",
+    "from_name": "H2Integrate",
+    "to": "github.com/nlrwindsystems/orbit",
+    "to_name": "ORBIT",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/Breakthrough-Energy/REISE.jl",
+    "from_name": "REISE.jl",
+    "to": "github.com/Breakthrough-Energy/PowerSimData",
+    "to_name": "PowerSimData",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/mesmo-dev/mesmo",
+    "from_name": "MESMO",
+    "to": "github.com/pvlib/pvlib-python",
+    "to_name": "pvlib-python",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/CURENT/andes",
+    "from_name": "ANDES",
+    "to": "github.com/powsybl/pypowsybl",
+    "to_name": "PyPowSyBl",
+    "scope": "optional",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/pypsa/technology-data",
+    "from_name": "Energy System Technology Data",
+    "to": "github.com/PyPSA/PyPSA",
+    "to_name": "PyPSA",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/Grid2op/grid2op",
+    "from_name": "Grid2Op",
+    "to": "github.com/PyPSA/PyPSA",
+    "to_name": "PyPSA",
+    "scope": "optional",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/powergenome/powergenome",
+    "from_name": "PowerGenome",
+    "to": "github.com/catalyst-cooperative/pudl",
+    "to_name": "The Public Utility Data Liberation Project",
+    "scope": "runtime",
+    "imported": "no"
+   },
+   {
+    "from": "github.com/oemof/oemof",
+    "from_name": "oemof",
+    "to": "github.com/wind-python/windpowerlib",
+    "to_name": "windpowerlib",
+    "scope": "runtime",
+    "imported": "no"
+   }
+  ],
+  "sample": {
+   "imported": {
+    "k": 24,
+    "n": 26,
+    "rate": 0.923,
+    "wilson95": [
+     0.759,
+     0.979
+    ]
+   },
+   "import_ok": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.886,
+     1.0
+    ]
+   }
+  }
+ },
+ "domain": {
+  "links": 403,
+  "by_term": [
+   {
+    "term": "pypsa",
+    "links": 344,
+    "sampled": 24,
+    "fit": {
+     "fits": 0,
+     "partly": 14,
+     "format_only": 0,
+     "no": 10,
+     "unknown": 0
+    }
+   },
+   {
+    "term": "matpower",
+    "links": 35,
+    "sampled": 2,
+    "fit": {
+     "fits": 2,
+     "partly": 0,
+     "format_only": 0,
+     "no": 0,
+     "unknown": 0
+    }
+   },
+   {
+    "term": "pandapower",
+    "links": 20,
+    "sampled": 3,
+    "fit": {
+     "fits": 2,
+     "partly": 0,
+     "format_only": 0,
+     "no": 1,
+     "unknown": 0
+    }
+   },
+   {
+    "term": "cim",
+    "links": 4,
+    "sampled": 1,
+    "fit": {
+     "fits": 1,
+     "partly": 0,
+     "format_only": 0,
+     "no": 0,
+     "unknown": 0
+    }
+   }
+  ],
+  "sample": {
+   "n": 30,
+   "population": 403,
+   "fit": {
+    "fits": 5,
+    "partly": 14,
+    "format_only": 0,
+    "no": 11,
+    "unknown": 0
+   },
+   "fit_rate": {
+    "k": 5,
+    "n": 30,
+    "rate": 0.167,
+    "wilson95": [
+     0.073,
+     0.336
+    ]
+   },
+   "fit_or_partly_rate": {
+    "k": 19,
+    "n": 30,
+    "rate": 0.633,
+    "wilson95": [
+     0.455,
+     0.781
+    ]
+   }
+  },
+  "fits": [
+   {
+    "writer": {
+     "key": "github.com/sogno-platform/cimpy",
+     "name": "CIMpy"
+    },
+    "reader": {
+     "key": "github.com/powsybl/powsybl-core",
+     "name": "PowSyBl"
+    },
+    "terms": [
+     "cim"
+    ],
+    "reason": "CIMpy's cim_export writes one CGMES RDF/XML file per profile (cimexport.py:385-398; the cited line is the def); PowSyBl reads CGMES as general input through CgmesImport.importData (CgmesImport.java:180), while the cited reader line is a field of the CGMES exporter (CgmesExport.java:53). Same standard, general importer",
+    "id": "l-62388ee596"
+   },
+   {
+    "writer": {
+     "key": "github.com/e2niee/pandapower",
+     "name": "pandapower"
+    },
+    "reader": {
+     "key": "github.com/MarvinLer/pypownet",
+     "name": "pypownet"
+    },
+    "terms": [
+     "matpower"
+    ],
+    "reason": "pandapower's to_mpc saves a MATPOWER version-2 case with savemat (to_mpc.py:39-45; the cited line is the def); pypownet's make_reference_grid loads any .m/.mat case with MATPOWER's loadcase and keeps bus, gen, branch, baseMVA, version (make_reference_grid.py:9-23), all of which to_mpc writes",
+    "id": "l-6ac2d3133d"
+   },
+   {
+    "writer": {
+     "key": "github.com/lanl-ansi/PowerModels.jl",
+     "name": "PowerModels.jl"
+    },
+    "reader": {
+     "key": "github.com/e2niee/pandapower",
+     "name": "pandapower"
+    },
+    "terms": [
+     "matpower"
+    ],
+    "reason": "PowerModels.export_matpower writes a MATPOWER .m case (common.jl:80-82); pandapower's from_mpc reads .m files through matpowercaseframes into a net (from_mpc.py:65-70,98-112) as a general converter",
+    "id": "l-8aab9fea5f"
+   },
+   {
+    "writer": {
+     "key": "github.com/Grid2op/grid2op",
+     "name": "Grid2Op"
+    },
+    "reader": {
+     "key": "github.com/eliagroup/toop",
+     "name": "ToOp"
+    },
+    "terms": [
+     "pandapower"
+    ],
+    "reason": "Grid2Op's backend saves its pandapower grid with pp.to_json (pandaPowerBackend.py:1437); ToOp's load_pandapower_from_fs loads any pandapower .json with pandapower.from_json as general input (pandapower_helpers.py:687-723)",
+    "id": "l-319dd6d1f1"
+   },
+   {
+    "writer": {
+     "key": "github.com/tum-ens/hamlet",
+     "name": "HAMLET"
+    },
+    "reader": {
+     "key": "github.com/eliagroup/toop",
+     "name": "ToOp"
+    },
+    "terms": [
+     "pandapower"
+    ],
+    "reason": "HAMLET saves its grid with pandapower.to_json; ToOp loads .json grids with pandapower.from_json as a general input path",
+    "id": "l-fec6ed21e3"
+   }
+  ]
+ },
+ "tiers": {
+  "total": 7099,
+  "tiers": [
+   {
+    "tier": "direct",
+    "links": 152,
+    "measure": "imported",
+    "sample": {
+     "k": 24,
+     "n": 26,
+     "rate": 0.923,
+     "wilson95": [
+      0.759,
+      0.979
+     ]
+    }
+   },
+   {
+    "tier": "domain",
+    "links": 403,
+    "measure": "fits",
+    "sample": {
+     "k": 5,
+     "n": 30,
+     "rate": 0.167,
+     "wilson95": [
+      0.073,
+      0.336
+     ]
+    },
+    "fit": {
+     "fits": 5,
+     "partly": 14,
+     "format_only": 0,
+     "no": 11,
+     "unknown": 0
+    },
+    "population": 403
+   },
+   {
+    "tier": "names",
+    "links": 21,
+    "measure": "fits",
+    "sample": {
+     "k": 1,
+     "n": 20,
+     "rate": 0.05,
+     "wilson95": [
+      0.009,
+      0.236
+     ]
+    },
+    "fit": {
+     "fits": 1,
+     "partly": 7,
+     "format_only": 0,
+     "no": 12,
+     "unknown": 0
+    },
+    "population": 21
+   },
+   {
+    "tier": "container",
+    "links": 6523,
+    "measure": "fits",
+    "sample": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.114
+     ]
+    },
+    "fit": {
+     "fits": 0,
+     "partly": 3,
+     "format_only": 4,
+     "no": 23,
+     "unknown": 0
+    },
+    "population": 6523
+   }
+  ],
+  "format_links_fit": {
+   "k": 6,
+   "n": 80,
+   "rate": 0.075,
+   "wilson95": [
+    0.035,
+    0.154
+   ]
+  }
+ },
+ "gaps": {
+  "read_write": [
+   {
+    "term": "weather_files",
+    "reads": 5,
+    "writes": 0
+   },
+   {
+    "term": "openfast_files",
+    "reads": 2,
+    "writes": 0
+   },
+   {
+    "term": "psse",
+    "reads": 2,
+    "writes": 0
+   },
+   {
+    "term": "iamc",
+    "reads": 1,
+    "writes": 0
+   },
+   {
+    "term": "matpower",
+    "reads": 10,
+    "writes": 4
+   },
+   {
+    "term": "zarr",
+    "reads": 7,
+    "writes": 4
+   },
+   {
+    "term": "vector_gis",
+    "reads": 63,
+    "writes": 37
+   },
+   {
+    "term": "raster_gis",
+    "reads": 28,
+    "writes": 17
+   },
+   {
+    "term": "cim",
+    "reads": 3,
+    "writes": 2
+   },
+   {
+    "term": "hdf5",
+    "reads": 44,
+    "writes": 30
+   },
+   {
+    "term": "netcdf",
+    "reads": 54,
+    "writes": 44
+   },
+   {
+    "term": "pypsa",
+    "reads": 20,
+    "writes": 18
+   },
+   {
+    "term": "parquet",
+    "reads": 38,
+    "writes": 35
+   },
+   {
+    "term": "pandapower",
+    "reads": 4,
+    "writes": 6
+   }
+  ],
+  "protocols": {
+   "total": 35,
+   "in_code": [
+    {
+     "term": "mcp",
+     "tools": 7
+    },
+    {
+     "term": "mqtt",
+     "tools": 7
+    },
+    {
+     "term": "modbus",
+     "tools": 4
+    },
+    {
+     "term": "cim",
+     "tools": 3
+    },
+    {
+     "term": "bacnet",
+     "tools": 1
+    },
+    {
+     "term": "canbus",
+     "tools": 1
+    },
+    {
+     "term": "i2c",
+     "tools": 1
+    },
+    {
+     "term": "iamc",
+     "tools": 1
+    },
+    {
+     "term": "ocpp",
+     "tools": 1
+    }
+   ],
+   "mentioned": [
+    {
+     "term": "gym",
+     "tools": 13
+    },
+    {
+     "term": "grpc",
+     "tools": 5
+    },
+    {
+     "term": "linked_data",
+     "tools": 5
+    },
+    {
+     "term": "fmi",
+     "tools": 4
+    },
+    {
+     "term": "oeo",
+     "tools": 4
+    },
+    {
+     "term": "rs485",
+     "tools": 4
+    },
+    {
+     "term": "frictionless",
+     "tools": 2
+    },
+    {
+     "term": "hoymiles",
+     "tools": 2
+    },
+    {
+     "term": "openadr",
+     "tools": 2
+    },
+    {
+     "term": "avrswap",
+     "tools": 1
+    },
+    {
+     "term": "brick",
+     "tools": 1
+    },
+    {
+     "term": "iec61850",
+     "tools": 1
+    },
+    {
+     "term": "sunspec",
+     "tools": 1
+    }
+   ],
+   "none": [
+    "dlms",
+    "dnp3",
+    "haystack",
+    "iec104",
+    "ieee2030_5",
+    "knx",
+    "lorawan",
+    "ocpi",
+    "opcua",
+    "openpaygo",
+    "sensorthings",
+    "sts",
+    "zigbee"
+   ]
+  }
+ }
+}

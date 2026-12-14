@@ -1,0 +1,1971 @@
+{
+ "links": [
+  {
+   "from": "https://github.com/akkudoktor-eos/eos",
+   "from_purl": "pkg:pypi/akkudoktor-eos",
+   "commit": "fca07a0c6237ad179cd963f3c9187d2fea8c476a",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/arras-energy/gridlabd",
+   "from_purl": "pkg:github/arras-energy/gridlabd",
+   "commit": "076e78a6c16b2fbe472a31854f87bfee6deae5a9",
+   "to": "https://github.com/pingswept/pysolar",
+   "to_purl": "pkg:pypi/pysolar",
+   "to_commit": "5ab944f5b3992306c2c90c18d28aff58d6ded9aa",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "pysolar", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/assume-framework/assume",
+   "from_purl": "pkg:pypi/assume-framework",
+   "commit": "12aff48c161ba1be11f4ddf63b2762f1365ea4a8",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/assume-framework/assume",
+   "from_purl": "pkg:pypi/assume-framework",
+   "commit": "12aff48c161ba1be11f4ddf63b2762f1365ea4a8",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/assume-framework/assume",
+   "from_purl": "pkg:pypi/assume-framework",
+   "commit": "12aff48c161ba1be11f4ddf63b2762f1365ea4a8",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/b3nn0/epexpredictor",
+   "from_purl": "pkg:github/b3nn0/epexpredictor",
+   "commit": "1f7954b96269a5a24f3e3e453f5527d413f31b1d",
+   "to": "https://github.com/EnergieID/entsoe-py",
+   "to_purl": "pkg:pypi/entsoe-py",
+   "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt"}
+   ],
+   "terms": ["entsoe"]
+  },
+  {
+   "from": "https://github.com/betsrg/ghedesigner",
+   "from_purl": "pkg:pypi/ghedesigner",
+   "commit": "dda975f2a87d4f11f3de8a1044c5ac211f6effad",
+   "to": "https://github.com/MassimoCimmino/pygfunction",
+   "to_purl": "pkg:pypi/pygfunction",
+   "to_commit": "443d866b3ac2d24aeb7dd3ca1a262f1d39589244",
+   "declared_in": "setup.cfg",
+   "evidence": [
+    {"registry": "pypi", "name": "pygfunction", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/BreakingBytes/pvfree",
+   "from_purl": "pkg:github/breakingbytes/pvfree",
+   "commit": "5dfcffe1790c89cb1fb1112bc316ab079adb1110",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/Breakthrough-Energy/PowerSimData",
+   "from_purl": "pkg:pypi/powersimdata",
+   "commit": "42c8a804d7d093eed2754e0a754127e9734b2355",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "Pipfile"},
+    {"registry": "pypi", "name": "pypsa", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pypsa", "file": "setup.cfg"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/Breakthrough-Energy/REISE.jl",
+   "from_purl": "pkg:github/breakthrough-energy/reise.jl",
+   "commit": "8b2a4770fdc69ec723d2bbe102c3a96677702763",
+   "to": "https://github.com/Breakthrough-Energy/PowerSimData",
+   "to_purl": "pkg:pypi/powersimdata",
+   "to_commit": "42c8a804d7d093eed2754e0a754127e9734b2355",
+   "declared_in": "setup.cfg",
+   "evidence": [
+    {"registry": "pypi", "name": "powersimdata", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/chrisyeh96/sustaingym",
+   "from_purl": "pkg:pypi/sustaingym",
+   "commit": "eac2a4d5ce4ccf44b13c290edac72532c68e30f5",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/CURENT/andes",
+   "from_purl": "pkg:pypi/andes",
+   "commit": "eda5163c9ee8d19945a1dd5d1771fec5da608c27",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/CURENT/andes",
+   "from_purl": "pkg:pypi/andes",
+   "commit": "eda5163c9ee8d19945a1dd5d1771fec5da608c27",
+   "to": "https://github.com/powsybl/pypowsybl",
+   "to_purl": "pkg:pypi/pypowsybl",
+   "to_commit": "dcafc496da4da621e8c36a139e473c02321d6887",
+   "declared_in": "setup.cfg",
+   "evidence": [
+    {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml"}
+   ],
+   "terms": ["cim"]
+  },
+  {
+   "from": "https://github.com/davidusb-geek/emhass",
+   "from_purl": "pkg:pypi/emhass",
+   "commit": "2f3dc75d41bced0e008196702a91f7814ce88083",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/dos-group/vessim",
+   "from_purl": "pkg:pypi/vessim",
+   "commit": "cd417e18dd28c7b5240843a34e0bce3d38ed5c9b",
+   "to": "https://gitlab.com/mosaik/mosaik",
+   "to_purl": "pkg:pypi/mosaik",
+   "to_commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "mosaik", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/DrafProject/draf",
+   "from_purl": "pkg:pypi/draf",
+   "commit": "9894a6296c588fa5ced0f7c944463c78f5eda9df",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/e2nIEE/pandapipes",
+   "from_purl": "pkg:pypi/pandapipes",
+   "commit": "ab2529bcfaab70940d8266062f098512bc449b85",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/e2niee/pandapower",
+   "from_purl": "pkg:pypi/pandapower",
+   "commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "to": "https://github.com/powsybl/pypowsybl",
+   "to_purl": "pkg:pypi/pypowsybl",
+   "to_commit": "dcafc496da4da621e8c36a139e473c02321d6887",
+   "declared_in": "setup.cfg",
+   "evidence": [
+    {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml"}
+   ],
+   "terms": ["cim"]
+  },
+  {
+   "from": "https://github.com/e2nIEE/simbench",
+   "from_purl": "pkg:pypi/simbench",
+   "commit": "876e7a7be470258cefa524a36eeb08293008b5dc",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/ECSIM/gopem",
+   "from_purl": "pkg:pypi/gopem",
+   "commit": "a84360a1df72f7b8c5e97e2ed3e3b554c39b04a6",
+   "to": "https://github.com/ecsim/opem",
+   "to_purl": "pkg:pypi/opem",
+   "to_commit": "27d343fb966361a4e6cc99650241f651778fc50f",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "opem", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/eigenergy/powerio",
+   "from_purl": "pkg:pypi/powerio",
+   "commit": "d5f937631a4f7c60460c610a02eb949e35812252",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/eigenergy/powerio",
+   "from_purl": "pkg:pypi/powerio",
+   "commit": "d5f937631a4f7c60460c610a02eb949e35812252",
+   "to": "https://github.com/grid-parity-exchange/Egret",
+   "to_purl": "pkg:pypi/gridx-egret",
+   "to_commit": "28c324f9bf4fb3913b0a60dba3dd732b46084c3b",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "gridx-egret", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/eigenergy/powerio",
+   "from_purl": "pkg:pypi/powerio",
+   "commit": "d5f937631a4f7c60460c610a02eb949e35812252",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/Electa-Git/FlexPlan.jl",
+   "from_purl": "pkg:github/electa-git/flexplan.jl",
+   "commit": "9c2e99030032bbabc3a8a69b54b6a8eb92ca62af",
+   "to": "https://github.com/Electa-Git/PowerModelsACDC.jl",
+   "to_purl": "pkg:github/electa-git/powermodelsacdc.jl",
+   "to_commit": "55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerModelsACDC", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["powermodels"]
+  },
+  {
+   "from": "https://github.com/Electa-Git/FlexPlan.jl",
+   "from_purl": "pkg:github/electa-git/flexplan.jl",
+   "commit": "9c2e99030032bbabc3a8a69b54b6a8eb92ca62af",
+   "to": "https://github.com/lanl-ansi/PowerModels.jl",
+   "to_purl": "pkg:github/lanl-ansi/powermodels.jl",
+   "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["matpower", "powermodels"]
+  },
+  {
+   "from": "https://github.com/Electa-Git/PowerModelsACDC.jl",
+   "from_purl": "pkg:github/electa-git/powermodelsacdc.jl",
+   "commit": "55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab",
+   "to": "https://github.com/lanl-ansi/PowerModels.jl",
+   "to_purl": "pkg:github/lanl-ansi/powermodels.jl",
+   "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["matpower", "powermodels"]
+  },
+  {
+   "from": "https://github.com/EPGOxford/OPEN",
+   "from_purl": "pkg:github/epgoxford/open",
+   "commit": "160c5aa2a55c9ed9c7cd1b3a32ea8988bf317912",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/esmap-world-bank-group/epm",
+   "from_purl": "pkg:pypi/epm",
+   "commit": "3a6ce82a44f3777ba67072616a3982e5000dc1ed",
+   "to": "https://github.com/EnergieID/entsoe-py",
+   "to_purl": "pkg:pypi/entsoe-py",
+   "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml"},
+    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt"}
+   ],
+   "terms": ["entsoe"]
+  },
+  {
+   "from": "https://github.com/flixopt/flixopt",
+   "from_purl": "pkg:pypi/flixopt",
+   "commit": "5e8d1810a7714131833e283fefbfc243e6e037d8",
+   "to": "https://github.com/fzj-iek3-vsa/tsam",
+   "to_purl": "pkg:pypi/tsam",
+   "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/flixopt/flixopt",
+   "from_purl": "pkg:pypi/flixopt",
+   "commit": "5e8d1810a7714131833e283fefbfc243e6e037d8",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/FZJ-IEK3-VSA/FINE",
+   "from_purl": "pkg:pypi/fine",
+   "commit": "2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b",
+   "to": "https://github.com/fzj-iek3-vsa/tsam",
+   "to_purl": "pkg:pypi/tsam",
+   "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/greco-project/pvcompare",
+   "from_purl": "pkg:pypi/pvcompare",
+   "commit": "5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e",
+   "to": "https://github.com/oemof/feedinlib",
+   "to_purl": "pkg:pypi/feedinlib",
+   "to_commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "feedinlib", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/greco-project/pvcompare",
+   "from_purl": "pkg:pypi/pvcompare",
+   "commit": "5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e",
+   "to": "https://github.com/oemof/oemof-thermal",
+   "to_purl": "pkg:pypi/oemof-thermal",
+   "to_commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.thermal", "file": "setup.py"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/greco-project/pvcompare",
+   "from_purl": "pkg:pypi/pvcompare",
+   "commit": "5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/greco-project/pvcompare",
+   "from_purl": "pkg:pypi/pvcompare",
+   "commit": "5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e",
+   "to": "https://github.com/rl-institut/multi-vector-simulator",
+   "to_purl": "pkg:pypi/multi-vector-simulator",
+   "to_commit": "03bf1fa0a9819aaae275a1cad344d60682a42b2d",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "multi_vector_simulator", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/Grid2op/grid2op",
+   "from_purl": "pkg:pypi/grid2op",
+   "commit": "a1736886d18c14f6e19520813d2b3e432179e3b9",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/Grid2op/grid2op",
+   "from_purl": "pkg:pypi/grid2op",
+   "commit": "a1736886d18c14f6e19520813d2b3e432179e3b9",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/instrat-pl/pypsa-pl",
+   "from_purl": "pkg:pypi/pypsa-pl",
+   "commit": "a3032fa85883745c351c19c01931d0d1e2f25664",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"},
+    {"registry": "pypi", "name": "pypsa", "file": "requirements.txt"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/ipese/reho",
+   "from_purl": "pkg:pypi/reho",
+   "commit": "340bc5c6acbe8e918c7dfc0f331f59890febf86c",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/j-c-cook/ghedt",
+   "from_purl": "pkg:pypi/ghedt",
+   "commit": "1e04839a2329cbd44d329ecf0bf72da00d346943",
+   "to": "https://github.com/MassimoCimmino/pygfunction",
+   "to_purl": "pkg:pypi/pygfunction",
+   "to_commit": "443d866b3ac2d24aeb7dd3ca1a262f1d39589244",
+   "declared_in": "setup.cfg",
+   "evidence": [
+    {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pygfunction", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/lanl-ansi/PowerModelsAnnex.jl",
+   "from_purl": "pkg:github/lanl-ansi/powermodelsannex.jl",
+   "commit": "f3f3fc83976d714962a45f6b90f10af8b05b5cc1",
+   "to": "https://github.com/lanl-ansi/PowerModels.jl",
+   "to_purl": "pkg:github/lanl-ansi/powermodels.jl",
+   "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["matpower", "powermodels"]
+  },
+  {
+   "from": "https://github.com/manuvarkey/gelectrical",
+   "from_purl": "pkg:pypi/gelectrical",
+   "commit": "47082c74b39f8075dbca9b643c64d069604bd22f",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pandapower", "file": "setup.py"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/mesmo-dev/mesmo",
+   "from_purl": "pkg:pypi/mesmo",
+   "commit": "ca65710dbf6a0ec160b7421691046c6986248552",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "environment-macos-latest.yml"},
+    {"registry": "pypi", "name": "pvlib", "file": "environment-ubuntu-latest.yml"},
+    {"registry": "pypi", "name": "pvlib", "file": "environment-windows-latest.yml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/mtress/mtress",
+   "from_purl": "pkg:pypi/mtress",
+   "commit": "ef94fdf4ed543a5f905cd03d8f58a966753f0503",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/mtress/mtress",
+   "from_purl": "pkg:pypi/mtress",
+   "commit": "ef94fdf4ed543a5f905cd03d8f58a966753f0503",
+   "to": "https://github.com/oemof/oemof-thermal",
+   "to_purl": "pkg:pypi/oemof-thermal",
+   "to_commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.thermal", "file": "pyproject.toml"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/natlabrockies/bifacial_radiance",
+   "from_purl": "pkg:pypi/bifacial-radiance",
+   "commit": "aac0f884484c64d7454471b63d33c9b2d2ce5bbb",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/natlabrockies/bifacialvf",
+   "from_purl": "pkg:pypi/bifacialvf",
+   "commit": "bbbf90f18e62a9e90e8296e7232c95089a67c30a",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/natlabrockies/h2integrate",
+   "from_purl": "pkg:pypi/h2integrate",
+   "commit": "c18b053889ce6e24433a489a6370b1ed0b85848b",
+   "to": "https://github.com/natlabrockies/floris",
+   "to_purl": "pkg:pypi/floris",
+   "to_commit": "6b27f3acadd6d1e37748e639b23091b027a8478a",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "floris", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/h2integrate",
+   "from_purl": "pkg:pypi/h2integrate",
+   "commit": "c18b053889ce6e24433a489a6370b1ed0b85848b",
+   "to": "https://github.com/NatLabRockies/HOPP",
+   "to_purl": "pkg:pypi/hopp",
+   "to_commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "hopp", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/h2integrate",
+   "from_purl": "pkg:pypi/h2integrate",
+   "commit": "c18b053889ce6e24433a489a6370b1ed0b85848b",
+   "to": "https://github.com/NatLabRockies/turbine-models",
+   "to_purl": "pkg:pypi/turbine-models",
+   "to_commit": "e9e4ccc6a87f50c0c65d236154a2897e752c47c9",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/h2integrate",
+   "from_purl": "pkg:pypi/h2integrate",
+   "commit": "c18b053889ce6e24433a489a6370b1ed0b85848b",
+   "to": "https://github.com/nlrwindsystems/orbit",
+   "to_purl": "pkg:pypi/orbit-nrel",
+   "to_commit": "bf357ee9e7fc01ee73d7085139055c598ac02ff8",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/h2integrate",
+   "from_purl": "pkg:pypi/h2integrate",
+   "commit": "c18b053889ce6e24433a489a6370b1ed0b85848b",
+   "to": "https://github.com/nlrwindsystems/wombat",
+   "to_purl": "pkg:pypi/wombat",
+   "to_commit": "3249f188c0569e399b9f95676511a2178ce1fc41",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/HOPP",
+   "from_purl": "pkg:pypi/hopp",
+   "commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
+   "to": "https://github.com/natlabrockies/floris",
+   "to_purl": "pkg:pypi/floris",
+   "to_commit": "6b27f3acadd6d1e37748e639b23091b027a8478a",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "floris", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/HOPP",
+   "from_purl": "pkg:pypi/hopp",
+   "commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
+   "to": "https://github.com/NatLabRockies/turbine-models",
+   "to_purl": "pkg:pypi/turbine-models",
+   "to_commit": "e9e4ccc6a87f50c0c65d236154a2897e752c47c9",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/HOPP",
+   "from_purl": "pkg:pypi/hopp",
+   "commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
+   "to": "https://github.com/pingswept/pysolar",
+   "to_purl": "pkg:pypi/pysolar",
+   "to_commit": "5ab944f5b3992306c2c90c18d28aff58d6ded9aa",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "pysolar", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/pvdegradationtools",
+   "from_purl": "pkg:pypi/pvdeg",
+   "commit": "fd5c616e3b69cace9166b8e20a7ab38247c62e9f",
+   "to": "https://github.com/pvedu/photovoltaic",
+   "to_purl": "pkg:pypi/photovoltaic",
+   "to_commit": "b5b37a7fc9f6324be166fc5a712fcc4e933c9d97",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "photovoltaic", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/pvdegradationtools",
+   "from_purl": "pkg:pypi/pvdeg",
+   "commit": "fd5c616e3b69cace9166b8e20a7ab38247c62e9f",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/natlabrockies/rdtools",
+   "from_purl": "pkg:pypi/rdtools",
+   "commit": "b5eb6e2d76f18b07fbb61bc3901c2a3b06612073",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/reV",
+   "from_purl": "pkg:pypi/nlr-rev",
+   "commit": "a865fbde598b1ff6226889fb87c48659e3d9fb9c",
+   "to": "https://github.com/natlabrockies/nrwal",
+   "to_purl": "pkg:pypi/nrel-nrwal",
+   "to_commit": "dc7e65fce35fa24c3152eb208ebb792a6f9a9494",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "NREL-NRWAL", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/reV",
+   "from_purl": "pkg:pypi/nlr-rev",
+   "commit": "a865fbde598b1ff6226889fb87c48659e3d9fb9c",
+   "to": "https://github.com/natlabrockies/pysam",
+   "to_purl": "pkg:pypi/nlr-pysam",
+   "to_commit": "fa7ec34c4d0f9398db8f04a26ca0fd739be2d2ab",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "NLR-PySAM", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/reVX",
+   "from_purl": "pkg:pypi/nlr-revx",
+   "commit": "efb19774f51a0ae4bd36bde3e5c10256824f6aa2",
+   "to": "https://github.com/NatLabRockies/HOPP",
+   "to_purl": "pkg:pypi/hopp",
+   "to_commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "HOPP", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/reVX",
+   "from_purl": "pkg:pypi/nlr-revx",
+   "commit": "efb19774f51a0ae4bd36bde3e5c10256824f6aa2",
+   "to": "https://github.com/NatLabRockies/reV",
+   "to_purl": "pkg:pypi/nlr-rev",
+   "to_commit": "a865fbde598b1ff6226889fb87c48659e3d9fb9c",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "NLR-reV", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/natlabrockies/rosco",
+   "from_purl": "pkg:pypi/rosco",
+   "commit": "9d6c0a763abe7a9f9d8100f85fe9e5517de143ae",
+   "to": "https://github.com/nlrwindsystems/wisdem",
+   "to_purl": "pkg:pypi/wisdem",
+   "to_commit": "56c553596c99ddb81b26628c7141f482e10ce4ac",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml"}
+   ],
+   "terms": ["wisdem"]
+  },
+  {
+   "from": "https://github.com/natlabrockies/solar-data-tools",
+   "from_purl": "pkg:pypi/solar-data-tools",
+   "commit": "e1cd896e6bd86f2fb12bd4c588af4f3a64103e92",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/ThermalNetwork",
+   "from_purl": "pkg:pypi/thermalnetwork",
+   "commit": "04d6989f65e0ff393b305f3a6fccf9107964ba47",
+   "to": "https://github.com/betsrg/ghedesigner",
+   "to_purl": "pkg:pypi/ghedesigner",
+   "to_commit": "dda975f2a87d4f11f3de8a1044c5ac211f6effad",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "ghedesigner", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/WAVES",
+   "from_purl": "pkg:pypi/waves",
+   "commit": "cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30",
+   "to": "https://github.com/natlabrockies/floris",
+   "to_purl": "pkg:pypi/floris",
+   "to_commit": "6b27f3acadd6d1e37748e639b23091b027a8478a",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "floris", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/WAVES",
+   "from_purl": "pkg:pypi/waves",
+   "commit": "cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30",
+   "to": "https://github.com/nlrwindsystems/landbosse",
+   "to_purl": "pkg:pypi/nrel-landbosse",
+   "to_commit": "e8285aa15b65fe3c62637a6481995474308c3328",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "NREL-landbosse", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/WAVES",
+   "from_purl": "pkg:pypi/waves",
+   "commit": "cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30",
+   "to": "https://github.com/nlrwindsystems/orbit",
+   "to_purl": "pkg:pypi/orbit-nrel",
+   "to_commit": "bf357ee9e7fc01ee73d7085139055c598ac02ff8",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/NatLabRockies/WAVES",
+   "from_purl": "pkg:pypi/waves",
+   "commit": "cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30",
+   "to": "https://github.com/nlrwindsystems/wombat",
+   "to_purl": "pkg:pypi/wombat",
+   "to_commit": "3249f188c0569e399b9f95676511a2178ce1fc41",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/nlrwindsystems/weis",
+   "from_purl": "pkg:pypi/weis",
+   "commit": "3fe425819e026616cbd2329bdf077ca843ba7f30",
+   "to": "https://github.com/natlabrockies/rosco",
+   "to_purl": "pkg:pypi/rosco",
+   "to_commit": "9d6c0a763abe7a9f9d8100f85fe9e5517de143ae",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "rosco", "file": "pyproject.toml"}
+   ],
+   "terms": ["rosco"]
+  },
+  {
+   "from": "https://github.com/nlrwindsystems/weis",
+   "from_purl": "pkg:pypi/weis",
+   "commit": "3fe425819e026616cbd2329bdf077ca843ba7f30",
+   "to": "https://github.com/nlrwindsystems/wisdem",
+   "to_purl": "pkg:pypi/wisdem",
+   "to_commit": "56c553596c99ddb81b26628c7141f482e10ce4ac",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml"}
+   ],
+   "terms": ["wisdem"]
+  },
+  {
+   "from": "https://github.com/nlrwindsystems/wisdem",
+   "from_purl": "pkg:pypi/wisdem",
+   "commit": "56c553596c99ddb81b26628c7141f482e10ce4ac",
+   "to": "https://github.com/nlrwindsystems/orbit",
+   "to_purl": "pkg:pypi/orbit-nrel",
+   "to_commit": "bf357ee9e7fc01ee73d7085139055c598ac02ff8",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/nlrwindsystems/wisdem",
+   "from_purl": "pkg:pypi/wisdem",
+   "commit": "56c553596c99ddb81b26628c7141f482e10ce4ac",
+   "to": "https://github.com/nlrwindsystems/wombat",
+   "to_purl": "pkg:pypi/wombat",
+   "to_commit": "3249f188c0569e399b9f95676511a2178ce1fc41",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "wombat", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/nreca-bts/omf",
+   "from_purl": "pkg:pypi/omf",
+   "commit": "ddafed0f1fac044d888954d20965bbe0ed24a5d0",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/oemof/feedinlib",
+   "from_purl": "pkg:pypi/feedinlib",
+   "commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/oemof/feedinlib",
+   "from_purl": "pkg:pypi/feedinlib",
+   "commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/oemof/oemof",
+   "from_purl": "pkg:pypi/oemof",
+   "commit": "d2d7502862c8eec6963de97d9710bc27e4a41a5c",
+   "to": "https://github.com/oemof/feedinlib",
+   "to_purl": "pkg:pypi/feedinlib",
+   "to_commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "feedinlib", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/oemof/oemof",
+   "from_purl": "pkg:pypi/oemof",
+   "commit": "d2d7502862c8eec6963de97d9710bc27e4a41a5c",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/oemof/oemof",
+   "from_purl": "pkg:pypi/oemof",
+   "commit": "d2d7502862c8eec6963de97d9710bc27e4a41a5c",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/oemof/oemof-solph",
+   "from_purl": "pkg:pypi/oemof-solph",
+   "commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "to": "https://github.com/fzj-iek3-vsa/tsam",
+   "to_purl": "pkg:pypi/tsam",
+   "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/oemof/oemof-solph",
+   "from_purl": "pkg:pypi/oemof-solph",
+   "commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "to": "https://github.com/oemof/oemof-demand",
+   "to_purl": "pkg:pypi/oemof-demand",
+   "to_commit": "25930c5fd6ef5b1058fae923ed48cb833f3cbce2",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.demand", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/oemof/oemof-thermal",
+   "from_purl": "pkg:pypi/oemof-thermal",
+   "commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/oemof/oemof-thermal",
+   "from_purl": "pkg:pypi/oemof-thermal",
+   "commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/open-pv/website",
+   "from_purl": "pkg:github/open-pv/website",
+   "commit": "106496a4fc72d29be9bcf4a588bc4c2dfbe299fe",
+   "to": "https://github.com/open-pv/simshady",
+   "to_purl": "pkg:npm/%40openpv/simshady",
+   "to_commit": "d6fa3d411186b61f35ccfa579c801cd0d410d07f",
+   "declared_in": "package.json",
+   "evidence": [
+    {"registry": "npm", "name": "@openpv/simshady", "file": "package.json"}
+   ]
+  },
+  {
+   "from": "https://github.com/openclimatefix/solar-consumer",
+   "from_purl": "pkg:pypi/solar-consumer",
+   "commit": "e4bb97e244b0e32987457a803ea3298eb7298995",
+   "to": "https://github.com/EnergieID/entsoe-py",
+   "to_purl": "pkg:pypi/entsoe-py",
+   "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml"}
+   ],
+   "terms": ["entsoe"]
+  },
+  {
+   "from": "https://github.com/openkfw/germanrenewableenergy",
+   "from_purl": "pkg:github/openkfw/germanrenewableenergy",
+   "commit": "d689b3ea33abc633d5e042ebaa65150df0052276",
+   "to": "https://github.com/openenergyplatform/open-mastr",
+   "to_purl": "pkg:pypi/open-mastr",
+   "to_commit": "22d0db6cab8141ec6afe86b739b3f49346d82f88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "open-mastr", "file": "environment.yaml"},
+    {"registry": "pypi", "name": "open-mastr", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/openkfw/germanrenewableenergy",
+   "from_purl": "pkg:github/openkfw/germanrenewableenergy",
+   "commit": "d689b3ea33abc633d5e042ebaa65150df0052276",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "environment.yaml"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/pommes-public/pommesdispatch",
+   "from_purl": "pkg:pypi/pommesdispatch",
+   "commit": "e7be53c224d1656762ff24487b270c5a483a7e5d",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "environment.yml"},
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"},
+    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/powergenome/powergenome",
+   "from_purl": "pkg:pypi/powergenome",
+   "commit": "736d95b1e12b36250941a210a1b4190f466775e3",
+   "to": "https://github.com/catalyst-cooperative/pudl",
+   "to_purl": "pkg:pypi/catalystcoop-pudl",
+   "to_commit": "ec371523b084b07e76ed8878962992232ff2b655",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "catalystcoop.pudl", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/powsybl/pypowsybl",
+   "from_purl": "pkg:pypi/pypowsybl",
+   "commit": "dcafc496da4da621e8c36a139e473c02321d6887",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "setup.cfg"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/pvcaptest/pvcaptest",
+   "from_purl": "pkg:pypi/captest",
+   "commit": "1057e83129d080d4f3b9229386f6163c9f024b65",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/pvlib/pvanalytics",
+   "from_purl": "pkg:pypi/pvanalytics",
+   "commit": "06fd59694b2a9461ff29c5d22d691bb23c4f956e",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"},
+    {"registry": "pypi", "name": "pvlib", "file": "requirements-min.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/pvlib/solposx",
+   "from_purl": "pkg:pypi/solposx",
+   "commit": "8cafe43083bb313c2a94dc86860c4f9e8a9c8645",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/pvlib/twoaxistracking",
+   "from_purl": "pkg:pypi/twoaxistracking",
+   "commit": "64592bceca0b6cbae79a69b7334133aae2b6ba00",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/pybop-team/pybop",
+   "from_purl": "pkg:pypi/pybop",
+   "commit": "87f1bd566587249ce02fb3d6c84115c33400c276",
+   "to": "https://github.com/imperialcollegelondon/pyprobe",
+   "to_purl": "pkg:pypi/pyprobe-data",
+   "to_commit": "d0ad5a9b722c3b599d30a7b61cd88f74c5207630",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "PyProBE-Data", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/PyPSA/powerplantmatching",
+   "from_purl": "pkg:pypi/powerplantmatching",
+   "commit": "2889ad9d1754a7ee4368b9282d7af835bf572ca2",
+   "to": "https://github.com/EnergieID/entsoe-py",
+   "to_purl": "pkg:pypi/entsoe-py",
+   "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml"}
+   ],
+   "terms": ["entsoe"]
+  },
+  {
+   "from": "https://github.com/PyPSA/PyPSA",
+   "from_purl": "pkg:pypi/pypsa",
+   "commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/PyPSA/PyPSA",
+   "from_purl": "pkg:pypi/pypsa",
+   "commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "to": "https://github.com/fzj-iek3-vsa/tsam",
+   "to_purl": "pkg:pypi/tsam",
+   "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/PyPSA/pypsa-usa",
+   "from_purl": "pkg:pypi/pypsa-usa",
+   "commit": "20b71907c56aeeeacae1e47fbf3ce44b05efd5ad",
+   "to": "https://github.com/fzj-iek3-vsa/tsam",
+   "to_purl": "pkg:pypi/tsam",
+   "to_commit": "67e7568458065db6e909b43bbad56ce1780dd551",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "tsam", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/PyPSA/pypsa-usa",
+   "from_purl": "pkg:pypi/pypsa-usa",
+   "commit": "20b71907c56aeeeacae1e47fbf3ce44b05efd5ad",
+   "to": "https://github.com/pypsa/atlite",
+   "to_purl": "pkg:pypi/atlite",
+   "to_commit": "caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "atlite", "file": "pyproject.toml"}
+   ],
+   "terms": ["era5"]
+  },
+  {
+   "from": "https://github.com/PyPSA/pypsa-usa",
+   "from_purl": "pkg:pypi/pypsa-usa",
+   "commit": "20b71907c56aeeeacae1e47fbf3ce44b05efd5ad",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/qpv-research-group/rayflare",
+   "from_purl": "pkg:pypi/rayflare",
+   "commit": "9a7bd34b99d6b1e03b573559afd035ddaee5ae65",
+   "to": "https://github.com/qpv-research-group/solcore5",
+   "to_purl": "pkg:pypi/solcore",
+   "to_commit": "9fe65b2af09d9057ed429d9e8a9ef2bba1d708aa",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "solcore", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/reegis/deflex",
+   "from_purl": "pkg:pypi/deflex",
+   "commit": "a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd",
+   "to": "https://github.com/oemof/oemof",
+   "to_purl": "pkg:pypi/oemof",
+   "to_commit": "d2d7502862c8eec6963de97d9710bc27e4a41a5c",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof", "file": "setup.py"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/reegis/deflex",
+   "from_purl": "pkg:pypi/deflex",
+   "commit": "a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "setup.py"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/renewables-ninja/gsee",
+   "from_purl": "pkg:pypi/gsee",
+   "commit": "b2988a12fa5c85195e4fe723dc3eaadf77eee75e",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/rl-institut/offgridders",
+   "from_purl": "pkg:pypi/offgridders",
+   "commit": "9095014d054b26e1c0a02b51d237840e1b8e9ea6",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/rte-antares-rpackage/antaresviz",
+   "from_purl": "pkg:cran/antaresViz",
+   "commit": "6ac91d654df6ca2f9558101e9c7f7aff543150f3",
+   "to": "https://github.com/rte-antares-rpackage/antaresread",
+   "to_purl": "pkg:cran/antaresRead",
+   "to_commit": "65d72556911dd41d7dd62262f3cb14c045082736",
+   "declared_in": "DESCRIPTION",
+   "evidence": [
+    {"registry": "cran", "name": "antaresRead", "file": "DESCRIPTION"}
+   ]
+  },
+  {
+   "from": "https://github.com/ruifeng-tan/batterylife",
+   "from_purl": "pkg:github/ruifeng-tan/batterylife",
+   "commit": "3b17bb53202e10711deae0448c91f84144bb3dd9",
+   "to": "https://github.com/microsoft/batteryml",
+   "to_purl": "pkg:pypi/batteryml",
+   "to_commit": "2861ae3b8c79938c7fc8e6fe9986b799ca71c7dd",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "BatteryML", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/sandialabs/pvOps",
+   "from_purl": "pkg:github/sandialabs/pvops",
+   "commit": "28f304133bc6c83034ddc00a8a28a4fab2af799e",
+   "to": "https://github.com/pvlib/pvanalytics",
+   "to_purl": "pkg:pypi/pvanalytics",
+   "to_commit": "06fd59694b2a9461ff29c5d22d691bb23c4f956e",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvanalytics", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pvanalytics", "file": "setup.py"}
+   ]
+  },
+  {
+   "from": "https://github.com/sandialabs/pvOps",
+   "from_purl": "pkg:github/sandialabs/pvops",
+   "commit": "28f304133bc6c83034ddc00a8a28a4fab2af799e",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/sandialabs/WecOptTool",
+   "from_purl": "pkg:pypi/wecopttool",
+   "commit": "79b2e717de561377dcb1b1af7a8a8d9155fb32e7",
+   "to": "https://github.com/capytaine/capytaine",
+   "to_purl": "pkg:pypi/capytaine",
+   "to_commit": "ca272a0f641c245454c0490089fe6f48c00f4f06",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "capytaine", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/sanpen/veragrid",
+   "from_purl": "pkg:pypi/veragrid-doc-meta",
+   "commit": "dfa9ff3957a6bd6c101260367a6264c889bbc1b8",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/sanpen/veragrid",
+   "from_purl": "pkg:pypi/veragrid-doc-meta",
+   "commit": "dfa9ff3957a6bd6c101260367a6264c889bbc1b8",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/sesmg/sesmg",
+   "from_purl": "pkg:pypi/sesmg",
+   "commit": "8f1344d5112452661fab48cf7443d2c71c092747",
+   "to": "https://github.com/oemof/feedinlib",
+   "to_purl": "pkg:pypi/feedinlib",
+   "to_commit": "4c7300a85206f0a0fdb62af363df02fc09347f37",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "feedinlib", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/sesmg/sesmg",
+   "from_purl": "pkg:pypi/sesmg",
+   "commit": "8f1344d5112452661fab48cf7443d2c71c092747",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/sesmg/sesmg",
+   "from_purl": "pkg:pypi/sesmg",
+   "commit": "8f1344d5112452661fab48cf7443d2c71c092747",
+   "to": "https://github.com/oemof/oemof-thermal",
+   "to_purl": "pkg:pypi/oemof-thermal",
+   "to_commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.thermal", "file": "requirements.txt"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
+   "from_purl": "pkg:github/sienna-platform/hydropowersimulations.jl",
+   "commit": "b835647040219d7a9ad5e09a750f3650498e0886",
+   "to": "https://github.com/sienna-platform/infrastructuresystems.jl",
+   "to_purl": "pkg:github/sienna-platform/infrastructuresystems.jl",
+   "to_commit": "573445064e33e05724613fa5bae0429303360acb",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "uuid": true}
+   ]
+  },
+  {
+   "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
+   "from_purl": "pkg:github/sienna-platform/hydropowersimulations.jl",
+   "commit": "b835647040219d7a9ad5e09a750f3650498e0886",
+   "to": "https://github.com/sienna-platform/powersimulations.jl",
+   "to_purl": "pkg:github/sienna-platform/powersimulations.jl",
+   "to_commit": "c3f9ef2e70b482839a609b2f6af2a822a4a1530a",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerSimulations", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["sienna"]
+  },
+  {
+   "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
+   "from_purl": "pkg:github/sienna-platform/hydropowersimulations.jl",
+   "commit": "b835647040219d7a9ad5e09a750f3650498e0886",
+   "to": "https://github.com/sienna-platform/powersystems.jl",
+   "to_purl": "pkg:github/sienna-platform/powersystems.jl",
+   "to_commit": "619d2ea67572e41bc125d37b13a146185a691644",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["matpower", "sienna"]
+  },
+  {
+   "from": "https://github.com/sienna-platform/powersimulations.jl",
+   "from_purl": "pkg:github/sienna-platform/powersimulations.jl",
+   "commit": "c3f9ef2e70b482839a609b2f6af2a822a4a1530a",
+   "to": "https://github.com/lanl-ansi/PowerModels.jl",
+   "to_purl": "pkg:github/lanl-ansi/powermodels.jl",
+   "to_commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["matpower", "powermodels"]
+  },
+  {
+   "from": "https://github.com/sienna-platform/powersimulations.jl",
+   "from_purl": "pkg:github/sienna-platform/powersimulations.jl",
+   "commit": "c3f9ef2e70b482839a609b2f6af2a822a4a1530a",
+   "to": "https://github.com/sienna-platform/infrastructuresystems.jl",
+   "to_purl": "pkg:github/sienna-platform/infrastructuresystems.jl",
+   "to_commit": "573445064e33e05724613fa5bae0429303360acb",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "uuid": true}
+   ]
+  },
+  {
+   "from": "https://github.com/sienna-platform/powersimulations.jl",
+   "from_purl": "pkg:github/sienna-platform/powersimulations.jl",
+   "commit": "c3f9ef2e70b482839a609b2f6af2a822a4a1530a",
+   "to": "https://github.com/sienna-platform/powersystems.jl",
+   "to_purl": "pkg:github/sienna-platform/powersystems.jl",
+   "to_commit": "619d2ea67572e41bc125d37b13a146185a691644",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "uuid": true}
+   ],
+   "terms": ["matpower", "sienna"]
+  },
+  {
+   "from": "https://github.com/sienna-platform/powersystems.jl",
+   "from_purl": "pkg:github/sienna-platform/powersystems.jl",
+   "commit": "619d2ea67572e41bc125d37b13a146185a691644",
+   "to": "https://github.com/sienna-platform/infrastructuresystems.jl",
+   "to_purl": "pkg:github/sienna-platform/infrastructuresystems.jl",
+   "to_commit": "573445064e33e05724613fa5bae0429303360acb",
+   "declared_in": "Project.toml",
+   "evidence": [
+    {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "uuid": true}
+   ]
+  },
+  {
+   "from": "https://github.com/slacgismo/pv-system-profiler",
+   "from_purl": "pkg:pypi/pv-system-profiler",
+   "commit": "5ab663cd186511605bbb1e6aa387c8b897e47d83",
+   "to": "https://github.com/natlabrockies/solar-data-tools",
+   "to_purl": "pkg:pypi/solar-data-tools",
+   "to_commit": "e1cd896e6bd86f2fb12bd4c588af4f3a64103e92",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/slacgismo/StatisticalClearSky",
+   "from_purl": "pkg:pypi/statistical-clear-sky",
+   "commit": "f827df9688f761a37dc190a4b65eeb534e6650e9",
+   "to": "https://github.com/natlabrockies/solar-data-tools",
+   "to_purl": "pkg:pypi/solar-data-tools",
+   "to_commit": "e1cd896e6bd86f2fb12bd4c588af4f3a64103e92",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://github.com/SolarArbiter/solarforecastarbiter-core",
+   "from_purl": "pkg:pypi/solarforecastarbiter",
+   "commit": "b8a9abe842788b147d9ecb0e9494b0b0ea586939",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pvlib", "file": "setup.py"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/stefae/pvforecast",
+   "from_purl": "pkg:github/stefae/pvforecast",
+   "commit": "bf798af8aa87d40983d0681eeaec5427d9a1eaaf",
+   "to": "https://github.com/EnergieID/entsoe-py",
+   "to_purl": "pkg:pypi/entsoe-py",
+   "to_commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt"}
+   ],
+   "terms": ["entsoe"]
+  },
+  {
+   "from": "https://github.com/stefae/pvforecast",
+   "from_purl": "pkg:github/stefae/pvforecast",
+   "commit": "bf798af8aa87d40983d0681eeaec5427d9a1eaaf",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/sunpower/pvfactors",
+   "from_purl": "pkg:github/sunpower/pvfactors",
+   "commit": "21d48655ce6acd3ab1955f98212cbdd3e3cc8351",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/SunPower/PVMismatch",
+   "from_purl": "pkg:github/sunpower/pvmismatch",
+   "commit": "b391a98c5ded478a73b3c6a08e8de89024be5156",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/transition-zero/tza-google-cfe",
+   "from_purl": "pkg:pypi/google-cfe",
+   "commit": "955f828e6273eb7204003f377e5ddb6a2ae20cba",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/tum-ens/entise",
+   "from_purl": "pkg:pypi/entise",
+   "commit": "efc8e571ff0f0a47dba512e3fe94443f56a1f110",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/tum-ens/entise",
+   "from_purl": "pkg:pypi/entise",
+   "commit": "efc8e571ff0f0a47dba512e3fe94443f56a1f110",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/tum-ens/hamlet",
+   "from_purl": "pkg:pypi/hamlet",
+   "commit": "411116c7239c4b74bdc8e2d9918e7fbe19b03b61",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://github.com/tum-ens/hamlet",
+   "from_purl": "pkg:pypi/hamlet",
+   "commit": "411116c7239c4b74bdc8e2d9918e7fbe19b03b61",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/tum-ens/hamlet",
+   "from_purl": "pkg:pypi/hamlet",
+   "commit": "411116c7239c4b74bdc8e2d9918e7fbe19b03b61",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/tumftm/revol-e-tion",
+   "from_purl": "pkg:pypi/revoletion",
+   "commit": "02c3c6fa5095277329f715eecbd8a2a53762172d",
+   "to": "https://github.com/oemof/oemof-solph",
+   "to_purl": "pkg:pypi/oemof-solph",
+   "to_commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml"}
+   ],
+   "terms": ["oemof"]
+  },
+  {
+   "from": "https://github.com/tumftm/revol-e-tion",
+   "from_purl": "pkg:pypi/revoletion",
+   "commit": "02c3c6fa5095277329f715eecbd8a2a53762172d",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://github.com/tumftm/revol-e-tion",
+   "from_purl": "pkg:pypi/revoletion",
+   "commit": "02c3c6fa5095277329f715eecbd8a2a53762172d",
+   "to": "https://github.com/PyPSA/PyPSA",
+   "to_purl": "pkg:pypi/pypsa",
+   "to_commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}
+   ],
+   "terms": ["pypsa"]
+  },
+  {
+   "from": "https://github.com/tumftm/revol-e-tion",
+   "from_purl": "pkg:pypi/revoletion",
+   "commit": "02c3c6fa5095277329f715eecbd8a2a53762172d",
+   "to": "https://github.com/wind-python/windpowerlib",
+   "to_purl": "pkg:pypi/windpowerlib",
+   "to_commit": "191d8ca894d6d830997630fa3599f048d6e8c7b4",
+   "declared_in": "setup.py",
+   "evidence": [
+    {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://github.com/wouterpeere/GHEtool",
+   "from_purl": "pkg:pypi/ghetool",
+   "commit": "2dd430248ce64ac55df3a282afc7678469330c43",
+   "to": "https://github.com/MassimoCimmino/pygfunction",
+   "to_purl": "pkg:pypi/pygfunction",
+   "to_commit": "443d866b3ac2d24aeb7dd3ca1a262f1d39589244",
+   "declared_in": "setup.cfg",
+   "evidence": [
+    {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt"},
+    {"registry": "pypi", "name": "pygfunction", "file": "setup.cfg"}
+   ]
+  },
+  {
+   "from": "https://gitlab.com/diw-evu/oet/openenergytracker",
+   "from_purl": "pkg:gitlab/diw-evu/oet/openenergytracker",
+   "commit": "98cabf0a89d105936a9ebc95f4bdef7153dd2507",
+   "to": "https://github.com/openenergyplatform/open-mastr",
+   "to_purl": "pkg:pypi/open-mastr",
+   "to_commit": "22d0db6cab8141ec6afe86b739b3f49346d82f88",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "open_mastr", "file": "requirements_offline.txt"}
+   ]
+  },
+  {
+   "from": "https://gitlab.com/dlr-ve/esy/amiris/amiris-py",
+   "from_purl": "pkg:pypi/amirispy",
+   "commit": "a1d2a3ae290203e5ceb26a58a025035743928f28",
+   "to": "https://gitlab.com/fame-framework/fame-io",
+   "to_purl": "pkg:pypi/fameio",
+   "to_commit": "57ebcb38349c7910aaa7aad508f76801f987f2e9",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "fameio", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://gitlab.com/elenia1/elenia-energy-library",
+   "from_purl": "pkg:pypi/eelib",
+   "commit": "785ce905e892a099606ff77bb1053ad6dcad195a",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "requirements.txt"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://gitlab.com/elenia1/elenia-energy-library",
+   "from_purl": "pkg:pypi/eelib",
+   "commit": "785ce905e892a099606ff77bb1053ad6dcad195a",
+   "to": "https://github.com/e2nIEE/simbench",
+   "to_purl": "pkg:pypi/simbench",
+   "to_commit": "876e7a7be470258cefa524a36eeb08293008b5dc",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "simbench", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://gitlab.com/elenia1/elenia-energy-library",
+   "from_purl": "pkg:pypi/eelib",
+   "commit": "785ce905e892a099606ff77bb1053ad6dcad195a",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "requirements.txt"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://gitlab.com/elenia1/elenia-energy-library",
+   "from_purl": "pkg:pypi/eelib",
+   "commit": "785ce905e892a099606ff77bb1053ad6dcad195a",
+   "to": "https://gitlab.com/mosaik/mosaik",
+   "to_purl": "pkg:pypi/mosaik",
+   "to_commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "mosaik", "file": "requirements.txt"}
+   ]
+  },
+  {
+   "from": "https://gitlab.com/mosaik/mosaik",
+   "from_purl": "pkg:pypi/mosaik",
+   "commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
+   "to": "https://github.com/e2niee/pandapower",
+   "to_purl": "pkg:pypi/pandapower",
+   "to_commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml"}
+   ],
+   "terms": ["pandapower"]
+  },
+  {
+   "from": "https://gitlab.com/mosaik/mosaik",
+   "from_purl": "pkg:pypi/mosaik",
+   "commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
+   "to": "https://github.com/e2nIEE/simbench",
+   "to_purl": "pkg:pypi/simbench",
+   "to_commit": "876e7a7be470258cefa524a36eeb08293008b5dc",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "simbench", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://gitlab.com/sunpeek/sunpeek",
+   "from_purl": "pkg:gitlab/sunpeek/sunpeek",
+   "commit": "139911ce54093f1f6115f9fc60634c9f9e2a6aa2",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://gitlab.uliege.be/deal-public/pase",
+   "from_purl": "pkg:pypi/pase-agrivoltaics",
+   "commit": "32588c373955741af01fe939afec70a577b4d2fa",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://gitlab.windenergy.dtu.dk/sys/windgym",
+   "from_purl": "pkg:pypi/windgym",
+   "commit": "b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70",
+   "to": "https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox",
+   "to_purl": "pkg:pypi/wetb",
+   "to_commit": "65d314f40f85f9d49e683748112e5ea7cc75b5ef",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "wetb", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake",
+   "from_purl": "pkg:pypi/py-wake",
+   "commit": "e9ade9059c419ccbd55250748910f74cb7063b7e",
+   "to": "https://github.com/pvlib/pvlib-python",
+   "to_purl": "pkg:pypi/pvlib",
+   "to_commit": "88fb562455a43da38329dfc3fe6d5039659a5225",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}
+   ],
+   "terms": ["pvlib"]
+  },
+  {
+   "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake",
+   "from_purl": "pkg:pypi/py-wake",
+   "commit": "e9ade9059c419ccbd55250748910f74cb7063b7e",
+   "to": "https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2",
+   "to_purl": "pkg:pypi/topfarm",
+   "to_commit": "fdc275bf351e991432010f716e0ba77e0314398b",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "topfarm", "file": "pyproject.toml"}
+   ]
+  },
+  {
+   "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2",
+   "from_purl": "pkg:pypi/topfarm",
+   "commit": "fdc275bf351e991432010f716e0ba77e0314398b",
+   "to": "https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake",
+   "to_purl": "pkg:pypi/py-wake",
+   "to_commit": "e9ade9059c419ccbd55250748910f74cb7063b7e",
+   "declared_in": "pyproject.toml",
+   "evidence": [
+    {"registry": "pypi", "name": "py-wake", "file": "pyproject.toml"}
+   ]
+  }
+ ]
+}

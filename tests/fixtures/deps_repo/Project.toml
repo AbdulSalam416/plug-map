@@ -1,0 +1,10 @@
+name = "FlowModels"
+uuid = "11111111-2222-3333-4444-555555555555"
+version = "0.1.0"
+
+[deps]
+PowerCore = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+GridCore = "99999999-bbbb-cccc-dddd-eeeeeeeeeeee"
+
+[compat]
+PowerCore = "1"

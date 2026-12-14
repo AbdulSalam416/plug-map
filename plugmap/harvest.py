@@ -54,6 +54,37 @@ def top_files(dest):
                   and os.path.isfile(os.path.join(dest, f)))
 
 
+def read_head(dest):
+    """The commit a clone has checked out, read from .git as text (no git process, nothing
+    run in the clone). None if it can't be read."""
+    git = os.path.join(dest, ".git")
+
+    def text(*parts):
+        p = os.path.join(git, *parts)
+        if not os.path.isfile(p) or os.path.islink(p):
+            return ""
+        with open(p, encoding="utf-8", errors="replace") as f:
+            return f.read()
+
+    try:
+        head = text("HEAD").strip()
+        if not head.startswith("ref: "):
+            return head if re.fullmatch(r"[0-9a-f]{40}", head) else None
+        ref = head[5:].strip()
+        if ".." in ref.split("/"):
+            return None
+        sha = text(*ref.split("/")).strip()
+        if not sha:
+            for line in text("packed-refs").splitlines():
+                parts = line.split()
+                if len(parts) == 2 and parts[1] == ref:
+                    sha = parts[0]
+                    break
+        return sha if re.fullmatch(r"[0-9a-f]{40}", sha) else None
+    except OSError:
+        return None
+
+
 def harvest_one(url, refresh=False):
     """Clone (or reuse) one repository. Returns {ok, dir, files, commit, error}."""
     dest = repo_dir(url)

@@ -11,6 +11,9 @@ PROPOSALS = os.path.join(VOCAB_DIR, "proposals.yml")
 DATA_DIR = os.path.join(ROOT, "data")
 CLAIMS_DIR = os.path.join(DATA_DIR, "claims")
 TOOLS_DIR = os.path.join(DATA_DIR, "tools")
+# Every dependency each tool declares, and the links between tools they make.
+DEPS_DIR = os.path.join(DATA_DIR, "deps")
+DEPLINKS = os.path.join(DATA_DIR, "deplinks.json")
 # When each category was last mapped (its repositories read): {slug: "YYYY-MM-DD"}.
 SNAPSHOTS = os.path.join(DATA_DIR, "snapshots.json")
 SITE_DATA = os.path.join(ROOT, "site", "data")

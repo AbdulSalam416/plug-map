@@ -48,6 +48,61 @@ All catalog projects in the category, including ones that couldn't be read.
 
 Declared package names aren't checked against the registry, so `pkg:pypi/x` means "the manifest says x", not necessarily "x is on PyPI".
 
+## `data/deps/<slug>.json`
+
+Every dependency each tool declares, not only the ones that match a vocabulary term. Written by `python -m plugmap deps` from the cached clones, without re-reading the repositories: a tool is recorded only if its clone is still at the commit in `data/tools/<slug>.json`, so the evidence is pinned to the same commit as its claims.
+
+```json
+{"category": "Energy Storage",
+ "tools": [
+  {"name": "PyBOP", "repo": "https://github.com/pybop-team/pybop", "commit": "87f1bd56…", "purl": "pkg:pypi/pybop",
+   "declares": [{"registry": "pypi", "name": "pybop", "file": "pyproject.toml"}],
+   "deps": [{"registry": "pypi", "name": "pybamm", "file": "pyproject.toml"}, …]}]}
+```
+
+One entry per tool that was read. Tool fields:
+
+| field | always | meaning |
+|---|---|---|
+| `name`, `repo`, `commit`, `purl` | yes | as in `data/tools/<slug>.json` |
+| `skipped` | when not recorded | why: no cached clone, or the clone is at another commit than the one recorded. Such a tool has no `declares` or `deps` |
+| `declares` | when recorded | the package names the tool declares for itself, in every manifest that has one |
+| `deps` | when recorded | every dependency in its top-level manifests, one row per (manifest, registry, name) |
+
+`declares` rows: `registry`, `name` (as written), `file` (the manifest), and when present `uuid` (Julia `Project.toml`) and `private: true` (the manifest asks the registry never to publish it: npm `"private": true`, or the PyPI classifier `Private :: Do Not Upload`). This list is wider than the PURL: it also reads the `name` of a Julia `Project.toml`, and all manifests rather than the first. The `purl` stays as it was, because it identifies the tool in the claims.
+
+`deps` rows: `registry`, `name` (as written in the manifest), `file`, and `uuid` for Julia dependencies. It includes build, test, docs and optional dependencies; the manifest section isn't recorded.
+
+Registries, named as Package-URL types: `pypi` (requirements*.txt, pyproject.toml, setup.py, setup.cfg, Pipfile, and the `- pip:` list of a conda environment file), `conda` (the rest of environment*.yml), `npm` (package.json), `composer`, `gem` (Gemfile), `cargo`, `julia` (Project.toml), `golang` (go.mod), `cran` (DESCRIPTION), `maven` (pom.xml, build.gradle; the artifact id only).
+
+## `data/deplinks.json`
+
+Direct links: tool A declares tool B's package as a dependency. Computed by `python -m plugmap deps` from all `data/deps/*.json`, so a link can cross categories.
+
+```json
+{"links": [
+  {"from": "https://github.com/assume-framework/assume", "from_purl": "pkg:pypi/assume-framework", "commit": "12aff48c…",
+   "to": "https://github.com/PyPSA/PyPSA", "to_purl": "pkg:pypi/pypsa", "to_commit": "6c455945…",
+   "declared_in": "pyproject.toml",
+   "evidence": [{"registry": "pypi", "name": "pypsa", "file": "pyproject.toml"}],
+   "terms": ["pypsa"]}]}
+```
+
+| field | always | meaning |
+|---|---|---|
+| `from`, `from_purl`, `commit` | yes | the dependent tool and the commit whose manifests were read |
+| `to`, `to_purl`, `to_commit` | yes | the tool whose package it depends on |
+| `declared_in` | yes | the manifest of `to` that declares the matched name |
+| `evidence` | yes | one row per manifest entry: `registry`, `name` as written, `file` (in `from`, at `commit`). `uuid: true` when a Julia dependency's UUID equals the one `to` declares |
+| `terms` | when any | vocabulary terms (not weak ones) the same dependency is evidence of. Such a dependency is already a `uses` claim, so don't count it twice |
+| `shared_name` | when more than one | number of tools that declare the matched name; the link is made to each |
+
+Rules: a dependency matches only a name declared in the same registry (a conda package doesn't match a PyPI name). Names are compared after normalizing per registry: PEP 503 for PyPI (case, `-`, `_` and `.` are equivalent), lower case for conda and composer, lower case with `_` as `-` for cargo, as written for the rest. A Julia dependency whose UUID differs from the declared one isn't linked. A tool never links to itself, and names marked `private` aren't matched.
+
+To link to the evidence on GitHub: `{from}/blob/{commit}/{file}`.
+
+Limits: a tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read.
+
 ## `data/snapshots.json`
 
 The date each category was last mapped, i.e. when its repositories were read: `{"<slug>": "YYYY-MM-DD"}`. Written by `python -m plugmap run`. The site shows it as the data snapshot. Cite this date, not the date the site files were generated.

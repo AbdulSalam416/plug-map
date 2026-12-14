@@ -60,6 +60,7 @@ A first run of all three energy categories clones about 530 repositories into `c
 | `python -m plugmap catalog [--refresh]` | Download the OpenSustain.tech catalog CSV; list categories |
 | `python -m plugmap run --category NAME` | Map one category (repeatable) and rebuild site data |
 | `python -m plugmap run --all` | Map every category with a vocabulary pack in `config/categories.yml` |
+| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot date |
 | `python -m plugmap site` | Rebuild `site/data/` from `data/` (fast, no network needed) |
 | `python -m plugmap validate` | Check the vocabulary files |
 | `python -m plugmap propose --category NAME` | Optional AI step: propose new vocabulary terms |
@@ -119,6 +120,7 @@ plug-map/
 │   ├── harvest.py          sparse, shallow git clones
 │   ├── extract/            three readers: code.py, deps.py, readme.py
 │   ├── purl.py             Package-URL for each tool
+│   ├── deplinks.py         every declared dependency, and tool-to-tool dependency links
 │   ├── pipeline.py         run one category end to end
 │   ├── aggregate.py        build site/data from data/
 │   ├── vocab.py            load, compile and validate the vocabulary
@@ -126,6 +128,8 @@ plug-map/
 ├── data/
 │   ├── claims/<slug>.jsonl one claim per line: the core dataset
 │   ├── tools/<slug>.json   one record per tool (including tools that couldn't be read)
+│   ├── deps/<slug>.json    every dependency and package name each tool declares
+│   ├── deplinks.json       tool A declares tool B's package as a dependency
 │   └── catalog_counts.json catalog size per category
 ├── site/                   static website: index.html, app.js, styles.css, data/
 ├── tests/                  unittest suite and a small fixture repository

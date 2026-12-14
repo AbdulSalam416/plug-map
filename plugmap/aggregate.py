@@ -5,14 +5,18 @@
     site/data/links.json        every link between tools, across categories, including declared
                                 dependencies from data/deplinks.json (see links.py)
     site/data/converters.json   tools that read one format and write another (see converters.py)
+    site/data/accuracy.json     a copy of data/accuracy.json (written by `plugmap accuracy` from the
+                                verdict files), for the About page; never edited by hand
 """
 import json
 import os
+import shutil
 from collections import Counter, defaultdict
 
 import yaml
 
 from . import converters
+from .accuracy import ACCURACY
 from .catalog import category_counts
 from .links import TIERS, build_links, compact, tool_key
 from .paths import CLAIMS_DIR, DEPLINKS, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
@@ -101,6 +105,13 @@ def build_site_data(log=print):
     with open(os.path.join(SITE_DATA, "converters.json"), "w", encoding="utf-8") as f:
         json.dump(converters.compact(pairs), f, separators=(",", ":"), ensure_ascii=False)
     log(f"  site/data/converters.json: {len(pairs)} format pairs")
+    # The accuracy sample, copied as is: data/accuracy.json stays the one source of the numbers.
+    site_accuracy = os.path.join(SITE_DATA, "accuracy.json")
+    if os.path.exists(ACCURACY):
+        shutil.copyfile(ACCURACY, site_accuracy)
+        log("  site/data/accuracy.json: copied from data/accuracy.json")
+    elif os.path.exists(site_accuracy):
+        os.remove(site_accuracy)
     proposals = []
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:
@@ -118,6 +129,7 @@ def build_site_data(log=print):
                   for k, t in vocab.terms.items()},
         "profiles": {p["id"]: p["label"] for p in load_profiles()},
         "tiers": list(TIERS),  # link tiers in links.json, strongest first
+        "accuracy": os.path.exists(ACCURACY),  # site/data/accuracy.json is there for the About page
         "layers": [{"id": "core", "title": "Core · every category", "file": "vocab/core.yml"}]
                   + [{"id": p, "title": p.replace("_", " ").title() + " pack", "file": f"vocab/packs/{p}.yml",
                       "used_by": [c["name"] for c in cfg["categories"] if p in c.get("pack", [])]}

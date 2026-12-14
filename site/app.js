@@ -254,21 +254,23 @@
     if (!snap) { return ''; }
     return snap.first === snap.last ? fmtDay(snap.last) : fmtDay(snap.first) + ' – ' + fmtDay(snap.last);
   }
-  // Labels for the link tiers in data/links.json, by id. The order, strongest first, is `tiers` in index.json.
-  // Colours: ink for a declared dependency, green for a name match, blue for a domain format, grey for a container.
+  // Labels for the link tiers in data/links.json, by id. The order, strongest first, is `tiers` in index.json,
+  // set by the accuracy sample (docs/accuracy.md): direct, domain, names, container.
+  // Colours: ink for a declared dependency, blue for a domain format, grey for weak evidence (shared
+  // variable names, which didn't show that files match when checked, and a container format only).
   // A tier listed here but not yet in `tiers` is simply never shown.
   var TIER = {
     direct: { name: 'Direct dependency', tone: 'ink',
       note: 'One tool lists the other’s package as a dependency it needs to run or for an optional feature, not only for tests or docs.' },
-    names: { name: 'Same variable names', tone: 'green',
-      note: 'They use the same variable names or conventions in the files that read and write this format.' },
     domain: { name: 'Domain format', tone: 'blue',
       note: 'The format fixes what the data means, not only how it is stored.' },
+    names: { name: 'Same variable names in code', tone: 'grey',
+      note: 'Both tools’ code names the same variables in the files that read and write this format. In a checked sample, this did not show that the files match.' },
     container: { name: 'Container format only', tone: 'grey',
       note: 'They share a file format, but nothing found shows the contents line up.' }
   };
   function tierInfo(id) { return TIER[id] || { name: id, tone: 'grey', note: '' }; }
-  // The terms of a link that earned its tier: the ones with shared names, or the domain formats.
+  // The terms of a link that earned its tier: the domain formats, or the ones with shared names.
   // For a container link, every term. A direct link earned its tier from a manifest, not a format.
   function earned(id, v) {
     if (id === 'direct') { return false; }
@@ -493,8 +495,8 @@
       detail[id] = id === 'direct'
         ? 'Most depended on: ' + top(s.on, 3).map(function (i) { return D.tools[i].n; }).join(', ')
         : id === 'names'
-        ? 'Through ' + names(via[id]) + ' files with the same ' +
-          Object.keys(s.profiles).map(function (p) { return (D.raw.profiles || {})[p] || p; }).join(' or ')
+        ? 'Through ' + names(via[id]) + ', with the same ' +
+          Object.keys(s.profiles).map(function (p) { return (D.raw.profiles || {})[p] || p; }).join(' or ') + ' in both tools’ code'
         : (id === 'container' ? 'Mostly through ' : 'Through ') + names(via[id]);
     });
     var cats = D.mapped.map(function (c) { return c.n; });
@@ -502,7 +504,8 @@
     return h('section', { class: 'panel strength' },
       h('h2', null, 'How strong are the links between tools?'),
       h('p', { class: 'small muted' }, s.total
-        ? fmt(s.total) + ' links: ' + (s.n.direct ? 'one tool declares the other’s package as a dependency, or ' : '') + 'one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
+        ? fmt(s.total) + ' links: ' + (s.n.direct ? 'one tool declares the other’s package as a dependency, or ' : '') + 'one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows, strongest first.' +
+          (s.n.container * 2 > s.total ? ' Most (' + fmt(s.n.container) + ') only share a container format, which on its own says little about whether two tools fit.' : '')
         : 'No links yet: they appear once tools in the mapped categories write and read the same format in their code.'),
       s.total ? [
         h('div', { class: 'spectrum', role: 'img', 'aria-label': label }, D.tiers.map(function (id) {
@@ -718,13 +721,15 @@
       return links.map(function (l) {
         var mine = function (v) { return upstream ? v.rc : v.wc; };  // this tool's claim for the term
         var terms = l.terms.slice().sort(function (a, b) { return mine(a) - mine(b); });
-        var e = { u: upstream ? l.w : l.r, l: l, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: terms.length ? mine(terms[0]) : -1 };
+        var e = { u: upstream ? l.w : l.r, l: l, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, won: {}, first: terms.length ? mine(terms[0]) : -1 };
         terms.forEach(function (v) {
           e.w += D.idf[v.k] || 0;
+          if (earned(l.tier, v)) { e.won[v.k] = true; }
           if (v.shared.length) { e.named[v.k] = true; e.shared = e.shared.concat(v.shared); }
         });
-        // Name the formats that earned the label first, then rarer ones.
-        var key = function (x) { return e.named[x] ? 0 : D.sem(x) ? 1 : 2; };
+        // Name the formats that earned the label first, then domain formats, then ones with shared
+        // names (the tier order), then rarer ones.
+        var key = function (x) { return e.won[x] ? 0 : D.sem(x) ? 1 : e.named[x] ? 2 : 3; };
         e.keys = terms.map(function (v) { return v.k; })
           .sort(function (a, b) { return (key(a) - key(b)) || ((D.idf[b] || 0) - (D.idf[a] || 0)); });
         e.via = e.keys.map(function (x) { return V[x].l; });
@@ -763,9 +768,9 @@
         list.length > 5 ? h('span', { class: 'tiny muted', style: 'padding-top:6px' }, (list.length - 5) + ' more') : null);
     }
     var right = h('aside', { class: 'side stack', style: 'gap:40px' },
-      side('Upstream', 'Tools this one builds on, or that write what it reads.', 'writes', 'is a dependency of this tool',
+      side('Upstream', 'Tools this one builds on, or that write a format it reads. Sharing a format doesn’t show that the files fit.', 'writes', 'is a dependency of this tool',
         neighbours(t.up, true), 'None found yet.'),
-      side('Downstream', 'Tools that build on this one, or read what it writes.', 'reads', 'depends on this tool',
+      side('Downstream', 'Tools that build on this one, or read a format it writes. Sharing a format doesn’t show that the files fit.', 'reads', 'depends on this tool',
         neighbours(t.down, false), 'None found yet.'));
     add(main, h('div', { class: 'row-wrap', style: 'gap:56px' }, left, right));
   }
@@ -1042,11 +1047,130 @@
     var out = Object.keys(byLayer).map(function (l) { return byLayer[l].sort().join(', ') + ' (' + l + ')'; });
     return out.length ? out.join('; ') : 'none yet';
   }
+
+  // ---------- about: accuracy ----------
+  // Numbers from site/data/accuracy.json, a copy of data/accuracy.json made by `plugmap site` (D.acc,
+  // null when there is none). Nothing here is typed in by hand: counts, intervals and the number of
+  // verdicts a person has confirmed all come from that file. Method: docs/accuracy.md.
+  function pct(x) { return (Math.round(x * 1000) / 10) + '%'; }
+  function interval(w) { return w ? (Math.round(w[0] * 1000) / 10) + '–' + pct(w[1]) : '–'; }
+  function accStratum(id) { return D.acc && D.acc.strata && D.acc.strata[id]; }
+  // "50 of 1,835" or "all 20": how much of the population was checked.
+  function accSampled(s) { return s.sample_size >= s.population ? 'all ' + fmt(s.population) : fmt(s.population); }
+  var ACC_LABEL = {
+    'claims-code': 'Code claims (a read or write call in the tool’s own code)',
+    'claims-dependency': 'Dependency claims',
+    'claims-readme': 'README claims',
+    'claims-code-nonmain': 'Calls found only in tests or examples (real I/O; not counted on the site)',
+    'links-deps': 'Links: ' + tierInfo('direct').name
+  };
+  function accLabel(id, s) {
+    var m = /^links-(.+)$/.exec(id);
+    return ACC_LABEL[id] || (m && TIER[m[1]] ? 'Links: ' + TIER[m[1]].name : s.label || id);
+  }
+  function accTable(caption, head, rows) {
+    return h('div', { class: 'table-wrap' }, h('table', { class: 'acc-table' },
+      h('caption', null, caption),
+      h('thead', null, h('tr', null, head.map(function (c, i) { return h('th', { scope: 'col', class: i ? 'num' : null }, c); }))),
+      h('tbody', null, rows.map(function (r) {
+        return h('tr', null, r.map(function (c, i) { return i ? h('td', { class: 'num' }, c) : h('th', { scope: 'row' }, c); }));
+      }))));
+  }
+  // What the About page says about each tier, in the order of `tiers`.
+  function aboutTier(id) {
+    if (id === 'direct') {
+      var d = accStratum('links-deps'), sc = d && d.by_scope;
+      var used = sc && sc.runtime && sc.optional ? [sc.runtime.fit.fits + sc.optional.fit.fits, sc.runtime.n_checked + sc.optional.n_checked] : null;
+      return 'one tool’s manifest lists the other’s package as a dependency it needs to run or for an optional feature; dependencies only for tests, docs or tooling don’t count. The strongest sign, though a declared dependency can go unused' +
+        (used ? ': in the checked sample, ' + used[0] + ' of ' + used[1] + ' runtime or optional dependencies were imported in the dependent tool’s main code.' : '.');
+    }
+    if (id === 'domain') { return 'a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'; }
+    if (id === 'names') { return 'a container format, and both tools’ code names the same variables in the files that read and write it (see below). Weak evidence: in a checked sample it did not show that the files match.'; }
+    if (id === 'container') { return 'a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.'; }
+    return tierInfo(id).note;
+  }
+  // What the sample found for shared variable names, for the About page.
+  function namesFinding() {
+    var s = accStratum('links-names'), f = s && s.fit;
+    if (!f) { return 'It was meant as a sign that two tools’ files match, so these links rank above a container format only, but below domain formats.'; }
+    return 'It was meant as a sign that two tools’ files match. In the checked sample it wasn’t: of ' + plural(s.n_checked, 'such link', 'such links') +
+      ', ' + f.fits + ' fit, ' + f.partly + ' fit partly and ' + f.no + ' didn’t. The shared names (ERA5 short names such as t2m) came from code that reads weather data, not from what the writer writes. So these links rank below domain formats, just above a container format only.';
+  }
+  function accuracySection() {
+    var A = D.acc;
+    if (!A || !A.strata) { return null; }
+    // Claims as the file orders them, then links in tier order, strongest first.
+    var linkIds = D.tiers.map(function (id) { return id === 'direct' ? 'links-deps' : 'links-' + id; });
+    var order = (A.order || []).filter(function (id) { return A.strata[id] && !/^links-/.test(id); })
+      .concat(linkIds.filter(function (id) { return A.strata[id]; }))
+      .concat((A.order || []).filter(function (id) { return A.strata[id] && /^links-/.test(id) && linkIds.indexOf(id) < 0; }));
+    var M = A.checked || 0, conf = A.confirmed_by_person || 0, smp = A.sample || {};
+    var repo = D.raw.repo;
+    var mappedOn = Object.keys(smp.data_snapshot || {}).map(function (k) { return smp.data_snapshot[k]; })
+      .filter(function (d, i, a) { return a.indexOf(d) === i; }).sort();
+    var siteOn = D.mapped.map(function (c) { return c.mapped; }).filter(Boolean)
+      .filter(function (d, i, a) { return a.indexOf(d) === i; }).sort();
+    var newer = siteOn.join() !== mappedOn.join();
+    var ref = function (path, label, text) {
+      return repo ? h('a', { href: repo + path, target: '_blank', rel: 'noopener' }, label) : h('code', null, text);
+    };
+
+    // Is the data right as stated? One row per stratum, in the order of the file.
+    var precision = order.map(function (id) {
+      var s = A.strata[id];
+      return [accLabel(id, s), accSampled(s), s.n_correct + ' of ' + s.n_checked,
+        s.n_checked ? pct(s.n_correct / s.n_checked) : '–', interval(s.wilson95), s.confirmed_by_person + ' of ' + s.n_checked];
+    });
+    // Do linked tools fit? Format links in tier order; direct dependencies apart, by scope.
+    var fitIds = D.tiers.filter(function (id) { return id !== 'direct' && accStratum('links-' + id) && accStratum('links-' + id).fit; });
+    var unknown = fitIds.some(function (id) { return accStratum('links-' + id).fit.unknown; });
+    var fitRows = fitIds.map(function (id) {
+      var s = accStratum('links-' + id), f = s.fit;
+      return [tierInfo(id).name, s.n_checked + (s.sample_size >= s.population ? ' (all)' : ' of ' + fmt(s.population)),
+        f.fits, f.partly, f.format_only || 0, f.no].concat(unknown ? [f.unknown || 0] : [])
+        .concat([s.fit_rate ? interval(s.fit_rate.wilson95) : '–']);
+    });
+    var d = accStratum('links-deps');
+    var scopeName = { runtime: 'Runtime', optional: 'Optional', dev: 'Dev (makes no link on the site)' };
+    var depRows = d && d.by_scope ? ['runtime', 'optional', 'dev'].filter(function (k) { return d.by_scope[k]; }).map(function (k) {
+      var b = d.by_scope[k];
+      return [scopeName[k], b.n_checked, b.fit.fits, b.fit.partly, b.fit.no];
+    }).concat(d.fit ? [['All', d.n_checked + ' of ' + fmt(d.population),
+      d.fit.fits + (d.fit_rate ? ' (' + pct(d.fit_rate.rate) + ', 95% interval ' + interval(d.fit_rate.wilson95) + ')' : ''), d.fit.partly, d.fit.no]] : []) : [];
+
+    return h('section', { class: 'prose acc' },
+      h('h2', { id: 'accuracy' }, 'How accurate is this?'),
+      h('div', { class: 'acc-callout', role: 'note' },
+        h('p', null, h('b', null, conf ? 'Checked by an AI agent; ' + fmt(conf) + ' of ' + fmt(M) + ' verdicts confirmed by a person.'
+          : 'Checked by an AI agent, not yet confirmed by a person.')),
+        h('p', null, 'An AI agent read the code behind a fixed random sample of ' + fmt(M) + ' claims and links, at the commits the data cites, and judged each one. ' +
+          (conf ? fmt(conf) + ' of ' + fmt(M) + ' verdicts have been confirmed by a person; the rest are the agent’s alone.'
+            : 'None has been confirmed by a person yet (0 of ' + fmt(M) + '), so treat the numbers as a first measurement.')),
+        h('p', { class: 'small' }, (smp.drawn ? 'Sample drawn ' + fmtDay(smp.drawn) + ' from the data mapped ' + mappedOn.map(fmtDay).join(', ') + (smp.seed != null ? ', seed ' + smp.seed : '') + '. ' : '') +
+          (newer && siteOn.length ? 'The data on this site was mapped ' + siteOn.map(fmtDay).join(', ') + ', so the sample may not describe it exactly. ' : ''),
+          'Method: ', ref('/blob/main/docs/accuracy.md', 'how the sample was drawn and judged', 'docs/accuracy.md'),
+          '. Verdicts: ', ref('/tree/main/tests/accuracy', 'every item with its reason', 'tests/accuracy/'), '.')),
+      h('p', null, h('b', null, 'In short: '), 'links are correct as stated; sharing a container format rarely means two tools fit; direct dependencies and domain formats are the strongest evidence.'),
+      h('h3', null, 'Is the data right as stated?'),
+      h('p', { class: 'small' }, 'For a claim: the cited line really reads, writes or uses that term. For a link: both tools really do that I/O in their main code (for a direct dependency, the manifest declares it as cited). An unclear item counts as not correct.'),
+      accTable('Precision by kind of claim or link', ['What was checked', 'Sampled from', 'Correct', 'Precision', '95% interval', 'Confirmed by a person'], precision),
+      h('h3', null, 'Do linked tools fit?'),
+      h('p', { class: 'small' }, 'A link can be right as stated and still say little: two tools can both write and read NetCDF with entirely different contents. So each sampled link was also judged on whether the writer’s output would plausibly be meaningful input for the reader.'),
+      fitRows.length ? accTable('Fit of format links, by label, strongest first', ['Label', 'Checked', 'Fit', 'Partly', 'Format only', 'No'].concat(unknown ? ['Unknown'] : []).concat(['Fit, 95% interval']), fitRows) : null,
+      fitRows.length ? h('ul', { class: 'small' },
+        h('li', null, h('b', null, 'Fit'), ': the reader takes such files as general input (an importer or a parser), and the writer’s output has the kind of data and structure it needs.'),
+        h('li', null, h('b', null, 'Partly'), ': the same kind of data, but the reader would need adapting; most often it loads such files only as one step of its own pipeline.'),
+        h('li', null, h('b', null, 'Format only'), ': the same container, but one end is generic (a file-format library or a save helper), so nothing shows what the files hold.'),
+        h('li', null, h('b', null, 'No'), ': the contents don’t line up: different kinds of data, or the reader needs variables or structure the writer never produces.')) : null,
+      depRows.length ? accTable('Direct dependencies: does the dependent tool use what it declares?', ['Scope', 'Checked', 'Imported in main code', 'Only in tests or examples', 'Never imported'], depRows) : null,
+      h('p', { class: 'small muted' }, 'Samples are small, and the intervals are 95% Wilson intervals, which assume independent items. Links share writers and readers, so the real uncertainty is larger. Fit is a judgement from reading the code at both ends; nothing was run.'));
+  }
+
   function renderAbout() {
     add(main, crumbs([{ label: 'About' }]));
     add(main, h('section', { class: 'prose' },
       h('h1', null, 'About Plug Map'),
-      h('p', { class: 'lede' }, 'Tools in climate, energy and environmental science rarely say, in a way you can search, which data they can take in and hand on. Plug Map works it out from the source and shows its evidence, so you can see which tools can be chained together and where the gaps are.'),
+      h('p', { class: 'lede' }, 'Tools in climate, energy and environmental science rarely say, in a way you can search, which data they can take in and hand on. Plug Map works it out from the source and shows its evidence, so you can see which tools could be chained together and where the gaps are.'),
       h('h2', null, 'How a category is mapped'),
       h('ul', null,
         h('li', null, 'The project list comes from the OpenSustain.tech catalog, one category at a time.'),
@@ -1059,21 +1183,20 @@
       h('h2', null, 'Reading the numbers'),
       h('ul', null,
         h('li', null, h('b', null, 'Plug'), ': a specific format, protocol, standard, data source or ecosystem. General formats (CSV, JSON, YAML, Excel and similar) are shown on tool pages but not counted.'),
-        h('li', null, h('b', null, 'Upstream / downstream'), ': tools this one builds on (it declares their package as a dependency) or that build on it, and tools that write what this one reads, or read what it writes, from calls in their own code (not tests or examples). A shared format shows the tools could fit together, not that they do, so each link is labelled by how much the evidence shows:',
-          h('ul', null,
-            D.tiers.indexOf('direct') >= 0 ? h('li', null, h('b', null, 'Direct dependency'), ': one tool’s manifest lists the other’s package as a dependency it needs to run or for an optional feature; dependencies only for tests, docs or tooling don’t count. The strongest sign, though a declared dependency can go unused.') : null,
-            h('li', null, h('b', null, 'Same variable names'), ': the files that read and write the format also use the same variable names or conventions (see below).' + (D.tiers.indexOf('direct') >= 0 ? '' : ' The strongest sign.')),
-            h('li', null, h('b', null, 'Domain format'), ': a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'),
-            h('li', null, h('b', null, 'Container format only'), ': a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.')),
+        h('li', null, h('b', null, 'Upstream / downstream'), ': tools this one builds on (it declares their package as a dependency) or that build on it, and tools that write a format this one reads, or read a format it writes, from calls in their own code (not tests or examples). A shared format shows the tools could fit together, not that they do, so each link is labelled by how much the evidence shows, strongest first:',
+          h('ul', null, D.tiers.map(function (id) {
+            return h('li', null, h('b', null, tierInfo(id).name), ': ' + aboutTier(id));
+          })),
           'Within each label, matches on rarer formats rank higher.'),
         h('li', null, h('b', null, 'Data snapshot'), ': the day a category’s repositories were read. Each claim links to the commit read that day, so it stays checkable after the tool changes. Categories are re-mapped from time to time, so the date can differ between categories.'),
-        h('li', null, h('b', null, 'Same variable names'), ': for NetCDF, Zarr and HDF5, Plug Map also records the CF standard names, ERA5 variable names and CF conventions in the code of the file that reads or writes. Two tools that share them are more likely to really fit together than two that only share a format, so they are listed first. Names elsewhere in a tool’s code are not seen, so a missing match doesn’t mean the tools don’t fit.'),
-        h('li', null, 'Claims are machine-made. A spot check of code claims found them accurate, but a README mention can be loose. Each claim shows its evidence so you can judge.')),
+        h('li', null, h('b', null, tierInfo('names').name), ': for NetCDF, Zarr and HDF5, Plug Map also records the CF standard names, ERA5 variable names and CF conventions in the code of the file that reads or writes. ' + namesFinding() + ' Names elsewhere in a tool’s code are not seen.'),
+        h('li', null, 'Claims are machine-made. Each claim shows its evidence so you can judge.' + (D.acc ? ' How often they are right, in a checked sample, is below.' : ''))),
       h('h2', null, 'Licence and citation'),
       h('p', null, 'The data is published under ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/' }, 'CC BY 4.0'),
         ' and the code under the MIT licence. Star counts and last-commit dates come from ', h('a', { href: 'https://ecosyste.ms' }, 'ecosyste.ms'),
         ' (CC BY-SA 4.0); evidence quotes come from each tool’s own repository. To cite Plug Map, use its CITATION.cff and give the data build date.'),
       h('p', { class: 'small' }, 'Plug Map by AbdulSalam416, CC BY 4.0. Data snapshot ' + snapshotText(D.raw.snapshot) + '.')));
+    add(main, accuracySection());
     add(main, h('section', { class: 'stack', style: 'gap:48px' },
       h('h2', { class: 'section-title', id: 'data' }, 'The data so far'), dataSections()));
   }
@@ -1120,8 +1243,11 @@
     if (index.snapshot) { built.textContent = ' · data snapshot ' + snapshotText(index.snapshot); }
     var mapped = index.cats.filter(function (c) { return c.s === 'mapped'; });
     return Promise.all(mapped.map(function (c) { return getJSON('data/' + c.slug + '.json'); })
-      .concat([getJSON('data/links.json'), getJSON('data/converters.json')])).then(function (files) {
-      D = prep(index, files.slice(0, -2), files[files.length - 2], files[files.length - 1]);
+      .concat([getJSON('data/links.json'), getJSON('data/converters.json'),
+        // The accuracy sample, for the About page only: the site works without it.
+        index.accuracy ? getJSON('data/accuracy.json').catch(function () { return null; }) : null])).then(function (files) {
+      D = prep(index, files.slice(0, -3), files[files.length - 3], files[files.length - 2]);
+      D.acc = files[files.length - 1];
       main.removeAttribute('aria-busy');
       route();
     });

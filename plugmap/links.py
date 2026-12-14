@@ -16,18 +16,23 @@ Each link gets one tier, the strongest that the evidence supports (TIERS, strong
 
     direct      the reader declares the writer's package as a dependency; a pair that also shares
                 formats in the same direction keeps those terms
-    names       the writer's and the reader's files for some shared term have a profile entry in
-                common (vocab/profiles.yml: the same variable name or convention)
     domain      some shared term is a domain format (`semantic: true` in the vocabulary), which
                 fixes what the data means, not only how it is stored
+    names       a container format, and the writer's and the reader's files for it have a profile
+                entry in common (vocab/profiles.yml: the same variable name or convention in code)
     container   only container formats are shared
+
+The order follows the accuracy sample (docs/accuracy.md, data/accuracy.json): direct dependencies
+are mostly imported in main code, and domain links mostly share a data model, while none of the
+`names` links was found to fit (the shared ERA5 names came from code that reads weather data, not
+from what the writer writes). So `names` ranks just above `container`, not above `domain`.
 
 Tiers are string ids, so a stronger tier can be added at the front of TIERS later without
 renumbering anything. The site gets the order from `tiers` in index.json.
 """
 import re
 
-TIERS = ("direct", "names", "domain", "container")
+TIERS = ("direct", "domain", "names", "container")
 # Dependency scopes that make a link (see extract/deps.py); `dev` doesn't.
 LINK_SCOPES = ("runtime", "optional")
 
@@ -55,11 +60,12 @@ def directions(claims, terms):
 
 
 def tier_of(shared_terms, terms):
-    """The tier of a link through `shared_terms`: [(term id, shared profile entries)]."""
-    if any(shared for _, shared in shared_terms):
-        return "names"
+    """The tier of a link through `shared_terms`: [(term id, shared profile entries)], the first
+    in TIERS that the terms support."""
     if any(terms[k].get("semantic") for k, _ in shared_terms):
         return "domain"
+    if any(shared for _, shared in shared_terms):
+        return "names"
     return "container"
 
 

@@ -197,10 +197,11 @@ Precision of claims and links on a fixed random sample, written by `python -m pl
 
 Compact versions for the browser, made by `python -m plugmap site`.
 
-- `index.json`: `snapshot` (`first`, `last`: the earliest and latest mapping dates), `built` (when this file was generated; not the data date), `repo` (Plug Map's own repository URL, from `repo:` in `config/categories.yml`, without a trailing slash; `null` when unset, and then the site hides everything that links to it, such as the correction issue forms in [corrections.md](corrections.md)), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read`, `mapped`), `vocab` (`id → {l label, k kind, layer, sem}`; `sem: 1` marks a domain format), `profiles`, `tiers` (link tier ids, strongest first; see `links.json`), `layers`, `methods` (claim counts), `proposed`.
+- `index.json`: `snapshot` (`first`, `last`: the earliest and latest mapping dates), `built` (when this file was generated; not the data date), `repo` (Plug Map's own repository URL, from `repo:` in `config/categories.yml`, without a trailing slash; `null` when unset, and then the site hides everything that links to it, such as the correction issue forms in [corrections.md](corrections.md)), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read`, `mapped`), `vocab` (`id → {l label, k kind, layer, sem}`; `sem: 1` marks a domain format), `profiles`, `tiers` (link tier ids, strongest first; see `links.json`), `accuracy` (`true` when `accuracy.json` is there), `layers`, `methods` (claim counts), `proposed`.
 - `<slug>.json`: `{category, tools: [...]}`, one entry per tool that was read. Keys are shortened versions of the fields above.
 - `links.json`: every link between tools across the mapped categories, made by `plugmap/links.py` (below).
 - `converters.json`: tools that read one format and write another, made by `plugmap/converters.py` (below).
+- `accuracy.json`: a byte-for-byte copy of `data/accuracy.json` (above), for the About page. `data/accuracy.json` is the one source; the copy is removed when it is missing.
 
 Tool keys:
 
@@ -247,8 +248,8 @@ A tool is never linked to itself. There is one link per (writer, reader) pair, t
 {"tools": ["github.com/WEC-Sim/WEC-Sim", "gitlab.windenergy.dtu.dk/pyconturb/pyconturb", …],
  "links": {"direct":    [[3, 169, [], [["pyproject.toml", "pvlib", "optional", "optional"]]], …,
                          [145, 147, [["netcdf", 12, 13]], [["environment.yaml", "pypsa", "runtime", null, "conda→pypi"]]], …],
-           "names":     [[131, 135, [["netcdf", 8, 9, ["era5:t2m"]]]], …],
            "domain":    […, [16, 90, [["netcdf", 14, 5], ["pypsa", 7, 6], ["vector_gis", 13, 8]]], …],
+           "names":     [[131, 135, [["netcdf", 8, 9, ["era5:t2m"]]]], …],
            "container": [[0, 1, [["hdf5", 2, 3]]], …]}}
 ```
 
@@ -268,9 +269,11 @@ A link's tier is the strongest its terms support, strongest first:
 | tier | when |
 |---|---|
 | `direct` | the reader declares the writer's package as a `runtime` or `optional` dependency |
-| `names` | for some term, the writer's and the reader's files share a profile entry (same CF standard name, ERA5 variable or CF conventions marker) |
 | `domain` | some term is a domain format (`semantic: true` in the vocabulary, `sem` in `index.json`) |
+| `names` | no domain format, but for some term the writer's and the reader's files share a profile entry (same CF standard name, ERA5 variable or CF conventions marker in their code). Shown as "Same variable names in code" |
 | `container` | otherwise: only container formats are shared |
+
+The order is the one the [accuracy sample](accuracy.md) supports. Dependencies are mostly imported in the dependent's main code (24 of 30 sampled) and domain links mostly share a data model (29 of 30 fit at least partly), while none of the 20 `names` links fit (2 partly): the shared ERA5 names came from code that reads weather data, not from what the writer writes. So `names` ranks below `domain`, just above `container`. Until December 2026 it ranked second, after `direct`; the id stayed the same, so files from before still read correctly, only in the old order.
 
 Tier ids are strings and their order lives in `index.json`, so a new, stronger tier can be added at the front without renumbering. The file holds which links exist and their tier; ranking within a tier (by rarer formats) is left to the reader of the file.
 

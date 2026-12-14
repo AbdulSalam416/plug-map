@@ -7,87 +7,88 @@ snapshot:
   data:
     energy-storage:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     energy-systems:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     renewable-energy:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
-  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
+  plugmap_commit: 7fc2e7e0f0579623b180ffeb70f52584a061da5c
   sha256:
-    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
-    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
-    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/claims/energy-storage.jsonl: d7039eea8a548089a70f7597fe0431e5321d45a4584ed56ab595b26285b48259
+    data/claims/energy-systems.jsonl: d00c4e82656a0f5ede0c685c2d924e727319d2399e716478c19b7520f2f26568
+    data/claims/renewable-energy.jsonl: 056f6db276fc6d900664c1997ca7bd3219445e21284adaea494b7a42b7dfcb3f
     data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/snapshots.json: 66d2b3163fdcc23167fc3fd90f555296f5f2a48781f9353a9b6a9abb19067665
     data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
     data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
     data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
-    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
-    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
-    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
-    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
-    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
-population: 1818
+    site/data/converters.json: 235d8766a878b417b81c31bf6f5cbb85162cd2d0689680f33f73d81906106d5d
+    site/data/energy-storage.json: 54f02f55d024eb1d7ac38d9e59dd8f0ff4f5477efb9b9b21f0e3a4dbbdc8edb7
+    site/data/energy-systems.json: 65a00fc8eded546259f20dc199072cda8e0805625d7cf9b54401949b73b4332d
+    site/data/links.json: 8f7d313544f1e60d71f798876551ecbd8e90f934ba4d318dcddc5021159f5e22
+    site/data/renewable-energy.json: f061f39ccef8538304307e8701e0b670d66e03d8ef924d6dc1b326ede8815687
+    site/data/report.json: 6e3f940bbe7b2f0ab85d35cd514a90a524688bd136889610a7851730bda185b9
+population: 1806
 size: 50
 items:
-- id: c-6343967ce6
-  repo: https://gitlab.com/sesit/copper
-  commit: cb61d47a47e82cb56d0bbc4deefdd70079bb6d80
+- id: c-63ba5b77de
+  repo: https://github.com/biosteamdevelopmentgroup/biosteam
+  commit: dd394c1c57c316f471f9d86c015cd066a7f9c4c7
+  method: code
+  term: csv
+  role: writes
+  file: biosteam/utils/scope.py
+  line: 269
+  where: main
+  count: 2
+  evidence: df.to_csv(path)
+  url: https://github.com/biosteamdevelopmentgroup/biosteam/blob/dd394c1c57c316f471f9d86c015cd066a7f9c4c7/biosteam/utils/scope.py#L269
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-62b971e65c
+  repo: https://github.com/macroenergy/Dolphyn.jl
+  commit: 0b0ab442483a76df8b97cb2cdb1475253ea44217
   method: code
   term: csv
   role: reads
-  file: COPPER.py
-  line: 126
+  file: src/CSC/load_inputs/load_co2_capture_DAC.jl
+  line: 25
   where: main
-  count: 118
-  evidence: reserve_margin_df = pd.read_csv(get_file('reserve_margin.csv'), header=None)
-  url: https://gitlab.com/sesit/copper/-/blob/cb61d47a47e82cb56d0bbc4deefdd70079bb6d80/COPPER.py#L126
-  verdict: correct
-  reason: pd.read_csv of reserve_margin.csv (via get_file), turned into a dict below
-  checked_by: agent
+  count: 38
+  evidence: co2_dac = DataFrame(CSV.File(string(path,sep,"CSC_capture.csv"), header=true), copycols=true)
+  url: https://github.com/macroenergy/Dolphyn.jl/blob/0b0ab442483a76df8b97cb2cdb1475253ea44217/src/CSC/load_inputs/load_co2_capture_DAC.jl#L25
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
-- id: c-62330eec65
-  repo: https://github.com/pypsa/pypsa-china
-  commit: 3ba042b201470e1f8b74e4356247565b4f8aee0d
-  method: code
-  term: pypsa
-  role: writes
-  file: workflow/scripts/add_brownfield.py
-  line: 164
-  where: main
-  count: 6
-  evidence: n.export_to_netcdf(snakemake.output.network_name, compression=compression)
-  url: https://github.com/pypsa/pypsa-china/blob/3ba042b201470e1f8b74e4356247565b4f8aee0d/workflow/scripts/add_brownfield.py#L164
-  verdict: correct
-  reason: n.export_to_netcdf of the brownfield PyPSA network to a snakemake output
-  checked_by: agent
-  confirmed_by: null
-- id: c-cbac039348
-  repo: https://github.com/natlabrockies/pv_ice
-  commit: 378a012a0602062ad52f14120d672f362dcc018a
+- id: c-cd8c0ceae7
+  repo: https://github.com/open-energy-transition/open-tyndp
+  commit: fdc5d0e18b791fcacf5e439079e4ed1024b57c9f
   method: code
   term: csv
   role: writes
-  file: PV_ICE/main.py
-  line: 509
+  file: scripts/build_ammonia_production.py
+  line: 56
   where: main
-  count: 256
-  evidence: dffoo.to_csv(os.path.join(savefolder, titlecsv))
-  url: https://github.com/natlabrockies/pv_ice/blob/378a012a0602062ad52f14120d672f362dcc018a/PV_ICE/main.py#L509
-  verdict: correct
-  reason: DataFrame.to_csv of per-scenario result tables into savefolder
-  checked_by: agent
+  count: 160
+  evidence: ammonia.to_csv(snakemake.output.ammonia_production)
+  url: https://github.com/open-energy-transition/open-tyndp/blob/fdc5d0e18b791fcacf5e439079e4ed1024b57c9f/scripts/build_ammonia_production.py#L56
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-44162b814f
   repo: https://github.com/natlabrockies/sam
@@ -105,37 +106,38 @@ items:
   reason: pd.read_excel of the CEC module database workbook; note the script sits under samples/ (a library-maintenance script), so where=main is doubtful
   checked_by: agent
   confirmed_by: null
-- id: c-ad212c3cfa
-  repo: https://github.com/PyPSA/247-cfe
-  commit: 7d4c55f8874f0a1217a51ed50f3bf723c212c6c1
-  method: code
-  term: csv
-  role: reads
-  file: scripts/plot_summary.py
-  line: 732
-  where: main
-  count: 3
-  evidence: df = pd.read_csv(snakemake.input.summary, index_col=0, header=[0, 1])
-  url: https://github.com/PyPSA/247-cfe/blob/7d4c55f8874f0a1217a51ed50f3bf723c212c6c1/scripts/plot_summary.py#L732
-  verdict: correct
-  reason: pd.read_csv of the summary CSV given as snakemake input
-  checked_by: agent
-  confirmed_by: null
-- id: c-e0ae5a711c
-  repo: https://github.com/chrisyeh96/sustaingym
-  commit: eac2a4d5ce4ccf44b13c290edac72532c68e30f5
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
+- id: c-af37c854d2
+  repo: https://github.com/CURENT/andes
+  commit: eda5163c9ee8d19945a1dd5d1771fec5da608c27
   method: code
   term: excel
   role: reads
-  file: sustaingym/data/cogen/load_ambients.py
-  line: 53
+  file: andes/io/xlsx.py
+  line: 117
   where: main
-  count: 3
-  evidence: sheet_to_df_map_2021 = pd.read_excel(bytesio, sheet_name=None)
-  url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/sustaingym/data/cogen/load_ambients.py#L53
-  verdict: correct
-  reason: pd.read_excel(sheet_name=None) of an ERCOT price .xlsx read into a BytesIO (line 52)
-  checked_by: agent
+  count: 4
+  evidence: df_models = pd.read_excel(infile,
+  url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/andes/io/xlsx.py#L117
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-e287a9f290
+  repo: https://github.com/slacgismo/TESS
+  commit: a42354cd2be4ccd9cf0411cb31c8f0d0f1ae015b
+  method: code
+  term: csv
+  role: writes
+  file: simulation/EV_functions.py
+  line: 267
+  where: main
+  count: 25
+  evidence: df_events.to_csv('EV_events_pop.csv')
+  url: https://github.com/slacgismo/TESS/blob/a42354cd2be4ccd9cf0411cb31c8f0d0f1ae015b/simulation/EV_functions.py#L267
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-0471a1dcb3
   repo: https://github.com/NatLabRockies/BLAST-Lite
@@ -153,215 +155,22 @@ items:
   reason: pd.read_csv of an NSRDB climate CSV in the package's demo-input helper
   checked_by: agent
   confirmed_by: null
-- id: c-e64ad6d37c
-  repo: https://github.com/openenergyplatform/open-mastr
-  commit: 22d0db6cab8141ec6afe86b739b3f49346d82f88
-  method: code
-  term: yaml
-  role: reads
-  file: open_mastr/utils/config.py
-  line: 80
-  where: main
-  count: 2
-  evidence: filenames = yaml.safe_load(filename_fh)
-  url: https://github.com/openenergyplatform/open-mastr/blob/22d0db6cab8141ec6afe86b739b3f49346d82f88/open_mastr/utils/config.py#L80
-  verdict: correct
-  reason: yaml.safe_load of config/filenames.yml opened on lines 77-79
-  checked_by: agent
-  confirmed_by: null
-- id: c-59dd6d9c13
-  repo: https://github.com/pybamm-team/pybamm
-  commit: 33a690568fd46cc1218eb9355ee3935b84986b1c
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
+- id: c-e76c6af019
+  repo: https://github.com/natlabrockies/dgen
+  commit: beb0df188607e8dd52eccc85d7c5e832c0c5e9e5
   method: code
   term: json
   role: writes
-  file: packages/pybamm/src/pybamm/expression_tree/averages.py
-  line: 41
-  where: main
-  count: 99
-  evidence: return pybamm.Symbol.to_json(self)
-  url: https://github.com/pybamm-team/pybamm/blob/33a690568fd46cc1218eb9355ee3935b84986b1c/packages/pybamm/src/pybamm/expression_tree/averages.py#L41
-  verdict: not_io
-  reason: PyBaMM's own Symbol.to_json returns a plain dict (symbol.py:1596-1606); no JSON is written here, the file is written by json.dump in expression_tree/operations/serialise.py:247
-  checked_by: agent
-  confirmed_by: null
-- id: c-4b1bd1d1b4
-  repo: https://github.com/rebase-energy/emflow
-  commit: 843bbdc7ac372b7b4a735ed0f000d8bef3db0847
-  method: code
-  term: excel
-  role: reads
-  file: scripts/build_gefcom2014.py
-  line: 227
-  where: main
-  count: 2
-  evidence: xl = pd.ExcelFile(ROOT / "Provisional_Leaderboard_V2.xlsx")
-  url: https://github.com/rebase-energy/emflow/blob/843bbdc7ac372b7b4a735ed0f000d8bef3db0847/scripts/build_gefcom2014.py#L227
-  verdict: correct
-  reason: pd.ExcelFile of Provisional_Leaderboard_V2.xlsx, parsed per sheet on line 230
-  checked_by: agent
-  confirmed_by: null
-- id: c-28e9fdd5c1
-  repo: https://github.com/bramstroker/homeassistant-powercalc
-  commit: 87a8129c0299345691c0da24a70a3003e1cdf46f
-  method: code
-  term: csv
-  role: writes
-  file: utils/library/scan_lut_quality.py
-  line: 296
-  where: main
-  count: 9
-  evidence: writer = csv.DictWriter(lut_file, fieldnames=fieldnames)
-  url: https://github.com/bramstroker/homeassistant-powercalc/blob/87a8129c0299345691c0da24a70a3003e1cdf46f/utils/library/scan_lut_quality.py#L296
-  verdict: correct
-  reason: csv.DictWriter writing LUT rows to a .csv or .csv.gz file opened for writing (lines 301-305)
-  checked_by: agent
-  confirmed_by: null
-- id: c-56f67c8eaa
-  repo: https://github.com/openclimatefix/pvnet
-  commit: e984b2036ab590a99d915624b2843c3e6eef82ed
-  method: code
-  term: zarr
-  role: writes
-  file: scripts/backtest.py
-  line: 496
-  where: main
-  count: 5
-  evidence: ds_abs_all.to_zarr(output_zarr_path, consolidated=False, **save_kwrgs)
-  url: https://github.com/openclimatefix/pvnet/blob/e984b2036ab590a99d915624b2843c3e6eef82ed/scripts/backtest.py#L496
-  verdict: correct
-  reason: Dataset.to_zarr of backtest forecasts, appending along init_time_utc
-  checked_by: agent
-  confirmed_by: null
-- id: c-576ff1e502
-  repo: https://github.com/sandialabs/hyram
-  commit: b45abf9a6d995951311be6aad836f1874e4d420b
-  method: code
-  term: json
-  role: writes
-  file: gui/src/hyramgui/hygu/models/models.py
-  line: 229
+  file: dgen_os/python/tariff_functions.py
+  line: 555
   where: main
   count: 1
-  evidence: json.dump(data, f, ensure_ascii=False, indent=4)
-  url: https://github.com/sandialabs/hyram/blob/b45abf9a6d995951311be6aad836f1874e4d420b/gui/src/hyramgui/hygu/models/models.py#L229
-  verdict: correct
-  reason: json.dump to a file opened for writing
-  checked_by: agent
-  confirmed_by: null
-  carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-d0c1cd0831
-  repo: https://github.com/open-energy-transition/pypsa-wal
-  commit: ad83a055b7078d9a49af089eeeddeb93482bda60
-  method: code
-  term: osm
-  role: pulls
-  file: scripts/retrieve_osm_boundaries.py
-  line: 47
-  where: main
-  count: 2
-  evidence: overpass_url = "https://overpass-api.de/api/interpreter"
-  url: https://github.com/open-energy-transition/pypsa-wal/blob/ad83a055b7078d9a49af089eeeddeb93482bda60/scripts/retrieve_osm_boundaries.py#L47
-  verdict: correct
-  reason: Overpass API URL, sent the OSM query with requests.post(overpass_url, ...) on line 73
-  checked_by: agent
-  confirmed_by: null
-- id: c-868b3c45e9
-  repo: https://github.com/dsgrid/dsgrid
-  commit: 6d8c0bdc07db22119a118c1aac463546a77d23f0
-  method: code
-  term: json
-  role: writes
-  file: dsgrid/api/app.py
-  line: 343
-  where: main
-  count: 2
-  evidence: .to_json(orient="split", index=False)
-  url: https://github.com/dsgrid/dsgrid/blob/6d8c0bdc07db22119a118c1aac463546a77d23f0/dsgrid/api/app.py#L343
-  verdict: correct
-  reason: DataFrame.to_json(orient='split') of a Parquet result, returned as the API response body (JSON over HTTP, not a file)
-  checked_by: agent
-  confirmed_by: null
-- id: c-9b307ddb61
-  repo: https://github.com/cristobal-gc/pypsa-spain
-  commit: 5dd9771549961e9c7b5d94077629cdb4c37ffb07
-  method: code
-  term: vector_gis
-  role: reads
-  file: scripts/add_electricity.py
-  line: 927
-  where: main
-  count: 116
-  evidence: class_regions = gpd.read_file(fn)
-  url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/add_electricity.py#L927
-  verdict: correct
-  reason: gpd.read_file of class region files (GeoJSON inputs)
-  checked_by: agent
-  confirmed_by: null
-  carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-d7e8fe3048
-  repo: https://gitlab.com/prospect-energy/prospect-server
-  commit: 9e3f63b1f71bd04210a035f5db17238baa7bfa86
-  method: code
-  term: csv
-  role: reads
-  file: ad-hoc/data_prep_grid_extension.py
-  line: 24
-  where: main
-  count: 4
-  evidence: df = pd.read_csv(file_path, sep=",", low_memory=False)
-  url: https://gitlab.com/prospect-energy/prospect-server/-/blob/9e3f63b1f71bd04210a035f5db17238baa7bfa86/ad-hoc/data_prep_grid_extension.py#L24
-  verdict: correct
-  reason: pd.read_csv of a CSV picked in a file dialog; note it's an ad-hoc data-prep script (ad-hoc/), so where=main is doubtful
-  checked_by: agent
-  confirmed_by: null
-- id: c-a22172f934
-  repo: https://github.com/WEC-Sim/WEC-Sim
-  commit: 0753b2e47f2457c078751dcfe5d251d1767b80ab
-  method: code
-  term: netcdf
-  role: reads
-  file: source/functions/BEMIO/readCAPYTAINE.m
-  line: 45
-  where: main
-  count: 19
-  evidence: info = ncinfo(filename);
-  url: https://github.com/WEC-Sim/WEC-Sim/blob/0753b2e47f2457c078751dcfe5d251d1767b80ab/source/functions/BEMIO/readCAPYTAINE.m#L45
-  verdict: correct
-  reason: ncinfo on a Capytaine NetCDF output file; its variables are read with ncread below
-  checked_by: agent
-  confirmed_by: null
-- id: c-7eddd8b8a8
-  repo: https://github.com/pypsa-meets-earth/pypsa-asean
-  commit: a1080e7da9137631af0c6c3b9326c1243626a983
-  method: code
-  term: netcdf
-  role: reads
-  file: scripts/add_electricity.py
-  line: 545
-  where: main
-  count: 16
-  evidence: 'with xr.open_dataset(getattr(input_files, "profile_" + carrier)) as ds:'
-  url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/add_electricity.py#L545
-  verdict: correct
-  reason: xr.open_dataset of profile_<carrier> NetCDF inputs
-  checked_by: agent
-  confirmed_by: null
-- id: c-f382a18da8
-  repo: https://github.com/IIT-EnergySystemModels/openTEPES
-  commit: 628a1b1fb288c55fcc8b9d3df4e6c890ce184208
-  method: code
-  term: json
-  role: writes
-  file: openTEPES/openTEPES.py
-  line: 549
-  where: main
-  count: 1
-  evidence: json.dump(status, _f, indent=2)
-  url: https://github.com/IIT-EnergySystemModels/openTEPES/blob/628a1b1fb288c55fcc8b9d3df4e6c890ce184208/openTEPES/openTEPES.py#L549
-  verdict: correct
-  reason: json.dump of the run status to openTEPES_run_status_<case>.json opened on line 548
-  checked_by: agent
+  evidence: json.dump(d_prep_for_json, fp)
+  url: https://github.com/natlabrockies/dgen/blob/beb0df188607e8dd52eccc85d7c5e832c0c5e9e5/dgen_os/python/tariff_functions.py#L555
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-5a5816d417
   repo: https://github.com/rte-antares-rpackage/antaresread
@@ -379,55 +188,250 @@ items:
   reason: arrow::read_parquet of an aggregated result downloaded from the Antares web API (api_get, lines 500-503)
   checked_by: agent
   confirmed_by: null
-- id: c-d03a9521a3
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
+- id: c-4b1bd1d1b4
+  repo: https://github.com/rebase-energy/emflow
+  commit: 843bbdc7ac372b7b4a735ed0f000d8bef3db0847
+  method: code
+  term: excel
+  role: reads
+  file: scripts/build_gefcom2014.py
+  line: 227
+  where: main
+  count: 2
+  evidence: xl = pd.ExcelFile(ROOT / "Provisional_Leaderboard_V2.xlsx")
+  url: https://github.com/rebase-energy/emflow/blob/843bbdc7ac372b7b4a735ed0f000d8bef3db0847/scripts/build_gefcom2014.py#L227
+  verdict: correct
+  reason: pd.ExcelFile of Provisional_Leaderboard_V2.xlsx, parsed per sheet on line 230
+  checked_by: agent
+  confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
+- id: c-28e9fdd5c1
+  repo: https://github.com/bramstroker/homeassistant-powercalc
+  commit: 87a8129c0299345691c0da24a70a3003e1cdf46f
+  method: code
+  term: csv
+  role: writes
+  file: utils/library/scan_lut_quality.py
+  line: 296
+  where: main
+  count: 9
+  evidence: writer = csv.DictWriter(lut_file, fieldnames=fieldnames)
+  url: https://github.com/bramstroker/homeassistant-powercalc/blob/87a8129c0299345691c0da24a70a3003e1cdf46f/utils/library/scan_lut_quality.py#L296
+  verdict: correct
+  reason: csv.DictWriter writing LUT rows to a .csv or .csv.gz file opened for writing (lines 301-305)
+  checked_by: agent
+  confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
+- id: c-576ff1e502
   repo: https://github.com/sandialabs/hyram
   commit: b45abf9a6d995951311be6aad836f1874e4d420b
   method: code
   term: json
-  role: reads
+  role: writes
   file: gui/src/hyramgui/hygu/models/models.py
-  line: 185
+  line: 229
   where: main
-  count: 33
-  evidence: state_dict = json.load(f)
-  url: https://github.com/sandialabs/hyram/blob/b45abf9a6d995951311be6aad836f1874e4d420b/gui/src/hyramgui/hygu/models/models.py#L185
+  count: 1
+  evidence: json.dump(data, f, ensure_ascii=False, indent=4)
+  url: https://github.com/sandialabs/hyram/blob/b45abf9a6d995951311be6aad836f1874e4d420b/gui/src/hyramgui/hygu/models/models.py#L229
   verdict: correct
-  reason: json.load of a saved GUI state file opened on line 184
-  checked_by: agent
-  confirmed_by: null
-- id: c-93997a7275
-  repo: https://github.com/stidjaco/gmseus
-  commit: e915d3e22886b190948a52ff0aa150cb45b2ae83
-  method: code
-  term: excel
-  role: reads
-  file: utils/gmseusUtils.py
-  line: 378
-  where: main
-  count: 2
-  evidence: xl = pd.ExcelFile(f)
-  url: https://github.com/stidjaco/gmseus/blob/e915d3e22886b190948a52ff0aa150cb45b2ae83/utils/gmseusUtils.py#L378
-  verdict: correct
-  reason: pd.ExcelFile of EIA-860 solar workbooks, read per sheet with pd.read_excel on line 382
-  checked_by: agent
-  confirmed_by: null
-- id: c-29ca0b9866
-  repo: https://github.com/openclimatefix/solar-consumer
-  commit: e4bb97e244b0e32987457a803ea3298eb7298995
-  method: code
-  term: parquet
-  role: reads
-  file: scripts/de/build_zarr.py
-  line: 45
-  where: main
-  count: 2
-  evidence: pd.read_parquet(CACHE / f"gen_{n}_{y}.parquet")["mw"]
-  url: https://github.com/openclimatefix/solar-consumer/blob/e4bb97e244b0e32987457a803ea3298eb7298995/scripts/de/build_zarr.py#L45
-  verdict: correct
-  reason: pd.read_parquet of cached generation files
+  reason: json.dump to a file opened for writing
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: c-584f11a186
+  repo: https://github.com/ECSHackWeek/impedance.py
+  commit: 6a269c4ef79b27cf52d1773fa6a8041af497cce1
+  method: code
+  term: json
+  role: writes
+  file: impedance/models/circuits/circuits.py
+  line: 335
+  where: main
+  count: 1
+  evidence: json.dump(data_dict, f)
+  url: https://github.com/ECSHackWeek/impedance.py/blob/6a269c4ef79b27cf52d1773fa6a8041af497cce1/impedance/models/circuits/circuits.py#L335
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-d267addeeb
+  repo: https://github.com/openclimatefix/open-source-quartz-solar-forecast
+  commit: c07ad7402598979a7cd3c2eab7430098a3d56e78
+  method: code
+  term: csv
+  role: writes
+  file: quartz_solar_forecast/evaluation.py
+  line: 56
+  where: main
+  count: 7
+  evidence: results_df.to_csv("results.csv")
+  url: https://github.com/openclimatefix/open-source-quartz-solar-forecast/blob/c07ad7402598979a7cd3c2eab7430098a3d56e78/quartz_solar_forecast/evaluation.py#L56
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-88507b3a59
+  repo: https://github.com/marinescotlandscience/stochlab
+  commit: f16dab5baa2edb6bd06b8359681bdf7e6d3d359d
+  method: code
+  term: csv
+  role: reads
+  file: data-raw/band_spreadsheet_data.R
+  line: 73
+  where: main
+  count: 7
+  evidence: fhd = read.csv("data-raw/gannet_fhd_Band_spreadsheet.csv"),
+  url: https://github.com/marinescotlandscience/stochlab/blob/f16dab5baa2edb6bd06b8359681bdf7e6d3d359d/data-raw/band_spreadsheet_data.R#L73
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-9d6f17ab5a
+  repo: https://github.com/osemosys/muio
+  commit: b2c75842871cf83fba9f639ee464a48645ff352f
+  method: code
+  term: json
+  role: writes
+  file: API/Classes/Base/FileClassCompressed.py
+  line: 516
+  where: main
+  count: 1
+  evidence: json.dump(
+  url: https://github.com/osemosys/muio/blob/b2c75842871cf83fba9f639ee464a48645ff352f/API/Classes/Base/FileClassCompressed.py#L516
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-d9c90a5137
+  repo: https://github.com/slacgismo/StatisticalClearSky
+  commit: f827df9688f761a37dc190a4b65eeb534e6650e9
+  method: code
+  term: json
+  role: writes
+  file: statistical_clear_sky/algorithm/serialization/serialization_mixin.py
+  line: 37
+  where: main
+  count: 1
+  evidence: json.dump(save_dict, file)
+  url: https://github.com/slacgismo/StatisticalClearSky/blob/f827df9688f761a37dc190a4b65eeb534e6650e9/statistical_clear_sky/algorithm/serialization/serialization_mixin.py#L37
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-a3ffe276b7
+  repo: https://github.com/aggm-ag/pypsa-at
+  commit: 01113f06ffcfe7a32d6c529abe105ddf187e332b
+  method: code
+  term: yaml
+  role: writes
+  file: scripts/solve_network.py
+  line: 1645
+  where: main
+  count: 4
+  evidence: yaml.dump(
+  url: https://github.com/aggm-ag/pypsa-at/blob/01113f06ffcfe7a32d6c529abe105ddf187e332b/scripts/solve_network.py#L1645
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-7f90c11a45
+  repo: https://github.com/bramstroker/homeassistant-powercalc
+  commit: 87a8129c0299345691c0da24a70a3003e1cdf46f
+  method: code
+  term: csv
+  role: reads
+  file: custom_components/powercalc/strategy/playbook.py
+  line: 226
+  where: main
+  count: 20
+  evidence: csv_reader = csv.reader(csv_file)
+  url: https://github.com/bramstroker/homeassistant-powercalc/blob/87a8129c0299345691c0da24a70a3003e1cdf46f/custom_components/powercalc/strategy/playbook.py#L226
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-f5edb8217b
+  repo: https://github.com/PyPSA/PyPSA
+  commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+  method: code
+  term: excel
+  role: writes
+  file: pypsa/network/io.py
+  line: 728
+  where: main
+  count: 13
+  evidence: 'with pd.ExcelWriter(self.path, engine=self.engine) as writer:'
+  url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/network/io.py#L728
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-5abac2a823
+  repo: https://github.com/osemosys/muio
+  commit: b2c75842871cf83fba9f639ee464a48645ff352f
+  method: code
+  term: excel
+  role: reads
+  file: API/Classes/Case/ImportTemplate.py
+  line: 491
+  where: main
+  count: 1
+  evidence: df_sheet_all = pd.read_excel(self.TEMPLATE_PATH, sheet_name=None, engine='openpyxl')
+  url: https://github.com/osemosys/muio/blob/b2c75842871cf83fba9f639ee464a48645ff352f/API/Classes/Case/ImportTemplate.py#L491
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-d1fafc4c8e
+  repo: https://github.com/open-energy-transition/earthpv
+  commit: 37c91a67842e117909045cdb5ff0111c9ab7c1da
+  method: code
+  term: pvgis
+  role: pulls
+  file: src/earthpv/pv_capacity.py
+  line: 81
+  where: main
+  count: 1
+  evidence: data, _ = pvlib.iotools.get_pvgis_hourly(
+  url: https://github.com/open-energy-transition/earthpv/blob/37c91a67842e117909045cdb5ff0111c9ab7c1da/src/earthpv/pv_capacity.py#L81
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-95bbaeec80
+  repo: https://gitlab.windenergy.dtu.dk/sys/windgym
+  commit: b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70
+  method: code
+  term: netcdf
+  role: writes
+  file: WindGym/agent_eval.py
+  line: 498
+  where: main
+  count: 4
+  evidence: self.multiple_eval_ds.to_netcdf(self.name + "_eval.nc")
+  url: https://gitlab.windenergy.dtu.dk/sys/windgym/-/blob/b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70/WindGym/agent_eval.py#L498
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-29c95226b3
+  repo: https://github.com/iiasa/RE4AFAGRI_platform
+  commit: 8c4a54212039340dd538031e52e18841962f9f03
+  method: code
+  term: excel
+  role: writes
+  file: onsset/onsset/runner.py
+  line: 100
+  where: main
+  count: 2
+  evidence: writer = pd.ExcelWriter(specs_path_calib, engine='openpyxl')
+  url: https://github.com/iiasa/RE4AFAGRI_platform/blob/8c4a54212039340dd538031e52e18841962f9f03/onsset/onsset/runner.py#L100
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
 - id: c-1b34961dbc
   repo: https://github.com/e2niee/pandapower
   commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
@@ -445,102 +449,101 @@ items:
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-71017a31db
-  repo: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox
-  commit: 65d314f40f85f9d49e683748112e5ea7cc75b5ef
-  method: code
-  term: excel
-  role: reads
-  file: wetb/dlb/iec61400_1.py
-  line: 367
-  where: main
-  count: 11
-  evidence: df_vars = pd.read_excel(filename, sheet_name='Variables',
-  url: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox/-/blob/65d314f40f85f9d49e683748112e5ea7cc75b5ef/wetb/dlb/iec61400_1.py#L367
-  verdict: correct
-  reason: pd.read_excel of the Variables and DLC sheets of a DLB workbook
-  checked_by: agent
-  confirmed_by: null
-- id: c-aff4fbba4d
-  repo: https://github.com/open-source-spatial-clean-cooking-tool/onstove
-  commit: d6fe5cfbddc613b31a1924daf61a280706ab05a2
-  method: code
-  term: raster_gis
-  role: reads
-  file: onstove/layer.py
-  line: 357
-  where: main
-  count: 10
-  evidence: 'with rasterio.open(base_layer) as src:'
-  url: https://github.com/open-source-spatial-clean-cooking-tool/onstove/blob/d6fe5cfbddc613b31a1924daf61a280706ab05a2/onstove/layer.py#L357
-  verdict: correct
-  reason: rasterio.open of a base raster layer to take its width, height and transform
-  checked_by: agent
-  confirmed_by: null
-- id: c-b0f2552720
-  repo: https://github.com/climatecompatiblegrowth/geoh2
-  commit: b2d2c3299265c065d6ea9a0b63323c962da5b155
-  method: code
-  term: pypsa
-  role: reads
-  file: Scripts/optimize_hydrogen_plant.py
-  line: 144
-  where: main
-  count: 2
-  evidence: n.import_from_csv_folder("Parameters/Basic_H2_plant")
-  url: https://github.com/climatecompatiblegrowth/geoh2/blob/b2d2c3299265c065d6ea9a0b63323c962da5b155/Scripts/optimize_hydrogen_plant.py#L144
-  verdict: correct
-  reason: n.import_from_csv_folder of the PyPSA CSV folder Parameters/Basic_H2_plant
-  checked_by: agent
-  confirmed_by: null
-- id: c-63398e98e3
-  repo: https://github.com/open-energy-transition/demandcast
-  commit: eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd
-  method: code
-  term: vector_gis
-  role: reads
-  file: demandcast/shapes/cenace.py
-  line: 46
-  where: main
-  count: 6
-  evidence: states = geopandas.read_file(
-  url: https://github.com/open-energy-transition/demandcast/blob/eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd/demandcast/shapes/cenace.py#L46
-  verdict: correct
-  reason: geopandas.read_file on a .shp path (Mexican states shapefile)
-  checked_by: agent
-  confirmed_by: null
-  carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-a50509cc09
-  repo: https://github.com/pvcaptest/pvcaptest
-  commit: 1057e83129d080d4f3b9229386f6163c9f024b65
+- id: c-71eb5663c5
+  repo: https://github.com/open-energy-transition/earthpv
+  commit: 37c91a67842e117909045cdb5ff0111c9ab7c1da
   method: code
   term: yaml
   role: writes
-  file: src/captest/captest.py
-  line: 2095
+  file: src/earthpv/capacity_calibration.py
+  line: 874
   where: main
-  count: 7
-  evidence: yaml.safe_dump(root_doc, fh, sort_keys=False)
-  url: https://github.com/pvcaptest/pvcaptest/blob/1057e83129d080d4f3b9229386f6163c9f024b65/src/captest/captest.py#L2095
-  verdict: correct
-  reason: yaml.safe_dump of the config document to a path opened for writing on line 2094
-  checked_by: agent
+  count: 1
+  evidence: path.write_text(yaml.safe_dump(table, sort_keys=False))
+  url: https://github.com/open-energy-transition/earthpv/blob/37c91a67842e117909045cdb5ff0111c9ab7c1da/src/earthpv/capacity_calibration.py#L874
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
-- id: c-def403d85e
-  repo: https://gitee.com/lichgang/steps
-  commit: 79bea28d73b026cb1e6b5b0793d9e478b79b2ed1
+- id: c-b1729a54c3
+  repo: https://github.com/sogno-platform/cimpy
+  commit: ac400d43c015afc4ac58e7e833b91fcba6f32812
   method: code
-  term: csv
+  term: cim
+  role: writes
+  file: cimpy/cimexport.py
+  line: 359
+  where: main
+  count: 6
+  evidence: 'def cim_export(import_result, file_name, version, activeProfileList=()):'
+  url: https://github.com/sogno-platform/cimpy/blob/ac400d43c015afc4ac58e7e833b91fcba6f32812/cimpy/cimexport.py#L359
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-b1f71ba0fa
+  repo: https://github.com/OSeMOSYS/osemosys_global
+  commit: 5983d6b9c14160537c5c36cb5c1346a8cd882d3c
+  method: code
+  term: yaml
   role: reads
-  file: python/stepspy_test_ieee39.py
-  line: 103
+  file: workflow/scripts/osemosys_global/create_missing_csvs.py
+  line: 13
   where: main
   count: 2
-  evidence: df = pd.read_csv("ieee39.csv")
-  url: https://gitee.com/lichgang/steps/blob/79bea28d73b026cb1e6b5b0793d9e478b79b2ed1/python/stepspy_test_ieee39.py#L103
-  verdict: correct
-  reason: pd.read_csv of the ieee39.csv simulation output; note the file is a test/demo script (stepspy_test_ieee39.py), so where=main is doubtful
-  checked_by: agent
+  evidence: otoole = yaml.safe_load(f)
+  url: https://github.com/OSeMOSYS/osemosys_global/blob/5983d6b9c14160537c5c36cb5c1346a8cd882d3c/workflow/scripts/osemosys_global/create_missing_csvs.py#L13
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-6397c21bad
+  repo: https://github.com/openego/eDisGo
+  commit: e87f7ab408629fc485b32079edcf28b4128303b5
+  method: code
+  term: json
+  role: writes
+  file: edisgo/edisgo.py
+  line: 3222
+  where: main
+  count: 3
+  evidence: self.config.to_json(directory)
+  url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/edisgo/edisgo.py#L3222
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-a67bbcf862
+  repo: https://github.com/kdmayer/3D-PV-Locator
+  commit: b5d5cdca3a77d9ee29237c642bafc7ddb5cb2775
+  method: code
+  term: vector_gis
+  role: reads
+  file: src/pipeline_components/registry_creator.py
+  line: 78
+  where: main
+  count: 2
+  evidence: self.rooftop_gdf = gpd.read_file(
+  url: https://github.com/kdmayer/3D-PV-Locator/blob/b5d5cdca3a77d9ee29237c642bafc7ddb5cb2775/src/pipeline_components/registry_creator.py#L78
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-e0772e982a
+  repo: https://github.com/FZJ-IEK3-VSA/RESKit
+  commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  method: code
+  term: netcdf
+  role: writes
+  file: reskit/weather/era5_source/era5_prepare.py
+  line: 121
+  where: main
+  count: 23
+  evidence: ds.to_netcdf(path)
+  url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/reskit/weather/era5_source/era5_prepare.py#L121
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-075abceb4d
   repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
@@ -559,85 +562,85 @@ items:
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-c1eab13401
-  repo: https://github.com/centre-for-ai-and-climate/weave
-  commit: cd72f69467a02649b168437b4703594e4005bcc2
+- id: c-c39497f3e3
+  repo: https://github.com/openfast/openfast
+  commit: 2895884d2be01862173c88d70f86b358d2f1a50a
+  method: code
+  term: csv
+  role: writes
+  file: openfast_io/openfast_io/turbsim_file.py
+  line: 1049
+  where: main
+  count: 1
+  evidence: np.savetxt(probefile, Data, header=','.join(Columns), delimiter=',')
+  url: https://github.com/openfast/openfast/blob/2895884d2be01862173c88d70f86b358d2f1a50a/openfast_io/openfast_io/turbsim_file.py#L1049
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-e22924a086
+  repo: https://github.com/sienna-platform/infrastructuresystems.jl
+  commit: 573445064e33e05724613fa5bae0429303360acb
+  method: code
+  term: hdf5
+  role: writes
+  file: src/hdf5_time_series_storage.jl
+  line: 176
+  where: main
+  count: 2
+  evidence: HDF5.h5open(dst, "w") do fw
+  url: https://github.com/sienna-platform/infrastructuresystems.jl/blob/573445064e33e05724613fa5bae0429303360acb/src/hdf5_time_series_storage.jl#L176
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-8789bf9043
+  repo: https://github.com/iiasa/RE4AFAGRI_platform
+  commit: 8c4a54212039340dd538031e52e18841962f9f03
+  method: code
+  term: netcdf
+  role: reads
+  file: mled/country_scenarios/scenario_kenya.r
+  line: 224
+  where: main
+  count: 1
+  evidence: cropping_baseline = ncdf4::nc_open(find_it(paste0(scenarios$rcp[scenario], 'soc_miroc5_landuse-15crops_annual_2006_2099.nc')))
+  url: https://github.com/iiasa/RE4AFAGRI_platform/blob/8c4a54212039340dd538031e52e18841962f9f03/mled/country_scenarios/scenario_kenya.r#L224
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-ad1ef2f4a3
+  repo: https://github.com/fraunhoferiwes/foxes
+  commit: 7d57d7ace7cc9c78363a30070517b064c3bfb663
   method: code
   term: csv
   role: reads
-  file: weave/assets/ssen_substation_locations.py
-  line: 43
+  file: foxes/input/farm_layout/from_csv.py
+  line: 87
   where: main
-  count: 12
-  evidence: df = pd.read_csv(f, compression="gzip", engine="pyarrow")
-  url: https://github.com/centre-for-ai-and-climate/weave/blob/cd72f69467a02649b168437b4703594e4005bcc2/weave/assets/ssen_substation_locations.py#L43
-  verdict: correct
-  reason: pd.read_csv of a gzip CSV (lv_feeder_postcode_mapping.csv.gz) downloaded just above
-  checked_by: agent
+  count: 29
+  evidence: data = pd.read_csv(pth, index_col=col_index)
+  url: https://github.com/fraunhoferiwes/foxes/blob/7d57d7ace7cc9c78363a30070517b064c3bfb663/foxes/input/farm_layout/from_csv.py#L87
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
-- id: c-e072461654
-  repo: https://github.com/betsrg/ghedesigner
-  commit: dda975f2a87d4f11f3de8a1044c5ac211f6effad
+- id: c-65c42ed6b9
+  repo: https://github.com/hydro-python/hydropowerlib
+  commit: 395a153031fba6319706b3c7426e5e79869bacfd
   method: code
   term: csv
-  role: reads
-  file: ghedesigner/horizontal_component_simulation.py
-  line: 217
-  where: main
-  count: 27
-  evidence: df_inlet = pd.read_csv(csv_path)
-  url: https://github.com/betsrg/ghedesigner/blob/dda975f2a87d4f11f3de8a1044c5ac211f6effad/ghedesigner/horizontal_component_simulation.py#L217
-  verdict: correct
-  reason: pd.read_csv of an inlet-temperature CSV whose path comes from the config
-  checked_by: agent
-  confirmed_by: null
-- id: c-8596724516
-  repo: https://github.com/tdcosim/SolarPV-DER-simulation-tool
-  commit: 52337c452b1d82816276e2af6c9aadffad3dbd39
-  method: code
-  term: json
-  role: reads
-  file: pvder/DER_components.py
-  line: 157
-  where: main
-  count: 3
-  evidence: confDict = utility_functions.read_json(configFile)
-  url: https://github.com/tdcosim/SolarPV-DER-simulation-tool/blob/52337c452b1d82816276e2af6c9aadffad3dbd39/pvder/DER_components.py#L157
-  verdict: correct
-  reason: utility_functions.read_json (utility_functions.py:333) loads a .json config file
-  checked_by: agent
-  confirmed_by: null
-- id: c-ac3eef9ff6
-  repo: https://github.com/NatLabRockies/reVX
-  commit: efb19774f51a0ae4bd36bde3e5c10256824f6aa2
-  method: code
-  term: json
   role: writes
-  file: reVX/hybrid_stats/hybrid_stats.py
-  line: 689
+  file: utils/hdmodel_plants.py
+  line: 119
   where: main
-  count: 57
-  evidence: out_stats.to_json(out_fpath)
-  url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/reVX/hybrid_stats/hybrid_stats.py#L689
-  verdict: correct
-  reason: DataFrame.to_json(out_fpath) when the output path ends in .json
-  checked_by: agent
-  confirmed_by: null
-- id: c-64f0e48a98
-  repo: https://github.com/PyPSA/whobs-server
-  commit: 9f587ce7f23a37cc899a4551e4a3d0ea90707208
-  method: code
-  term: json
-  role: writes
-  file: hash_from_assumptions.py
-  line: 131
-  where: main
-  count: 15
-  evidence: json.dump(assumptions,fp)
-  url: https://github.com/PyPSA/whobs-server/blob/9f587ce7f23a37cc899a4551e4a3d0ea90707208/hash_from_assumptions.py#L131
-  verdict: correct
-  reason: json.dump of assumptions to data/weather-assumptions-<hex>.json opened for writing
-  checked_by: agent
+  count: 2
+  evidence: np.savetxt(powerplants_fname, formatted_powerplants.values, fmt=fmt, header=header, comments="")
+  url: https://github.com/hydro-python/hydropowerlib/blob/395a153031fba6319706b3c7426e5e79869bacfd/utils/hdmodel_plants.py#L119
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-44e53ccb3d
   repo: https://github.com/pypsa-meets-earth/pypsa-earth
@@ -656,21 +659,21 @@ items:
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-5b7f8204ac
-  repo: https://github.com/YsoSirius/windfarmGA
-  commit: e969baac4135049a955d59caf9917856bfcd4cf1
+- id: c-5c58064d73
+  repo: https://github.com/lanl-ansi/PowerModels.jl
+  commit: d973c4f48300cd139c09315d126c1bc3e70a4ccd
   method: code
-  term: raster_gis
+  term: psse
   role: reads
-  file: R/terrain_model.R
-  line: 50
+  file: src/io/common.jl
+  line: 24
   where: main
-  count: 4
-  evidence: ccl <- terra::rast("g100_06.tif")
-  url: https://github.com/YsoSirius/windfarmGA/blob/e969baac4135049a955d59caf9917856bfcd4cf1/R/terrain_model.R#L50
-  verdict: correct
-  reason: terra::rast of the CORINE land cover GeoTIFF g100_06.tif
-  checked_by: agent
+  count: 9
+  evidence: return PowerModels.parse_psse(io; import_all, validate)
+  url: https://github.com/lanl-ansi/PowerModels.jl/blob/d973c4f48300cd139c09315d126c1bc3e70a4ccd/src/io/common.jl#L24
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-fb6f9113c8
   repo: https://github.com/BEMRosetta/BEMRosetta
@@ -705,21 +708,22 @@ items:
   reason: pd.read_csv with sep='\t' of the file inside a zip downloaded from the ENTSO-E file library
   checked_by: agent
   confirmed_by: null
-- id: c-c64a3472b7
-  repo: https://github.com/richard-weinhold/pomato
-  commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
+- id: c-c7d1a7824d
+  repo: https://github.com/cristobal-gc/pypsa-spain
+  commit: 5dd9771549961e9c7b5d94077629cdb4c37ffb07
   method: code
-  term: excel
+  term: pypsa
   role: reads
-  file: pomato/data/worker.py
-  line: 135
+  file: scripts/add_transmission_projects_and_dlr.py
+  line: 82
   where: main
-  count: 1
-  evidence: xls = pd.ExcelFile(xls_filepath, engine=engine)
-  url: https://github.com/richard-weinhold/pomato/blob/3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27/pomato/data/worker.py#L135
-  verdict: correct
-  reason: pd.ExcelFile of the input workbook, parsed per sheet
-  checked_by: agent
+  count: 27
+  evidence: n = pypsa.Network(snakemake.input.network)
+  url: https://github.com/cristobal-gc/pypsa-spain/blob/5dd9771549961e9c7b5d94077629cdb4c37ffb07/scripts/add_transmission_projects_and_dlr.py#L82
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-1aa32a86ab
   repo: https://github.com/optimal2050/energyRt
@@ -755,53 +759,53 @@ items:
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-52028b05ab
-  repo: https://github.com/pyaf/load_forecasting
-  commit: 6525815ff162e4551f59febe8bc9b94c695e9222
+- id: c-52458df48e
+  repo: https://github.com/sandialabs/pvcracks
+  commit: 5602e855f7c015b2d73162cc579d1c386ac89f78
   method: code
-  term: csv
-  role: reads
-  file: models/aws_arima.py
-  line: 43
+  term: json
+  role: writes
+  file: pvcracks/MultiSolSegment/training/train_channeled_unet_cv_hpo.py
+  line: 101
   where: main
-  count: 14
-  evidence: return pd.read_csv(
-  url: https://github.com/pyaf/load_forecasting/blob/6525815ff162e4551f59febe8bc9b94c695e9222/models/aws_arima.py#L43
-  verdict: correct
-  reason: pd.read_csv of monthdata.csv load data
-  checked_by: agent
+  count: 3
+  evidence: json.dump(config_to_save, f, indent=4)
+  url: https://github.com/sandialabs/pvcracks/blob/5602e855f7c015b2d73162cc579d1c386ac89f78/pvcracks/MultiSolSegment/training/train_channeled_unet_cv_hpo.py#L101
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
-- id: c-531c9ad19e
-  repo: https://github.com/nmstreethran/WindTurbineClassification
-  commit: 3115b58d91146e14884446717e0af247884b1f55
+- id: c-532f4fe985
+  repo: https://github.com/cea-liten/cairnopen
+  commit: 66d2333e4bb369c423784b092096adf5166ea9bd
   method: code
   term: csv
   role: writes
-  file: scripts/processing/SCADA_downtime_merge.py
-  line: 126
+  file: scripts/automaticReport/HTMLWriter.py
+  line: 330
   where: main
-  count: 5
-  evidence: merged.to_csv("data/processed/SCADA_downtime_merged.csv", index=False)
-  url: https://github.com/nmstreethran/WindTurbineClassification/blob/3115b58d91146e14884446717e0af247884b1f55/scripts/processing/SCADA_downtime_merge.py#L126
-  verdict: correct
-  reason: DataFrame.to_csv of merged SCADA and downtime data
-  checked_by: agent
+  count: 21
+  evidence: data_param.T.to_csv(app_home + "\\allparameters.csv", sep=";", encoding="utf-8")
+  url: https://github.com/cea-liten/cairnopen/blob/66d2333e4bb369c423784b092096adf5166ea9bd/scripts/automaticReport/HTMLWriter.py#L330
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
-- id: c-5d837d0796
-  repo: https://github.com/natlabrockies/pysam
-  commit: fa7ec34c4d0f9398db8f04a26ca0fd739be2d2ab
+- id: c-5e1ec4ced5
+  repo: https://github.com/pypsa/atlite
+  commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
   method: code
-  term: csv
+  term: netcdf
   role: writes
-  file: PySAM/ResourceTools.py
-  line: 571
+  file: atlite/cutout.py
+  line: 469
   where: main
-  count: 1
-  evidence: df.to_csv(file_path, index=False)
-  url: https://github.com/natlabrockies/pysam/blob/fa7ec34c4d0f9398db8f04a26ca0fd739be2d2ab/PySAM/ResourceTools.py#L571
-  verdict: correct
-  reason: DataFrame.to_csv of a downloaded resource file to file_path
-  checked_by: agent
+  count: 3
+  evidence: self.data.to_netcdf(fn)
+  url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/cutout.py#L469
+  verdict: null
+  reason: null
+  checked_by: null
   confirmed_by: null
 - id: c-23c15051f6
   repo: https://github.com/NatLabRockies/reVX
@@ -820,67 +824,67 @@ items:
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
-- id: c-ea4acb1364
-  repo: https://github.com/EnergieID/entsoe-py
-  commit: 0cae4006c5fc81952c4717323417a3dbe94a8222
+- id: c-ebb1b051af
+  repo: https://github.com/pvlib/pvlib-python
+  commit: 88fb562455a43da38329dfc3fe6d5039659a5225
   method: code
-  term: entsoe
+  term: nasapower
   role: pulls
-  file: entsoe/entsoe.py
-  line: 32
-  where: main
-  count: 5
-  evidence: URL = os.getenv("ENTSOE_ENDPOINT_URL") or "https://web-api.tp.entsoe.eu/api"
-  url: https://github.com/EnergieID/entsoe-py/blob/0cae4006c5fc81952c4717323417a3dbe94a8222/entsoe/entsoe.py#L32
-  verdict: correct
-  reason: ENTSO-E Transparency API base URL; requests go to it via self.session.get(url=URL, ...) on line 106
-  checked_by: agent
-  confirmed_by: null
-- id: c-522db64423
-  repo: https://github.com/sei-international/nemomod.jl
-  commit: 57dc98d54db5979721085c43796006463d641d4a
-  method: code
-  term: yaml
-  role: reads
-  file: src/osemosys_converter.jl
-  line: 281
+  file: pvlib/iotools/nasa_power.py
+  line: 7
   where: main
   count: 1
-  evidence: YAML.load_file(config_path)
-  url: https://github.com/sei-international/nemomod.jl/blob/57dc98d54db5979721085c43796006463d641d4a/src/osemosys_converter.jl#L281
-  verdict: correct
-  reason: YAML.load_file of an otoole config file
-  checked_by: agent
-  confirmed_by: null
-reserve:
-- id: c-5879fb99dd
-  repo: https://github.com/NatLabRockies/GEOPHIRES-X
-  commit: 7794527836f271d0a5758cb603b47468f8bb18c7
-  method: code
-  term: json
-  role: reads
-  file: src/geophires_docs/__init__.py
-  line: 130
-  where: main
-  count: 5
-  evidence: full_result_obj = json.load(f)
-  url: https://github.com/NatLabRockies/GEOPHIRES-X/blob/7794527836f271d0a5758cb603b47468f8bb18c7/src/geophires_docs/__init__.py#L130
+  evidence: URL = 'https://power.larc.nasa.gov/api/temporal/hourly/point'
+  url: https://github.com/pvlib/pvlib-python/blob/88fb562455a43da38329dfc3fe6d5039659a5225/pvlib/iotools/nasa_power.py#L7
   verdict: null
   reason: null
   checked_by: null
   confirmed_by: null
-- id: c-9d4906822b
-  repo: https://github.com/WEC-Sim/WEC-Sim
-  commit: 0753b2e47f2457c078751dcfe5d251d1767b80ab
+- id: c-527e31bf63
+  repo: https://github.com/tulipaenergy/tulipaenergymodel.jl
+  commit: db8f2eff657834d5063b71f481401da38589778d
   method: code
   term: csv
-  role: reads
-  file: source/functions/paraview/WEC-Sim.py
-  line: 28
+  role: writes
+  file: utils/csv-modifications.jl
+  line: 47
   where: main
-  count: 1
-  evidence: ground = np.loadtxt(f)
-  url: https://github.com/WEC-Sim/WEC-Sim/blob/0753b2e47f2457c078751dcfe5d251d1767b80ab/source/functions/paraview/WEC-Sim.py#L28
+  count: 3
+  evidence: CSV.write(path, tulipa_csv.csv; append = true, writeheader = true)
+  url: https://github.com/tulipaenergy/tulipaenergymodel.jl/blob/db8f2eff657834d5063b71f481401da38589778d/utils/csv-modifications.jl#L47
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+reserve:
+- id: c-58d1bd18e4
+  repo: https://github.com/ColasGael/Machine-Learning-for-Solar-Energy-Prediction
+  commit: a7d9fe4fd47f8e65c1f353857d25eea3512e0094
+  method: code
+  term: csv
+  role: writes
+  file: Data Processing/getWeatherDataStanford/getWeatherDataStanford.py
+  line: 33
+  where: main
+  count: 3
+  evidence: c = csv.writer(f)
+  url: https://github.com/ColasGael/Machine-Learning-for-Solar-Energy-Prediction/blob/a7d9fe4fd47f8e65c1f353857d25eea3512e0094/Data Processing/getWeatherDataStanford/getWeatherDataStanford.py#L33
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-9ecd3bfd48
+  repo: https://github.com/pypsa-meets-earth/earth-osm
+  commit: 94b7dac5a5e0ae8e753422aad877d7ab6c87057d
+  method: code
+  term: json
+  role: reads
+  file: earth_osm/filter.py
+  line: 121
+  where: main
+  count: 3
+  evidence: primary_dict = json.load(f)
+  url: https://github.com/pypsa-meets-earth/earth-osm/blob/94b7dac5a5e0ae8e753422aad877d7ab6c87057d/earth_osm/filter.py#L121
   verdict: null
   reason: null
   checked_by: null
@@ -901,18 +905,18 @@ reserve:
   reason: null
   checked_by: null
   confirmed_by: null
-- id: c-708e373f78
-  repo: https://github.com/PyPSA/powerplantmatching
-  commit: 2889ad9d1754a7ee4368b9282d7af835bf572ca2
+- id: c-7103a39f84
+  repo: https://github.com/pypsa-meets-earth/pypsa-earth
+  commit: b5905941f081bf7d3368ec1612e4f9ef92bfd871
   method: code
-  term: json
-  role: reads
-  file: powerplantmatching/data.py
-  line: 2726
+  term: yaml
+  role: writes
+  file: scripts/build_test_configs.py
+  line: 81
   where: main
-  count: 1
-  evidence: data = json.load(f)
-  url: https://github.com/PyPSA/powerplantmatching/blob/2889ad9d1754a7ee4368b9282d7af835bf572ca2/powerplantmatching/data.py#L2726
+  count: 3
+  evidence: yaml.dump(merged_config, output_path)
+  url: https://github.com/pypsa-meets-earth/pypsa-earth/blob/b5905941f081bf7d3368ec1612e4f9ef92bfd871/scripts/build_test_configs.py#L81
   verdict: null
   reason: null
   checked_by: null
@@ -949,66 +953,66 @@ reserve:
   reason: null
   checked_by: null
   confirmed_by: null
-- id: c-5d69ff6cfe
-  repo: https://github.com/pypsa/atlite
-  commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
+- id: c-5e1bbac430
+  repo: https://github.com/centrefornetzero/pypsa-fes
+  commit: 819767ca2d936198d433e8ad9647a2cd61b97a9a
   method: code
-  term: vector_gis
-  role: reads
-  file: atlite/gis.py
-  line: 712
+  term: netcdf
+  role: writes
+  file: scripts/build_cop_profiles.py
+  line: 46
   where: main
-  count: 2
-  evidence: geometry = gpd.read_file(geometry)
-  url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/atlite/gis.py#L712
+  count: 13
+  evidence: cop.to_netcdf(snakemake.output[f"cop_{source}_{area}"])
+  url: https://github.com/centrefornetzero/pypsa-fes/blob/819767ca2d936198d433e8ad9647a2cd61b97a9a/scripts/build_cop_profiles.py#L46
   verdict: null
   reason: null
   checked_by: null
   confirmed_by: null
-- id: c-f4dd64922c
-  repo: https://github.com/pypsa-meets-earth/pypsa-asean
-  commit: a1080e7da9137631af0c6c3b9326c1243626a983
+- id: c-f6fbd789f9
+  repo: https://gitlab.com/sesit/copper
+  commit: cb61d47a47e82cb56d0bbc4deefdd70079bb6d80
   method: code
-  term: parquet
+  term: excel
   role: reads
-  file: scripts/build_demand_profiles.py
-  line: 253
+  file: tools/COPPER_Cost.py
+  line: 22
   where: main
-  count: 2
-  evidence: demcast_full_load = pd.read_parquet(load_paths)
-  url: https://github.com/pypsa-meets-earth/pypsa-asean/blob/a1080e7da9137631af0c6c3b9326c1243626a983/scripts/build_demand_profiles.py#L253
+  count: 16
+  evidence: configuration = pd.read_excel(r'COPPER_configuration.xlsx',header=0)
+  url: https://gitlab.com/sesit/copper/-/blob/cb61d47a47e82cb56d0bbc4deefdd70079bb6d80/tools/COPPER_Cost.py#L22
   verdict: null
   reason: null
   checked_by: null
   confirmed_by: null
-- id: c-31e527e312
-  repo: https://github.com/natlabrockies/windse
-  commit: bec710065384ab0148c623d00e794bfccbdb88e5
+- id: c-31c5c3bbaf
+  repo: https://github.com/erf-model/ERF
+  commit: 64a8c4d1e359f70f72a3ede26eefb487f91b196c
   method: code
   term: csv
   role: reads
-  file: meshes/customGaussian/generate_mesh.py
-  line: 30
+  file: Exec/CanonicalTests/ABL/Rayleigh_check/rayleigh_check.py
+  line: 8
   where: main
-  count: 19
-  evidence: hill_data = np.loadtxt("GaussianMeshNodes.txt")
-  url: https://github.com/natlabrockies/windse/blob/bec710065384ab0148c623d00e794bfccbdb88e5/meshes/customGaussian/generate_mesh.py#L30
+  count: 50
+  evidence: profiles = np.loadtxt('mean_profiles.dat')
+  url: https://github.com/erf-model/ERF/blob/64a8c4d1e359f70f72a3ede26eefb487f91b196c/Exec/CanonicalTests/ABL/Rayleigh_check/rayleigh_check.py#L8
   verdict: null
   reason: null
   checked_by: null
   confirmed_by: null
-- id: c-62b971e65c
-  repo: https://github.com/macroenergy/Dolphyn.jl
-  commit: 0b0ab442483a76df8b97cb2cdb1475253ea44217
+- id: c-63829227e6
+  repo: https://github.com/spine-tools/Spine-Toolbox
+  commit: 84700f13090b63213883cd1c10235cc7cf163f3f
   method: code
-  term: csv
+  term: json
   role: reads
-  file: src/CSC/load_inputs/load_co2_capture_DAC.jl
-  line: 25
+  file: spinetoolbox/kernel_fetcher.py
+  line: 135
   where: main
-  count: 38
-  evidence: co2_dac = DataFrame(CSV.File(string(path,sep,"CSC_capture.csv"), header=true), copycols=true)
-  url: https://github.com/macroenergy/Dolphyn.jl/blob/0b0ab442483a76df8b97cb2cdb1475253ea44217/src/CSC/load_inputs/load_co2_capture_DAC.jl#L25
+  count: 22
+  evidence: kernel_dict = json.load(fh)
+  url: https://github.com/spine-tools/Spine-Toolbox/blob/84700f13090b63213883cd1c10235cc7cf163f3f/spinetoolbox/kernel_fetcher.py#L135
   verdict: null
   reason: null
   checked_by: null

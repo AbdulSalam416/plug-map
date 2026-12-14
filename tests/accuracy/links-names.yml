@@ -7,37 +7,38 @@ snapshot:
   data:
     energy-storage:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     energy-systems:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     renewable-energy:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
-  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
+  plugmap_commit: 7fc2e7e0f0579623b180ffeb70f52584a061da5c
   sha256:
-    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
-    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
-    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/claims/energy-storage.jsonl: d7039eea8a548089a70f7597fe0431e5321d45a4584ed56ab595b26285b48259
+    data/claims/energy-systems.jsonl: d00c4e82656a0f5ede0c685c2d924e727319d2399e716478c19b7520f2f26568
+    data/claims/renewable-energy.jsonl: 056f6db276fc6d900664c1997ca7bd3219445e21284adaea494b7a42b7dfcb3f
     data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/snapshots.json: 66d2b3163fdcc23167fc3fd90f555296f5f2a48781f9353a9b6a9abb19067665
     data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
     data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
     data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
-    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
-    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
-    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
-    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
-    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
+    site/data/converters.json: 235d8766a878b417b81c31bf6f5cbb85162cd2d0689680f33f73d81906106d5d
+    site/data/energy-storage.json: 54f02f55d024eb1d7ac38d9e59dd8f0ff4f5477efb9b9b21f0e3a4dbbdc8edb7
+    site/data/energy-systems.json: 65a00fc8eded546259f20dc199072cda8e0805625d7cf9b54401949b73b4332d
+    site/data/links.json: 8f7d313544f1e60d71f798876551ecbd8e90f934ba4d318dcddc5021159f5e22
+    site/data/renewable-energy.json: f061f39ccef8538304307e8701e0b670d66e03d8ef924d6dc1b326ede8815687
+    site/data/report.json: 6e3f940bbe7b2f0ab85d35cd514a90a524688bd136889610a7851730bda185b9
 population: 21
 size: 20
 items:
@@ -163,6 +164,7 @@ items:
   reason: 'RESKit''s _write_netcdf (era5_prepare.py:121) saves its CDS download as a raw hourly ERA5 single-levels grid (u10, v10, u100, v100, fsr, ssrd, fdir, t2m, sp: :136-152) with valid_time renamed to time (:352-375); atlite''s cited line opens only the temp file it has just downloaded from CDS (era5.py:528-547), then renames valid_time (:124, which fails on RESKit''s file) and needs ssr/tisr (:236-245) and stl4 (:336-346), which RESKit doesn''t request. The wind variables match (:188-195): same data, but atlite takes no external ERA5 file'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-3362813ff2
   tier: names
   writer:
@@ -198,6 +200,7 @@ items:
   reason: cited line is OpenOA's monthly reader, which needs si10 monthly means (downloader.py:275-316), absent from RESKit's hourly raw ERA5 grid (era5_prepare.py:136-152, written via :121); OpenOA's hourly reader (downloader.py:497-514) needs exactly u100, v100, t2m, sp, which RESKit's file has, but it globs its own CDS download cache ({save_filename}*.nc) and deletes it afterwards
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-b8103f5a54
   tier: names
   writer:
@@ -235,6 +238,7 @@ items:
   reason: makesolarera5 reads hourly ssrd and fdir (makesolarera5.jl:50-52), which RESKit's raw ERA5 download keeps (era5_prepare.py:144-145, written via :121), but only from its own half-month files downloads/solar<year>-....nc on a hard-coded global 0.28125 deg grid (makesolarera5.jl:9,42,117-119; era5download.jl:112-113); RESKit writes a regional 0.25 deg grid, so the file would need regridding and renaming
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-88c40a0c8f
   tier: names
   writer:
@@ -282,6 +286,7 @@ items:
   reason: 'EPM writes per-country ERA5-Land monthly means with t2m converted to degC (climate_pipeline.py:162,429,712-724); demandcast builds hourly demand from hourly reanalysis t2m: it renames valid_time (temperature.py:474) and selects an hourly local-time year (:396-418), so 12 monthly means a year in degC give no usable signal'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-4f3d15c634
   tier: names
   writer:
@@ -315,6 +320,7 @@ items:
   reason: GlobalEnergyGIS needs ERA5 ssrd and fdir on its global 0.28125 deg grid (makesolarera5.jl:50-51,117-119); SFA writes NOAA NWP forecasts converted by wgrib2 with t2m, si10, dswrf, vbdsf, vddsf, tcdc (fetch/nwp.py:206-217,562), none of which makesolarera5 reads; only the name t2m is shared
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-3d9a63482c
   tier: names
   writer:
@@ -354,6 +360,7 @@ items:
   reason: 'RESKit''s prepare_era5 writes the CDS download as one hourly ERA5 single-levels file on latitude/longitude/time with u10, v10, u100, v100, fsr, sp, t2m, ssrd, fdir in raw units (era5_prepare.py:136-152,352-375,744, via :121); feedinlib''s weather_df_from_era5 takes any such file (era5.py:344-380) and needs exactly these for windpowerlib (u100, v100, u10, v10, sp, t2m, fsr: :105-121) and pvlib (u10, v10, t2m, fdir, ssrd: :183-206). The content is a re-saved CDS answer, which feedinlib can also download itself'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-b4313a11fc
   tier: names
   writer:
@@ -387,6 +394,7 @@ items:
   reason: makesolarera5 needs hourly ERA5 ssrd and fdir on a global 0.28125 deg grid (makesolarera5.jl:42-52,117-119); EPM writes per-country ERA5-Land monthly means of t2m (degC), tp, ro and evaporation (climate_pipeline.py:429-438,712-724), no radiation
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-9837a4aeaf
   tier: names
   writer:
@@ -420,6 +428,7 @@ items:
   reason: RESKit's raw file is hourly ERA5 single levels with t2m on latitude/longitude (era5_prepare.py:140,352-375, via :121), the same data demandcast downloads; but demandcast reads only its own files {code}_temperature_{year}.nc per calendar year (temperature.py:142-182) and renames valid_time to time (:474), which fails on RESKit's file, where valid_time is already renamed
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-f444312f07
   tier: names
   writer:
@@ -453,6 +462,7 @@ items:
   reason: 'demandcast reads gridded hourly t2m (temperature.py:182-196), and SFA''s NWP files carry t2m in K on a lat/lon grid (fetch/nwp.py:208,562); but each SFA file is one forecast run over CONUS (io/nwp.py:26-30,106-107), while demandcast wants its own per-country calendar-year reanalysis files ({code}_temperature_{year}.nc, :142-154) with a valid_time axis (:474): runs would have to be stitched into years'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-fd1a929aa3
   tier: names
   writer:
@@ -486,6 +496,7 @@ items:
   reason: 'atlite''s cited line opens only the temp file it has just downloaded from CDS (era5.py:528-547) and processes ERA5 names (u100, v100, fsr, ssrd, ssr, fdir, tisr, t2m, stl4: :161-168,236-245,336-346); SFA''s wgrib2 NWP NetCDF (fetch/nwp.py:206-217,562) has none of these except t2m'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-183fd8baa2
   tier: names
   writer:
@@ -522,6 +533,7 @@ items:
   reason: pvcompare's weather_df_from_era5 (era5.py:196-248) reads any ERA5 file, and RESKit's raw hourly download has the u10, v10, t2m, ssrd it uses (era5_prepare.py:136-152, via :121); but format_pvcompare also requires tcwv (era5.py:157), which RESKit doesn't request by default (prepare_era5 takes a variables list), and indexes by time alone (:177), so a grid must be cut to one point
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-91a988bbcb
   tier: names
   writer:
@@ -555,6 +567,7 @@ items:
   reason: RESKit's preprocess_era5_data opens a raw ERA5 file (era5_prepare.py:39,483) to derive ws100/ws10 from u100/v100/u10/v10 and solar from ssrd/fdir (:486-527); SFA's NWP NetCDF has t2m, si10, dswrf, vbdsf, vddsf, tcdc (fetch/nwp.py:206-217,562), so nothing is derived and only forecast t2m could be tiled as if it were ERA5
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-8581503313
   tier: names
   writer:
@@ -588,6 +601,7 @@ items:
   reason: SFA's load_forecast reads only its own fetch layout base_path/model/YYYY/MM/DD/HH/model.nc (io/nwp.py:100-119) and by default needs dswrf, vbdsf, vddsf, si10 and t2m (:17-24,55); RESKit's raw ERA5 file (era5_prepare.py:136-152, via :121) shares only t2m
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-6b1582c4b7
   tier: names
   writer:
@@ -621,6 +635,7 @@ items:
   reason: RESKit's ERA5 path reads hourly ERA5 single levels to derive wind speed from u100/v100 and radiation from ssrd/fdir (era5_prepare.py:39,483-527); EPM writes ERA5-Land monthly means of t2m in degC, tp, ro (climate_pipeline.py:162,429-438,724)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-4c16c852f9
   tier: names
   writer:
@@ -655,6 +670,7 @@ items:
   reason: windfarmGA's reader is an experimental script outside the R package (no NetCDF in R/) that reads u100/v100 from the single-point CDS time series it has just downloaded (download_ERA5_historic.R:72-89,125-218); RESKit's raw ERA5 file has hourly u100/v100 (era5_prepare.py:142-143, via :121) and a time axis the script accepts (:232-235), but on a lat/lon grid that the script flattens with as.numeric, so it needs a one-point file
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-bd418c38db
   tier: names
   writer:
@@ -736,6 +752,7 @@ items:
   reason: 'atlite''s cited line opens only the temp file it has just downloaded from CDS (era5.py:528-547), hourly ERA5 single levels; EPM''s per-country ERA5-Land monthly means (t2m in degC, tp, ro: climate_pipeline.py:162,429-438,724) lack wind and radiation and are monthly'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-d7f0f0f3cf
   tier: names
   writer:

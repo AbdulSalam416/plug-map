@@ -7,37 +7,38 @@ snapshot:
   data:
     energy-storage:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     energy-systems:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     renewable-energy:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
-  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
+  plugmap_commit: 7fc2e7e0f0579623b180ffeb70f52584a061da5c
   sha256:
-    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
-    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
-    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/claims/energy-storage.jsonl: d7039eea8a548089a70f7597fe0431e5321d45a4584ed56ab595b26285b48259
+    data/claims/energy-systems.jsonl: d00c4e82656a0f5ede0c685c2d924e727319d2399e716478c19b7520f2f26568
+    data/claims/renewable-energy.jsonl: 056f6db276fc6d900664c1997ca7bd3219445e21284adaea494b7a42b7dfcb3f
     data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/snapshots.json: 66d2b3163fdcc23167fc3fd90f555296f5f2a48781f9353a9b6a9abb19067665
     data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
     data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
     data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
-    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
-    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
-    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
-    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
-    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
+    site/data/converters.json: 235d8766a878b417b81c31bf6f5cbb85162cd2d0689680f33f73d81906106d5d
+    site/data/energy-storage.json: 54f02f55d024eb1d7ac38d9e59dd8f0ff4f5477efb9b9b21f0e3a4dbbdc8edb7
+    site/data/energy-systems.json: 65a00fc8eded546259f20dc199072cda8e0805625d7cf9b54401949b73b4332d
+    site/data/links.json: 8f7d313544f1e60d71f798876551ecbd8e90f934ba4d318dcddc5021159f5e22
+    site/data/renewable-energy.json: f061f39ccef8538304307e8701e0b670d66e03d8ef924d6dc1b326ede8815687
+    site/data/report.json: 6e3f940bbe7b2f0ab85d35cd514a90a524688bd136889610a7851730bda185b9
 population: 403
 size: 30
 items:
@@ -72,6 +73,7 @@ items:
   reason: PyPSA-KZ's add_exports writes a Kazakhstan network with external loads added, a pre-solve step (add_exports.py:23-112); whobs-server reads only networks/<hash>.nc it solved itself (server.py:405-407), and its overview needs solved marginal prices plus buses 'electricity'/'hydrogen', loads 'load'/'hydrogen_load' and link 'hydrogen_turbine' (solve.py:441-465)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-c35d70c44f
   tier: domain
   writer:
@@ -103,6 +105,7 @@ items:
   reason: Grid2Op's backend saves its transmission test grid as pandapower JSON (pandaPowerBackend.py:1437); the cited HAMLET line reads its own scenario grid from Excel next to res_bus.csv (grid_data_processor.py:93-112), and HAMLET's grid import assigns loads and sgens to its agents via load_type, plant_type and agent_type columns (grid_db.py:333-363), which Grid2Op grids lack
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-794698d251
   tier: domain
   writer:
@@ -134,6 +137,7 @@ items:
   reason: tza-google-cfe writes an unsolved brownfield network built from TransitionZero's stock model (main.py:21-25, brownfield.py:19-60); Open-TYNDP's add_brownfield loads its own pipeline's current-horizon network with the previous solved one, TYNDP carrier mapping and PyPSA-Eur name conventions (add_brownfield.py:596-601,621-675). Same data model, pipeline-internal step
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-af33a0e29b
   tier: domain
   writer:
@@ -165,6 +169,7 @@ items:
   reason: 'PyPSA-KZ''s add_exports looks up Kazakhstan components by name: buses KZ.12_1_AC, KZ.10_1_AC, KZ.1_1_AC, line ''5'' and the load at KZ.12_1_AC (add_exports.py:71-91); PyPSA-DE''s base network with transmission projects (add_transmission_projects_and_dlr.py:82-104) has none of them, so the step fails'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-fec6ed21e3
   tier: domain
   writer:
@@ -228,6 +233,7 @@ items:
   reason: CIMpy's cim_export writes one CGMES RDF/XML file per profile (cimexport.py:385-398; the cited line is the def); PowSyBl reads CGMES as general input through CgmesImport.importData (CgmesImport.java:180), while the cited reader line is a field of the CGMES exporter (CgmesExport.java:53). Same standard, general importer
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-6ac2d3133d
   tier: domain
   writer:
@@ -259,6 +265,7 @@ items:
   reason: pandapower's to_mpc saves a MATPOWER version-2 case with savemat (to_mpc.py:39-45; the cited line is the def); pypownet's make_reference_grid loads any .m/.mat case with MATPOWER's loadcase and keeps bus, gen, branch, baseMVA, version (make_reference_grid.py:9-23), all of which to_mpc writes
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-c05e5616e5
   tier: domain
   writer:
@@ -332,6 +339,7 @@ items:
   reason: PyPSA-AT writes its electricity base network after transmission projects and line rating (add_transmission_projects_and_dlr.py:82-104), an early stage; Open-TYNDP's add_brownfield loads its own pipeline's current-horizon sector network, the previous solved one and TYNDP mappings (add_brownfield.py:621-675). Shared PyPSA-Eur conventions, wrong stage
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-1b89ad3c58
   tier: domain
   writer:
@@ -363,6 +371,7 @@ items:
   reason: PyPSA-PL exports its unsolved input network as a CSV folder with custom components (run_simulation.py:59-72, build_network.py:129-319); PyPSA-AT's add_transmission_projects_and_dlr loads its own base network and adds project CSVs and line ratings keyed to its own bus and line names (add_transmission_projects_and_dlr.py:21-104). Same data model, different serialization, pipeline-internal step
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-42631240e5
   tier: domain
   writer:
@@ -394,6 +403,7 @@ items:
   reason: PyPSA-ASEAN writes an unsolved brownfield network for the next horizon (add_brownfield.py:320-343); tza-google-cfe's load_from_dir reads its own solved_networks directory (get.py:180-196, postprocess.py:26-36), and its results need dispatch (generators_t.p, get.py:173-174) and C&I components (get.py:327-333), which the ASEAN network lacks
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-f97f039a91
   tier: domain
   writer:
@@ -467,6 +477,7 @@ items:
   reason: PyPSA-Wal writes a brownfield network (add_brownfield.py:424); PyPSA-FES's add_brownfield loads its own pipeline's current-horizon network with override attributes and the previous solved one (add_brownfield.py:150-157). Shared PyPSA-Eur conventions, pipeline-internal step
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-597c4bc7ce
   tier: domain
   writer:
@@ -498,6 +509,7 @@ items:
   reason: PyPSA-PL writes its unsolved input network as a CSV folder with custom components (run_simulation.py:72, build_network.py:129-319); PyPSA-FES's add_brownfield loads its own pipeline's network with override attributes and the previous horizon's solved network (add_brownfield.py:150-157). Same data model, different serialization and conventions
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-1c5ff2f831
   tier: domain
   writer:
@@ -557,6 +569,7 @@ items:
   reason: PyPSA-AT writes an unsolved base network (add_transmission_projects_and_dlr.py:82-104); PyPSA-GB's merit-order analysis reads its own solved wholesale network at a fixed path and needs dispatch (generators_t.p) and its own cost and price CSVs (analyze_merit_order.py:10,40-63,82)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-93346f2419
   tier: domain
   writer:
@@ -602,6 +615,7 @@ items:
   reason: 'eDisGo''s import_ding0_grid reads a ding0 MV/LV distribution grid as a PyPSA CSV folder and needs ding0 columns and files (peak_load, mv_grid_id, transformers_hvmv.csv, switches.csv, mv_grid_district_geom: ding0_import.py:89-149); PyPSA-ASEAN writes a NetCDF transmission/sector network (add_brownfield.py:343)'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-b123b8c804
   tier: domain
   writer:
@@ -647,6 +661,7 @@ items:
   reason: PyPSA-China writes a NetCDF brownfield network (add_brownfield.py:164); PyPSA-PL's load_network reads its own run's solved output_network CSV folder into a network with custom components (build_network.py:322-326, run_simulation.py:80-89) and has no caller in src. Same data model, different serialization, own results only
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-c7b4ce3340
   tier: domain
   writer:
@@ -720,6 +735,7 @@ items:
   reason: PyPSA-Spain writes its electricity base network after transmission projects (add_transmission_projects_and_dlr.py:104); PyPSA-Earth's add_brownfield loads its own pipeline's current-horizon sector network and the previous solved one (add_brownfield.py:316-335). Shared PyPSA-Eur conventions, wrong stage
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-319dd6d1f1
   tier: domain
   writer:
@@ -751,6 +767,7 @@ items:
   reason: Grid2Op's backend saves its pandapower grid with pp.to_json (pandaPowerBackend.py:1437); ToOp's load_pandapower_from_fs loads any pandapower .json with pandapower.from_json as general input (pandapower_helpers.py:687-723)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-50dce74f66
   tier: domain
   writer:
@@ -796,6 +813,7 @@ items:
   reason: 'eDisGo''s import_ding0_grid reads a ding0 MV/LV distribution grid as a PyPSA CSV folder and needs ding0 columns and files (peak_load, mv_grid_id, transformers_hvmv.csv, switches.csv, mv_grid_district_geom: ding0_import.py:89-149); PyPSA-Wal writes a NetCDF transmission/sector network (add_brownfield.py:424)'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-05d82a38ca
   tier: domain
   writer:
@@ -869,6 +887,7 @@ items:
   reason: PyPSA-AT runs the same add_transmission_projects_and_dlr script as PyPSA-DE (identical file); DE's output already has its projects and line ratings (add_transmission_projects_and_dlr.py:84-104), while AT's step expects the base network before them and adds AT's own project CSVs by name. Same conventions, needs the previous stage
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-5f17ad0f7c
   tier: domain
   writer:
@@ -914,6 +933,7 @@ items:
   reason: 'eDisGo''s import_ding0_grid reads a ding0 MV/LV distribution grid as a PyPSA CSV folder and needs ding0 columns and files (peak_load, mv_grid_id, transformers_hvmv.csv, switches.csv, mv_grid_district_geom: ding0_import.py:89-149); PyPSA-China writes a NetCDF provincial network (add_brownfield.py:164)'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-f8da3d8f85
   tier: domain
   writer:
@@ -945,6 +965,7 @@ items:
   reason: PyPSA-SPICE writes an unsolved base-year network (add_baseyear.py:848-853); whobs-server reads only networks/<hash>.nc it solved itself (server.py:405-407), and its overview needs solved marginal prices and the named buses 'electricity'/'hydrogen' and loads 'load'/'hydrogen_load' (solve.py:441-447)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-cb8f9eace8
   tier: domain
   writer:
@@ -1004,6 +1025,7 @@ items:
   reason: PyPSA-GB writes its GB network with demand flexibility before solving (add_demand_flexibility.py:729); PyPSA-DE's add_transmission_projects_and_dlr loads its own base network and adds project CSVs and line ratings keyed to its own bus and line names (add_transmission_projects_and_dlr.py:21-104). Same data model, pipeline-internal step
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-8aab9fea5f
   tier: domain
   writer:
@@ -1035,6 +1057,7 @@ items:
   reason: PowerModels.export_matpower writes a MATPOWER .m case (common.jl:80-82); pandapower's from_mpc reads .m files through matpowercaseframes into a net (from_mpc.py:65-70,98-112) as a general converter
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-f2da1c4b5f
   tier: domain
   writer:
@@ -1066,6 +1089,7 @@ items:
   reason: PyPSA-KZ writes a Kazakhstan network with external loads (add_exports.py:109-112); PyPSA-Spain's add_transmission_projects_and_dlr loads its own base network and adds project CSVs and line ratings keyed to its own bus and line names (add_transmission_projects_and_dlr.py:21-104). Same data model, pipeline-internal step
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-1473a5c796
   tier: domain
   writer:
@@ -1097,6 +1121,7 @@ items:
   reason: PyPSA-KZ's add_exports adds loads to a network before solving (add_exports.py:93-112); PyPSA-GB's merit-order analysis reads its own solved wholesale network at a fixed path and needs dispatch (generators_t.p) and its own cost and price CSVs (analyze_merit_order.py:10,40-63,82)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-83de7a6f2b
   tier: domain
   writer:
@@ -1170,6 +1195,7 @@ items:
   reason: PyPSA-FES writes a brownfield sector network (add_brownfield.py:160); PyPSA-AT's add_transmission_projects_and_dlr expects its own electricity base network and adds project CSVs and line ratings by its own names (add_transmission_projects_and_dlr.py:21-104). Shared PyPSA-Eur conventions, wrong stage
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-264bed8be8
   tier: domain
   writer:
@@ -1201,6 +1227,7 @@ items:
   reason: 247-cfe writes a solved network (solve_network.py:1718); PyPSA-DE's add_transmission_projects_and_dlr loads its own unsolved base network and adds project CSVs and line ratings by its own bus and line names (add_transmission_projects_and_dlr.py:21-104). Same data model, pipeline-internal step at another stage
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-6578c5a375
   tier: domain
   writer:
@@ -1232,6 +1259,7 @@ items:
   reason: tza-google-cfe's build step writes an unsolved brownfield network (main.py:21-25; solving is a separate function, :28-59); PyPSA-GB's merit-order analysis reads its own solved wholesale network at a fixed path and needs dispatch (generators_t.p) and its own cost and price CSVs (analyze_merit_order.py:10,40-63,82)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-a42de278b2
   tier: domain
   writer:
@@ -1305,6 +1333,7 @@ items:
   reason: PyPSA-AT writes its electricity base network after transmission projects (add_transmission_projects_and_dlr.py:104); PyPSA-ASEAN's add_brownfield loads its own pipeline's current-horizon sector network and the previous solved one (add_brownfield.py:318-343). Shared PyPSA-Eur conventions, wrong stage
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-f919faad77
   tier: domain
   writer:
@@ -1364,6 +1393,7 @@ items:
   reason: PyPSA-China writes a brownfield network (add_brownfield.py:164); PyPSA-FES's add_brownfield loads its own pipeline's current-horizon network with override attributes and the previous solved one (add_brownfield.py:150-157). Same data model, pipeline-internal step with its own buses and carriers
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 reserve:
 - id: l-57f96c5df0
   tier: domain

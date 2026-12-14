@@ -144,11 +144,11 @@ items:
   count: 8
   evidence: return pd.read_parquet(path)
   url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/examples/thailand_pcm/postprocess_pcm_results.py#L61
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_parquet of PREP-SHOT's PCM result files in an example post-processing script; shows the tool writes Parquet (prepshot/pcm.py:694), not that it reads it
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-a924b38ce0
   repo: https://github.com/byuflowlab/flowfarm.jl
   commit: 9d427cd519fc67fd6e61d335969638939302c4e6
@@ -161,11 +161,11 @@ items:
   count: 3
   evidence: layout_data = CSV.read(layout_file_name)
   url: https://github.com/byuflowlab/flowfarm.jl/blob/9d427cd519fc67fd6e61d335969638939302c4e6/test/model_sets/model_set_8_shiloh.jl#L10
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: CSV.read of the Shiloh turbine layout CSV in a test model-set script
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-5b289f143e
   repo: https://github.com/EnergySystemsModellingLab/MUSE_OS
   commit: bc1454f4140b5427ff183f5357d909c7d0125a04
@@ -232,11 +232,11 @@ items:
   count: 6
   evidence: return pd.read_csv(DATA_DIR / 'tmy_dresden.csv', parse_dates=['time'], index_col='time')
   url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/docs/notebooks/data/generate_realistic_profiles.py#L53
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: pd.read_csv of a TMY weather CSV in a docs script that generates notebook example data
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-f5bdae380a
   repo: https://github.com/pvlib/pvanalytics
   commit: 06fd59694b2a9461ff29c5d22d691bb23c4f956e
@@ -357,11 +357,11 @@ items:
   count: 3
   evidence: json.dump(model.model_dump(), open(tmp.name, "w"))
   url: https://github.com/transition-zero/tz-osemosys/blob/2c95ef395858ad530fb38a0dfb5c142283964d24/tests/test_composition/test_compose_runspec.py#L118
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.dump of Model.model_dump() to a tempfile in a round-trip test; the test does the JSON I/O, the tool only provides the dict
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
+  about_tool: 'no'
 - id: c-039660f73b
   repo: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2
   commit: fdc275bf351e991432010f716e0ba77e0314398b

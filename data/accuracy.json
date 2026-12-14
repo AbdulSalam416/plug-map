@@ -6,24 +6,24 @@
   "data_snapshot": {
    "energy-storage": {
     "extracted": "2026-12-14",
-    "extractor": "b954f800a727",
+    "extractor": "ccd9cd1d3359",
     "read": "2026-10-11",
     "read_from": "2026-10-11"
    },
    "energy-systems": {
     "extracted": "2026-12-14",
-    "extractor": "b954f800a727",
+    "extractor": "ccd9cd1d3359",
     "read": "2026-10-11",
     "read_from": "2026-10-11"
    },
    "renewable-energy": {
     "extracted": "2026-12-14",
-    "extractor": "b954f800a727",
+    "extractor": "ccd9cd1d3359",
     "read": "2026-10-11",
     "read_from": "2026-10-11"
    }
   },
-  "plugmap_commit": "b21ba7e3db16526a4db4a7dba4a9d81a00671a4b",
+  "plugmap_commit": "7fc2e7e0f0579623b180ffeb70f52584a061da5c",
   "verdict_files": "tests/accuracy/<stratum>.yml"
  },
  "checked": 280,
@@ -43,7 +43,7 @@
   "claims-code": {
    "kind": "claim",
    "label": "code claims in main code",
-   "population": 1818,
+   "population": 1806,
    "sample_size": 50,
    "n_checked": 50,
    "n_correct": 49,
@@ -54,9 +54,9 @@
    ],
    "verdicts": {
     "correct": 49,
-    "wrong_term": 0,
+    "wrong_term": 1,
     "wrong_role": 0,
-    "not_io": 1,
+    "not_io": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,

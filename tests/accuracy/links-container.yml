@@ -7,37 +7,38 @@ snapshot:
   data:
     energy-storage:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     energy-systems:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
     renewable-energy:
       extracted: '2026-12-14'
-      extractor: b954f800a727
+      extractor: ccd9cd1d3359
       read: '2026-10-11'
       read_from: '2026-10-11'
-  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
+  plugmap_commit: 7fc2e7e0f0579623b180ffeb70f52584a061da5c
   sha256:
-    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
-    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
-    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/claims/energy-storage.jsonl: d7039eea8a548089a70f7597fe0431e5321d45a4584ed56ab595b26285b48259
+    data/claims/energy-systems.jsonl: d00c4e82656a0f5ede0c685c2d924e727319d2399e716478c19b7520f2f26568
+    data/claims/renewable-energy.jsonl: 056f6db276fc6d900664c1997ca7bd3219445e21284adaea494b7a42b7dfcb3f
     data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/snapshots.json: 66d2b3163fdcc23167fc3fd90f555296f5f2a48781f9353a9b6a9abb19067665
     data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
     data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
     data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
-    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
-    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
-    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
-    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
-    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
+    site/data/converters.json: 235d8766a878b417b81c31bf6f5cbb85162cd2d0689680f33f73d81906106d5d
+    site/data/energy-storage.json: 54f02f55d024eb1d7ac38d9e59dd8f0ff4f5477efb9b9b21f0e3a4dbbdc8edb7
+    site/data/energy-systems.json: 65a00fc8eded546259f20dc199072cda8e0805625d7cf9b54401949b73b4332d
+    site/data/links.json: 8f7d313544f1e60d71f798876551ecbd8e90f934ba4d318dcddc5021159f5e22
+    site/data/renewable-energy.json: f061f39ccef8538304307e8701e0b670d66e03d8ef924d6dc1b326ede8815687
+    site/data/report.json: 6e3f940bbe7b2f0ab85d35cd514a90a524688bd136889610a7851730bda185b9
 population: 6523
 size: 30
 items:
@@ -72,6 +73,7 @@ items:
   reason: ReEDS writes Augur input profiles as pandas HDF with key 'data' (ReEDS_Augur/prep_data.py:574-576); WindEnergyToolbox's gtsdf.load reads only its General Time Series Data Format, which needs a 'type' attribute, 'no_blocks' and a block0000/data group (wetb/gtsdf/gtsdf.py:439-444, 145-149)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-3b1bb7c065
   tier: container
   writer:
@@ -103,6 +105,7 @@ items:
   reason: PyPSA-GB caches raw Elexon bid-offer data per settlement day as bod_<date>.parquet (scripts/market/elexon_data.py:166-185); wind-up's with_parquet_cache only reads back the parquet its decorated function wrote (wind_up/caching.py:13-20), and nothing in the repo calls it
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-d07fda3387
   tier: container
   writer:
@@ -134,6 +137,7 @@ items:
   reason: rayflare saves ray-tracing absorption profiles per wavelength (intgr, profile; rayflare/ray_tracing/rt_matrix.py:256-268); feedinlib's weather_df_from_era5 reads ERA5 weather NetCDF and formats it for pvlib or windpowerlib (src/feedinlib/era5.py:380-391)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-98cc73649f
   tier: container
   writer:
@@ -165,6 +169,7 @@ items:
   reason: Open Data Access Tools rechunks NREL WTK resource .h5 files for Azure (time_index, gid, meta, weather variables; azure/pipeline/etl_tools.py:67-125); open_BEA reads its own bundled load profiles by fixed name (industry_profile_1.hdf5 with dataset 'industry_profile_1'; openbea/load_input_data/input_data.py:121-131)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-7a7d3f3fe1
   tier: container
   writer:
@@ -196,6 +201,7 @@ items:
   reason: InfrastructureSystems.jl copies its own time-series store (HDF5_TS_ROOT_PATH and metadata groups; src/hdf5_time_series_storage.jl:175-187); GeoCLUSTER reads its precomputed geothermal simulation tables under /<case>/<fluid>/input and /output (mdot, L2, Wt, We...; API/src/geocluster_api/geocluster_code/clgs.py:22-52)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-34db019cc4
   tier: container
   writer:
@@ -241,6 +247,7 @@ items:
   reason: EPM writes per-country ERA5 climate subsets (pre-analysis/pipelines/climate_pipeline.py:719-724) and zone-to-zone line layers as GeoJSON (epm/geodata/zone_layers.py:216); PyPSA-FES needs atlite renewable profiles indexed by bus, with average_distance and underwater_fraction for offshore (scripts/add_electricity.py:366-380), and bus regions indexed by 'name' matching its substations (:284)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-83648c978c
   tier: container
   writer:
@@ -272,6 +279,7 @@ items:
   reason: ASSETRA saves its own unit datasets as <Unit>.assetra.nc (assetra/system.py:115-117); RE4AFAGRI reads ISIMIP land-use crop scenarios (...landuse-15crops_annual_2006_2099.nc; mled/country_scenarios/scenario_kenya.r:224-226)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-ed9ce7f84c
   tier: container
   writer:
@@ -303,6 +311,7 @@ items:
   reason: GEOH2 writes its hexagon grid with a country column (Scripts/assign_country.py:17-23), and passes these hexagons to atlite itself as shapes for PV and wind profiles (Scripts/optimize_hydrogen_plant.py:205-225). But atlite reads vector files only as ExclusionContainer geometries to exclude or include (atlite/gis.py:656-678, 709-716), and a grid tiling the whole study area is not exclusion data. Using the hexagons as shapes needs the caller to read the file
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-a467b88d06
   tier: container
   writer:
@@ -334,6 +343,7 @@ items:
   reason: Solar Consumer writes Elia Belgium PV generation as zarr with dims time_utc and location_name and variables generation_mw and capacity_mwp (scripts/get_elia_belgium_pv_generation.py:74-82, 108). The cited PVNet line reads model backtests (hindcast, init_time_utc, step; scripts/scorecard/generate_scorecard.py:141-144), which this file is not. The same script also opens a ground-truth zarr that needs exactly time_utc, generation_mw and capacity_mwp (:382, :124-125), but the Elia file's extra location_name dimension would have to be selected first
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-c632c62dcd
   tier: container
   writer:
@@ -365,6 +375,7 @@ items:
   reason: welib's weio NetCDFFile writer saves whatever dataset it holds (welib/weio/netcdf_file.py:28-29; it's a generic file I/O library); PyPSA's netCDF importer reads a PyPSA network export (pypsa/network/io.py:1015-1034). Nothing in welib points to such contents
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-2fb49793f6
   tier: container
   writer:
@@ -396,6 +407,7 @@ items:
   reason: Electricity Demand Data (demandcast) writes CENACE grid-region polygons for Mexico (name, code; demandcast/shapes/cenace.py:326-341); GMSEUS's load_all_gdf (utils/gmseusUtils.py:92-98) is called only to load OSM solar panel and array shapefiles (utils/osmUtils.py:684-685)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-cb00bfc00f
   tier: container
   writer:
@@ -427,6 +439,7 @@ items:
   reason: hydropowerlib's GeoJSON holds turbine operating envelopes in flow/head space (Francis, Pelton and Kaplan polygons; utils/extract_turbines_wikipedia.py:45-52), not geographic features; FlexiGIS reads OSM land-use building shapefiles per category and sums their 'area' column (code/flexigis_simulate.py:77-88)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-77942b3cb0
   tier: container
   writer:
@@ -458,6 +471,7 @@ items:
   reason: InfrastructureSystems.jl copies its own time-series store (src/hdf5_time_series_storage.jl:175-187); rdtools reads its bundled global temperature table (temperature/day and temperature/night; rdtools/clearsky_temperature.py:44-72)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-70919ed46f
   tier: container
   writer:
@@ -489,6 +503,7 @@ items:
   reason: reVX's Geotiff.write is a generic GeoTIFF save for any values and profile (reVX/handlers/geotiff.py:396-430, 455-462); windfarmGA reads a CORINE land-cover raster (the downloaded g100_06.tif or a user raster) and maps its classes to roughness (R/terrain_model.R:36-58). Nothing on the writer's side shows land-cover contents
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-afc08a5a67
   tier: container
   writer:
@@ -520,6 +535,7 @@ items:
   reason: ToOp stores load-flow results (branch_results.parquet, node_results.parquet... with metadata.json; packages/interfaces_pkg/src/toop_engine_interfaces/loadflow_result_helpers.py:74-85); PyPSA-Earth reads the DemandCast hourly demand forecast and needs 'Time (UTC)', 'Forecast load (MW)' and 'Entity code' (scripts/build_demand_profiles.py:253-265)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-56d466b545
   tier: container
   writer:
@@ -551,6 +567,7 @@ items:
   reason: Calliope saves a solved model, with inputs and results indexed by nodes, techs and timesteps (src/calliope/cli.py:309-311); OpenGeoSys's DataExplorer dialog turns a gridded lat/lon NetCDF variable into a raster or mesh (Applications/DataExplorer/VtkVis/NetCdfConfigureDialog.cpp:22-38, 325-334)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-cf12f77757
   tier: container
   writer:
@@ -582,6 +599,7 @@ items:
   reason: The cited PyWake write regenerates a bundled Gaussian-overlap lookup table (R_sigma, CW_sigma; py_wake/rotor_avg_models/gaussian_overlap_model.py:118-119, in a __main__ block). Its user-facing NetCDF output is SimulationResult.save (py_wake/wind_farm_models/wind_farm_model.py:857-858). PyPSA-Wal's EGS script reads air temperatures per bus ('name' dim, 'temperature' variable; scripts/build_egs_potentials.py:181-189). Neither output matches
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-5f02e3b618
   tier: container
   writer:
@@ -613,6 +631,7 @@ items:
   reason: WecOptTool's write_netcdf saves BEM hydrodynamic coefficients, with complex values split by capytaine (wecopttool/core.py:1867-1885; documented for run_bem results at :312-316); Solar Forecast Arbiter reads NWP model files at <base>/<model>/<init time>/<model>.nc and takes the nearest lat/lon point for CF-mapped weather variables (solarforecastarbiter/io/nwp.py:106-126)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-ab5dce5751
   tier: container
   writer:
@@ -644,6 +663,7 @@ items:
   reason: The cited cellpy line writes test golden fixtures to tests/data/goldens (dev/regenerate_goldens.py:76-82); cellpy's main parquet output is its BDF export of battery cycling data (src/cellpy/exporters/bdf.py:470). welib's weio ParquetFile is a generic reader that loads any parquet into a DataFrame (welib/weio/parquet_file.py:22-24), so nothing shows what welib would expect in the file
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-da0ff0ac74
   tier: container
   writer:
@@ -675,6 +695,7 @@ items:
   reason: TZ-OSeMOSYS saves its model data and solution (tz/osemosys/model/model.py:299-303); MHKiT's CDIP reader opens buoy wave data from the CDIP THREDDS server by station number, not a local file (mhkit/wave/io/cdip.py:175-185)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-30eb2601e3
   tier: container
   writer:
@@ -706,6 +727,7 @@ items:
   reason: WecOptTool's write_netcdf saves BEM hydrodynamic coefficients (wecopttool/core.py:1867-1885); PyPSA-China's add_brownfield reads atlite renewable profiles per tech and needs p_nom_max per node (workflow/scripts/add_brownfield.py:98-100)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-7684087dbf
   tier: container
   writer:
@@ -737,6 +759,7 @@ items:
   reason: PyPSA-Eur writes onshore bus-region polygons named by bus (scripts/base_network.py:1688-1703); REMix's load_polypatches reads any polygon file and keys each shape by a configurable attribute (shp_attr; remix/framework/tools/plots.py:29-36), to draw REMix results as maps (:301-306). The regions are the right kind of data, but the attribute values must match the REMix model's region names. So they fit only a REMix model built on PyPSA-Eur's buses, and only for plotting
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-340836c347
   tier: container
   writer:
@@ -768,6 +791,7 @@ items:
   reason: eELib writes its simulation output database with h5py, in Relations, Series and Config groups (eelib/data/database/hdf5.py:155-160); urbs.load reads only its own saved pandas HDFStore, with data/ and result/ nodes (urbs/saveload.py:54-70)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-b05fd18b25
   tier: container
   writer:
@@ -799,6 +823,7 @@ items:
   reason: TZ-OSeMOSYS saves its model data and solution (tz/osemosys/model/model.py:299-303); PyPSA-China's add_brownfield reads atlite renewable profiles and needs p_nom_max per node (workflow/scripts/add_brownfield.py:98-100)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-3d480d0255
   tier: container
   writer:
@@ -844,6 +869,7 @@ items:
   reason: 'Raster: Open-TYNDP writes a ship-density GeoTIFF cropped to the cutout (scripts/build_ship_raster.py:64-74); GMSEUS''s mergeRaster mosaics every .tif in a folder (utils/gmseusUtils.py:1331-1338), a generic helper never called in its code. Vector: Open-TYNDP''s onshore bus regions (scripts/base_network.py:1709) against GMSEUS''s load_all_gdf, which is used only for OSM solar panel and array shapefiles (utils/osmUtils.py:684-685), don''t fit'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-7bf26d480b
   tier: container
   writer:
@@ -875,6 +901,7 @@ items:
   reason: Open Data Access Tools writes rechunked WTK resource files (time_index, gid, meta, weather variables; azure/pipeline/etl_tools.py:67-125); BlueSky reads a reV representative-profiles file and needs 'meta' and 'rep_profiles_0' (sample/electricity_data_pipeline/src/runner.py:457-465). This is BlueSky's only HDF5 read, and it sits in the sample/ data pipeline, which its README calls an example data workflow
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-c2a6739330
   tier: container
   writer:
@@ -906,6 +933,7 @@ items:
   reason: JulES writes its simulation results, one dataset per output key (src/run_jules_wrapper.jl:93-98); HydroChrono's main HDF5 read is BEMIO hydrodynamic data per body (properties/cg, hydro_coeffs/added_mass...; src/hydro/io/h5_reader.cpp:30-69). The cited reader line is a verification script that reads a WEC-Sim MATLAB v7.3 workspace (data/verification/rm3_mooring/extract_wecsim_ref.py:80)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-f1e8e5599b
   tier: container
   writer:
@@ -951,6 +979,7 @@ items:
   reason: 'NetCDF: PyPSA-AT writes yearly-mean temperature masked per onshore region (scripts/build_ambient_air_temperature_yearly_average.py:71-104); GermanRenewableEnergy reads only the lat/lon grid of its own ERA5 monthly download, input/era5/monthly/2000_all.nc, to snap plants to ERA5 points (kfw_mastr/setup_database.py:256-257, 963-964). Vector: PyPSA-AT''s bus regions (scripts/base_network.py:1697) against German administrative boundaries that GermanRenewableEnergy downloads from a fixed URL into PostGIS (kfw_mastr/setup_database.py:200-212)'
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-277015267d
   tier: container
   writer:
@@ -982,6 +1011,7 @@ items:
   reason: pyconturb writes a raw h5py coherence-matrix dataset named 'coherence' (pyconturb/coherence.py:161-164); VeraGrid's open_h5 reads a pandas HDFStore of its own circuit tables, as written by save_h5 (src/VeraGridEngine/IO/veragrid/h5_interface.py:13, 44-66)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 - id: l-fbb50730f3
   tier: container
   writer:
@@ -1013,6 +1043,7 @@ items:
   reason: PyPSA-Wal writes onshore bus regions (scripts/base_network.py:1651); ExaGO's viz data script reads the US Census TIGER county shapefile it downloads itself (viz/data/jsontocsv.py:11-26)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous draw (tests/accuracy at 7fc2e7e)
 reserve:
 - id: l-ccb88af245
   tier: container

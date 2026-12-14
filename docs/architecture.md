@@ -16,6 +16,9 @@ config/categories.yml ─┐
  5. aggregate  aggregate.py   site/data/index.json + site/data/<slug>.json        (committed)
  6. view       site/          static HTML/JS reads site/data/
 
+ deps          deplinks.py    cached clones at the recorded commit → data/deps/<slug>.json
+                              (every declared dependency) → data/deplinks.json (tool A depends on B)
+
  optional      ai.py          README → model → verified proposals → vocab/proposals.yml → human review
 ```
 
@@ -44,6 +47,8 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 - In the AI step, README text is fenced with a random token and treated as data.
 - The site inserts all repository text as text nodes, never as HTML.
 
+**Direct dependency links.** A tool that lists another tool's package in its manifests depends on it; that is a fact of the manifest, not an inference. The dependency reader keeps only names that match a vocabulary term, so `python -m plugmap deps` records the full list separately, from the clones already in the cache, and matches it against the package names tools declare, within one registry. It reads `.git/HEAD` as text to make sure each clone is still at the commit the claims cite, and it doesn't touch `data/claims/`, `data/tools/` or `data/snapshots.json`. Declared names aren't checked against the registries; see `docs/claims.md` for the limits.
+
 **Committed outputs.** `data/` and `site/data/` are committed. Viewing or deploying the site needs no cloning, and git history shows how the map changed. `cache/` (cloned repositories, about 1 GB) is not committed.
 
 ## Modules
@@ -57,7 +62,8 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/extract/deps.py` | parsers for requirements*.txt, pyproject.toml (including optional dependencies and dependency groups), setup.py, setup.cfg, environment*.yml, Pipfile, package.json, composer.json, Gemfile, Cargo.toml, Project.toml (Julia, including weak deps), go.mod, DESCRIPTION (R), pom.xml, build.gradle |
 | `plugmap/extract/readme.py` | strip badges, images, HTML and code blocks; match line by line |
 | `plugmap/extract/code.py` | walk source files (up to 4,000 per language per repo), skip comments (in each language's syntax), docstrings, vendored folders and minified bundles, class each file as main code, examples or tests, one claim per (term, role) with a count and the best evidence line (main code first) |
-| `plugmap/purl.py` | Package-URL from the declared package name, falling back to `pkg:github/...` |
+| `plugmap/purl.py` | Package-URL from the declared package name, falling back to `pkg:github/...`; all declared names (including Julia's) for matching dependencies |
+| `plugmap/deplinks.py` | `python -m plugmap deps`: every declared dependency with its manifest and registry, read from the cached clones (skipped when a clone's HEAD, read from `.git` as text, isn't the recorded commit); direct links where a dependency matches a name another tool declares in the same registry |
 | `plugmap/pipeline.py` | run a category; exclude "home" terms (PyPSA doesn't *use* PyPSA) |
 | `plugmap/aggregate.py` | compact JSON for the site; catalog totals cache |
 | `plugmap/ai.py` | providers (OpenAI Responses API, Anthropic Messages API), prompt, verification, proposals file |

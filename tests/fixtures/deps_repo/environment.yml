@@ -1,0 +1,10 @@
+name: dev
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - conda-forge::solar-lib
+  - pip:
+    # from PyPI
+    - Wind_Lib>=2
+  - numpy

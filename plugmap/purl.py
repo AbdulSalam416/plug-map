@@ -19,44 +19,102 @@ def _read(path):
 def pep503(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
-def declared(repo_dir, files):
-    f = {x.lower(): x for x in files}
-    if "pyproject.toml" in f:
-        t = _read(os.path.join(repo_dir, f["pyproject.toml"]))
-        m = re.search(r"^\[project\]\s*(?:\n(?!\[).*)*?\nname\s*=\s*[\"']([^\"']+)[\"']", t, re.M) or \
-            re.search(r"^\[tool\.poetry\]\s*(?:\n(?!\[).*)*?\nname\s*=\s*[\"']([^\"']+)[\"']", t, re.M)
-        if m:
-            return "pkg:pypi/" + pep503(m.group(1)), "pyproject.toml"
-    if "setup.cfg" in f:
-        m = re.search(r"^\[metadata\][^\[]*?^name\s*=\s*([A-Za-z0-9._-]+)", _read(os.path.join(repo_dir, f["setup.cfg"])), re.M | re.S)
-        if m:
-            return "pkg:pypi/" + pep503(m.group(1)), "setup.cfg"
-    if "setup.py" in f:
-        m = re.search(r"\bname\s*=\s*[\"']([A-Za-z0-9._-]+)[\"']", _read(os.path.join(repo_dir, f["setup.py"])))
-        if m:
-            return "pkg:pypi/" + pep503(m.group(1)), "setup.py"
-    if "package.json" in f:
+def _pyproject(t):
+    m = re.search(r"^\[project\]\s*(?:\n(?!\[).*)*?\nname\s*=\s*[\"']([^\"']+)[\"']", t, re.M) or \
+        re.search(r"^\[tool\.poetry\]\s*(?:\n(?!\[).*)*?\nname\s*=\s*[\"']([^\"']+)[\"']", t, re.M)
+    return m and m.group(1)
+
+def _setup_cfg(t):
+    m = re.search(r"^\[metadata\][^\[]*?^name\s*=\s*([A-Za-z0-9._-]+)", t, re.M | re.S)
+    return m and m.group(1)
+
+def _setup_py(t):
+    m = re.search(r"\bname\s*=\s*[\"']([A-Za-z0-9._-]+)[\"']", t)
+    return m and m.group(1)
+
+def _package_json(t):
+    try:
+        name = json.loads(t).get("name")
+    except (ValueError, AttributeError):
+        return None
+    return name if isinstance(name, str) and name else None
+
+def _cargo(t):
+    m = re.search(r"^\[package\][^\[]*?^name\s*=\s*\"([^\"]+)\"", t, re.M | re.S)
+    return m and m.group(1)
+
+def _description(t):
+    m = re.search(r"^Package:\s*([A-Za-z0-9.]+)", t, re.M)
+    return m and m.group(1)
+
+def _go_mod(t):
+    m = re.search(r"^module\s+(\S+)", t, re.M)
+    return m and m.group(1)
+
+def _julia(t):
+    """`name = "..."` before the first [table] of a Julia Project.toml."""
+    m = re.match(r"(?:(?!^\[).*\n)*?^name\s*=\s*\"([^\"]+)\"", t, re.M)
+    return m and m.group(1)
+
+def julia_uuid(t):
+    m = re.match(r"(?:(?!^\[).*\n)*?^uuid\s*=\s*\"([0-9a-fA-F-]{36})\"", t, re.M)
+    return m and m.group(1).lower()
+
+def unpublishable(registry, text):
+    """True when the manifest tells the registry to refuse the package (npm "private": true,
+    the PyPI classifier "Private :: Do Not Upload"), so its name isn't a registry name."""
+    if registry == "npm":
         try:
-            name = json.loads(_read(os.path.join(repo_dir, f["package.json"]))).get("name")
-        except ValueError:
-            name = None
+            return json.loads(text).get("private") is True
+        except (ValueError, AttributeError):
+            return False
+    return registry == "pypi" and "Private :: Do Not Upload" in text
+
+def _npm_purl(name):
+    if name.startswith("@") and "/" in name:
+        scope, pkg = name.split("/", 1)
+        return f"pkg:npm/{quote(scope)}/{pkg}"
+    return "pkg:npm/" + name
+
+# (manifest, registry, name reader, Package-URL from the name or None). Order is precedence.
+# Manifests with no Package-URL function are read for matching dependencies only
+# (deplinks.py): adding them to the PURL would change the ids already in data/.
+DECLARATIONS = [
+    ("pyproject.toml", "pypi", _pyproject, lambda n: "pkg:pypi/" + pep503(n)),
+    ("setup.cfg", "pypi", _setup_cfg, lambda n: "pkg:pypi/" + pep503(n)),
+    ("setup.py", "pypi", _setup_py, lambda n: "pkg:pypi/" + pep503(n)),
+    ("package.json", "npm", _package_json, _npm_purl),
+    ("cargo.toml", "cargo", _cargo, lambda n: "pkg:cargo/" + n),
+    ("description", "cran", _description, lambda n: "pkg:cran/" + n),
+    ("go.mod", "golang", _go_mod, lambda n: "pkg:golang/" + n),
+    ("project.toml", "julia", _julia, None),
+]
+BASIS = {"cargo.toml": "Cargo.toml", "description": "DESCRIPTION", "project.toml": "Project.toml"}
+
+def declared_names(repo_dir, files):
+    """Every package name the repository declares for itself, in precedence order:
+    [{registry, name, file, purl (None for match-only manifests), uuid (Julia), private}]."""
+    f = {x.lower(): x for x in files}
+    out = []
+    for manifest, registry, read, to_purl in DECLARATIONS:
+        if manifest not in f:
+            continue
+        text = _read(os.path.join(repo_dir, f[manifest]))
+        name = read(text)
         if name:
-            if name.startswith("@") and "/" in name:
-                scope, pkg = name.split("/", 1)
-                return f"pkg:npm/{quote(scope)}/{pkg}", "package.json"
-            return "pkg:npm/" + name, "package.json"
-    if "cargo.toml" in f:
-        m = re.search(r"^\[package\][^\[]*?^name\s*=\s*\"([^\"]+)\"", _read(os.path.join(repo_dir, f["cargo.toml"])), re.M | re.S)
-        if m:
-            return "pkg:cargo/" + m.group(1), "Cargo.toml"
-    if "description" in f:
-        m = re.search(r"^Package:\s*([A-Za-z0-9.]+)", _read(os.path.join(repo_dir, f["description"])), re.M)
-        if m:
-            return "pkg:cran/" + m.group(1), "DESCRIPTION"
-    if "go.mod" in f:
-        m = re.search(r"^module\s+(\S+)", _read(os.path.join(repo_dir, f["go.mod"])), re.M)
-        if m:
-            return "pkg:golang/" + m.group(1), "go.mod"
+            d = {"registry": registry, "name": name, "file": f[manifest],
+                 "purl": to_purl(name) if to_purl else None}
+            if registry == "julia" and julia_uuid(text):
+                d["uuid"] = julia_uuid(text)
+            if unpublishable(registry, text):
+                d["private"] = True
+            out.append(d)
+    return out
+
+def declared(repo_dir, files):
+    for d in declared_names(repo_dir, files):
+        if d["purl"]:
+            return d["purl"], BASIS.get(d["file"].lower(), d["file"].lower())
     return None, None
 
 def from_repo_url(url):

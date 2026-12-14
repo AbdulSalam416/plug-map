@@ -39,6 +39,31 @@ def cmd_site(a):
     aggregate.build_site_data()
 
 
+def cmd_deps(a):
+    from . import deplinks
+    from .paths import TOOLS_DIR, slugify
+    from .vocab import Vocabulary
+    mapped = [c for c in load_config()["categories"]
+              if os.path.exists(os.path.join(TOOLS_DIR, slugify(c["name"]) + ".json"))]
+    if a.all:
+        names = [c["name"] for c in mapped]
+    elif a.category:
+        names = a.category
+    else:
+        sys.exit("Give --category NAME (repeatable) or --all.")
+    for name in names:
+        deplinks.capture_category(name)
+    # Links are matched across every mapped category, so a dependency can cross categories.
+    vocab = Vocabulary(sorted({p for c in mapped for p in c.get("pack", [])}))
+    found = deplinks.links(deplinks.load_records([slugify(c["name"]) for c in mapped]), vocab)
+    deplinks.write_links(found)
+    s = deplinks.summary(found, vocab)
+    print(f"{s['links']} direct links -> data/deplinks.json")
+    print("  by registry: " + ", ".join(f"{k} {v}" for k, v in s["by_registry"].items()))
+    print(f"  {s['with_terms']} also match a vocabulary term ({s['with_ecosystem_terms']} an ecosystem term); "
+          f"{s['shared_name']} go to a name more than one tool declares")
+
+
 def cmd_validate(a):
     from .vocab import validate
     problems = validate()
@@ -106,6 +131,11 @@ def main(argv=None):
     s.set_defaults(func=cmd_run)
     s = sub.add_parser("site", help="rebuild site/data from data/claims and data/tools")
     s.set_defaults(func=cmd_site)
+    s = sub.add_parser("deps", help="record every declared dependency of mapped tools from the cache, "
+                                    "and link tools that depend on each other")
+    s.add_argument("--category", action="append", help="mapped category (repeatable)")
+    s.add_argument("--all", action="store_true", help="every mapped category")
+    s.set_defaults(func=cmd_deps)
     s = sub.add_parser("validate", help="check the vocabulary files")
     s.set_defaults(func=cmd_validate)
     s = sub.add_parser("propose", help="AI step: propose new vocabulary terms from READMEs")

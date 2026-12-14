@@ -21,7 +21,7 @@ The sample is drawn by `tests/accuracy/draw.py`, one file per stratum:
 | `claims-dependency` | dependency claims, not weak | 50 | a declared dependency standing for a term |
 | `claims-readme` | README claims | 50 | a README line naming a term |
 | `claims-code-nonmain` | code claims found only in tests or examples | 20 | why these don't count on the site |
-| `links-names` | links in tier `names` | all 20 | shared format and a shared variable name |
+| `links-names` | links in tier `names` | 20, nearly the whole tier (`population` in `data/accuracy.json`) | shared format and a shared variable name |
 | `links-domain` | links in tier `domain` | 30 | a shared domain format (PyPSA, MATPOWER…) |
 | `links-container` | links in tier `container` | 30 | only container formats shared |
 | `links-deps` | `data/deplinks.json` | 30 | direct dependencies: 16 runtime, 10 optional, 4 dev |
@@ -55,7 +55,7 @@ label: …
 seed: 20261214
 drawn: '2026-12-14'
 snapshot: {data: {...}, plugmap_commit: …, sha256: {...}}
-population: 436
+population: 403
 size: 30
 items:
 - id: l-a0b48c1e5a
@@ -149,8 +149,8 @@ The draw of 14 December 2026, on the re-extraction of that day (same repository 
 
 ## Limits
 
-- Samples are small: 20–50 per stratum. The intervals (95% Wilson) are wide, and they assume independent items. Links are not independent: many links share a writer or a reader (all 20 `names` links come from three writers), so the real uncertainty is larger than the interval suggests.
-- `links-names` is the whole population of that tier (20 of 20), so its numbers describe this release exactly; the interval only matters if you generalise to future releases.
-- `domain` links are 83% PyPSA networks (362 of 436); the sample reflects that.
+- Samples are small: 20–50 per stratum. The intervals (95% Wilson) are wide, and they assume independent items. Links are not independent: many links share a writer or a reader (the sampled `names` links come from three writers), so the real uncertainty is larger than the interval suggests.
+- `links-names` covers nearly the whole tier (compare its `n_checked` and `population` in `data/accuracy.json`), so its numbers describe this release almost exactly; the interval only matters if you generalise to future releases.
+- Most `domain` links are PyPSA networks (the count per format is `domain.by_term` in `site/data/report.json`); the sample reflects that.
 - Fit is a judgement from reading code, not a test that runs one tool on the other's output.
 - One checker (an AI agent) so far. A person's review may move individual verdicts, especially the `partly`/`no` boundary.

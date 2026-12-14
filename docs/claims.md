@@ -114,7 +114,9 @@ Direct links: tool A declares tool B's package as a dependency. Computed by `pyt
    "evidence": [{"registry": "conda", "name": "pypsa", "file": "environment_docs.yaml", "scope": "dev", "cross_registry": "conda→pypi"},
                 {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "network"}],
    "scope": "optional",
-   "terms": ["pypsa"]}]}
+   "terms": ["pypsa"],
+   "import": {"imported": "main", "names": ["pypsa"], "names_from": "source tree",
+              "evidence": {"file": "assume/common/grid_utils.py", "line": 10, "text": "import pypsa"}}}]}
 ```
 
 | field | always | meaning |
@@ -127,12 +129,25 @@ Direct links: tool A declares tool B's package as a dependency. Computed by `pyt
 | `cross_registry` | when every evidence row is | `conda→pypi`: the link rests only on conda packages matched to a PyPI name |
 | `terms` | when any | vocabulary terms (not weak ones) the same dependency is evidence of. Such a dependency is already a `uses` claim, so don't count it twice |
 | `shared_name` | when more than one | number of tools that declare the matched name; the link is made to each |
+| `import` | yes | whether `from`'s own code imports `to`'s package, read from both clones at `commit` and `to_commit` (below) |
+
+`import` fields:
+
+| field | when | meaning |
+|---|---|---|
+| `imported` | always | `main`: an import statement in `from`'s main code; `examples_or_tests`: only in examples, docs, benchmarks or tests (the code reader's `where`); `no`: none found; `unknown`: not checked, see `reason` |
+| `names` | unless `unknown` for want of a name | the import names of `to` that were looked for, e.g. `["pvlib"]`, `["oemof.solph"]`, `["PowerModels"]` |
+| `names_from` | with `names` | what gave them: `source tree` (Python package folders, or a top-level module named after the distribution, in `to`'s root or `src/`), the manifest that lists them (`setup.py`, `setup.cfg`, `pyproject.toml` for a literal package list; `Project.toml`, `DESCRIPTION`, `package.json`, `Cargo.toml` for the package name), or `distribution name` (the declared name in lower case with `-` as `_`, used only when nothing else gives one) |
+| `evidence` | `main`, `examples_or_tests` | the best import line, as the code reader picks evidence (main code first, then examples, then tests; the first in walk order): `file` (in `from`, at `commit`), `line`, `text` (≤180 chars) and, outside main code, `where` (`examples` or `tests`) |
+| `reason` | `unknown` | why: a clone not cached or not at the recorded commit (`dependent: …` or `dependency: …`), a registry whose imports aren't read (Maven, Go, Composer, Gem), no import name found, or the dependent has its own package of the same name |
+
+An import counts for a name when it names the package or something below it: Python `import x`, `import x.y`, `from x import …`, `from x.y import …` (relative imports are the tool's own); Julia `using`/`import`; R `library()`, `require()`, `requireNamespace()`, `pkg::f` and roxygen `@import`/`@importFrom` tags; JavaScript and TypeScript `import … from`, `import()`, `require()`, `export … from`, with the package name or a subpath; Rust `use` and `extern crate`. For a namespace portion the name is the portion: a dependent that imports only `oemof.network` doesn't import `oemof.solph`. Under a namespace that other mapped tools share, an import below a package's name must name one of its modules or a name in its `__init__.py`, so `from oemof import solph` doesn't count for the `oemof` meta-package. To link to the evidence on GitHub: `{from}/blob/{commit}/{file}#L{line}`.
 
 Rules: a dependency matches a name declared in the same registry. The one exception: a conda package also matches a PyPI name when the two are equal after PEP 503 normalization (conda-forge mostly repackages PyPI releases under the same name). Such matches are flagged `cross_registry`. No tool declares a conda name, so otherwise conda dependencies would match nothing. Names are compared after normalizing per registry: PEP 503 for PyPI (case, `-`, `_` and `.` are equivalent), lower case for conda and composer, lower case with `_` as `-` for cargo, as written for the rest. A Julia dependency whose UUID differs from the declared one isn't linked. A tool never links to itself, and names marked `private` aren't matched.
 
 To link to the evidence on GitHub: `{from}/blob/{commit}/{file}`.
 
-Limits: a tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read: an environment file in a subfolder (such as `envs/environment.yaml`) isn't in the sparse checkout. A conda→pypi match assumes the conda-forge package of that name is the PyPI project's; that isn't checked either. Scopes come from section and extra names, so an extra called `all` or `full` counts as optional even when it bundles test tools.
+Limits: a declared dependency isn't proof of use, which is what `import` is for; it records an import statement, not that the imported code runs (see [architecture.md](architecture.md) for what it misses). A tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read: an environment file in a subfolder (such as `envs/environment.yaml`) isn't in the sparse checkout. A conda→pypi match assumes the conda-forge package of that name is the PyPI project's; that isn't checked either. Scopes come from section and extra names, so an extra called `all` or `full` counts as optional even when it bundles test tools.
 
 ## `data/changes/<date>.json`
 
@@ -273,14 +288,15 @@ A tool is never linked to itself. There is one link per (writer, reader) pair, t
            "container": [[0, 1, [["hdf5", 2, 3]]], …]}}
 ```
 
-Here tool 131 (solarforecastarbiter-core) writes NetCDF, with the claim at position 8 in its `cl`, and tool 135 (feedinlib) reads it, claim 9; both files use the ERA5 variable `t2m`. Tool 169 (pvcaptest) declares tool 3's package (pvlib) under its extra called `optional`; tool 147 (whobs-server) lists `pypsa` in its conda environment, matched to PyPSA's PyPI name (tool 145), and also reads the NetCDF PyPSA writes. Positions change whenever the file is rebuilt.
+Here tool 131 (solarforecastarbiter-core) writes NetCDF, with the claim at position 8 in its `cl`, and tool 135 (feedinlib) reads it, claim 9; both files use the ERA5 variable `t2m`. Tool 169 (pvcaptest) declares tool 3's package (pvlib) under its extra called `optional`; tool 147 (whobs-server) lists `pypsa` in its conda environment, matched to PyPSA's PyPI name (tool 145), and also reads the NetCDF PyPSA writes. In the current file each direct link also ends with its import evidence, e.g. `["main", "src/captest/calcparams.py", 17]` or `["no"]` (left out of the example above). Positions change whenever the file is rebuilt.
 
 | part | meaning |
 |---|---|
 | `tools` | tool keys: the repository URL without scheme and trailing slash (`u` in the category files, and the `#/tool/` route) |
 | `links` | links grouped by tier id; every tier in `index.json` → `tiers` has a list, possibly empty |
-| link | `[writer, reader, terms]`, and for `direct` `[writer, reader, terms, deps]`; writer and reader are positions in `tools`. For a direct link the writer is the dependency and the reader the dependent; `terms` is empty when they share no format that way |
+| link | `[writer, reader, terms]`, and for `direct` `[writer, reader, terms, deps, import]`; writer and reader are positions in `tools`. For a direct link the writer is the dependency and the reader the dependent; `terms` is empty when they share no format that way |
 | deps | the reader's manifest entries naming the writer's package, `runtime` and `optional` only: `[file, name as written, scope, extra, cross registry]`, trailing empty values left out (`extra` is `null` when only the last is set). `cross registry` is `"conda→pypi"` when a conda package was matched to a PyPI name. Evidence link: the reader's `{u}/blob/{k}/{file}` |
+| import | whether the reader imports the writer's package (`import` in `data/deplinks.json`): `[imported, file, line]` with the evidence line for `main` and `examples_or_tests`, `["no"]` or `["unknown"]` otherwise. Evidence link: the reader's `{u}/blob/{k}/{file}#L{line}`. Left out in files built before it was recorded. It doesn't change the tier: a dependency that isn't imported is still a `direct` link, and the site says it isn't imported |
 | term | `[term id, writer claim, reader claim, shared]`; the claims are positions in each tool's `cl` list, so the evidence of each side is `cl[i]` (file `f`, line `l`) |
 | `shared` | profile entries found on both sides for this term, sorted; left out when there are none |
 

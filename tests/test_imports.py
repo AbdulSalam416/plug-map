@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from plugmap import harvest, imports
+from plugmap import harvest, imports, schema
 
 COMMIT = "a" * 40
 
@@ -178,6 +178,29 @@ class OtherLanguagesTest(Clones, unittest.TestCase):
                                  "src/b.js": "const s = require('@org/shade/sub')\n"})
         imp, = self.imported(self.link(app, lib, registry="npm", name="@org/shade"))
         self.assertEqual((imp["imported"], imp["evidence"]["file"]), ("main", "src/b.js"))
+
+
+class SchemaTest(unittest.TestCase):
+    def test_import_shapes(self):
+        v = schema.Validator(schema.load_schema("deplinks.schema.json"))
+        link = {"from": "https://github.com/a/b", "from_purl": None, "commit": COMMIT, "to": "https://github.com/c/d",
+                "to_purl": "pkg:pypi/d", "to_commit": COMMIT, "declared_in": "pyproject.toml", "scope": "runtime",
+                "evidence": [{"registry": "pypi", "name": "d", "file": "pyproject.toml", "scope": "runtime"}]}
+        found = {"names": ["d"], "names_from": "source tree", "evidence": {"file": "b/x.py", "line": 1, "text": "import d"}}
+        ok = [dict(found, imported="main"),
+              dict(found, imported="examples_or_tests", evidence=dict(found["evidence"], where="tests")),
+              {"imported": "no", "names": ["d"], "names_from": "source tree"},
+              {"imported": "unknown", "reason": "dependent: no cached clone"}]
+        for imp in ok:
+            self.assertEqual(v.errors({"links": [dict(link, **{"import": imp})]}), [], imp["imported"])
+        bad = [dict(found, imported="main", evidence=dict(found["evidence"], where="tests")),
+               dict(found, imported="examples_or_tests"),
+               dict(found, imported="no"),
+               {"imported": "unknown"},
+               {"imported": "maybe", "reason": "x"}]
+        for imp in bad:
+            self.assertTrue(v.errors({"links": [dict(link, **{"import": imp})]}), imp)
+        self.assertTrue(v.errors({"links": [link]}), "every link has it")
 
 
 if __name__ == "__main__":

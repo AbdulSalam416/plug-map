@@ -12,7 +12,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/akkudoktoreos/prediction/pvforecastakkudoktorlocal.py", "line": 41, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/arras-energy/gridlabd",
@@ -25,7 +31,13 @@
    "evidence": [
     {"registry": "pypi", "name": "pysolar", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["pysolar"],
+    "names_from": "setup.py",
+    "evidence": {"file": "converters/csv-noaa-weather2glm-weather.py", "line": 46, "text": "import pysolar.solar as solar"}
+   }
   },
   {
    "from": "https://github.com/assume-framework/assume",
@@ -40,7 +52,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "test"}
    ],
    "scope": "optional",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "assume/scenario/oeds/infrastructure.py", "line": 12, "text": "from pvlib.irradiance import erbs"}
+   }
   },
   {
    "from": "https://github.com/assume-framework/assume",
@@ -55,7 +73,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "network"}
    ],
    "scope": "optional",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "assume/common/grid_utils.py", "line": 10, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/assume-framework/assume",
@@ -69,7 +93,13 @@
     {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "optional", "extra": "oeds"},
     {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "dev", "extra": "test"}
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "main",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py",
+    "evidence": {"file": "assume/scenario/oeds/infrastructure.py", "line": 17, "text": "from windpowerlib import ModelChain, WindTurbine"}
+   }
   },
   {
    "from": "https://github.com/b3nn0/epexpredictor",
@@ -83,7 +113,13 @@
     {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["entsoe"]
+   "terms": ["entsoe"],
+   "import": {
+    "imported": "main",
+    "names": ["entsoe"],
+    "names_from": "source tree",
+    "evidence": {"file": "predictor/model/entsoedatastore.py", "line": 7, "text": "from entsoe import entsoe"}
+   }
   },
   {
    "from": "https://github.com/betsrg/ghedesigner",
@@ -96,7 +132,13 @@
    "evidence": [
     {"registry": "pypi", "name": "pygfunction", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["pygfunction"],
+    "names_from": "source tree",
+    "evidence": {"file": "ghedesigner/ghe/gfunction.py", "line": 4, "text": "import pygfunction as gt"}
+   }
   },
   {
    "from": "https://github.com/BreakingBytes/pvfree",
@@ -110,7 +152,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvfree/api.py", "line": 3, "text": "from pvlib import solarposition, clearsky, atmosphere, iotools"}
+   }
   },
   {
    "from": "https://github.com/Breakthrough-Energy/PowerSimData",
@@ -126,7 +174,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "setup.cfg", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "powersimdata/input/converter/pypsa_to_profiles.py", "line": 2, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/Breakthrough-Energy/REISE.jl",
@@ -139,7 +193,12 @@
    "evidence": [
     {"registry": "pypi", "name": "powersimdata", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "no",
+    "names": ["powersimdata"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/chrisyeh96/sustaingym",
@@ -154,7 +213,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "building"}
    ],
    "scope": "optional",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "sustaingym/envs/building/utils.py", "line": 36, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/climatecompatiblegrowth/geoh2",
@@ -169,7 +234,13 @@
    ],
    "scope": "runtime",
    "cross_registry": "conda→pypi",
-   "terms": ["era5"]
+   "terms": ["era5"],
+   "import": {
+    "imported": "main",
+    "names": ["atlite"],
+    "names_from": "source tree",
+    "evidence": {"file": "Scripts/get_weather_data.py", "line": 21, "text": "import atlite"}
+   }
   },
   {
    "from": "https://github.com/climatecompatiblegrowth/geoh2",
@@ -184,7 +255,13 @@
    ],
    "scope": "runtime",
    "cross_registry": "conda→pypi",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "Scripts/optimize_hydrogen_plant.py", "line": 14, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/CURENT/andes",
@@ -198,7 +275,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "optional", "extra": "interop"}
    ],
    "scope": "optional",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "andes/interop/pandapower.py", "line": 598, "text": "from pandapower.pypower.makePTDF import makePTDF"}
+   }
   },
   {
    "from": "https://github.com/CURENT/andes",
@@ -212,7 +295,12 @@
     {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml", "scope": "optional", "extra": "interop"}
    ],
    "scope": "optional",
-   "terms": ["cim"]
+   "terms": ["cim"],
+   "import": {
+    "imported": "no",
+    "names": ["pypowsybl"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/davidusb-geek/emhass",
@@ -226,7 +314,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "scripts/save_pvlib_module_inverter_database.py", "line": 14, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/dos-group/vessim",
@@ -239,7 +333,13 @@
    "evidence": [
     {"registry": "pypi", "name": "mosaik", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["mosaik"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "vessim/environment.py", "line": 6, "text": "import mosaik  # type: ignore"}
+   }
   },
   {
    "from": "https://github.com/DrafProject/draf",
@@ -253,7 +353,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "draf/prep/gsee_module/cec_tools.py", "line": 37, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/e2nIEE/pandapipes",
@@ -268,7 +374,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "optional", "extra": "fileio"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/pandapipes/create.py", "line": 10, "text": "from pandapower.create import _get_multiple_index_with_check, _get_index_with_check, \\"}
+   }
   },
   {
    "from": "https://github.com/e2niee/pandapower",
@@ -282,7 +394,13 @@
     {"registry": "pypi", "name": "pypowsybl", "file": "pyproject.toml", "scope": "optional", "extra": "converter"}
    ],
    "scope": "optional",
-   "terms": ["cim"]
+   "terms": ["cim"],
+   "import": {
+    "imported": "main",
+    "names": ["pypowsybl"],
+    "names_from": "source tree",
+    "evidence": {"file": "pandapower/converter/pypowsybl/pypowsybl_converter.py", "line": 57, "text": "import pypowsybl as pyp"}
+   }
   },
   {
    "from": "https://github.com/e2nIEE/simbench",
@@ -296,7 +414,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "simbench/converter/auxiliary.py", "line": 11, "text": "from pandapower.toolbox.comparison import compare_arrays"}
+   }
   },
   {
    "from": "https://github.com/ECSIM/gopem",
@@ -309,7 +433,13 @@
    "evidence": [
     {"registry": "pypi", "name": "opem", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["opem"],
+    "names_from": "setup.py",
+    "evidence": {"file": "gopem/__main__.py", "line": 8, "text": "from opem.Functions import line"}
+   }
   },
   {
    "from": "https://github.com/eigenergy/powerio",
@@ -323,7 +453,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "optional", "extra": "bench"}
    ],
    "scope": "optional",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "examples_or_tests",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "evals/performance/bench_parse.py", "line": 139, "text": "from pandapower.converter import from_mpc", "where": "examples"}
+   }
   },
   {
    "from": "https://github.com/eigenergy/powerio",
@@ -336,7 +472,13 @@
    "evidence": [
     {"registry": "pypi", "name": "gridx-egret", "file": "pyproject.toml", "scope": "optional", "extra": "bench"}
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "examples_or_tests",
+    "names": ["egret"],
+    "names_from": "source tree",
+    "evidence": {"file": "evals/validation/validate_egret.py", "line": 24, "text": "from egret.data.model_data import ModelData", "where": "examples"}
+   }
   },
   {
    "from": "https://github.com/eigenergy/powerio",
@@ -350,7 +492,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "bench"}
    ],
    "scope": "optional",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "examples_or_tests",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "evals/validation/validate_pypsa.py", "line": 24, "text": "import pypsa", "where": "examples"}
+   }
   },
   {
    "from": "https://github.com/Electa-Git/FlexPlan.jl",
@@ -364,7 +512,13 @@
     {"registry": "julia", "name": "PowerModelsACDC", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["powermodels"]
+   "terms": ["powermodels"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerModelsACDC"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/FlexPlan.jl", "line": 10, "text": "import PowerModelsACDC as _PMACDC"}
+   }
   },
   {
    "from": "https://github.com/Electa-Git/FlexPlan.jl",
@@ -378,7 +532,13 @@
     {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["matpower", "powermodels"]
+   "terms": ["matpower", "powermodels"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerModels"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/FlexPlan.jl", "line": 9, "text": "import PowerModels as _PM"}
+   }
   },
   {
    "from": "https://github.com/Electa-Git/PowerModelsACDC.jl",
@@ -392,7 +552,13 @@
     {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["matpower", "powermodels"]
+   "terms": ["matpower", "powermodels"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerModels"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/PowerModelsACDC.jl", "line": 8, "text": "import PowerModels as _PM"}
+   }
   },
   {
    "from": "https://github.com/EPGOxford/OPEN",
@@ -406,7 +572,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "OPEN_building_case_study.py", "line": 14, "text": "import pandapower as pp"}
+   }
   },
   {
    "from": "https://github.com/esmap-world-bank-group/epm",
@@ -421,7 +593,13 @@
     {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["entsoe"]
+   "terms": ["entsoe"],
+   "import": {
+    "imported": "main",
+    "names": ["entsoe"],
+    "names_from": "source tree",
+    "evidence": {"file": "pre-analysis/pipelines/entsoe_pipeline.py", "line": 28, "text": "from entsoe import EntsoePandasClient"}
+   }
   },
   {
    "from": "https://github.com/flixopt/flixopt",
@@ -435,7 +613,13 @@
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "optional", "extra": "full"},
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "main",
+    "names": ["tsam"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "flixopt/transform_accessor.py", "line": 23, "text": "from tsam import ClusterConfig, ExtremeConfig, SegmentConfig"}
+   }
   },
   {
    "from": "https://github.com/flixopt/flixopt",
@@ -449,7 +633,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "docs"}
    ],
    "scope": "dev",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "examples_or_tests",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "docs/notebooks/data/generate_realistic_profiles.py", "line": 25, "text": "import pvlib", "where": "examples"}
+   }
   },
   {
    "from": "https://github.com/FZJ-IEK3-VSA/FINE",
@@ -462,7 +652,13 @@
    "evidence": [
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["tsam"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "fine/__init__.py", "line": 28, "text": "from tsam import ClusterConfig, Distribution, ExtremeConfig, MinMaxMean, SegmentConfig"}
+   }
   },
   {
    "from": "https://github.com/greco-project/pvcompare",
@@ -475,7 +671,13 @@
    "evidence": [
     {"registry": "pypi", "name": "feedinlib", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["feedinlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvcompare/era5.py", "line": 7, "text": "from feedinlib.cds_request_tools import get_cds_data_from_datespan_and_position"}
+   }
   },
   {
    "from": "https://github.com/greco-project/pvcompare",
@@ -489,7 +691,13 @@
     {"registry": "pypi", "name": "oemof.thermal", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.thermal"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvcompare/heat_pump_and_chiller.py", "line": 14, "text": "import oemof.thermal.compression_heatpumps_and_chillers as cmpr_hp_chiller"}
+   }
   },
   {
    "from": "https://github.com/greco-project/pvcompare",
@@ -503,7 +711,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvcompare/era5.py", "line": 5, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/greco-project/pvcompare",
@@ -516,7 +730,13 @@
    "evidence": [
     {"registry": "pypi", "name": "multi_vector_simulator", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["multi_vector_simulator"],
+    "names_from": "setup.py",
+    "evidence": {"file": "pvcompare/main.py", "line": 18, "text": "import multi_vector_simulator.cli as mvs"}
+   }
   },
   {
    "from": "https://github.com/Grid2op/grid2op",
@@ -530,7 +750,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "grid2op/Backend/educPandaPowerBackend.py", "line": 17, "text": "import pandapower as pp"}
+   }
   },
   {
    "from": "https://github.com/Grid2op/grid2op",
@@ -544,7 +770,12 @@
     {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "optional", "extra": "chronix2grid"}
    ],
    "scope": "optional",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "no",
+    "names": ["pypsa"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/instrat-pl/pypsa-pl",
@@ -559,7 +790,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/pypsa_pl/build_network.py", "line": 3, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/ipese/reho",
@@ -573,7 +810,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "reho/model/preprocessing/local_data.py", "line": 12, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/j-c-cook/ghedt",
@@ -587,7 +830,13 @@
     {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt", "scope": "runtime"},
     {"registry": "pypi", "name": "pygfunction", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["pygfunction"],
+    "names_from": "source tree",
+    "evidence": {"file": "ghedt/coordinates.py", "line": 142, "text": "import pygfunction as gt"}
+   }
   },
   {
    "from": "https://github.com/lanl-ansi/PowerModelsAnnex.jl",
@@ -601,7 +850,13 @@
     {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["matpower", "powermodels"]
+   "terms": ["matpower", "powermodels"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerModels"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/PowerModelsAnnex.jl", "line": 9, "text": "import PowerModels: ids, ref, var, con, sol, nw_id_default"}
+   }
   },
   {
    "from": "https://github.com/manuvarkey/gelectrical",
@@ -616,7 +871,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "gelectrical/model/pandapower.py", "line": 33, "text": "import pandapower as pp"}
+   }
   },
   {
    "from": "https://github.com/mesmo-dev/mesmo",
@@ -632,7 +893,12 @@
     {"registry": "pypi", "name": "pvlib", "file": "environment-windows-latest.yml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "no",
+    "names": ["pvlib"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/mtress/mtress",
@@ -646,7 +912,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/mtress/_oemof_storage_multiplexer.py", "line": 13, "text": "from oemof.solph import Bus, Model"}
+   }
   },
   {
    "from": "https://github.com/mtress/mtress",
@@ -660,7 +932,13 @@
     {"registry": "pypi", "name": "oemof.thermal", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.thermal"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/mtress/technologies/_heat_storage/_multi_layer_storage.py", "line": 14, "text": "from oemof.thermal import stratified_thermal_storage"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/bifacial_radiance",
@@ -675,7 +953,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "bifacial_radiance/main.py", "line": 1369, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/bifacialvf",
@@ -690,7 +974,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "bifacialvf/bifacialvf.py", "line": 27, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -703,7 +993,13 @@
    "evidence": [
     {"registry": "pypi", "name": "floris", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["floris"],
+    "names_from": "source tree",
+    "evidence": {"file": "h2integrate/converters/wind/floris.py", "line": 5, "text": "from floris import TimeSeries, FlorisModel"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -716,7 +1012,13 @@
    "evidence": [
     {"registry": "pypi", "name": "hopp", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["hopp"],
+    "names_from": "source tree",
+    "evidence": {"file": "h2integrate/converters/hopp/hopp_mgmt.py", "line": 4, "text": "from hopp.simulation.hopp_interface import HoppInterface"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -729,7 +1031,13 @@
    "evidence": [
     {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["turbine_models"],
+    "names_from": "source tree",
+    "evidence": {"file": "h2integrate/preprocess/wind_turbine_file_tools.py", "line": 4, "text": "from turbine_models.tools.library_tools import check_turbine_library_for_turbine"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -742,7 +1050,12 @@
    "evidence": [
     {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "no",
+    "names": ["ORBIT", "library"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/natlabrockies/h2integrate",
@@ -755,7 +1068,13 @@
    "evidence": [
     {"registry": "pypi", "name": "wombat", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["library", "wombat"],
+    "names_from": "source tree",
+    "evidence": {"file": "h2integrate/converters/hydrogen/wombat_model.py", "line": 5, "text": "from wombat import Simulation"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/HOPP",
@@ -768,7 +1087,13 @@
    "evidence": [
     {"registry": "pypi", "name": "floris", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["floris"],
+    "names_from": "source tree",
+    "evidence": {"file": "hopp/simulation/technologies/wind/floris.py", "line": 7, "text": "from floris import FlorisModel, TimeSeries"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/HOPP",
@@ -781,7 +1106,13 @@
    "evidence": [
     {"registry": "pypi", "name": "turbine-models", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["turbine_models"],
+    "names_from": "source tree",
+    "evidence": {"file": "hopp/tools/design/wind/turbine_library_interface_tools.py", "line": 4, "text": "from turbine_models.parser import Turbines"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/HOPP",
@@ -794,7 +1125,13 @@
    "evidence": [
     {"registry": "pypi", "name": "pysolar", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["pysolar"],
+    "names_from": "setup.py",
+    "evidence": {"file": "hopp/simulation/technologies/clustering.py", "line": 6, "text": "import pysolar"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/pvdegradationtools",
@@ -807,7 +1144,13 @@
    "evidence": [
     {"registry": "pypi", "name": "photovoltaic", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["photovoltaic"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvdeg/collection.py", "line": 7, "text": "import photovoltaic as pv"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/pvdegradationtools",
@@ -821,7 +1164,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvdeg/letid.py", "line": 9, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/rdtools",
@@ -835,7 +1184,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "rdtools/analysis_chains.py", "line": 6, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/reV",
@@ -848,7 +1203,13 @@
    "evidence": [
     {"registry": "pypi", "name": "NREL-NRWAL", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["NRWAL"],
+    "names_from": "source tree",
+    "evidence": {"file": "reV/handlers/outputs.py", "line": 9, "text": "import NRWAL"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/reV",
@@ -861,7 +1222,13 @@
    "evidence": [
     {"registry": "pypi", "name": "NLR-PySAM", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["PySAM"],
+    "names_from": "source tree",
+    "evidence": {"file": "reV/SAM/SAM.py", "line": 15, "text": "import PySAM.CustomGeneration as generic"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/reVX",
@@ -874,7 +1241,13 @@
    "evidence": [
     {"registry": "pypi", "name": "HOPP", "file": "pyproject.toml", "scope": "optional", "extra": "flicker"}
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "main",
+    "names": ["hopp"],
+    "names_from": "source tree",
+    "evidence": {"file": "reVX/exclusions/turbine_flicker/turbine_flicker.py", "line": 771, "text": "from hopp.simulation.technologies.layout.flicker_mismatch import ("}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/reVX",
@@ -887,7 +1260,13 @@
    "evidence": [
     {"registry": "pypi", "name": "NLR-reV", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["reV"],
+    "names_from": "source tree",
+    "evidence": {"file": "reVX/cli.py", "line": 17, "text": "from reV.supply_curve.exclusions import ExclusionMaskFromDict, ExclusionLayers"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/rosco",
@@ -902,7 +1281,13 @@
     {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["wisdem"]
+   "terms": ["wisdem"],
+   "import": {
+    "imported": "main",
+    "names": ["wisdem"],
+    "names_from": "source tree",
+    "evidence": {"file": "rosco/toolbox/turbine.py", "line": 520, "text": "from wisdem.ccblade.ccblade import CCAirfoil, CCBlade"}
+   }
   },
   {
    "from": "https://github.com/natlabrockies/solar-data-tools",
@@ -916,7 +1301,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "solardatatools/polar_transform.py", "line": 10, "text": "from pvlib.solarposition import get_solarposition"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/ThermalNetwork",
@@ -929,7 +1320,13 @@
    "evidence": [
     {"registry": "pypi", "name": "ghedesigner", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["ghedesigner"],
+    "names_from": "source tree",
+    "evidence": {"file": "thermalnetwork/ground_heat_exchanger.py", "line": 4, "text": "from ghedesigner.main import run"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -942,7 +1339,13 @@
    "evidence": [
     {"registry": "pypi", "name": "floris", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["floris"],
+    "names_from": "source tree",
+    "evidence": {"file": "waves/project.py", "line": 25, "text": "from floris import WindRose, TimeSeries, FlorisModel"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -955,7 +1358,13 @@
    "evidence": [
     {"registry": "pypi", "name": "NREL-landbosse", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["landbosse"],
+    "names_from": "source tree",
+    "evidence": {"file": "waves/project.py", "line": 27, "text": "from landbosse import landbosse_runner  # noqa: E402"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -968,7 +1377,13 @@
    "evidence": [
     {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["ORBIT", "library"],
+    "names_from": "source tree",
+    "evidence": {"file": "waves/project.py", "line": 24, "text": "from ORBIT import ProjectManager, load_config"}
+   }
   },
   {
    "from": "https://github.com/NatLabRockies/WAVES",
@@ -981,7 +1396,13 @@
    "evidence": [
     {"registry": "pypi", "name": "wombat", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["library", "wombat"],
+    "names_from": "source tree",
+    "evidence": {"file": "waves/project.py", "line": 26, "text": "from wombat import Simulation"}
+   }
   },
   {
    "from": "https://github.com/nlrwindsystems/weis",
@@ -996,7 +1417,13 @@
     {"registry": "pypi", "name": "rosco", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["rosco"]
+   "terms": ["rosco"],
+   "import": {
+    "imported": "main",
+    "names": ["rosco"],
+    "names_from": "source tree",
+    "evidence": {"file": "weis/aeroelasticse/LinearFAST.py", "line": 17, "text": "from rosco.toolbox import utilities as ROSCO_utilities"}
+   }
   },
   {
    "from": "https://github.com/nlrwindsystems/weis",
@@ -1011,7 +1438,13 @@
     {"registry": "pypi", "name": "wisdem", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["wisdem"]
+   "terms": ["wisdem"],
+   "import": {
+    "imported": "main",
+    "names": ["wisdem"],
+    "names_from": "source tree",
+    "evidence": {"file": "weis/aeroelasticse/openmdao_openfast.py", "line": 15, "text": "from wisdem.commonse import NFREQ"}
+   }
   },
   {
    "from": "https://github.com/nlrwindsystems/wisdem",
@@ -1026,7 +1459,13 @@
     {"registry": "conda", "name": "orbit-nrel", "file": "environment_dev.yml", "scope": "dev", "cross_registry": "conda→pypi"},
     {"registry": "pypi", "name": "orbit-nrel", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["ORBIT", "library"],
+    "names_from": "source tree",
+    "evidence": {"file": "wisdem/orbit/orbit_api.py", "line": 15, "text": "from ORBIT import ProjectManager"}
+   }
   },
   {
    "from": "https://github.com/nlrwindsystems/wisdem",
@@ -1041,7 +1480,13 @@
     {"registry": "conda", "name": "wombat", "file": "environment_dev.yml", "scope": "dev", "cross_registry": "conda→pypi"},
     {"registry": "pypi", "name": "wombat", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["library", "wombat"],
+    "names_from": "source tree",
+    "evidence": {"file": "wisdem/wombat/wombat_api.py", "line": 4, "text": "from wombat import Simulation"}
+   }
   },
   {
    "from": "https://github.com/nreca-bts/omf",
@@ -1055,7 +1500,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "omf/transmission.py", "line": 139, "text": "from pandapower.converter.cim.cim2pp.from_cim import from_cim"}
+   }
   },
   {
    "from": "https://github.com/oemof/feedinlib",
@@ -1069,7 +1520,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/feedinlib/models/base.py", "line": 22, "text": "import pvlib.pvsystem"}
+   }
   },
   {
    "from": "https://github.com/oemof/feedinlib",
@@ -1082,7 +1539,13 @@
    "evidence": [
     {"registry": "pypi", "name": "windpowerlib", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py",
+    "evidence": {"file": "src/feedinlib/models/base.py", "line": 23, "text": "from windpowerlib import get_turbine_types"}
+   }
   },
   {
    "from": "https://github.com/oemof/oemof",
@@ -1095,7 +1558,12 @@
    "evidence": [
     {"registry": "pypi", "name": "feedinlib", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "no",
+    "names": ["feedinlib"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/oemof/oemof",
@@ -1109,7 +1577,12 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "no",
+    "names": ["oemof.solph"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/oemof/oemof",
@@ -1122,7 +1595,12 @@
    "evidence": [
     {"registry": "pypi", "name": "windpowerlib", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "no",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py"
+   }
   },
   {
    "from": "https://github.com/oemof/oemof-solph",
@@ -1135,7 +1613,13 @@
    "evidence": [
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
    ],
-   "scope": "dev"
+   "scope": "dev",
+   "import": {
+    "imported": "examples_or_tests",
+    "names": ["tsam"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "examples/time_series_aggragation/invest_optimize_all_technologies_using_mp_and_tsam.py", "line": 91, "text": "import tsam", "where": "examples"}
+   }
   },
   {
    "from": "https://github.com/oemof/oemof-solph",
@@ -1148,7 +1632,13 @@
    "evidence": [
     {"registry": "pypi", "name": "oemof.demand", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
    ],
-   "scope": "dev"
+   "scope": "dev",
+   "import": {
+    "imported": "examples_or_tests",
+    "names": ["oemof.demand"],
+    "names_from": "source tree",
+    "evidence": {"file": "tutorials/advanced/time_index/input_data.py", "line": 13, "text": "from oemof.demand.bdew import HeatBuilding", "where": "examples"}
+   }
   },
   {
    "from": "https://github.com/oemof/oemof-thermal",
@@ -1162,7 +1652,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/oemof/thermal/facades.py", "line": 34, "text": "from oemof.solph import Flow"}
+   }
   },
   {
    "from": "https://github.com/oemof/oemof-thermal",
@@ -1176,7 +1672,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/oemof/thermal/concentrating_solar_power.py", "line": 19, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/open-pv/website",
@@ -1189,7 +1691,17 @@
    "evidence": [
     {"registry": "npm", "name": "@openpv/simshady", "file": "package.json", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["@openpv/simshady"],
+    "names_from": "package.json",
+    "evidence": {
+     "file": "src/features/simulation/core/main.js",
+     "line": 1,
+     "text": "import { ShadingScene, colormaps } from '@openpv/simshady'"
+    }
+   }
   },
   {
    "from": "https://github.com/openclimatefix/solar-consumer",
@@ -1203,7 +1715,13 @@
     {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["entsoe"]
+   "terms": ["entsoe"],
+   "import": {
+    "imported": "main",
+    "names": ["entsoe"],
+    "names_from": "source tree",
+    "evidence": {"file": "scripts/get_french_price_and_pv_generation.py", "line": 19, "text": "from entsoe import ENTSOEClient"}
+   }
   },
   {
    "from": "https://github.com/openkfw/germanrenewableenergy",
@@ -1217,7 +1735,13 @@
     {"registry": "pypi", "name": "open-mastr", "file": "environment.yaml", "scope": "runtime"},
     {"registry": "pypi", "name": "open-mastr", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["open_mastr"],
+    "names_from": "source tree",
+    "evidence": {"file": "kfw_mastr/setup_database.py", "line": 8, "text": "from open_mastr import Mastr"}
+   }
   },
   {
    "from": "https://github.com/openkfw/germanrenewableenergy",
@@ -1232,7 +1756,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "kfw_mastr/setup_database.py", "line": 14, "text": "from pvlib.solarposition import get_solarposition"}
+   }
   },
   {
    "from": "https://github.com/pommes-public/pommesdispatch",
@@ -1248,7 +1778,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "pommesdispatch/model/dispatch_model.py", "line": 50, "text": "from oemof.solph import processing"}
+   }
   },
   {
    "from": "https://github.com/powergenome/powergenome",
@@ -1261,7 +1797,12 @@
    "evidence": [
     {"registry": "pypi", "name": "catalystcoop.pudl", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "no",
+    "names": ["pudl"],
+    "names_from": "pyproject.toml"
+   }
   },
   {
    "from": "https://github.com/powsybl/pypowsybl",
@@ -1275,7 +1816,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "setup.cfg", "scope": "optional", "extra": "pandapower"}
    ],
    "scope": "optional",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "pypowsybl/network/impl/pandapower_converter.py", "line": 19, "text": "from pandapower import pandapowerNet"}
+   }
   },
   {
    "from": "https://github.com/pvcaptest/pvcaptest",
@@ -1289,7 +1836,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "optional", "extra": "optional"}
    ],
    "scope": "optional",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/captest/calcparams.py", "line": 17, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/pvlib/pvanalytics",
@@ -1305,7 +1858,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements-min.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvanalytics/metrics.py", "line": 3, "text": "from pvlib.temperature import sapm_cell"}
+   }
   },
   {
    "from": "https://github.com/pvlib/solposx",
@@ -1320,7 +1879,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "doc"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/solposx/tools.py", "line": 3, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/pvlib/twoaxistracking",
@@ -1334,7 +1899,12 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "dev", "extra": "doc"}
    ],
    "scope": "dev",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "no",
+    "names": ["pvlib"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/pybop-team/pybop",
@@ -1347,7 +1917,13 @@
    "evidence": [
     {"registry": "pypi", "name": "PyProBE-Data", "file": "pyproject.toml", "scope": "optional", "extra": "pyprobe"}
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "main",
+    "names": ["pyprobe"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "pybop/applications/utils.py", "line": 36, "text": "import pyprobe"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/powerplantmatching",
@@ -1361,7 +1937,13 @@
     {"registry": "pypi", "name": "entsoe-py", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["entsoe"]
+   "terms": ["entsoe"],
+   "import": {
+    "imported": "main",
+    "names": ["entsoe"],
+    "names_from": "source tree",
+    "evidence": {"file": "analysis/compare-with-entsoe-stats.py", "line": 14, "text": "from entsoe import EntsoePandasClient"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/PyPSA",
@@ -1375,7 +1957,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "dev", "extra": "dev"}
    ],
    "scope": "dev",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "pypsa/network/io.py", "line": 50, "text": "from pandapower.auxiliary import pandapowerNet"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/PyPSA",
@@ -1389,7 +1977,13 @@
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "optional", "extra": "tsam"},
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "dev", "extra": "docs"}
    ],
-   "scope": "optional"
+   "scope": "optional",
+   "import": {
+    "imported": "main",
+    "names": ["tsam"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "pypsa/clustering/temporal.py", "line": 657, "text": "import tsam  # noqa: PLC0415"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/pypsa-usa",
@@ -1402,7 +1996,13 @@
    "evidence": [
     {"registry": "pypi", "name": "tsam", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["tsam"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "workflow/scripts/prepare_network.py", "line": 248, "text": "import tsam.timeseriesaggregation as tsam"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/pypsa-usa",
@@ -1416,7 +2016,13 @@
     {"registry": "pypi", "name": "atlite", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["era5"]
+   "terms": ["era5"],
+   "import": {
+    "imported": "main",
+    "names": ["atlite"],
+    "names_from": "source tree",
+    "evidence": {"file": "workflow/scripts/build_clustered_population_layouts.py", "line": 6, "text": "import atlite"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/pypsa-usa",
@@ -1430,7 +2036,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "workflow/scripts/_helpers.py", "line": 12, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/pypsa/technology-data",
@@ -1445,7 +2057,12 @@
    ],
    "scope": "runtime",
    "cross_registry": "conda→pypi",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "no",
+    "names": ["pypsa"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/PyPSA/whobs-server",
@@ -1460,7 +2077,13 @@
    ],
    "scope": "runtime",
    "cross_registry": "conda→pypi",
-   "terms": ["era5"]
+   "terms": ["era5"],
+   "import": {
+    "imported": "main",
+    "names": ["atlite"],
+    "names_from": "source tree",
+    "evidence": {"file": "build_cutouts.py", "line": 1, "text": "import atlite"}
+   }
   },
   {
    "from": "https://github.com/PyPSA/whobs-server",
@@ -1475,7 +2098,13 @@
    ],
    "scope": "runtime",
    "cross_registry": "conda→pypi",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "server.py", "line": 37, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/qpv-research-group/rayflare",
@@ -1488,7 +2117,13 @@
    "evidence": [
     {"registry": "pypi", "name": "solcore", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["solcore"],
+    "names_from": "source tree",
+    "evidence": {"file": "rayflare/options.py", "line": 8, "text": "from solcore.state import State"}
+   }
   },
   {
    "from": "https://github.com/reegis/deflex",
@@ -1502,7 +2137,12 @@
     {"registry": "pypi", "name": "oemof", "file": "setup.py", "scope": "optional", "extra": "dummy"}
    ],
    "scope": "optional",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "no",
+    "names": ["oemof"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://github.com/reegis/deflex",
@@ -1516,7 +2156,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/deflex/scenario.py", "line": 21, "text": "from oemof import solph"}
+   }
   },
   {
    "from": "https://github.com/renewables-ninja/gsee",
@@ -1530,7 +2176,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/gsee/cec_tools.py", "line": 2, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/rl-institut/offgridders",
@@ -1544,7 +2196,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/G0_oemof_simulate.py", "line": 17, "text": "import oemof.solph as solph"}
+   }
   },
   {
    "from": "https://github.com/rte-antares-rpackage/antaresviz",
@@ -1557,7 +2215,17 @@
    "evidence": [
     {"registry": "cran", "name": "antaresRead", "file": "DESCRIPTION", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["antaresRead"],
+    "names_from": "DESCRIPTION",
+    "evidence": {
+     "file": "R/map.R",
+     "line": 1024,
+     "text": "tmp <- capture.output({cur_alias <- antaresRead::showAliases()})"
+    }
+   }
   },
   {
    "from": "https://github.com/ruifeng-tan/batterylife",
@@ -1570,7 +2238,13 @@
    "evidence": [
     {"registry": "pypi", "name": "BatteryML", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["batteryml", "bin"],
+    "names_from": "source tree",
+    "evidence": {"file": "preprocess_scripts.py", "line": 15, "text": "from batteryml import BatteryData, CycleData"}
+   }
   },
   {
    "from": "https://github.com/sandialabs/pvOps",
@@ -1584,7 +2258,13 @@
     {"registry": "pypi", "name": "pvanalytics", "file": "requirements.txt", "scope": "runtime"},
     {"registry": "pypi", "name": "pvanalytics", "file": "setup.py", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["pvanalytics"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvops/timeseries/preprocess.py", "line": 4, "text": "import pvanalytics"}
+   }
   },
   {
    "from": "https://github.com/sandialabs/pvOps",
@@ -1599,7 +2279,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvops/iv/simulator.py", "line": 12, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/sandialabs/WecOptTool",
@@ -1612,7 +2298,13 @@
    "evidence": [
     {"registry": "pypi", "name": "capytaine", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["capytaine"],
+    "names_from": "source tree",
+    "evidence": {"file": "wecopttool/core.py", "line": 71, "text": "import capytaine as cpy"}
+   }
   },
   {
    "from": "https://github.com/sanpen/veragrid",
@@ -1626,7 +2318,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "src/VeraGrid/Gui/DeviceEditors/GeneratorEditor/SolarPowerWizard/solar_power_wizzard.py", "line": 11, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/sanpen/veragrid",
@@ -1639,7 +2337,13 @@
    "evidence": [
     {"registry": "pypi", "name": "windpowerlib", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py",
+    "evidence": {"file": "src/VeraGrid/Gui/DeviceEditors/GeneratorEditor/WindPowerWizard/wind_power_wizzard.py", "line": 297, "text": "from windpowerlib import data as wt"}
+   }
   },
   {
    "from": "https://github.com/sesmg/sesmg",
@@ -1652,7 +2356,13 @@
    "evidence": [
     {"registry": "pypi", "name": "feedinlib", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["feedinlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "program_files/preprocessing/import_weather_data.py", "line": 5, "text": "from feedinlib.open_FRED import Weather, defaultdb"}
+   }
   },
   {
    "from": "https://github.com/sesmg/sesmg",
@@ -1666,7 +2376,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "program_files/postprocessing/create_results.py", "line": 9, "text": "from oemof import solph"}
+   }
   },
   {
    "from": "https://github.com/sesmg/sesmg",
@@ -1680,7 +2396,13 @@
     {"registry": "pypi", "name": "oemof.thermal", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.thermal"],
+    "names_from": "source tree",
+    "evidence": {"file": "program_files/preprocessing/components/Source.py", "line": 634, "text": "from oemof.thermal.solar_thermal_collector import flat_plate_precalc"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
@@ -1693,7 +2415,13 @@
    "evidence": [
     {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["InfrastructureSystems"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/HydroPowerSimulations.jl", "line": 89, "text": "import InfrastructureSystems as IS"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
@@ -1707,7 +2435,13 @@
     {"registry": "julia", "name": "PowerSimulations", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["sienna"]
+   "terms": ["sienna"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerSimulations"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/HydroPowerSimulations.jl", "line": 93, "text": "import PowerSimulations as PSI"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/hydropowersimulations.jl",
@@ -1721,7 +2455,13 @@
     {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["matpower", "sienna"]
+   "terms": ["matpower", "sienna"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerSystems"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/HydroPowerSimulations.jl", "line": 88, "text": "import PowerSystems as PSY"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/powersimulations.jl",
@@ -1735,7 +2475,13 @@
     {"registry": "julia", "name": "PowerModels", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["matpower", "powermodels"]
+   "terms": ["matpower", "powermodels"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerModels"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/PowerSimulations.jl", "line": 534, "text": "import PowerModels as PM"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/powersimulations.jl",
@@ -1748,7 +2494,13 @@
    "evidence": [
     {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["InfrastructureSystems"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/PowerSimulations.jl", "line": 467, "text": "import InfrastructureSystems as IS"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/powersimulations.jl",
@@ -1762,7 +2514,13 @@
     {"registry": "julia", "name": "PowerSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
    "scope": "runtime",
-   "terms": ["matpower", "sienna"]
+   "terms": ["matpower", "sienna"],
+   "import": {
+    "imported": "main",
+    "names": ["PowerSystems"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/PowerSimulations.jl", "line": 466, "text": "import PowerSystems as PSY"}
+   }
   },
   {
    "from": "https://github.com/sienna-platform/powersystems.jl",
@@ -1775,7 +2533,13 @@
    "evidence": [
     {"registry": "julia", "name": "InfrastructureSystems", "file": "Project.toml", "scope": "runtime", "uuid": true}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["InfrastructureSystems"],
+    "names_from": "Project.toml",
+    "evidence": {"file": "src/PowerSystems.jl", "line": 670, "text": "import InfrastructureSystems"}
+   }
   },
   {
    "from": "https://github.com/slacgismo/pv-system-profiler",
@@ -1788,7 +2552,13 @@
    "evidence": [
     {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["anomalydetector", "pvsystemprofiler", "sdt_dask", "solardatatools"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvsystemprofiler/estimator.py", "line": 11, "text": "from solardatatools.solar_noon import energy_com, avg_sunrise_sunset"}
+   }
   },
   {
    "from": "https://github.com/slacgismo/StatisticalClearSky",
@@ -1801,7 +2571,13 @@
    "evidence": [
     {"registry": "pypi", "name": "solar-data-tools", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["anomalydetector", "pvsystemprofiler", "sdt_dask", "solardatatools"],
+    "names_from": "source tree",
+    "evidence": {"file": "statistical_clear_sky/algorithm/initialization/weight_setting.py", "line": 23, "text": "from solardatatools.clear_day_detection import find_clear_days"}
+   }
   },
   {
    "from": "https://github.com/SolarArbiter/solarforecastarbiter-core",
@@ -1816,7 +2592,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "setup.py", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "solarforecastarbiter/pvmodel.py", "line": 19, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/stefae/pvforecast",
@@ -1830,7 +2612,13 @@
     {"registry": "pypi", "name": "entsoe-py", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["entsoe"]
+   "terms": ["entsoe"],
+   "import": {
+    "imported": "main",
+    "names": ["entsoe"],
+    "names_from": "source tree",
+    "evidence": {"file": "PVForecast/entsoe.py", "line": 36, "text": "from entsoe import EntsoePandasClient"}
+   }
   },
   {
    "from": "https://github.com/stefae/pvforecast",
@@ -1844,7 +2632,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "PVForecast/pvmodel.py", "line": 21, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/sunpower/pvfactors",
@@ -1858,7 +2652,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvfactors/geometry/base.py", "line": 14, "text": "from pvlib.tools import cosd, sind"}
+   }
   },
   {
    "from": "https://github.com/SunPower/PVMismatch",
@@ -1872,7 +2672,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pvmismatch/contrib/gen_coeffs/__init__.py", "line": 5, "text": "from pvlib.pvsystem import sapm"}
+   }
   },
   {
    "from": "https://github.com/transition-zero/tza-google-cfe",
@@ -1886,7 +2692,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "main.py", "line": 5, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/tum-ens/entise",
@@ -1900,7 +2712,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "entise/methods/auxiliary/solar/strategies.py", "line": 3, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/tum-ens/entise",
@@ -1913,7 +2731,13 @@
    "evidence": [
     {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py",
+    "evidence": {"file": "entise/methods/wind/wplib.py", "line": 4, "text": "from windpowerlib import ModelChain, WindTurbine"}
+   }
   },
   {
    "from": "https://github.com/tum-ens/hamlet",
@@ -1927,7 +2751,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "hamlet/analyzer/grids/grid_data_processor.py", "line": 3, "text": "import pandapower as pp"}
+   }
   },
   {
    "from": "https://github.com/tum-ens/hamlet",
@@ -1941,7 +2771,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "hamlet/creator/agents/agents.py", "line": 26, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/tum-ens/hamlet",
@@ -1954,7 +2790,13 @@
    "evidence": [
     {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py",
+    "evidence": {"file": "hamlet/creator/agents/agents.py", "line": 29, "text": "from windpowerlib import ModelChain, WindTurbine"}
+   }
   },
   {
    "from": "https://github.com/tumftm/revol-e-tion",
@@ -1968,7 +2810,13 @@
     {"registry": "pypi", "name": "oemof.solph", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["oemof"]
+   "terms": ["oemof"],
+   "import": {
+    "imported": "main",
+    "names": ["oemof.solph"],
+    "names_from": "source tree",
+    "evidence": {"file": "revoletion/run.py", "line": 20, "text": "from oemof import solph as solph"}
+   }
   },
   {
    "from": "https://github.com/tumftm/revol-e-tion",
@@ -1982,7 +2830,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "revoletion/data_manager.py", "line": 13, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://github.com/tumftm/revol-e-tion",
@@ -1996,7 +2850,13 @@
     {"registry": "pypi", "name": "pypsa", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pypsa"]
+   "terms": ["pypsa"],
+   "import": {
+    "imported": "main",
+    "names": ["pypsa"],
+    "names_from": "source tree",
+    "evidence": {"file": "revoletion/optimization/pypsa_backend/_pypsa_energy_system_constructor.py", "line": 7, "text": "import pypsa"}
+   }
   },
   {
    "from": "https://github.com/tumftm/revol-e-tion",
@@ -2009,7 +2869,13 @@
    "evidence": [
     {"registry": "pypi", "name": "windpowerlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["windpowerlib"],
+    "names_from": "setup.py",
+    "evidence": {"file": "revoletion/blocks/blocks.py", "line": 13, "text": "import windpowerlib"}
+   }
   },
   {
    "from": "https://github.com/wouterpeere/GHEtool",
@@ -2023,7 +2889,13 @@
     {"registry": "pypi", "name": "pygfunction", "file": "requirements.txt", "scope": "runtime"},
     {"registry": "pypi", "name": "pygfunction", "file": "setup.cfg", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["pygfunction"],
+    "names_from": "source tree",
+    "evidence": {"file": "Articles/IEA_HPT_magazine_2023/IEA_HPT_magazine.py", "line": 10, "text": "import pygfunction as gt"}
+   }
   },
   {
    "from": "https://gitlab.com/diw-evu/oet/openenergytracker",
@@ -2036,7 +2908,13 @@
    "evidence": [
     {"registry": "pypi", "name": "open_mastr", "file": "requirements_offline.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["open_mastr"],
+    "names_from": "source tree",
+    "evidence": {"file": "mastr/1_mastr_full_download.py", "line": 10, "text": "from open_mastr import Mastr"}
+   }
   },
   {
    "from": "https://gitlab.com/dlr-ve/esy/amiris/amiris-py",
@@ -2049,7 +2927,13 @@
    "evidence": [
     {"registry": "pypi", "name": "fameio", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["fameio"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "src/amirispy/scripts/subcommands/batch.py", "line": 13, "text": "from fameio.input import InputError"}
+   }
   },
   {
    "from": "https://gitlab.com/elenia1/elenia-energy-library",
@@ -2063,7 +2947,13 @@
     {"registry": "pypi", "name": "pandapower", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "main",
+    "names": ["pandapower"],
+    "names_from": "source tree",
+    "evidence": {"file": "eelib/core/grid/pandapower/pandapower_model.py", "line": 21, "text": "import pandapower as pp"}
+   }
   },
   {
    "from": "https://gitlab.com/elenia1/elenia-energy-library",
@@ -2076,7 +2966,13 @@
    "evidence": [
     {"registry": "pypi", "name": "simbench", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["simbench"],
+    "names_from": "source tree",
+    "evidence": {"file": "eelib/utils/simulation_setup/helper_create_grid.py", "line": 15, "text": "import simbench as sb"}
+   }
   },
   {
    "from": "https://gitlab.com/elenia1/elenia-energy-library",
@@ -2090,7 +2986,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "requirements.txt", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "eelib/core/devices/pv/pv_lib_model.py", "line": 26, "text": "from pvlib import iotools, pvsystem"}
+   }
   },
   {
    "from": "https://gitlab.com/elenia1/elenia-energy-library",
@@ -2103,7 +3005,13 @@
    "evidence": [
     {"registry": "pypi", "name": "mosaik", "file": "requirements.txt", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["mosaik"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "eelib/data/dataclass/grid_info.py", "line": 22, "text": "from mosaik.scenario import Entity"}
+   }
   },
   {
    "from": "https://gitlab.com/mosaik/mosaik",
@@ -2117,7 +3025,12 @@
     {"registry": "pypi", "name": "pandapower", "file": "pyproject.toml", "scope": "dev"}
    ],
    "scope": "dev",
-   "terms": ["pandapower"]
+   "terms": ["pandapower"],
+   "import": {
+    "imported": "no",
+    "names": ["pandapower"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://gitlab.com/mosaik/mosaik",
@@ -2130,7 +3043,12 @@
    "evidence": [
     {"registry": "pypi", "name": "simbench", "file": "pyproject.toml", "scope": "dev"}
    ],
-   "scope": "dev"
+   "scope": "dev",
+   "import": {
+    "imported": "no",
+    "names": ["simbench"],
+    "names_from": "source tree"
+   }
   },
   {
    "from": "https://gitlab.com/sunpeek/sunpeek",
@@ -2144,7 +3062,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "sunpeek/components/iam_methods.py", "line": 16, "text": "import pvlib"}
+   }
   },
   {
    "from": "https://gitlab.uliege.be/deal-public/pase",
@@ -2161,7 +3085,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "pase/ENVIRONMENT/light.py", "line": 14, "text": "import pvlib.solarposition as pvlibSP"}
+   }
   },
   {
    "from": "https://gitlab.windenergy.dtu.dk/sys/windgym",
@@ -2174,7 +3104,13 @@
    "evidence": [
     {"registry": "pypi", "name": "wetb", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["wetb"],
+    "names_from": "pyproject.toml",
+    "evidence": {"file": "WindGym/agent_eval.py", "line": 8, "text": "from wetb.gtsdf import ("}
+   }
   },
   {
    "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake",
@@ -2188,7 +3124,13 @@
     {"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}
    ],
    "scope": "runtime",
-   "terms": ["pvlib"]
+   "terms": ["pvlib"],
+   "import": {
+    "imported": "main",
+    "names": ["pvlib"],
+    "names_from": "source tree",
+    "evidence": {"file": "py_wake/shadow_models/solar_position.py", "line": 89, "text": "from pvlib.solarposition import get_solarposition"}
+   }
   },
   {
    "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake",
@@ -2201,7 +3143,12 @@
    "evidence": [
     {"registry": "pypi", "name": "topfarm", "file": "pyproject.toml", "scope": "dev", "extra": "docs"}
    ],
-   "scope": "dev"
+   "scope": "dev",
+   "import": {
+    "imported": "no",
+    "names": ["topfarm"],
+    "names_from": "pyproject.toml"
+   }
   },
   {
    "from": "https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2",
@@ -2214,7 +3161,13 @@
    "evidence": [
     {"registry": "pypi", "name": "py-wake", "file": "pyproject.toml", "scope": "runtime"}
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": ["py_wake"],
+    "names_from": "source tree",
+    "evidence": {"file": "topfarm/wind_farm_cluster.py", "line": 13, "text": "from py_wake.wind_turbines.power_ct_functions import SimpleYawModel, PowerCtTabular"}
+   }
   }
  ]
 }

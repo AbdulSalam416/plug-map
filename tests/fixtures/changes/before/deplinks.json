@@ -16,7 +16,19 @@
      "scope": "runtime"
     }
    ],
-   "scope": "runtime"
+   "scope": "runtime",
+   "import": {
+    "imported": "main",
+    "names": [
+     "pvlib"
+    ],
+    "names_from": "source tree",
+    "evidence": {
+     "file": "pypsa/io.py",
+     "line": 12,
+     "text": "import pvlib"
+    }
+   }
   },
   {
    "from": "https://github.com/pvlib/pvlib-python",
@@ -34,7 +46,14 @@
      "scope": "dev"
     }
    ],
-   "scope": "dev"
+   "scope": "dev",
+   "import": {
+    "imported": "no",
+    "names": [
+     "pypsa"
+    ],
+    "names_from": "source tree"
+   }
   }
  ]
 }

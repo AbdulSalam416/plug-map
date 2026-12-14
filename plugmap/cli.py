@@ -76,6 +76,8 @@ def _report_links(found, vocab):
     print("  by scope: " + ", ".join(f"{k} {v}" for k, v in s["by_scope"].items()))
     print(f"  {s['with_terms']} also match a vocabulary term ({s['with_ecosystem_terms']} an ecosystem term); "
           f"{s['shared_name']} go to a name more than one tool declares")
+    print("  imported by the dependent: " + "; ".join(
+        f"{scope} " + ", ".join(f"{k} {n}" for k, n in sorted(c.items())) for scope, c in s["imported"].items() if c))
 
 
 def cmd_changes(a):

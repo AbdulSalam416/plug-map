@@ -75,8 +75,8 @@ items:
       url: https://github.com/open-pv/website/blob/106496a4fc72d29be9bcf4a588bc4c2dfbe299fe/src/features/simulation/core/main.js#L1
   stated: correct
   fit: fits
-  import_ok: null
-  reason: '@openpv/simshady in package.json dependencies; imported in src/features/simulation/core/main.js:1 (ShadingScene)'
+  import_ok: true
+  reason: '@openpv/simshady in package.json dependencies; imported in src/features/simulation/core/main.js:1 (ShadingScene). Import: right, main; src/features/simulation/core/main.js:1 is an import of @openpv/simshady.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -113,8 +113,8 @@ items:
       url: https://github.com/slacgismo/StatisticalClearSky/blob/f827df9688f761a37dc190a4b65eeb534e6650e9/statistical_clear_sky/algorithm/initialization/weight_setting.py#L23
   stated: correct
   fit: fits
-  import_ok: null
-  reason: solar-data-tools in requirements.txt; imported in statistical_clear_sky/algorithm/initialization/weight_setting.py:23
+  import_ok: true
+  reason: 'solar-data-tools in requirements.txt; imported in statistical_clear_sky/algorithm/initialization/weight_setting.py:23. Import: right, main; weight_setting.py:23 imports solardatatools (also algorithm/plot/plot_mixin.py:8).'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -163,8 +163,8 @@ items:
       url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/pvanalytics/metrics.py#L3
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib in pyproject dependencies; imported in pvanalytics/metrics.py:3 and system.py:7
+  import_ok: true
+  reason: 'pvlib in pyproject dependencies; imported in pvanalytics/metrics.py:3 and system.py:7. Import: right, main; pvanalytics/metrics.py:3 imports pvlib.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -198,8 +198,8 @@ items:
       url: https://gitlab.windenergy.dtu.dk/sys/windgym/-/blob/b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70/WindGym/agent_eval.py#L8
   stated: correct
   fit: fits
-  import_ok: null
-  reason: wetb in pyproject dependencies; imported in WindGym/core/derating.py:40 (HTCFile) and evaluation/hawc2_loads.py:14
+  import_ok: true
+  reason: 'wetb in pyproject dependencies; imported in WindGym/core/derating.py:40 (HTCFile) and evaluation/hawc2_loads.py:14. Import: right, main; WindGym/agent_eval.py:8 imports wetb.gtsdf (package code; also core/derating.py:40).'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -235,8 +235,8 @@ items:
       url: https://github.com/tumftm/revol-e-tion/blob/02c3c6fa5095277329f715eecbd8a2a53762172d/revoletion/run.py#L20
   stated: correct
   fit: fits
-  import_ok: null
-  reason: oemof.solph==0.6.3 in pyproject dependencies; imported in revoletion/run.py:20 and optimization/constraints.py:6
+  import_ok: true
+  reason: 'oemof.solph==0.6.3 in pyproject dependencies; imported in revoletion/run.py:20 and optimization/constraints.py:6. Import: right, main; revoletion/run.py:20 `from oemof import solph` is oemof-solph''s.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -276,8 +276,8 @@ items:
       url: https://github.com/wouterpeere/GHEtool/blob/2dd430248ce64ac55df3a282afc7678469330c43/Articles/IEA_HPT_magazine_2023/IEA_HPT_magazine.py#L10
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pygfunction in requirements.txt and setup.cfg; imported in GHEtool/Borefield.py:14
+  import_ok: true
+  reason: 'pygfunction in requirements.txt and setup.cfg; imported in GHEtool/Borefield.py:14. Import: right, main; the evidence, Articles/IEA_HPT_magazine_2023/IEA_HPT_magazine.py:10, is an article script the code reader counts as main, but GHEtool/Borefield.py:14 imports pygfunction too.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -311,8 +311,8 @@ items:
       url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/hopp/simulation/technologies/wind/floris.py#L7
   stated: correct
   fit: fits
-  import_ok: null
-  reason: floris==4.3 in pyproject dependencies; imported in hopp/simulation/technologies/wind/floris.py:7
+  import_ok: true
+  reason: 'floris==4.3 in pyproject dependencies; imported in hopp/simulation/technologies/wind/floris.py:7. Import: right, main; hopp/simulation/technologies/wind/floris.py:7 imports floris.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -348,8 +348,8 @@ items:
       url: https://github.com/mtress/mtress/blob/ef94fdf4ed543a5f905cd03d8f58a966753f0503/src/mtress/_oemof_storage_multiplexer.py#L13
   stated: correct
   fit: fits
-  import_ok: null
-  reason: oemof.solph in pyproject dependencies; imported throughout src/mtress (e.g. _solph_model.py:15)
+  import_ok: true
+  reason: 'oemof.solph in pyproject dependencies; imported throughout src/mtress (e.g. _solph_model.py:15). Import: right, main; src/mtress/_oemof_storage_multiplexer.py:13 imports oemof.solph.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -385,8 +385,8 @@ items:
       url: https://github.com/sunpower/pvfactors/blob/21d48655ce6acd3ab1955f98212cbdd3e3cc8351/pvfactors/geometry/base.py#L14
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib in requirements.txt; imported in pvfactors/geometry/pvrow.py:10 and irradiance/models.py:3
+  import_ok: true
+  reason: 'pvlib in requirements.txt; imported in pvfactors/geometry/pvrow.py:10 and irradiance/models.py:3. Import: right, main; pvfactors/geometry/base.py:14 imports pvlib.tools.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -415,8 +415,8 @@ items:
     names_from: setup.py
   stated: correct
   fit: 'no'
-  import_ok: null
-  reason: windpowerlib is in install_requires of the oemof meta-package, whose code is only a CLI stub (src/oemof/cli.py); nothing imports windpowerlib. It installs the library for users rather than using it
+  import_ok: true
+  reason: 'windpowerlib is in install_requires of the oemof meta-package, whose code is only a CLI stub (src/oemof/cli.py); nothing imports windpowerlib. It installs the library for users rather than using it. Import: right, no; no windpowerlib import anywhere in the clone (the package is src/oemof/cli.py and __main__.py).'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -450,8 +450,8 @@ items:
       url: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2/-/blob/fdc275bf351e991432010f716e0ba77e0314398b/topfarm/wind_farm_cluster.py#L13
   stated: correct
   fit: fits
-  import_ok: null
-  reason: py-wake in pyproject dependencies; imported in topfarm/wind_farm_cluster.py:13-15
+  import_ok: true
+  reason: 'py-wake in pyproject dependencies; imported in topfarm/wind_farm_cluster.py:13-15. Import: right, main; topfarm/wind_farm_cluster.py:13 imports py_wake.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -485,8 +485,8 @@ items:
       url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/hopp/simulation/technologies/clustering.py#L6
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pysolar in pyproject dependencies; imported in hopp/simulation/technologies/layout/shadow_flicker.py:11 and clustering.py:6
+  import_ok: true
+  reason: 'pysolar in pyproject dependencies; imported in hopp/simulation/technologies/layout/shadow_flicker.py:11 and clustering.py:6. Import: right, main; hopp/simulation/technologies/clustering.py:6 imports pysolar.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -522,8 +522,8 @@ items:
       url: https://gitlab.com/elenia1/elenia-energy-library/-/blob/785ce905e892a099606ff77bb1053ad6dcad195a/eelib/core/devices/pv/pv_lib_model.py#L26
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib==0.10.2 in requirements.txt; imported in eelib/core/devices/pv/pv_lib_model.py:26-28
+  import_ok: true
+  reason: 'pvlib==0.10.2 in requirements.txt; imported in eelib/core/devices/pv/pv_lib_model.py:26-28. Import: right, main; eelib/core/devices/pv/pv_lib_model.py:26 imports pvlib.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -559,8 +559,8 @@ items:
       url: https://github.com/sesmg/sesmg/blob/8f1344d5112452661fab48cf7443d2c71c092747/program_files/preprocessing/components/Source.py#L634
   stated: correct
   fit: fits
-  import_ok: null
-  reason: oemof.thermal pinned to an oemof-thermal release archive in requirements.txt; imported in program_files/preprocessing/components/Storage.py:194
+  import_ok: true
+  reason: 'oemof.thermal pinned to an oemof-thermal release archive in requirements.txt; imported in program_files/preprocessing/components/Storage.py:194. Import: right, main; program_files/preprocessing/components/Source.py:634 imports oemof.thermal.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -596,8 +596,8 @@ items:
       url: https://github.com/PyPSA/powerplantmatching/blob/2889ad9d1754a7ee4368b9282d7af835bf572ca2/analysis/compare-with-entsoe-stats.py#L14
   stated: correct
   fit: fits
-  import_ok: null
-  reason: entsoe-py in pyproject dependencies; imported in powerplantmatching/data.py:15
+  import_ok: true
+  reason: 'entsoe-py in pyproject dependencies; imported in powerplantmatching/data.py:15. Import: right, main; the evidence, analysis/compare-with-entsoe-stats.py:14, is an analysis script the code reader counts as main, but powerplantmatching/data.py:15 imports entsoe too.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -633,8 +633,8 @@ items:
       url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/pvcompare/era5.py#L5
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib in setup.py install_requires; imported in pvcompare/pv_feedin.py:14 and era5.py:5
+  import_ok: true
+  reason: 'pvlib in setup.py install_requires; imported in pvcompare/pv_feedin.py:14 and era5.py:5. Import: right, main; pvcompare/era5.py:5 imports pvlib.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -676,8 +676,8 @@ items:
       url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/clustering/temporal.py#L657
   stated: correct
   fit: fits
-  import_ok: null
-  reason: tsam in the tsam extra; imported lazily in main code, pypsa/clustering/temporal.py:657
+  import_ok: true
+  reason: 'tsam in the tsam extra; imported lazily in main code, pypsa/clustering/temporal.py:657. Import: right, main; lazy import of tsam at pypsa/clustering/temporal.py:657.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -712,8 +712,8 @@ items:
       url: https://github.com/pybop-team/pybop/blob/87f1bd566587249ce02fb3d6c84115c33400c276/pybop/applications/utils.py#L36
   stated: correct
   fit: fits
-  import_ok: null
-  reason: PyProBE-Data in the pyprobe extra; imported in pybop/pybamm/synthetic_utils.py:391 and applications/utils.py:36
+  import_ok: true
+  reason: 'PyProBE-Data in the pyprobe extra; imported in pybop/pybamm/synthetic_utils.py:391 and applications/utils.py:36. Import: right, main; pybop/applications/utils.py:36 imports pyprobe, the package of PyProBE-Data.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -748,8 +748,8 @@ items:
       url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/reVX/exclusions/turbine_flicker/turbine_flicker.py#L771
   stated: correct
   fit: fits
-  import_ok: null
-  reason: HOPP in the flicker extra; imported in reVX/exclusions/turbine_flicker/turbine_flicker.py:771
+  import_ok: true
+  reason: 'HOPP in the flicker extra; imported in reVX/exclusions/turbine_flicker/turbine_flicker.py:771. Import: right, main; reVX/exclusions/turbine_flicker/turbine_flicker.py:771 imports hopp.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -786,8 +786,8 @@ items:
       url: https://github.com/pvcaptest/pvcaptest/blob/1057e83129d080d4f3b9229386f6163c9f024b65/src/captest/calcparams.py#L17
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib in the optional extra; imported in src/captest/calcparams.py:17 and clearsky.py:15
+  import_ok: true
+  reason: 'pvlib in the optional extra; imported in src/captest/calcparams.py:17 and clearsky.py:15. Import: right, main; src/captest/calcparams.py:17 imports pvlib.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -831,8 +831,8 @@ items:
       url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/assume/scenario/oeds/infrastructure.py#L12
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib in the oeds extra (and test); imported in assume/scenario/oeds/infrastructure.py:12-14
+  import_ok: true
+  reason: 'pvlib in the oeds extra (and test); imported in assume/scenario/oeds/infrastructure.py:12-14. Import: right, main; assume/scenario/oeds/infrastructure.py:12 imports pvlib.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -876,8 +876,8 @@ items:
       url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/sustaingym/envs/building/utils.py#L36
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pvlib in the all/building extras; imported in sustaingym/envs/building/utils.py:36
+  import_ok: true
+  reason: 'pvlib in the all/building extras; imported in sustaingym/envs/building/utils.py:36. Import: right, main; sustaingym/envs/building/utils.py:36 imports pvlib.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -919,8 +919,8 @@ items:
       url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/flixopt/transform_accessor.py#L23
   stated: correct
   fit: fits
-  import_ok: null
-  reason: tsam in the full extra; imported in flixopt/transform_accessor.py:23 and clustering/__init__.py:9
+  import_ok: true
+  reason: 'tsam in the full extra; imported in flixopt/transform_accessor.py:23 and clustering/__init__.py:9. Import: right, main; flixopt/transform_accessor.py:23 imports tsam.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -952,8 +952,8 @@ items:
     names_from: source tree
   stated: correct
   fit: 'no'
-  import_ok: null
-  reason: '"oemof" is listed only in an extra called dummy; it resolves to the oemof meta-package (no library code of its own). deflex''s imports (from oemof import solph, oemof.network) come from oemof.solph and oemof.network, which it declares separately'
+  import_ok: true
+  reason: '"oemof" is listed only in an extra called dummy; it resolves to the oemof meta-package (no library code of its own). deflex''s imports (from oemof import solph, oemof.network) come from oemof.solph and oemof.network, which it declares separately. Import: right, no; deflex''s oemof imports (postprocessing/basic.py:21 solph, scenario.py:22 oemof.network, tools/logger.py:3 oemof.tools) belong to other oemof distributions; the meta-package has only cli and __main__.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -997,8 +997,8 @@ items:
       url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/assume/common/grid_utils.py#L10
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pypsa in the network extra (and the docs conda env); imported in assume/common/grid_utils.py:10 and scenario/loader_pypsa.py:8
+  import_ok: true
+  reason: 'pypsa in the network extra (and the docs conda env); imported in assume/common/grid_utils.py:10 and scenario/loader_pypsa.py:8. Import: right, main; assume/common/grid_utils.py:10 imports pypsa.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -1035,8 +1035,8 @@ items:
       url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/andes/interop/pandapower.py#L598
   stated: correct
   fit: fits
-  import_ok: null
-  reason: pandapower in the interop extra; lazily imported in andes/shared.py:102 and used by andes/interop/pandapower.py
+  import_ok: true
+  reason: 'pandapower in the interop extra; lazily imported in andes/shared.py:102 and used by andes/interop/pandapower.py. Import: right, main; andes/interop/pandapower.py:598 imports pandapower.pypower.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -1072,8 +1072,8 @@ items:
       url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/examples/time_series_aggragation/invest_optimize_all_technologies_using_mp_and_tsam.py#L91
   stated: correct
   fit: partly
-  import_ok: null
-  reason: tsam in the dev dependency group; imported only in examples and tutorials (e.g. tutorials/advanced/time_index/timeindex_2_typical_periods.py:9), not in src
+  import_ok: true
+  reason: 'tsam in the dev dependency group; imported only in examples and tutorials (e.g. tutorials/advanced/time_index/timeindex_2_typical_periods.py:9), not in src. Import: right, examples_or_tests; examples/time_series_aggragation/invest_optimize_all_technologies_using_mp_and_tsam.py:91 imports tsam, nothing in src/ does.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -1102,8 +1102,8 @@ items:
     names_from: source tree
   stated: correct
   fit: 'no'
-  import_ok: null
-  reason: simbench in the tutorial dependency group; no import in the scanned sources (tutorial notebooks, if any, are not in the clone)
+  import_ok: true
+  reason: 'simbench in the tutorial dependency group; no import in the scanned sources (tutorial notebooks, if any, are not in the clone). Import: right, no; no simbench import in the clone.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -1134,8 +1134,8 @@ items:
     names_from: source tree
   stated: correct
   fit: partly
-  import_ok: null
-  reason: pandapower in the tutorial dependency group; not imported directly, but the tutorial scenarios (docs/tutorials/code/scenario_1.py:13) run the mosaik_components.pandapower simulator
+  import_ok: true
+  reason: 'pandapower in the tutorial dependency group; not imported directly, but the tutorial scenarios (docs/tutorials/code/scenario_1.py:13) run the mosaik_components.pandapower simulator. Import: right, no; no pandapower import statement; the tutorials name mosaik_components.pandapower as a string (docs/tutorials/code/scenario_1.py:13).'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)
@@ -1167,8 +1167,8 @@ items:
     names_from: source tree
   stated: correct
   fit: 'no'
-  import_ok: null
-  reason: pvlib in the doc extra; only an intersphinx entry in docs/source/conf.py:76, no import in the scanned sources
+  import_ok: true
+  reason: 'pvlib in the doc extra; only an intersphinx entry in docs/source/conf.py:76, no import in the scanned sources. Import: right, no; pvlib appears only as an intersphinx entry in docs/source/conf.py:76.'
   checked_by: agent
   confirmed_by: null
   carried_from: previous sample (tests/accuracy at b21ba7e)

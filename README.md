@@ -4,7 +4,7 @@
 
 Plug Map goes through the [OpenSustain.tech](https://opensustain.tech) catalog one category at a time. For each tool it records which data formats, protocols, standards, data sources and code ecosystems the tool **reads**, **writes**, **speaks** or **pulls**. Every record is a *claim* with evidence: the file and line of code, the dependency it declares, or the README sentence it came from. Plug Map shows shared formats, not verified compatibility.
 
-The result is a dataset (`data/claims/*.jsonl`) and a static website (`site/`) for browsing it: categories, a tool's plugs, and which tools sit upstream or downstream of it.
+The result is a dataset (`data/claims/*.jsonl`) and a static website (`site/`) for browsing it: categories, a tool's plugs, which tools sit upstream or downstream of it, a page per format or standard, and tools that read one format and write another.
 
 The first three catalog categories are mapped and included: Renewable Energy, Energy Systems and Energy Storage. That is 520 tools and about 3,200 claims.
 

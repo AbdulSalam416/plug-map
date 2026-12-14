@@ -15,6 +15,8 @@ GitHub applies a form's labels only if they exist in the repository, so create `
 
 The site builds links from `repo` in `site/data/index.json` (set as `repo:` in `config/categories.yml`; see [claims.md](claims.md)). When `repo` is `null`, the site shows no correction links.
 
+Every claim on a tool page, and every claim row on a term page, has a "Report a problem" link to the wrong-claim form; each tool page has a "Report a missing plug" link to the missing-plug form with the tool filled in. They open in a new tab, and the wording says that they open an issue for a maintainer to review, not a change to the map.
+
 ```
 {repo}/issues/new?template=wrong-claim.yml&title=…&tool=…&term=…&role=…&evidence=…&commit=…
 {repo}/issues/new?template=missing-plug.yml&title=…&tool=…&term=…&location=…

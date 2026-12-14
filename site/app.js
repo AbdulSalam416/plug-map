@@ -4,13 +4,14 @@
  *   data/index.json        categories, vocabulary, layers, proposals, method counts
  *   data/<slug>.json       one per mapped category: { category, tools: [...] }
  *   data/links.json        every link between tools, tiered (plugmap/links.py; format in docs/claims.md)
+ *   data/converters.json   tools that read one format and write another (plugmap/converters.py; same doc)
  *
  * Tool keys:  n name, u repo URL, c category, sc sub-category, st stars, a last commit date,
  *             d description, k commit hash read, p Package-URL, pb how the PURL was derived,
  *             cl claims: [{ i term id, r role, m method, e evidence, f file, l line, n count,
  *                           x where a code call was found when not in main code: tests | examples }]
  *
- * Routes:  #/  ·  #/category/<slug>  ·  #/tool/<host/owner/repo>  ·  #/vocabulary  ·  #/about
+ * Routes:  #/  ·  #/category/<slug>  ·  #/tool/<host/owner/repo>  ·  #/term/<term id>  ·  #/converters  ·  #/vocabulary  ·  #/about
  *
  * All text from the data (descriptions, README quotes, code lines) is inserted as text nodes,
  * never as HTML, because it comes from third-party repositories.
@@ -21,6 +22,9 @@
   var main = document.getElementById('main');
   var D = null;          // prepared data
   var catState = {};     // per-category UI state: { sub, q, limit }
+  var convQ = '';        // filter on the converters page
+  var lookupQ = '';      // the home page lookup, kept while browsing
+  var lookupItems = null;
   var PAGE = 30;
 
   // ---------- tiny DOM helper ----------
@@ -106,15 +110,23 @@
   }
   // In rows, a mark sits in a slot as wide as a wide tile, so the names after it line up.
   function slot(k, size) { return h('span', { class: 'mark-slot' + (size ? ' mark-slot--' + size : '') }, mark(k, size)); }
-  // A term's name with its mark in front, for rows and lists.
+  // A term's name with its mark in front, for rows and lists. The name links to the term's page.
   function termName(k, size, nameAttrs) {
-    return h('span', { class: 'term-name' }, slot(k, size), h('span', nameAttrs || null, D.V[k].l));
+    return h('span', { class: 'term-name' }, slot(k, size), termLink(k, nameAttrs));
   }
+  function termLink(k, attrs) {
+    var a = Object.assign({}, attrs || {}, { href: termHref(k) });
+    a['class'] = 'term-link' + (a['class'] ? ' ' + a['class'] : '');
+    return h('a', a, D.V[k].l);
+  }
+  var KIND_NAME = { format: 'format', protocol: 'protocol', standard: 'standard', source: 'data source', ecosystem: 'ecosystem', generic: 'general' };
 
   // ---------- routing ----------
   function toolKey(t) { return t.u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
   function toolHref(t) { return '#/tool/' + encodeURIComponent(toolKey(t)); }
   function catHref(slug) { return '#/category/' + slug; }
+  function termHref(k) { return '#/term/' + encodeURIComponent(k); }
+  function decode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
 
   function route() {
     var hash = location.hash.replace(/^#\/?/, '');
@@ -127,8 +139,12 @@
       renderCategory(D.catBySlug[parts[1]]);
     } else if (view === 'tool' && D.byKey[decodeURIComponent(parts.slice(1).join('/'))]) {
       renderTool(D.byKey[decodeURIComponent(parts.slice(1).join('/'))]);
+    } else if (view === 'term') {
+      renderTerm(decode(parts.slice(1).join('/')));
     } else if (view === 'vocabulary') {
       renderVocab();
+    } else if (view === 'converters') {
+      renderConverters();
     } else if (view === 'about') {
       renderAbout();
     } else {
@@ -137,7 +153,7 @@
     window.scrollTo(0, 0);
   }
   function setNav(view) {
-    var current = view === 'vocabulary' || view === 'about' ? view : 'catalog';
+    var current = view === 'vocabulary' || view === 'about' || view === 'converters' ? view : view === 'term' ? 'vocabulary' : 'catalog';
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
       if (a.getAttribute('data-nav') === current) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
     });
@@ -152,7 +168,7 @@
   }
 
   // ---------- data preparation ----------
-  function prep(index, catFiles, linkFile) {
+  function prep(index, catFiles, linkFile, convFile) {
     var V = index.vocab;
     var spec = function (k) { return V[k] && V[k].k !== 'generic'; };
     var tools = [];
@@ -171,6 +187,11 @@
           if (c.m === 'code' && !c.x && c.r === 'writes') { t.writes.add(c.i); }
         }
       });
+    });
+    // Every claim about each term, with its tool and its position in the tool's `cl`.
+    var byTerm = {};
+    tools.forEach(function (t) {
+      t.cl.forEach(function (c, ci) { if (V[c.i]) { (byTerm[c.i] = byTerm[c.i] || []).push({ t: t, c: c, ci: ci }); } });
     });
     var N = tools.length, df = {}, anyCount = {};
     tools.forEach(function (t) {
@@ -191,14 +212,26 @@
       (linkFile.links[id] || []).forEach(function (row) {
         var w = ends[row[0]], r = ends[row[1]];
         if (!w || !r) { return; }
-        var l = { w: w, r: r, tier: id, rank: rank, terms: row[2].map(function (v) { return { k: v[0], wc: v[1], rc: v[2], shared: v[3] || [] }; }) };
+        var l = { w: w, r: r, tier: id, rank: rank, terms: (row[2] || []).map(function (v) { return { k: v[0], wc: v[1], rc: v[2], shared: v[3] || [] }; }) };
         links.push(l); w.down.push(l); r.up.push(l);
       });
+    });
+    // Converters, also from Python (plugmap/converters.py): { a from term, b to term, items: [{ t tool, rc read claim, wc write claim }] }.
+    var conv = [], convFrom = {}, convTo = {};
+    var convTools = convFile.tools.map(function (k) { return byKey[k]; });
+    convFile.pairs.forEach(function (row) {
+      if (!V[row[0]] || !V[row[1]]) { return; }
+      var p = { a: row[0], b: row[1], items: row[2].map(function (v) { return { t: convTools[v[0]], rc: v[1], wc: v[2] }; })
+        .filter(function (it) { return it.t && it.t.cl[it.rc] && it.t.cl[it.wc]; }) };
+      if (!p.items.length) { return; }
+      conv.push(p);
+      (convFrom[p.a] = convFrom[p.a] || []).push(p);
+      (convTo[p.b] = convTo[p.b] || []).push(p);
     });
     var layerTitle = {};
     (index.layers || []).forEach(function (l) { layerTitle[l.id] = l.id === 'core' ? 'core' : l.title.toLowerCase(); });
     return { raw: index, V: V, spec: spec, sem: function (k) { return !!(V[k] && V[k].sem); }, tools: tools, N: N, df: df, anyCount: anyCount, idf: idf,
-      tiers: tiers, links: links, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
+      byTerm: byTerm, tiers: tiers, links: links, conv: conv, convFrom: convFrom, convTo: convTo, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
       layerTitle: layerTitle,
       mapped: index.cats.filter(function (c) { return c.s === 'mapped'; }) };
   }
@@ -214,8 +247,11 @@
     return snap.first === snap.last ? fmtDay(snap.last) : fmtDay(snap.first) + ' – ' + fmtDay(snap.last);
   }
   // Labels for the link tiers in data/links.json, by id. The order, strongest first, is `tiers` in index.json.
-  // Colours: green for a name match, blue for a domain format, grey for a container.
+  // Colours: ink for a declared dependency, green for a name match, blue for a domain format, grey for a container.
+  // A tier listed here but not yet in `tiers` is simply never shown.
   var TIER = {
+    direct: { name: 'Direct dependency', tone: 'ink',
+      note: 'One tool declares the other as a package dependency.' },
     names: { name: 'Same variable names', tone: 'green',
       note: 'They use the same variable names or conventions in the files that read and write this format.' },
     domain: { name: 'Domain format', tone: 'blue',
@@ -258,8 +294,9 @@
     add(main, h('section', { class: 'hero' },
       h('h1', null, 'Which open-source sustainability tools share data formats?'),
       h('p', { class: 'lede' }, 'Plug Map reads each tool’s code and shows the formats it reads and writes, with evidence. Shared formats, not verified compatibility.'),
-      common.length ? h('p', { class: 'hero-marks', 'aria-label': 'Found most often: ' + common.map(function (k) { return D.V[k].l; }).join(', ') },
-        common.map(function (k) { var el = mark(k); el.title = D.V[k].l; return el; })) : null,
+      lookup(),
+      common.length ? h('nav', { class: 'hero-marks', 'aria-label': 'Found most often' },
+        common.map(function (k) { return h('a', { class: 'hero-mark', href: termHref(k), title: D.V[k].l, 'aria-label': D.V[k].l }, mark(k)); })) : null,
       h('p', { class: 'hero-meta' }, plural(D.tools.length, 'tool') + ' · ' + plural(claims, 'claim'),
         idx.snapshot ? [' · ', h('a', { href: '#/about' }, 'snapshot ' + snapshotText(idx.snapshot))] : null)));
 
@@ -276,6 +313,87 @@
       waiting.length ? h('p', { class: 'small muted' }, next.length
         ? 'Next: ' + next.map(function (c) { return c.n; }).join(', ') + (waiting.length > next.length ? ' · ' + (waiting.length - next.length) + ' more queued' : '')
         : waiting.length + ' more categories queued') : null));
+  }
+
+  // ---------- lookup ----------
+  // One box over terms (label and id) and tools (name and repository), leading to the term or tool page.
+  // Results are plain links; Enter in the box opens the first one, the arrow keys move through them.
+  function words(s) { return ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+  function lookupIndex() {
+    if (lookupItems) { return lookupItems; }
+    lookupItems = Object.keys(D.V).map(function (k) {
+      return { term: k, hay: [words(D.V[k].l), words(k)], n: D.anyCount[k] || 0, href: termHref(k) };
+    }).concat(D.tools.map(function (t) {
+      return { tool: t, hay: [words(t.n), words(toolKey(t))], n: t.st || 0, href: toolHref(t) };
+    }));
+    return lookupItems;
+  }
+  // 4 whole name, 3 start of the name, 2 start of a word, 1 anywhere; every word of the query must match.
+  function lookupScore(item, q) {
+    var qs = q.trim().split(' '), best = 0;
+    item.hay.forEach(function (hay) {
+      if (!qs.every(function (w) { return hay.indexOf(w) >= 0; })) { return; }
+      var sc = hay === ' ' + q.trim() + ' ' ? 4 : hay.indexOf(' ' + q.trim()) === 0 ? 3 : hay.indexOf(' ' + qs[0]) >= 0 ? 2 : 1;
+      best = Math.max(best, sc);
+    });
+    return best;
+  }
+  function lookupFind(raw) {
+    var q = words(raw).trim();
+    if (!q) { return []; }
+    return lookupIndex().map(function (it) { return { it: it, s: lookupScore(it, q) }; })
+      .filter(function (r) { return r.s > 0; })
+      .sort(function (a, b) { return (b.s - a.s) || ((a.it.term ? 0 : 1) - (b.it.term ? 0 : 1)) || (b.it.n - a.it.n); })
+      .map(function (r) { return r.it; });
+  }
+  function lookup() {
+    var MAX = 8;
+    var input = h('input', { id: 'lookup', class: 'search lookup-input', type: 'search', autocomplete: 'off', spellcheck: 'false',
+      value: lookupQ, placeholder: 'e.g. NetCDF, MATPOWER, ERA5, PyPSA', 'aria-describedby': 'lookup-hint',
+      oninput: function (e) { lookupQ = e.target.value; draw(); },
+      onkeydown: function (e) {
+        if (e.key === 'ArrowDown') { var a = list.querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+      } });
+    var status = h('p', { class: 'sr-only', role: 'status' });
+    var list = h('ul', { class: 'lookup-results', 'aria-label': 'Matches' });
+    var more = h('p', { class: 'small muted' });
+    // Arrow keys between results; up from the first goes back to the box, Escape too.
+    list.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(list.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+      if (i < 0) { return; }
+      if (e.key === 'ArrowDown' && i < links.length - 1) { e.preventDefault(); links[i + 1].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (i ? links[i - 1] : input).focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); input.focus(); }
+    });
+    var found = [];
+    function draw() {
+      list.textContent = ''; more.textContent = '';
+      found = lookupFind(lookupQ);
+      if (!lookupQ.trim()) { status.textContent = ''; list.hidden = true; return; }
+      list.hidden = !found.length;
+      status.textContent = found.length ? plural(found.length, 'match', 'matches') : 'No matches';
+      found.slice(0, MAX).forEach(function (it) {
+        var t = it.tool, k = it.term;
+        add(list, h('li', null, h('a', { href: it.href, class: 'lookup-hit' },
+          k ? slot(k, 'sm') : h('span', { class: 'mark-slot mark-slot--sm' }, h('span', { class: 'mark mark--sm mark--fb mark--tool', 'aria-hidden': 'true',
+            'data-len': String(Math.min(monogram(t.n).length, 5)) }, monogram(t.n))),
+          h('span', { class: 'lookup-text' }, h('span', { class: 'lookup-name' }, k ? D.V[k].l : t.n),
+            h('span', { class: 'tiny muted' }, k
+              ? capital(KIND_NAME[D.V[k].k] || D.V[k].k) + (D.V[k].sem ? ', domain format' : '') + ' · ' + (it.n ? plural(it.n, 'tool') : 'not seen in a mapped tool yet')
+              : 'Tool · ' + t.c + ' · ' + toolKey(t))))));
+      });
+      if (found.length > MAX) { more.textContent = (found.length - MAX) + ' more matches: type more to narrow them down.'; }
+      if (!found.length) {
+        add(more, ['Nothing matches “' + lookupQ.trim() + '”. Try a format such as NetCDF, a data source such as ERA5, or a tool’s name, or ',
+          h('a', { href: '#/vocabulary' }, 'browse the vocabulary'), '.']);
+      }
+    }
+    draw();
+    return h('form', { class: 'lookup', role: 'search', 'aria-label': 'Look up a format or tool',
+      onsubmit: function (e) { e.preventDefault(); if (found.length) { location.hash = found[0].href; } } },
+      h('label', { class: 'lookup-label', 'for': 'lookup' }, 'What do you have?'),
+      h('p', { id: 'lookup-hint', class: 'small muted' }, 'A format, standard, data source or tool. Find what reads it, what writes it and what works with it, with the evidence.'),
+      input, status, list, more);
   }
 
   // The method and the overall picture, shown on the About page.
@@ -355,7 +473,7 @@
     return h('section', { class: 'panel strength' },
       h('h2', null, 'How strong are the links between tools?'),
       h('p', { class: 'small muted' }, s.total
-        ? fmt(s.total) + ' links: one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
+        ? fmt(s.total) + ' links: ' + (D.tiers.indexOf('direct') >= 0 ? 'one tool declares the other as a dependency, or ' : '') + 'one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
         : 'No links yet: they appear once tools in the mapped categories write and read the same format in their code.'),
       s.total ? [
         h('div', { class: 'spectrum', role: 'img', 'aria-label': label }, D.tiers.map(function (id) {
@@ -368,7 +486,7 @@
             h('span', { class: 'tier-share' }, share(s.n[id])),
             h('span', { class: 'tier-count' }, plural(s.n[id], 'link')),
             h('span', { class: 'small muted' }, ti.note),
-            s.n[id] ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })),
+            s.n[id] && via[id].length ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })),
               h('span', { class: 'tiny muted' }, detail[id])) : null);
         }))] : null,
       h('p', { class: 'tiny muted' }, 'Counted across the ' + plural(cats.length, 'mapped category', 'mapped categories') + ' (' + cats.join(', ') +
@@ -404,7 +522,7 @@
       h('p', { class: 'small muted' }, 'Number of tools, from calls in each tool’s own code.'),
       fkeys.length ? [h('div', { class: 'dv-head', 'aria-hidden': 'true' }, h('span', null, ''), h('span', null, 'reads'), h('span', null, 'writes'))].concat(fkeys.map(function (k) {
         return h('div', { class: 'dv' },
-          h('span', { class: 'dv-name' }, slot(k), h('span', null, V[k].l)),
+          h('span', { class: 'dv-name' }, slot(k), termLink(k)),
           h('span', { class: 'dv-left' }, h('span', { class: 'num small' }, rd[k] || 0), dvBar((rd[k] || 0) / fmax, 'blue')),
           h('span', { class: 'dv-right' }, dvBar((wr[k] || 0) / fmax, 'green'), h('span', { class: 'num small' }, wr[k] || 0)));
       })) : h('p', { class: 'small muted' }, 'No read or write calls found yet.')));
@@ -476,6 +594,38 @@
       return label + ': ' + shown + (names.length > (max || 6) ? ' +' + (names.length - (max || 6)) : '');
     }).join(' · ');
   }
+  // ---------- corrections ----------
+  // Pre-filled GitHub issue forms (docs/corrections.md), on Plug Map's own repository (`repo` in
+  // index.json). An issue is a report for a maintainer; it changes nothing by itself. No repo, no links.
+  var ROLE_VERB = { reads: 'reads', writes: 'writes', speaks: 'speaks', pulls: 'pulls data from', uses: 'uses' };
+  var REPORT_NOTE = 'opens a GitHub issue for a maintainer to review; nothing on the map changes until they do';
+  function issueUrl(template, params) {
+    var q = ['template=' + encodeURIComponent(template)];
+    Object.keys(params).forEach(function (k) { if (params[k]) { q.push(k + '=' + encodeURIComponent(params[k])); } });
+    return D.raw.repo + '/issues/new?' + q.join('&');
+  }
+  function wrongClaimUrl(t, c) {
+    return issueUrl('wrong-claim.yml', { title: '[claim] ' + t.n + ' ' + c.r + ' ' + c.i, tool: t.u, term: c.i, role: c.r,
+      evidence: c.m === 'dependency' ? null : evidenceLink(t, c), commit: t.k });
+  }
+  function reportClaim(t, c) {
+    if (!D.raw.repo) { return null; }
+    return h('a', { class: 'report', href: wrongClaimUrl(t, c), target: '_blank', rel: 'noopener',
+      title: 'Opens a pre-filled GitHub issue for a maintainer to review. Nothing on the map changes until they do.' },
+      'Report a problem', h('span', { class: 'sr-only' }, ' with “' + t.n + ' ' + (ROLE_VERB[c.r] || c.r) + ' ' + (D.V[c.i] ? D.V[c.i].l : c.i) + '” (' + REPORT_NOTE + ')'),
+      h('span', { 'aria-hidden': 'true' }, ' ↗'));
+  }
+  function reportMissing(t, hasClaims) {
+    if (!D.raw.repo) { return null; }
+    return h('section', { class: 'section' },
+      h('h2', null, 'Something wrong or missing?'),
+      h('p', { class: 'small muted' }, (hasClaims ? 'Each claim above has a “Report a problem” link, and the link below is for something this tool reads, writes, speaks or pulls that the map doesn’t show. '
+        : 'If this tool reads, writes, speaks or pulls something the map doesn’t show, report it below. ') +
+        'Both open a pre-filled GitHub issue for a maintainer to review. The map doesn’t change by itself: if the report holds up, the vocabulary or the rules are fixed and the change shows on the next re-map.'),
+      h('a', { class: 'btn ghost', href: issueUrl('missing-plug.yml', { title: '[missing] ' + t.n, tool: t.u }), target: '_blank', rel: 'noopener' },
+        'Report a missing plug for ' + t.n, h('span', { class: 'sr-only' }, ' (' + REPORT_NOTE + ')'), h('span', { 'aria-hidden': 'true' }, '\u00a0↗')));
+  }
+
   function evidence(t, c) {
     var where = c.f ? c.f + (c.l ? ':' + c.l : '') : '';
     var href = evidenceLink(t, c);
@@ -518,15 +668,17 @@
           var c = role === 'uses' ? byItem[k].other : byItem[k].roles[role];
           return h('div', { class: 'claim', title: 'Found in ' + Object.keys(byItem[k].methods).join(', ') }, mark(k),
             h('div', { class: 'claim-body' },
-              h('span', { class: 'claim-head' }, h('span', { class: 'label' }, V[k].l),
-                c.x ? h('span', { class: 'tag aux', title: 'Not counted as a direction: the call is not in the tool’s own code' }, 'only in ' + c.x) : null),
+              h('span', { class: 'claim-head' }, termLink(k, { class: 'label' }),
+                c.x ? h('span', { class: 'tag aux', title: 'Not counted as a direction: the call is not in the tool’s own code' }, 'only in ' + c.x) : null,
+                reportClaim(t, c)),
               evidence(t, c),
               c.pf ? h('span', { class: 'ev', title: 'Variable names and conventions in the code of the files that make this call' },
                 'In files with this call: ' + profileText(c.pf)) : null));
         }));
     }).filter(Boolean);
     var left = h('section', { class: 'grow stack', style: 'gap:40px' },
-      groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'));
+      groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'),
+      reportMissing(t, groups.length > 0));
 
     // Every link is a shared format with the direction found in code, but the evidence differs; its
     // tier comes with it from data/links.json. Strongest tier first, then rarer formats, then more stars.
@@ -535,7 +687,7 @@
       return links.map(function (l) {
         var mine = function (v) { return upstream ? v.rc : v.wc; };  // this tool's claim for the term
         var terms = l.terms.slice().sort(function (a, b) { return mine(a) - mine(b); });
-        var e = { u: upstream ? l.w : l.r, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: mine(terms[0]) };
+        var e = { u: upstream ? l.w : l.r, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: terms.length ? mine(terms[0]) : -1 };
         terms.forEach(function (v) {
           e.w += D.idf[v.k] || 0;
           if (v.shared.length) { e.named[v.k] = true; e.shared = e.shared.concat(v.shared); }
@@ -563,7 +715,7 @@
         }
         rows.push(h('a', { class: 'nb', href: toolHref(e.u) }, h('span', { class: 'name' }, e.u.n),
           h('span', { class: 'nb-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, e.keys.slice(0, 3).map(function (k) { return mark(k, 'sm'); })),
-            h('span', { class: 'tiny muted' }, verb + ' ' + e.via.slice(0, 3).join(', ') + ' · ' + e.u.c)),
+            h('span', { class: 'tiny muted' }, (e.via.length ? verb + ' ' + e.via.slice(0, 3).join(', ') : tierInfo(e.tier).name) + ' · ' + e.u.c)),
           e.shared.length ? h('span', { class: 'tiny' }, 'Same ' + profileText(e.shared, 3)) : null));
       });
       return h('section', { class: 'section', style: 'gap:4px' },
@@ -576,6 +728,216 @@
       side('Upstream', 'Tools that write what this one reads.', 'writes', neighbours(t.up, true), 'None found yet.'),
       side('Downstream', 'Tools that read what this one writes.', 'reads', neighbours(t.down, false), 'None found yet.'));
     add(main, h('div', { class: 'row-wrap', style: 'gap:56px' }, left, right));
+  }
+
+  // ---------- term ----------
+  // A list that grows in steps: the first `first` items, then a button for `step` more. Focus moves
+  // to the first new row, so a keyboard user carries on where the list grew.
+  // `noun` is singular: 'tool' or 'link'.
+  function growList(items, row, first, step, noun) {
+    var list = h('div', { class: 'rows' }), shown = 0;
+    var btn = h('button', { type: 'button', class: 'btn ghost', onclick: function () { more(true); } });
+    var box = h('div', { class: 'stack', style: 'gap:12px' }, list);
+    function more(focus) {
+      var next = items.slice(shown, shown + (shown ? step : first)), firstEl = null;
+      next.forEach(function (it) { var el = row(it); firstEl = firstEl || el; add(list, el); });
+      shown += next.length;
+      var left = items.length - shown;
+      if (left > step) { btn.textContent = 'Show ' + fmt(step) + ' more ' + noun + 's (' + fmt(left) + ' not shown)'; }
+      else if (left > 1) { btn.textContent = 'Show the other ' + left + ' ' + noun + 's'; }
+      else if (left === 1) { btn.textContent = 'Show the last ' + noun; }
+      if (left > 0 && !btn.parentNode) { add(box, btn); }
+      if (left <= 0 && btn.parentNode) { btn.parentNode.removeChild(btn); }
+      var a = focus && firstEl && firstEl.querySelector('a');
+      if (a) { a.focus(); }
+    }
+    more(false);
+    return box;
+  }
+  // One tool's claim about the term: the tool, its category, and the evidence line.
+  function toolRow(t, c, tag) {
+    return h('div', { class: 'trow' },
+      h('span', { class: 'trow-head' }, h('a', { class: 'name', href: toolHref(t) }, t.n),
+        h('span', { class: 'small muted' }, t.c), tag || null, reportClaim(t, c)),
+      evidence(t, c));
+  }
+  function byStars(a, b) { return (b.t.st - a.t.st) || a.t.n.localeCompare(b.t.n); }
+  function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function renderTerm(k) {
+    var V = D.V, term = V[k];
+    if (!term) {
+      add(main, crumbs([{ label: 'Vocabulary', href: '#/vocabulary' }, { label: 'Not found' }]));
+      add(main, h('section', { class: 'page-head' },
+        h('h1', null, 'Term not found'),
+        h('p', null, 'The vocabulary has no term with the id “' + k + '”. It may have been renamed, or the link may be mistyped.'),
+        h('a', { class: 'btn', href: '#/vocabulary' }, 'Browse the vocabulary')));
+      return;
+    }
+    var rows = D.byTerm[k] || [], tools = {}, perCat = {}, coded = {};
+    rows.forEach(function (r) {
+      if (!tools[r.t.idx]) { tools[r.t.idx] = r.t; perCat[r.t.c] = (perCat[r.t.c] || 0) + 1; }
+      if (r.c.m === 'code') { coded[r.t.idx] = true; }
+    });
+    var nTools = Object.keys(tools).length;
+    var cats = Object.keys(perCat).sort(function (a, b) { return perCat[b] - perCat[a]; });
+    var what = term.k === 'generic'
+      ? 'A general format: too common to say much about two tools fitting together, so it is shown on tool pages but makes no links.'
+      : term.sem ? 'A domain format: it fixes what the data means, not only how it is stored, so two tools that share it are more likely to fit together.'
+      : (term.k === 'format' || term.k === 'ecosystem') ? 'Not marked as a domain format. Tools that share it could fit together, but the format alone doesn’t show that the contents line up.'
+      : null;
+    add(main, crumbs([{ label: 'Vocabulary', href: '#/vocabulary' }, { label: term.l }]));
+    add(main, h('section', { class: 'page-head' },
+      h('div', { class: 'term-title' }, mark(k, 'lg'), h('h1', null, term.l)),
+      h('div', { class: 'facts' },
+        h('span', null, capital(KIND_NAME[term.k] || term.k)),
+        h('span', null, term.layer === 'core' ? 'core vocabulary' : layerName(k)),
+        term.sem ? h('span', null, 'domain format') : null,
+        h('span', { class: 'mono tiny' }, k)),
+      what ? h('p', null, what) : null,
+      h('p', { class: 'small' }, nTools
+        ? [plural(nTools, 'tool') + ' with a claim about it: ', cats.map(function (c, i) {
+          var meta = D.raw.cats.find(function (x) { return x.n === c; });
+          return [i ? ', ' : '', meta ? h('a', { href: catHref(meta.slug) }, c) : c, ' (' + perCat[c] + ')'];
+        })]
+        : 'Not seen in any mapped tool yet.')));
+
+    // Who does what with it. Direction comes from calls in each tool's own code; calls found only in
+    // tests or examples are listed apart and don't count, as on the tool page.
+    var sections = [['reads', 'Reads it'], ['writes', 'Writes it'], ['speaks', 'Speaks it'], ['pulls', 'Pulls data from it']].map(function (o) {
+      var own = rows.filter(function (r) { return r.c.m === 'code' && r.c.r === o[0] && !r.c.x; }).sort(byStars);
+      var aux = rows.filter(function (r) { return r.c.m === 'code' && r.c.r === o[0] && r.c.x; }).sort(byStars);
+      if (!own.length && !aux.length) { return null; }
+      return h('section', { class: 'section' },
+        h('h2', null, o[1]),
+        h('p', { class: 'small muted' }, own.length ? plural(own.length, 'tool') + ', from calls in each tool’s own code.' : 'No tool does this in its own code.'),
+        own.length ? growList(own, function (r) { return toolRow(r.t, r.c); }, 10, 50, 'tool') : null,
+        aux.length ? [
+          h('h3', { class: 'nb-tier' }, 'Only in tests or examples', h('span', { class: 'chip-count' }, aux.length)),
+          h('p', { class: 'tiny muted' }, 'Not counted as a direction: the call is not in the tool’s own code.'),
+          growList(aux, function (r) { return toolRow(r.t, r.c, h('span', { class: 'tag aux' }, 'only in ' + r.c.x)); }, 5, 50, 'tool')] : null);
+    }).filter(Boolean);
+    // Tools that only name it, in a dependency file or the README: the first such claim, as on the tool page.
+    var mentions = [], seen = {};
+    rows.forEach(function (r) {
+      if (r.c.m !== 'code' && !coded[r.t.idx] && !seen[r.t.idx]) { seen[r.t.idx] = true; mentions.push(r); }
+    });
+    mentions.sort(byStars);
+    if (mentions.length) {
+      sections.push(h('section', { class: 'section' },
+        h('h2', null, 'Only mentions it'),
+        h('p', { class: 'small muted' }, plural(mentions.length, 'tool') + ' name it in a dependency file or the README, with no read or write call found. That says they use it, not in which direction.'),
+        growList(mentions, function (r) { return toolRow(r.t, r.c, h('span', { class: 'tag' }, r.c.m === 'readme' ? 'README' : r.c.m)); }, 10, 50, 'tool')));
+    }
+    add(main, h('div', { class: 'stack', style: 'gap:40px' }, sections.length ? sections
+      : h('p', { class: 'muted' }, 'No mapped tool has a claim about this term yet.'),
+      sections.length && D.raw.repo ? h('p', { class: 'tiny muted' }, '“Report a problem” ' + REPORT_NOTE + '.') : null));
+    var convs = termConverters(k);
+    if (convs) { add(main, convs); }
+    var through = termLinks(k);
+    if (through) { add(main, through); }
+  }
+
+  // ---------- converters ----------
+  var CONV_NOTE = 'Tools that read one format and write another in their own code, so they could turn one into the other. ' +
+    'Both calls are in the tool, but they may belong to different features: check the two evidence lines.';
+  // One format pair: from -> to, the number of tools, and each tool with the read and the write behind it.
+  function convBlock(p, headTag) {
+    return h('div', { class: 'conv' },
+      h(headTag || 'div', { class: 'conv-head' }, termName(p.a, 'sm'),
+        h('span', { class: 'conv-arrow', 'aria-hidden': 'true' }, '→'), h('span', { class: 'sr-only' }, ' to '),
+        termName(p.b, 'sm'), h('span', { class: 'chip-count' }, plural(p.items.length, 'tool'))),
+      growList(p.items, function (it) {
+        var rc = it.t.cl[it.rc], wc = it.t.cl[it.wc];
+        return h('div', { class: 'trow' },
+          h('span', { class: 'trow-head' }, h('a', { class: 'name', href: toolHref(it.t) }, it.t.n),
+            h('span', { class: 'small muted' }, it.t.c),
+            rc.f && rc.f === wc.f ? h('span', { class: 'tag', title: 'The read and the write shown are in the same file' }, 'same file') : null),
+          h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'reads'), evidence(it.t, rc)),
+          h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'writes'), evidence(it.t, wc)));
+      }, 3, 50, 'tool'));
+  }
+  function termConverters(k) {
+    var from = D.convFrom[k] || [], into = D.convTo[k] || [];
+    if (!from.length && !into.length) { return null; }
+    var label = D.V[k].l;
+    return h('section', { class: 'section' },
+      h('h2', null, 'Converters'),
+      h('p', { class: 'small muted' }, CONV_NOTE, ' ', h('a', { href: '#/converters' }, 'All format pairs')),
+      from.length ? [h('h3', { class: 'nb-tier' }, 'Read ' + label + ', write another format', h('span', { class: 'chip-count' }, from.length)),
+        h('div', { class: 'rows' }, from.map(function (p) { return convBlock(p); }))] : null,
+      into.length ? [h('h3', { class: 'nb-tier' }, 'Read another format, write ' + label, h('span', { class: 'chip-count' }, into.length)),
+        h('div', { class: 'rows' }, into.map(function (p) { return convBlock(p); }))] : null);
+  }
+  function renderConverters() {
+    var V = D.V;
+    add(main, crumbs([{ label: 'Converters' }]));
+    add(main, h('section', { class: 'page-head' },
+      h('h1', null, 'Converters'),
+      h('p', null, CONV_NOTE),
+      h('p', { class: 'small' }, 'Specific formats only: general ones such as CSV and JSON are left out, and calls found only in tests or examples don’t count, the same rules as for links between tools.')));
+    var listBox = h('div', { class: 'stack', style: 'gap:12px' });
+    function draw() {
+      listBox.textContent = '';
+      var q = convQ.trim().toLowerCase();
+      var rows = D.conv.filter(function (p) {
+        if (!q) { return true; }
+        var hay = [p.a, p.b, V[p.a].l, V[p.b].l].concat(p.items.map(function (it) { return it.t.n; })).join(' ').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+      add(listBox, h('span', { class: 'small muted', role: 'status' }, (q ? rows.length + ' of ' : '') + plural(D.conv.length, 'format pair')));
+      if (rows.length) { add(listBox, growList(rows, function (p) { return convBlock(p, 'h3'); }, 20, 20, 'pair')); }
+    }
+    draw();
+    var input = h('input', { id: 'convFilter', class: 'search', type: 'search', value: convQ, placeholder: 'e.g. NetCDF, MATPOWER or a tool name',
+      oninput: function (e) { convQ = e.target.value; draw(); } });
+    add(main, h('section', { class: 'section' },
+      h('h2', null, 'Format pairs'),
+      h('p', { class: 'small muted' }, 'Most tools first. Each tool links to its page and to the two lines of code behind the pair.'),
+      h('div', { class: 'toolbar' }, h('label', { class: 'sr-only', 'for': 'convFilter' }, 'Filter format pairs by format or tool'), input),
+      listBox));
+  }
+
+  // Links between tools that run through a term, strongest label first, then rarer formats, then stars.
+  function termLinks(k) {
+    var V = D.V, term = V[k];
+    var all = D.links.filter(function (l) { return l.terms.some(function (v) { return v.k === k; }); });
+    if (!all.length) { return null; }
+    var weight = function (l) { return l.terms.reduce(function (s, v) { return s + (D.idf[v.k] || 0); }, 0); };
+    all.forEach(function (l) { l.weight = weight(l); });
+    all.sort(function (a, b) {
+      return (a.rank - b.rank) || (b.weight - a.weight) || ((b.w.st + b.r.st) - (a.w.st + a.r.st)) || (a.w.idx - b.w.idx) || (a.r.idx - b.r.idx);
+    });
+    function row(l) {
+      var v = l.terms.filter(function (x) { return x.k === k; })[0];
+      var others = l.terms.filter(function (x) { return x.k !== k; });
+      var by = l.terms.filter(function (x) { return earned(l.tier, x); }).map(function (x) { return V[x.k].l; });
+      return h('div', { class: 'trow' },
+        h('span', { class: 'trow-head' },
+          h('a', { class: 'name', href: toolHref(l.w) }, l.w.n),
+          h('span', { 'aria-hidden': 'true' }, '→'), h('span', { class: 'sr-only' }, ' writes it for '),
+          h('a', { class: 'name', href: toolHref(l.r) }, l.r.n),
+          h('span', { class: 'small muted' }, l.w.c === l.r.c ? l.w.c : l.w.c + ' → ' + l.r.c)),
+        l.w.cl[v.wc] ? h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'writes'), evidence(l.w, l.w.cl[v.wc])) : null,
+        l.r.cl[v.rc] ? h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'reads'), evidence(l.r, l.r.cl[v.rc])) : null,
+        v.shared.length ? h('span', { class: 'tiny' }, 'Same ' + profileText(v.shared, 3)) : null,
+        others.length ? h('span', { class: 'tiny muted' }, 'Also shared: ' + others.map(function (x) { return V[x.k].l; }).join(', ') +
+          (earned(l.tier, v) ? '' : '. Labelled “' + tierInfo(l.tier).name + '” because of ' + by.join(', '))) : null);
+    }
+    var groups = D.tiers.map(function (id) {
+      var list = all.filter(function (l) { return l.tier === id; });
+      if (!list.length) { return null; }
+      var ti = tierInfo(id);
+      return h('div', { class: 'stack', style: 'gap:4px' },
+        h('h3', { class: 'nb-tier' }, h('span', { class: 'swatch fill ' + ti.tone, 'aria-hidden': 'true' }), ti.name, h('span', { class: 'chip-count' }, fmt(list.length))),
+        h('p', { class: 'tiny muted' }, ti.note),
+        growList(list, row, 5, 50, 'link'));
+    }).filter(Boolean);
+    return h('section', { class: 'section' },
+      h('h2', null, 'Links through ' + term.l),
+      h('p', { class: 'small muted' }, plural(all.length, 'link') + ': one tool writes ' + term.l + ' in its own code and another reads it in theirs. ' +
+        'A link is labelled by the strongest evidence for the pair, which can come from another format the two tools also share; the row says so when it does.'),
+      groups);
   }
 
   // ---------- vocabulary ----------
@@ -611,7 +973,6 @@
           p.by ? h('span', { class: 'tiny muted mono' }, p.by) : null);
       }) : h('p', { class: 'small muted' }, 'No proposals yet. Run python -m plugmap propose --category "…".')));
 
-    var kindName = { format: 'format', protocol: 'protocol', standard: 'standard', source: 'data source', ecosystem: 'ecosystem', generic: 'general' };
     add(main, h('div', { class: 'trio', style: 'grid-template-columns:repeat(auto-fit,minmax(300px,1fr))' },
       (idx.layers || []).map(function (l) {
         var keys = Object.keys(V).filter(function (k) { return V[k].layer === l.id; })
@@ -625,7 +986,7 @@
           keys.map(function (k) {
             var n = D.anyCount[k] || 0;
             return h('span', { class: 'term' + (n ? '' : ' unseen') }, termName(k, 'sm', { class: n ? null : 'zero' }),
-              h('span', { class: 'tiny muted' }, kindName[V[k].k] || V[k].k),
+              h('span', { class: 'tiny muted' }, KIND_NAME[V[k].k] || V[k].k),
               h('span', { class: 'num' }, plural(n, 'tool')));
           }));
       })));
@@ -658,7 +1019,8 @@
         h('li', null, h('b', null, 'Plug'), ': a specific format, protocol, standard, data source or ecosystem. General formats (CSV, JSON, YAML, Excel and similar) are shown on tool pages but not counted.'),
         h('li', null, h('b', null, 'Upstream / downstream'), ': tools that write what this one reads, or read what it writes, from calls in their own code (not tests or examples). A shared format shows the tools could fit together, not that they do, so each link is labelled by how much the evidence shows:',
           h('ul', null,
-            h('li', null, h('b', null, 'Same variable names'), ': the files that read and write the format also use the same variable names or conventions (see below). The strongest sign.'),
+            D.tiers.indexOf('direct') >= 0 ? h('li', null, h('b', null, 'Direct dependency'), ': one tool declares the other as a package dependency in its manifest. The strongest sign, though a declared dependency can go unused.') : null,
+            h('li', null, h('b', null, 'Same variable names'), ': the files that read and write the format also use the same variable names or conventions (see below).' + (D.tiers.indexOf('direct') >= 0 ? '' : ' The strongest sign.')),
             h('li', null, h('b', null, 'Domain format'), ': a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'),
             h('li', null, h('b', null, 'Container format only'), ': a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.')),
           'Within each label, matches on rarer formats rank higher.'),
@@ -716,8 +1078,8 @@
     if (index.snapshot) { built.textContent = ' · data snapshot ' + snapshotText(index.snapshot); }
     var mapped = index.cats.filter(function (c) { return c.s === 'mapped'; });
     return Promise.all(mapped.map(function (c) { return getJSON('data/' + c.slug + '.json'); })
-      .concat([getJSON('data/links.json')])).then(function (files) {
-      D = prep(index, files.slice(0, -1), files[files.length - 1]);
+      .concat([getJSON('data/links.json'), getJSON('data/converters.json')])).then(function (files) {
+      D = prep(index, files.slice(0, -2), files[files.length - 2], files[files.length - 1]);
       main.removeAttribute('aria-busy');
       route();
     });

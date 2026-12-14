@@ -133,6 +133,7 @@ Compact versions for the browser, made by `python -m plugmap site`.
 - `index.json`: `snapshot` (`first`, `last`: the earliest and latest mapping dates), `built` (when this file was generated; not the data date), `repo` (Plug Map's own repository URL, from `repo:` in `config/categories.yml`, without a trailing slash; `null` when unset, and then the site hides everything that links to it, such as the correction issue forms in [corrections.md](corrections.md)), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read`, `mapped`), `vocab` (`id → {l label, k kind, layer, sem}`; `sem: 1` marks a domain format), `profiles`, `tiers` (link tier ids, strongest first; see `links.json`), `layers`, `methods` (claim counts), `proposed`.
 - `<slug>.json`: `{category, tools: [...]}`, one entry per tool that was read. Keys are shortened versions of the fields above.
 - `links.json`: every link between tools across the mapped categories, made by `plugmap/links.py` (below).
+- `converters.json`: tools that read one format and write another, made by `plugmap/converters.py` (below).
 
 Tool keys:
 
@@ -204,6 +205,24 @@ tools = links["tools"]
 for w, r, terms in links["links"]["domain"]:
     print(tools[w], "→", tools[r], "via", ", ".join(t[0] for t in terms))
 ```
+
+### `converters.json`
+
+A conversion A → B by tool T means T reads A and writes B in its own code. The rules are the same as for a link: only claims with `method: code`, `where: main`, role `reads` or `writes`, a non-generic term and not `weak` count, and A is not B. Both calls are in the tool, but nothing shows they are one code path: the tool may read A for one feature and write B for another. So a conversion says the tool *could* turn A into B, and points at the two claims so anyone can check.
+
+```json
+{"tools": ["gitlab.opengeosys.org/ogs/ogs", "github.com/natlabrockies/inspire", …],
+ "pairs": [["netcdf", "vector_gis", [[0, 0, 2], [1, 10, 4], …]], …,
+           ["matpower", "pandapower", [[52, 18, 9], [63, 4, 6]]], …]}
+```
+
+Here tool 52 (ToOp) reads MATPOWER cases, with the claim at position 18 in its `cl`, and writes pandapower networks, claim 9.
+
+| part | meaning |
+|---|---|
+| `tools` | tool keys, as in `links.json` (its own list: positions differ between the two files) |
+| `pairs` | `[from term, to term, tools]`, most tools first, then by term ids |
+| tool | `[tool, read claim, write claim]`; `tool` is a position in `tools`, the claims are positions in that tool's `cl` list, so the evidence is `cl[read claim]` and `cl[write claim]`. Tools are in site order |
 
 ## Using the data
 

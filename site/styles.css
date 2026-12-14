@@ -182,6 +182,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .hero-meta a { color: inherit; text-underline-offset: 3px; }
 .hero-meta a:hover { color: var(--color-link); }
 
+/* Lookup: the home page's way in, before category browsing. */
+.lookup { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin-top: 8px; }
+.lookup-label { font-family: var(--font-heading); font-size: 26px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; color: var(--color-black); }
+.lookup-input { max-width: none; min-height: 52px; padding: 12px 14px; font-size: 18px; border-color: var(--color-border-strong); }
+.lookup-results { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
+.lookup-hit { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--color-border); color: inherit; text-decoration: none; }
+.lookup-hit:hover, .lookup-hit:focus-visible { background: var(--color-bg-alt); }
+.lookup-hit:hover .lookup-name, .lookup-hit:focus-visible .lookup-name { color: var(--color-link); }
+.lookup-text { display: flex; flex-direction: column; min-width: 0; }
+.lookup-name { font-weight: 700; color: var(--color-black); overflow-wrap: anywhere; }
+.lookup-text .tiny { overflow-wrap: anywhere; }
+.mark--tool { background: var(--color-track); color: var(--color-text-soft); border-radius: 50%; }
+
 /* Overview category list */
 .cat-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-border); }
 .cat-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--color-border); color: inherit; text-decoration: none; }
@@ -282,7 +295,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .strength { gap: 14px; }
 .spectrum { display: flex; gap: 3px; height: 28px; margin-top: 6px; }
 .spectrum-seg { flex-basis: 0; min-width: 4px; }
-.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .tier { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 4px 24px 4px 0; }
 .tier + .tier { padding-left: 24px; border-left: 1px solid var(--color-border); }
 .tier-name { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-text-secondary); }
@@ -295,6 +308,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .swatch.blue { background: var(--color-fill-read); }
 .swatch.green { background: var(--color-fill-write); }
 .swatch.grey { background: var(--color-fill-neutral); }
+.swatch.ink { background: var(--color-fill-ink); }
 .dv { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; border-top: 1px solid var(--color-border); }
 .dv-name { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 16px 8px 0; }
 /* Bars grow out from a centre spine, with each count at the bar's outer end. */
@@ -334,6 +348,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .claim-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .claim-head { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
 .claim-head .label { font-weight: 700; color: var(--color-black); }
+.report { margin-left: auto; font-family: var(--font-heading); font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 2px; white-space: nowrap; }
+.report:hover { color: var(--color-link); text-decoration-color: currentColor; }
 .ev { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ev a { color: var(--color-link); }
 .nb { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--color-border); padding: 10px 0; color: inherit; text-decoration: none; min-height: 44px; }
@@ -343,6 +359,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .nb-tier .chip-count { margin-left: auto; }
 .nb-via { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
+
+/* Term page */
+.term-title { display: flex; align-items: center; gap: 16px; }
+.rows { display: flex; flex-direction: column; }
+.trow { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 0; border-top: 1px solid var(--color-border); }
+.trow-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.trow-head .name { font-weight: 700; color: var(--color-link); text-decoration: none; }
+.trow-head .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ev-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.ev-role { flex: none; width: 3.6rem; font-family: var(--font-heading); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-secondary); }
+.hero-mark { display: inline-flex; border-radius: 8px; }
+.hero-mark:hover .mark { border-color: var(--color-link); }
+
+/* Converters: one block per format pair */
+.conv { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 16px 0 8px; border-top: 1px solid var(--color-border); }
+.conv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 16px; letter-spacing: -0.02em; }
+.conv-head .chip-count { margin-left: auto; font-family: var(--font-heading); }
+.conv-arrow { font-weight: 700; color: var(--color-text-secondary); }
+.conv .rows .trow:first-child { border-top: 0; }
 
 /* Vocabulary */
 .prop { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--color-border); padding: 12px 0; }
@@ -364,6 +399,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .prose li::marker { color: var(--color-link); }
 
 .error { color: var(--color-error); }
+
+/* A term's name links to its page: quiet underline, link colour on hover. */
+.term-link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.term-link:hover { color: var(--color-link); text-decoration-color: currentColor; }
 
 /* --- Footer: dark in both themes, so its ink is fixed. --- */
 .site-footer { padding: 80px 0; background: var(--color-footer-bg); color: #ffffff; }
@@ -391,6 +430,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .hero .lede, .lede { font-size: 18px; }
   .page-shell { gap: 40px; }
   .cat-name { font-size: 22px; }
+  .lookup-label { font-size: 22px; }
   .sk-h2 { font-size: 26px; }
   .trio { gap: 16px; }
   .footer-inner { flex-direction: column; gap: 32px; }
@@ -406,7 +446,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .list-row .marks { display: none; }
   .dv-head span:first-child { display: none; }
   .dv-left, .dv-right { gap: 4px; }
-  .tiers { grid-template-columns: minmax(0, 1fr); }
+  .tiers { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
   .tier, .tier + .tier { padding: 16px 0 4px; border-left: 0; border-top: 1px solid var(--color-border); }
   .tier-share { font-size: 36px; }
   .matrix-row { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px 12px; }

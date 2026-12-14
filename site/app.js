@@ -1674,7 +1674,9 @@
       h('p', null, fmt(d.links) + ' links are dependencies one catalog tool declares on another, to run (' + fmt(rt.links) + ') or for an optional feature (' + fmt(op.links) +
         '); ' + plural(d.dev_not_counted, 'dependency', 'dependencies') + ' for tests or docs only are left out. ' +
         (d.links ? 'For ' + fmt(d.imported.main) + ' of them (' + pc(d.imported_rate.rate) + ') the dependent’s own code has an import statement for the package, for ' +
-          d.imported.examples_or_tests + ' only its examples or tests do, and for ' + noImp + ' no import statement was found' + (d.imported.unknown ? ' or it wasn’t checked' : '') + '.' : '')),
+          d.imported.examples_or_tests + ' only its examples or tests do, and for ' + noImp + ' no import statement was found' + (d.imported.unknown ? ' or it wasn’t checked' : '') + '.' +
+          (d.corrected ? ' ' + (d.corrected === 1 ? 'One of these results was' : fmt(d.corrected) + ' of these results were') + ' set by a correction rather than by the import check (see ' : '') : ''),
+        d.links && d.corrected ? [h('a', { href: '#/about/corrections' }, 'corrections'), ').'] : null),
       h('p', null, 'A dependency shows that one tool runs another’s code, not which data passes between them.'),
       top3.length ? h('p', null, fmt(d.dependents) + ' tools depend on ' + fmt(d.depended_on) + ' others, most often on ',
         andJoin(top3.map(function (t) { return h('span', null, toolRef(t.key, t.name), ' (' + plural(t.dependents, 'tool') + ')'); })), '.') : null,

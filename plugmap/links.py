@@ -3,13 +3,13 @@
 Tool B is upstream of tool A (a link B → A) when B writes a specific term in its own code and A
 reads the same term in its own code. Only code claims count, because only they carry a direction,
 and only calls in main code (`where: main`), because a test that writes a fixture file says little
-about what the tool itself writes. Generic terms (CSV, JSON, ...) and weak claims never make a link,
+about what the tool itself writes. Generic terms (`kind: generic`) and weak claims never make a link,
 and a tool is never linked to itself.
 
 Each link gets one tier, the strongest that the evidence supports (TIERS, strongest first):
 
     names       the writer's and the reader's files for some shared term have a profile entry in
-                common (same CF standard name, ERA5 variable or CF conventions marker)
+                common (vocab/profiles.yml: the same variable name or convention)
     domain      some shared term is a domain format (`semantic: true` in the vocabulary), which
                 fixes what the data means, not only how it is stored
     container   only container formats are shared

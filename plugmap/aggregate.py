@@ -2,6 +2,7 @@
 
     site/data/index.json        categories, vocabulary, proposals, headline numbers, snapshot dates
     site/data/<slug>.json       one per mapped category: tools with their claims (compact keys)
+    site/data/links.json        every link between tools, across categories (see links.py)
 """
 import json
 import os
@@ -10,6 +11,7 @@ from collections import Counter, defaultdict
 import yaml
 
 from .catalog import category_counts
+from .links import TIERS, build_links, compact, tool_key
 from .paths import CLAIMS_DIR, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
 from .vocab import Vocabulary, load_profiles, pack_names
 
@@ -41,6 +43,7 @@ def build_site_data(log=print):
             snapshots = json.load(f)
     os.makedirs(SITE_DATA, exist_ok=True)
     cats, methods = [], Counter()
+    linkable = []  # (tool key, its non-weak claims in site order) for every tool read, in site order
     for c in cfg["categories"]:
         slug = slugify(c["name"])
         has_data = os.path.exists(os.path.join(CLAIMS_DIR, slug + ".jsonl"))
@@ -53,7 +56,7 @@ def build_site_data(log=print):
             with open(os.path.join(TOOLS_DIR, slug + ".json"), encoding="utf-8") as f:
                 tools = json.load(f)
             entry["total"] = entry["total"] or len(tools)
-            by_repo = defaultdict(list)
+            by_repo, raw = defaultdict(list), defaultdict(list)
             for cl in _claims(slug):
                 if cl.get("weak"):
                     continue
@@ -70,16 +73,22 @@ def build_site_data(log=print):
                 if cl.get("profile"):  # variable names and conventions in the same file (vocab/profiles.yml)
                     row["pf"] = cl["profile"]
                 by_repo[cl["repo"]].append(row)
+                raw[cl["repo"]].append(cl)
             out = [{"n": t["name"], "u": t["repo"], "c": t["category"], "sc": t["sub_category"],
                     "st": t["stars"], "a": t["last_commit"], "d": t["description"][:220],
                     "k": t.get("commit"), "p": t.get("purl"), "pb": t.get("purl_basis"),
                     "cl": by_repo.get(t["repo"], [])}
                    for t in tools if t["read"]]
+            linkable += [(tool_key(t["repo"]), raw.get(t["repo"], [])) for t in tools if t["read"]]
             with open(os.path.join(SITE_DATA, slug + ".json"), "w", encoding="utf-8") as f:
                 json.dump({"category": c["name"], "tools": out}, f, separators=(",", ":"), ensure_ascii=False)
             entry.update(read=len(out))
             log(f"  site/data/{slug}.json: {len(out)} tools")
         cats.append(entry)
+    links = build_links(linkable, vocab.terms)
+    with open(os.path.join(SITE_DATA, "links.json"), "w", encoding="utf-8") as f:
+        json.dump(compact(links), f, separators=(",", ":"), ensure_ascii=False)
+    log(f"  site/data/links.json: {len(links)} links")
     proposals = []
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:
@@ -95,6 +104,7 @@ def build_site_data(log=print):
         "vocab": {k: dict({"l": t["label"], "k": t["kind"], "layer": t["layer"]}, **({"sem": 1} if t.get("semantic") else {}))
                   for k, t in vocab.terms.items()},
         "profiles": {p["id"]: p["label"] for p in load_profiles()},
+        "tiers": list(TIERS),  # link tiers in links.json, strongest first
         "layers": [{"id": "core", "title": "Core · every category", "file": "vocab/core.yml"}]
                   + [{"id": p, "title": p.replace("_", " ").title() + " pack", "file": f"vocab/packs/{p}.yml",
                       "used_by": [c["name"] for c in cfg["categories"] if p in c.get("pack", [])]}

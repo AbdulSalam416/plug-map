@@ -5,26 +5,39 @@ seed: 20261214
 drawn: '2026-12-14'
 snapshot:
   data:
-    energy-storage: '2026-10-11'
-    energy-systems: '2026-10-11'
-    renewable-energy: '2026-10-11'
-  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+    energy-storage:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    energy-systems:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    renewable-energy:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
   sha256:
-    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
-    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
-    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
-    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
+    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
+    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
-    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
-    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
-    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
-    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
-    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
-    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
-    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
+    data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
+    data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
+    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
+    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
+    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
+    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
+    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
 population: 677
 size: 50
 items:
@@ -47,6 +60,7 @@ items:
   reason: pyyaml is declared (requirements.txt:9, setup.py) but no yaml import or call appears anywhere in the scanned sources
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-d57b9f0a3e
   repo: https://github.com/cjne/ha-myenergi
   commit: ce5aca11dfe87b1644d73962d38d5797a21bcde4
@@ -64,6 +78,7 @@ items:
   reason: homeassistant listed in requirements_dev.txt; the integration imports homeassistant throughout custom_components/myenergi (it runs inside Home Assistant)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-29d7832929
   repo: https://github.com/OnSSET/onsset
   commit: 486c26039ecbf8614d68da90c7b4968b2f4a5b13
@@ -81,6 +96,7 @@ items:
   reason: xlrd declared in setup.py; onsset/runner.py:49 calls pd.read_excel
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-1efc049c12
   repo: https://github.com/openclimatefix/solar-consumer
   commit: e4bb97e244b0e32987457a803ea3298eb7298995
@@ -98,6 +114,7 @@ items:
   reason: pyyaml declared; solar_consumer/data/fetch_gb_data.py imports yaml
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-f2a2fa78e5
   repo: https://gitlab.com/dlr-ve/esy/remix/framework
   commit: e9bf25036f905cc3e93c9fbaacf368251cb5d7b0
@@ -115,6 +132,7 @@ items:
   reason: fiona declared (optional); remix/framework/tools/plots.py:31 fiona.open(shp)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-0108c52d9e
   repo: https://github.com/openenergyplatform/open-mastr
   commit: 22d0db6cab8141ec6afe86b739b3f49346d82f88
@@ -132,6 +150,7 @@ items:
   reason: sqlalchemy declared; open_mastr/mastr.py builds its database with sqlalchemy
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-8cf84d34a7
   repo: https://github.com/PyPSA/pypsa-usa
   commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
@@ -149,6 +168,7 @@ items:
   reason: netcdf4 declared; workflow scripts write and read .nc files (e.g. build_temperature_profiles.py:83 to_netcdf)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-953b4c9995
   repo: https://github.com/ipese/reho
   commit: 340bc5c6acbe8e918c7dfc0f331f59890febf86c
@@ -166,6 +186,7 @@ items:
   reason: sqlalchemy declared; reho/model/preprocessing/QBuildings.py imports create_engine and queries a database
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-3c0b6dc74c
   repo: https://github.com/danieljfarrell/pvtrace
   commit: 788d5fffb13ec479a533e29fa4f0e04b7f293f77
@@ -183,6 +204,7 @@ items:
   reason: fastapi in the studio extra; pvtrace/studio/server.py imports FastAPI and serves an API
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-39b5743c57
   repo: https://github.com/natlabrockies/openoa
   commit: bf2dacd44e0a54ad818b1a7691988d0b004f4496
@@ -200,6 +222,7 @@ items:
   reason: netcdf4 declared (optional); openoa/utils/downloader.py:311 xr.open_mfdataset of downloaded .nc files
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-2198618b82
   repo: https://github.com/sienna-platform/powersystems.jl
   commit: 619d2ea67572e41bc125d37b13a146185a691644
@@ -217,6 +240,7 @@ items:
   reason: YAML in Project.toml [deps]; src/parsers/common.jl:55 YAML.load(file)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-76fa26f1a9
   repo: https://github.com/gmlc-dispatches/dispatches
   commit: a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37
@@ -234,6 +258,7 @@ items:
   reason: tables declared (optional); pd.read_hdf in dispatches/workflow/train_market_surrogates/dynamic/Simulation_Data.py:201
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-04bb40efb4
   repo: https://github.com/RAMP-project/RAMP
   commit: 13e0ceeb7a7314881b814c527d0688a95ba83d65
@@ -252,6 +277,7 @@ items:
   reason: openpyxl declared; ramp/post_process/post_process.py:164 pd.read_excel and a to_excel method
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-27afa052b3
   repo: https://github.com/natlabrockies/openoa
   commit: bf2dacd44e0a54ad818b1a7691988d0b004f4496
@@ -269,6 +295,7 @@ items:
   reason: h5py declared with the comment "Required for netcdf4"; h5py itself isn't imported, but the tool reads HDF5 (WIND Toolkit via h5pyd in openoa/utils/qa.py) and NetCDF4/HDF5 files through xarray
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-09c8f26198
   repo: https://github.com/nlrwindsystems/wisdem
   commit: 56c553596c99ddb81b26628c7141f482e10ce4ac
@@ -288,6 +315,7 @@ items:
   reason: openpyxl declared; wisdem/landbosse/landbosse_omdao/OpenMDAODataframeCache.py:85 pd.ExcelFile(engine='openpyxl')
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-7db12d678c
   repo: https://github.com/FZJ-IEK3-VSA/HIM
   commit: 638a72a12f0e1405f44e5f8fc6ad8dba9698864d
@@ -306,6 +334,7 @@ items:
   reason: xlrd declared; HIM/workflow/preprocFunc.py:343 pd.read_excel of an .xls file
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-e274b7e085
   repo: https://github.com/richard-weinhold/pomato
   commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
@@ -324,6 +353,7 @@ items:
   reason: pyarrow declared; pomato/data/results.py:305 to_feather (Arrow)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-9f23e3aaad
   repo: https://github.com/richard-weinhold/pomato
   commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
@@ -342,6 +372,7 @@ items:
   reason: openpyxl declared; pomato/data/worker.py:135 pd.ExcelFile(engine="openpyxl")
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-3252c5171a
   repo: https://github.com/openedi/open-data-access-tools
   commit: fcdf98f56bda82f0d8ef150771a4405cdd0b3a0c
@@ -359,6 +390,7 @@ items:
   reason: geopandas declared; oedi/AWS/athena.py builds a GeoDataFrame from WKT query results
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-e9873e7a1e
   repo: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox
   commit: 65d314f40f85f9d49e683748112e5ea7cc75b5ef
@@ -377,6 +409,7 @@ items:
   reason: openpyxl declared; wetb/prepost/misc.py:772 pd.read_excel and to_excel in h2_vs_hs2.py
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-343b15523e
   repo: https://github.com/energy-modelling-toolkit/Dispa-SET
   commit: b30cc1a4a16b51ef2a1b33b1647647766180864f
@@ -395,6 +428,7 @@ items:
   reason: xlrd declared; dispaset/preprocessing/data_handler.py:565 imports xlrd to read Excel inputs
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-d4c9aa90a0
   repo: https://github.com/sanpen/veragrid
   commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
@@ -412,6 +446,7 @@ items:
   reason: openpyxl declared; src/VeraGridEngine/basic_structures.py:589 to_excel
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-de72d526c5
   repo: https://github.com/NatLabRockies/sup3r
   commit: 0fd0c0f1b0409043da49e44db5527c1f1f1f74ca
@@ -429,6 +464,7 @@ items:
   reason: netCDF4 declared; sup3r reads and writes .nc source and output files throughout its main code
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-f2990feb34
   repo: https://github.com/citylearn-project/citylearn
   commit: 834575c1a0194c8ae9d648ae858376a94dfceb78
@@ -446,6 +482,7 @@ items:
   reason: gymnasium declared; citylearn/citylearn.py:10 from gymnasium import Env, spaces
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-5c06037221
   repo: https://github.com/NatLabRockies/HOPP
   commit: 7d1905ea2b1db17600eeb04be02d7a59e365540a
@@ -463,6 +500,7 @@ items:
   reason: openpyxl declared; hopp/simulation/technologies/resource/greet_data.py imports openpyxl to read GREET workbooks
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-ddaedea4b4
   repo: https://github.com/nlrwindsystems/wisdem
   commit: 56c553596c99ddb81b26628c7141f482e10ce4ac
@@ -482,6 +520,7 @@ items:
   reason: openmdao declared; wisdem glue code imports openmdao.api throughout
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-5d62a1a684
   repo: https://github.com/chrisyeh96/sustaingym
   commit: eac2a4d5ce4ccf44b13c290edac72532c68e30f5
@@ -499,6 +538,7 @@ items:
   reason: openpyxl declared (optional); sustaingym/data/cogen/load_ambients.py:53 pd.read_excel
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-fc66438ac9
   repo: https://github.com/pypsa/atlite
   commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
@@ -516,6 +556,7 @@ items:
   reason: netcdf4 declared; atlite/cutout.py opens and writes NetCDF cutouts
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-65cab1ff6f
   repo: https://github.com/natlabrockies/h2integrate
   commit: c18b053889ce6e24433a489a6370b1ed0b85848b
@@ -533,6 +574,7 @@ items:
   reason: openmeteo-requests declared; h2integrate/resource/solar/openmeteo_solar.py:180 openmeteo_requests.Client
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-d70b45f963
   repo: https://github.com/OSeMOSYS/osemosys_global
   commit: 5983d6b9c14160537c5c36cb5c1346a8cd882d3c
@@ -550,6 +592,7 @@ items:
   reason: geopandas declared; dashboard utilities import geopandas (workflow/scripts/osemosys_global/dashboard/utils.py:5)
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-6e18f108ae
   repo: https://github.com/richard-weinhold/pomato
   commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
@@ -568,6 +611,7 @@ items:
   reason: geojson declared; pomato/visualization/geoplot_functions.py imports geojson
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-2ee9a34530
   repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
   commit: e9ade9059c419ccbd55250748910f74cb7063b7e
@@ -585,6 +629,7 @@ items:
   reason: geopandas declared only in a dev section, but py_wake/utils/maps.py:3 imports it in main code
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-143a00d653
   repo: https://github.com/tum-ens/hamlet
   commit: 411116c7239c4b74bdc8e2d9918e7fbe19b03b61
@@ -602,6 +647,7 @@ items:
   reason: openpyxl declared with a comment on XLSX scenario configs; hamlet/functions.py:193 pd.ExcelFile and :241 to_excel
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-a165597fa6
   repo: https://github.com/FZJ-IEK3-VSA/bslib
   commit: 0f4e822b7f005e3d0ed61e0376d0d6ba921ec3d9
@@ -619,6 +665,7 @@ items:
   reason: openpyxl declared; bslib/bslib_database.py:11 pd.read_excel
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-93ef1dc32c
   repo: https://github.com/e3-/resolve
   commit: fd30d37edaf1fbb5026f299b0fcbbdc09d158ca1
@@ -636,6 +683,7 @@ items:
   reason: openpyxl declared (optional jupyter/ui extras); resolve/resolve/hourly_results_processing.py:1515 openpyxl.load_workbook
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-866413d556
   repo: https://github.com/nlrwindsystems/landbosse
   commit: e8285aa15b65fe3c62637a6481995474308c3328
@@ -654,6 +702,7 @@ items:
   reason: openmdao declared; landbosse/landbosse_omdao/landbosse.py imports openmdao.api
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-fea1957b02
   repo: https://github.com/eiagov/nems
   commit: 1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba
@@ -671,6 +720,7 @@ items:
   reason: pyarrow declared; models/hmm/scripts/Initialize_GDS_HMM.py:31 imports pyarrow
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-bb75758bde
   repo: https://github.com/PyPSA/powerplantmatching
   commit: 2889ad9d1754a7ee4368b9282d7af835bf572ca2
@@ -688,6 +738,7 @@ items:
   reason: entsoe-py declared; powerplantmatching/data.py:15 imports entsoe
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-031864a542
   repo: https://github.com/lanl-ansi/PowerModelsAnnex.jl
   commit: f3f3fc83976d714962a45f6b90f10af8b05b5cc1
@@ -705,6 +756,7 @@ items:
   reason: PowerModels in [deps]; src/PowerModelsAnnex.jl imports PowerModels
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-7e35fbc9f6
   repo: https://github.com/PyPSA/pypsa-usa
   commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
@@ -722,6 +774,7 @@ items:
   reason: pyarrow declared; workflow/scripts/build_cost_data.py reads parquet files
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-00ba283cc5
   repo: https://github.com/FZJ-IEK3-VSA/FINE
   commit: 2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b
@@ -739,6 +792,7 @@ items:
   reason: rasterio declared; fine/aggregations/technologyAggregation/techAggregationUtils.py imports rasterio.features to rasterize
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-7d2f716a5e
   repo: https://github.com/NatLabRockies/ATB-calc
   commit: 08f8146c8cc6c4f4de756de10df4a635d260add2
@@ -756,6 +810,7 @@ items:
   reason: openpyxl declared; lcoe_calculator/extractor.py:105 pd.read_excel
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-eb0f742d10
   repo: https://gitlab.windenergy.dtu.dk/pyconturb/pyconturb
   commit: dedd3feb8c1c2ac9ec26c2bfc26bbbbbeec032dc
@@ -773,6 +828,7 @@ items:
   reason: h5py declared; pyconturb/coherence.py:161 h5py.File(coh_file, 'w')
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-78711c2180
   repo: https://github.com/arras-energy/gridlabd
   commit: 076e78a6c16b2fbe472a31854f87bfee6deae5a9
@@ -790,6 +846,7 @@ items:
   reason: rasterio declared; tools/fire_danger.py:125 rasterio.open
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-40e415521d
   repo: https://github.com/dos-group/vessim
   commit: cd417e18dd28c7b5240843a34e0bce3d38ed5c9b
@@ -807,6 +864,7 @@ items:
   reason: fastapi declared (optional); vessim/_broker.py imports FastAPI for its API broker
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-53f51ef957
   repo: https://github.com/eiagov/nems
   commit: 1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba
@@ -824,6 +882,7 @@ items:
   reason: pyogrio pinned in a full-environment requirements.txt (as is geopandas) but no pyogrio, geopandas or vector-file call appears in the scanned sources
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-9379d7f7cd
   repo: https://github.com/oemof/feedinlib
   commit: 4c7300a85206f0a0fdb62af363df02fc09347f37
@@ -841,6 +900,7 @@ items:
   reason: cdsapi declared; src/feedinlib/cds_request_tools.py imports cdsapi to download ERA5
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-00921c284a
   repo: https://github.com/philippverpoort/posted
   commit: 660b72ba5303690f6b9b4ce51306ed987b0d9317
@@ -858,6 +918,7 @@ items:
   reason: pyyaml declared; posted/_read.py imports yaml
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-baeb76230d
   repo: https://github.com/sesmg/sesmg
   commit: 8f1344d5112452661fab48cf7443d2c71c092747
@@ -875,6 +936,7 @@ items:
   reason: oemof.solph declared; program_files/processing/optimize_model.py imports solph
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-029dfbc58f
   repo: https://github.com/MarvinLer/pypownet
   commit: 8839d90b11f0241844355594184156c42b1d1ef6
@@ -892,6 +954,7 @@ items:
   reason: gym declared; pypownet/environment.py imports gym.spaces and registers a gym env
   checked_by: agent
   confirmed_by: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 reserve:
 - id: c-66d0646443
   repo: https://github.com/oemof/oemof-thermal

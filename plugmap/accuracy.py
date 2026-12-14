@@ -112,6 +112,8 @@ def validate(stratum):
                 out.append(f"{name} {iid}: fit {it.get('fit')!r} not in {fits}")
             if it.get("evidence_ok") not in (True, False, None):
                 out.append(f"{name} {iid}: evidence_ok must be true, false or null")
+            if it.get("import_ok") not in (True, False, None):
+                out.append(f"{name} {iid}: import_ok must be true, false or null")
         checked = it.get("verdict") if kind == "claim" else it.get("stated")
         if checked is not None and not it.get("reason"):
             out.append(f"{name} {iid}: a verdict needs a reason")
@@ -171,6 +173,11 @@ def summarize_stratum(s):
             ev = [it["evidence_ok"] for it in checked if it.get("evidence_ok") is not None]
             out["evidence_ok"] = rate(sum(ev), len(ev))
         if kind == "deplink":
+            # Is the link's `import` result (imported in main code, only in examples or tests, or
+            # not at all) what the code shows? Counted where the item carries one.
+            imp = [it["import_ok"] for it in checked if it.get("import_ok") is not None]
+            if imp:
+                out["import_ok"] = rate(sum(imp), len(imp))
             by = {}
             for scope in ("runtime", "optional", "dev"):
                 sub = [it for it in checked if it.get("scope") == scope]

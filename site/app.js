@@ -273,7 +273,7 @@
     domain: { name: 'Domain format', tone: 'blue',
       note: 'The format fixes what the data means, not only how it is stored.' },
     names: { name: 'Same variable names in code', tone: 'grey',
-      note: 'Both tools’ code names the same variables in the files that read and write this format. In a checked sample, this did not show that the files match.' },
+      note: 'Both tools’ code names the same variables in the files that read and write this format. In a checked sample, this rarely meant the files match.' },
     container: { name: 'Container format only', tone: 'grey',
       note: 'They share a file format, but nothing found shows the contents line up.' }
   };
@@ -1110,10 +1110,11 @@
       var d = accStratum('links-deps'), sc = d && d.by_scope;
       var used = sc && sc.runtime && sc.optional ? [sc.runtime.fit.fits + sc.optional.fit.fits, sc.runtime.n_checked + sc.optional.n_checked] : null;
       return 'one tool’s manifest lists the other’s package as a dependency it needs to run or for an optional feature; dependencies only for tests, docs or tooling don’t count. The strongest sign, though a declared dependency can go unused' +
-        (used ? ': in the checked sample, ' + used[0] + ' of ' + used[1] + ' runtime or optional dependencies were imported in the dependent tool’s main code.' : '.');
+        (used ? ': in the checked sample, ' + used[0] + ' of ' + used[1] + ' runtime or optional dependencies were imported in the dependent tool’s main code.' : '.') +
+        (d && d.import_ok && d.import_ok.n ? ' Each link also says whether the dependent imports the package, found by reading its code; in the checked sample, that was right for ' + d.import_ok.k + ' of ' + d.import_ok.n + ' links.' : '');
     }
     if (id === 'domain') { return 'a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'; }
-    if (id === 'names') { return 'a container format, and both tools’ code names the same variables in the files that read and write it (see below). Weak evidence: in a checked sample it did not show that the files match.'; }
+    if (id === 'names') { return 'a container format, and both tools’ code names the same variables in the files that read and write it (see below). Weak evidence: in a checked sample it rarely meant the files match.'; }
     if (id === 'container') { return 'a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.'; }
     return tierInfo(id).note;
   }
@@ -1121,8 +1122,8 @@
   function namesFinding() {
     var s = accStratum('links-names'), f = s && s.fit;
     if (!f) { return 'It was meant as a sign that two tools’ files match, so these links rank above a container format only, but below domain formats.'; }
-    return 'It was meant as a sign that two tools’ files match. In the checked sample it wasn’t: of ' + plural(s.n_checked, 'such link', 'such links') +
-      ', ' + f.fits + ' fit, ' + f.partly + ' fit partly and ' + f.no + ' didn’t. The shared names (ERA5 short names such as t2m) came from code that reads weather data, not from what the writer writes. So these links rank below domain formats, just above a container format only.';
+    return 'It was meant as a sign that two tools’ files match. In the checked sample it rarely was: of ' + plural(s.n_checked, 'such link', 'such links') +
+      ', ' + f.fits + ' fit, ' + f.partly + ' fit partly and ' + f.no + ' didn’t. Short names such as t2m are shared by very different data (hourly ERA5, monthly means, weather forecasts), and where the files did match, the writer had saved a weather download the reader could fetch for itself: a shared data source more than one tool feeding another. So these links rank below domain formats, just above a container format only.';
   }
   function accuracySection() {
     var A = D.acc;
@@ -1134,11 +1135,21 @@
       .concat((A.order || []).filter(function (id) { return A.strata[id] && /^links-/.test(id) && linkIds.indexOf(id) < 0; }));
     var M = A.checked || 0, conf = A.confirmed_by_person || 0, smp = A.sample || {};
     var repo = D.raw.repo;
-    var mappedOn = Object.keys(smp.data_snapshot || {}).map(function (k) { return smp.data_snapshot[k]; })
-      .filter(function (d, i, a) { return a.indexOf(d) === i; }).sort();
-    var siteOn = D.mapped.map(function (c) { return c.mapped; }).filter(Boolean)
-      .filter(function (d, i, a) { return a.indexOf(d) === i; }).sort();
-    var newer = siteOn.join() !== mappedOn.join();
+    // The data a sample was drawn from, per category: a read date (older files) or {read, extracted}.
+    // Compared as "read extracted" pairs, so a re-extraction from the same commits counts as newer data.
+    var uniq = function (d, i, a) { return a.indexOf(d) === i; };
+    var dayPair = function (read, ex) {
+      return fmtDay(read) + (ex && ex !== read ? ', extracted ' + fmtDay(ex) : '');
+    };
+    var snap = smp.data_snapshot || {};
+    var sampleOn = Object.keys(snap).map(function (k) {
+      var d = snap[k];
+      return typeof d === 'string' ? d + ' ' : (d && d.read || '') + ' ' + (d && d.extracted || '');
+    }).filter(uniq).sort();
+    var siteOn = D.mapped.map(function (c) { return (c.mapped || '') + ' ' + (c.extracted || ''); })
+      .filter(function (d) { return d.trim(); }).filter(uniq).sort();
+    var newer = siteOn.join() !== sampleOn.join();
+    var onDays = function (pairs) { return pairs.map(function (d) { var p = d.split(' '); return dayPair(p[0], p[1]); }).join('; '); };
     var ref = function (path, label, text) {
       return repo ? h('a', { href: repo + path, target: '_blank', rel: 'noopener' }, label) : h('code', null, text);
     };
@@ -1174,8 +1185,8 @@
         h('p', null, 'An AI agent read the code behind a fixed random sample of ' + fmt(M) + ' claims and links, at the commits the data cites, and judged each one. ' +
           (conf ? fmt(conf) + ' of ' + fmt(M) + ' verdicts have been confirmed by a person; the rest are the agent’s alone.'
             : 'None has been confirmed by a person yet (0 of ' + fmt(M) + '), so treat the numbers as a first measurement.')),
-        h('p', { class: 'small' }, (smp.drawn ? 'Sample drawn ' + fmtDay(smp.drawn) + ' from the data mapped ' + mappedOn.map(fmtDay).join(', ') + (smp.seed != null ? ', seed ' + smp.seed : '') + '. ' : '') +
-          (newer && siteOn.length ? 'The data on this site was mapped ' + siteOn.map(fmtDay).join(', ') + ', so the sample may not describe it exactly. ' : ''),
+        h('p', { class: 'small' }, (smp.drawn ? 'Sample drawn ' + fmtDay(smp.drawn) + ' from the data read ' + onDays(sampleOn) + (smp.seed != null ? ', seed ' + smp.seed : '') + '. ' : '') +
+          (newer && siteOn.length ? 'The data on this site was read ' + onDays(siteOn) + ', so the sample may not describe it exactly. ' : ''),
           'Method: ', ref('/blob/main/docs/accuracy.md', 'how the sample was drawn and judged', 'docs/accuracy.md'),
           '. Verdicts: ', ref('/tree/main/tests/accuracy', 'every item with its reason', 'tests/accuracy/'), '.')),
       h('p', null, h('b', null, 'In short: '), 'links are correct as stated; sharing a container format rarely means two tools fit; direct dependencies and domain formats are the strongest evidence.'),

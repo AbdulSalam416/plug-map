@@ -5,179 +5,56 @@ seed: 20261214
 drawn: '2026-12-14'
 snapshot:
   data:
-    energy-storage: '2026-10-11'
-    energy-systems: '2026-10-11'
-    renewable-energy: '2026-10-11'
-  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+    energy-storage:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    energy-systems:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+    renewable-energy:
+      extracted: '2026-12-14'
+      extractor: b954f800a727
+      read: '2026-10-11'
+      read_from: '2026-10-11'
+  plugmap_commit: b21ba7e3db16526a4db4a7dba4a9d81a00671a4b
   sha256:
-    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
-    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
-    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
-    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/claims/energy-storage.jsonl: fd31b6f0b30ff58ccb1e8c816165ef45c437c6d67a5d010bd824d76125a4a173
+    data/claims/energy-systems.jsonl: 79fada3f68d7ddcbe9948d265a98c101c3db3c8c67f47b6e445be7ca00ef0894
+    data/claims/renewable-energy.jsonl: 167a0d6dbaf54504a4847daa563d0de72318c27126d0aba8701c9b833a1bf2a1
+    data/deplinks.json: 4b4d2d211293a9fb3188c8002dcbe70e9c7de9d5a9c36df96c2266eeaebf06c4
     data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
     data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
     data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
-    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
-    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
-    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
-    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
-    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
-    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
-    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
-    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
-population: 204
+    data/snapshots.json: a3cab7a0b490863f696b6d5a65777155ffc8cb0850c27e4d57f14e4b2ddb2bc4
+    data/tools/energy-storage.json: 12c228cf68927f3e6f828654e7cfc38e3ecd62fa116c76bbfc0970c0dc7a5bb9
+    data/tools/energy-systems.json: 8e34139e848722fdc374939c766d8d4f3dfd47d5648281df838a69e39b23b7b8
+    data/tools/renewable-energy.json: 7e7219f3ac630422067544bc1635c9fd91d8e8d400513a4a4b10b33c5dbcb578
+    site/data/converters.json: 6bc30ddcc7a49b45d82ef7b87ff3844e05a6664aeeda02e7857e37a160160632
+    site/data/energy-storage.json: 5bc2106b654e022a3746b6ac86c41d441d02f61c3e0f2db97f4d2b1d9aa6711a
+    site/data/energy-systems.json: 9565d7f4c52b0f8a3f04de930531b79a07d3acd9eaf67de627c05769d78b29d5
+    site/data/links.json: 6017e5128898d6f4af4c4922a79d008d9b9e200884fe741660554aa0dd3fae67
+    site/data/renewable-energy.json: 8ae02e49c26f7886327390fa1409237cbda79fcd2731ac577cfea33dd393a731
+population: 214
 size: 20
 items:
-- id: c-7ff94e45be
-  repo: https://gitlab.com/shyft-os/shyft
-  commit: 37d610ad316a9fbcb60564276075ad90c7a6b28b
+- id: c-79f5ff7edb
+  repo: https://github.com/upb-lea/openmodelica-microgrid-gym
+  commit: a81e522594c4048aa63ae0cfdc2ea4682ca98307
   method: code
-  term: csv
+  term: hdf5
   role: reads
-  file: python/test_suites/hydrology/api/test_verify_gcd_tin_vs_old.py
-  line: 73
+  file: tests/test_runner.py
+  line: 128
   where: tests
-  count: 2
-  evidence: r = np.loadtxt(fname, delimiter='\t', skiprows=4, usecols=[0, 1, 2, 3, 4, 5, 6, 7],
-  url: https://gitlab.com/shyft-os/shyft/-/blob/37d610ad316a9fbcb60564276075ad90c7a6b28b/python/test_suites/hydrology/api/test_verify_gcd_tin_vs_old.py#L73
+  count: 5
+  evidence: 'df2 = pd.read_hdf(''tests/test_main.hd5'', ''hist'').head(100)  # noqa'
+  url: https://github.com/upb-lea/openmodelica-microgrid-gym/blob/a81e522594c4048aa63ae0cfdc2ea4682ca98307/tests/test_runner.py#L128
   verdict: correct
-  reason: np.loadtxt of a tab-separated reference file inside a test that compares against old results
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-2f701d7478
-  repo: https://github.com/upb-lea/ElectricGrid.jl
-  commit: 3057471a1e55d4626236b98721864f70fcb815d9
-  method: code
-  term: csv
-  role: reads
-  file: test/classic_control_test.jl
-  line: 253
-  where: tests
-  count: 2
-  evidence: old_data = convert.(Float64, Matrix(CSV.read("./test/Classical_Control_Unit_test.csv", DataFrame))[1:end, 1:17])
-  url: https://github.com/upb-lea/ElectricGrid.jl/blob/3057471a1e55d4626236b98721864f70fcb815d9/test/classic_control_test.jl#L253
-  verdict: correct
-  reason: CSV.read of a stored unit-test reference table to compare simulation output
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-10a679ce13
-  repo: https://github.com/natlabrockies/pv_ice
-  commit: 378a012a0602062ad52f14120d672f362dcc018a
-  method: code
-  term: excel
-  role: reads
-  file: docs/baseline development documentation/(baseline dev) Energy - Copper.py
-  line: 214
-  where: examples
-  count: 29
-  evidence: mrktshr_pyrohydro_raw = pd.read_excel(os.path.join(supportMatfolder+"\energy-inputs-copper-maths.xlsx"),
-  url: https://github.com/natlabrockies/pv_ice/blob/378a012a0602062ad52f14120d672f362dcc018a/docs/baseline development documentation/(baseline dev) Energy - Copper.py#L214
-  verdict: correct
-  reason: pd.read_excel of a supporting-material workbook in a baseline-development notes script under docs/, data preparation rather than the tool's interface
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-0757db08e6
-  repo: https://github.com/byuflowlab/CCBlade.jl
-  commit: 2a3838d10703d805d5b864de95165a57a09b6bbb
-  method: code
-  term: csv
-  role: writes
-  file: docs/src/data/openbemt_to_ccblade.py
-  line: 55
-  where: examples
-  count: 1
-  evidence: np.savetxt(fname, data, delimiter=' ', header=header)
-  url: https://github.com/byuflowlab/CCBlade.jl/blob/2a3838d10703d805d5b864de95165a57a09b6bbb/docs/src/data/openbemt_to_ccblade.py#L55
-  verdict: correct
-  reason: np.savetxt with space delimiter in a docs script converting OpenBEMT airfoil data for CCBlade examples; whitespace-delimited table, and only hints at the airfoil format the tool reads
-  checked_by: agent
-  confirmed_by: null
-  about_tool: unclear
-- id: c-ea73073d6c
-  repo: https://github.com/antaressimulatorteam/antares_simulator
-  commit: de4bd5c900e69da1cb0f8edf7dc7816231b80110
-  method: code
-  term: csv
-  role: reads
-  file: src/tests/cucumber/features/steps/common_steps/simulation_table_reader.py
-  line: 52
-  where: tests
-  count: 9
-  evidence: df = pd.read_csv(StringIO(simu_table_str), header=0, sep=",", low_memory=False)
-  url: https://github.com/antaressimulatorteam/antares_simulator/blob/de4bd5c900e69da1cb0f8edf7dc7816231b80110/src/tests/cucumber/features/steps/common_steps/simulation_table_reader.py#L52
-  verdict: correct
-  reason: pd.read_csv in cucumber test steps reading simulator output tables for assertions
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-b02ffbd739
-  repo: https://github.com/natlabrockies/pvdegradationtools
-  commit: fd5c616e3b69cace9166b8e20a7ab38247c62e9f
-  method: code
-  term: netcdf
-  role: writes
-  file: tutorials/05_geospatial/scripts/02_geospatial_world_map.py
-  line: 82
-  where: examples
-  count: 6
-  evidence: standoff_res_himawari.to_netcdf(os.path.join(work_dir, "standoff_himawari.nc"))
-  url: https://github.com/natlabrockies/pvdegradationtools/blob/fd5c616e3b69cace9166b8e20a7ab38247c62e9f/tutorials/05_geospatial/scripts/02_geospatial_world_map.py#L82
-  verdict: correct
-  reason: to_netcdf of analysis results in a tutorial script; the user's script saves output, the library does not
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-5cf50a76d5
-  repo: https://github.com/energysystemsmodellinglab/muse2
-  commit: 0e9e400bb871f20d325f04212bb8f60e3650c412
-  method: code
-  term: yaml
-  role: reads
-  file: docs/file_formats/format_docs/csv.py
-  line: 48
-  where: examples
-  count: 2
-  evidence: data = yaml.safe_load(f)
-  url: https://github.com/energysystemsmodellinglab/muse2/blob/0e9e400bb871f20d325f04212bb8f60e3650c412/docs/file_formats/format_docs/csv.py#L48
-  verdict: correct
-  reason: yaml.safe_load in a docs-generation script that renders file-format tables
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-5d61cda10b
-  repo: https://github.com/project-sea-stack/hydrochrono
-  commit: 0648a2f880ae4237760b745b2f9ff4696559b76b
-  method: code
-  term: json
-  role: reads
-  file: tests/regression/utilities/generate_report.py
-  line: 143
-  where: tests
-  count: 1
-  evidence: payload = json.load(f)
-  url: https://github.com/project-sea-stack/hydrochrono/blob/0648a2f880ae4237760b745b2f9ff4696559b76b/tests/regression/utilities/generate_report.py#L143
-  verdict: correct
-  reason: json.load of regression-test status files in a report generator
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-8c231c2530
-  repo: https://github.com/SanPen/ESIOS
-  commit: fc858a8b16aa6afe429b62d55973094fd98b10e8
-  method: code
-  term: csv
-  role: reads
-  file: tests/test_download.py
-  line: 49
-  where: tests
-  count: 1
-  evidence: df_test = pd.read_csv(test_csv, sep=";")
-  url: https://github.com/SanPen/ESIOS/blob/fc858a8b16aa6afe429b62d55973094fd98b10e8/tests/test_download.py#L49
-  verdict: correct
-  reason: pd.read_csv of a stored test fixture
+  reason: pd.read_hdf of a stored .hd5 reference file to compare runner history in a test
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
@@ -198,54 +75,227 @@ items:
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
-- id: c-3d91622cf4
-  repo: https://github.com/floatingarraydesign/moordyn
-  commit: bfc8a9932f291a5744411855b11b51763f63808c
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: c-2de0ce5ee5
+  repo: https://github.com/lanl-ansi/GasModels.jl
+  commit: 16ee27c996c2178957b836090c6c3866b5e943be
+  method: code
+  term: matpower
+  role: reads
+  file: test/contingency.jl
+  line: 31
+  where: tests
+  count: 138
+  evidence: case = parse_file("../test/data/matgas/case-6.m")
+  url: https://github.com/lanl-ansi/GasModels.jl/blob/16ee27c996c2178957b836090c6c3866b5e943be/test/contingency.jl#L31
+  verdict: wrong_term
+  reason: parse_file on a .m file calls parse_matgas (src/io/common.jl:8); MATGAS is GasModels' gas-network format in MATPOWER-like syntax, not a MATPOWER power case
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'yes'
+- id: c-10a679ce13
+  repo: https://github.com/natlabrockies/pv_ice
+  commit: 378a012a0602062ad52f14120d672f362dcc018a
+  method: code
+  term: excel
+  role: reads
+  file: docs/baseline development documentation/(baseline dev) Energy - Copper.py
+  line: 214
+  where: examples
+  count: 29
+  evidence: mrktshr_pyrohydro_raw = pd.read_excel(os.path.join(supportMatfolder+"\energy-inputs-copper-maths.xlsx"),
+  url: https://github.com/natlabrockies/pv_ice/blob/378a012a0602062ad52f14120d672f362dcc018a/docs/baseline development documentation/(baseline dev) Energy - Copper.py#L214
+  verdict: correct
+  reason: pd.read_excel of a supporting-material workbook in a baseline-development notes script under docs/, data preparation rather than the tool's interface
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: c-0757db08e6
+  repo: https://github.com/byuflowlab/CCBlade.jl
+  commit: 2a3838d10703d805d5b864de95165a57a09b6bbb
+  method: code
+  term: csv
+  role: writes
+  file: docs/src/data/openbemt_to_ccblade.py
+  line: 55
+  where: examples
+  count: 1
+  evidence: np.savetxt(fname, data, delimiter=' ', header=header)
+  url: https://github.com/byuflowlab/CCBlade.jl/blob/2a3838d10703d805d5b864de95165a57a09b6bbb/docs/src/data/openbemt_to_ccblade.py#L55
+  verdict: correct
+  reason: np.savetxt with space delimiter in a docs script converting OpenBEMT airfoil data for CCBlade examples; whitespace-delimited table, and only hints at the airfoil format the tool reads
+  checked_by: agent
+  confirmed_by: null
+  about_tool: unclear
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: c-df5f3821b3
+  repo: https://github.com/natlabrockies/rdtools
+  commit: b5eb6e2d76f18b07fbb61bc3901c2a3b06612073
   method: code
   term: csv
   role: reads
-  file: tests/test_polyester.py
-  line: 66
+  file: rdtools/test/analysis_chains_test.py
+  line: 145
   where: tests
   count: 1
-  evidence: reader = csv.reader(csvfile, delimiter=',', quotechar='"')
-  url: https://github.com/floatingarraydesign/moordyn/blob/bfc8a9932f291a5744411855b11b51763f63808c/tests/test_polyester.py#L66
+  evidence: df = pd.read_csv(file_url, index_col=0, parse_dates=True)
+  url: https://github.com/natlabrockies/rdtools/blob/b5eb6e2d76f18b07fbb61bc3901c2a3b06612073/rdtools/test/analysis_chains_test.py#L145
   verdict: correct
-  reason: csv.reader of a test motion file
+  reason: pd.read_csv of a PVDAQ data URL in a test, cached as a pickle
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
-- id: c-6d2d0d9dd3
-  repo: https://github.com/slipx06/sunsynk-power-flow-card
-  commit: 43d2a8039400d7f739cb17ad9d612755b3013b3e
+- id: c-a976dc1f10
+  repo: https://github.com/FZJ-IEK3-VSA/FINE
+  commit: 2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b
   method: code
-  term: json
+  term: csv
+  role: writes
+  file: test/IOManagement/test_xarrayio.py
+  line: 287
+  where: tests
+  count: 2
+  evidence: long_table[["value"]].to_csv(buffer, index=False)
+  url: https://github.com/FZJ-IEK3-VSA/FINE/blob/2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b/test/IOManagement/test_xarrayio.py#L287
+  verdict: correct
+  reason: DataFrame.to_csv into a StringIO buffer to normalise values the way the golden file is written, in a test
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-5b289f143e
+  repo: https://github.com/EnergySystemsModellingLab/MUSE_OS
+  commit: bc1454f4140b5427ff183f5357d909c7d0125a04
+  method: code
+  term: netcdf
   role: reads
-  file: docs/conf.py
-  line: 17
+  file: tests/test_outputs.py
+  line: 123
+  where: tests
+  count: 1
+  evidence: xr.open_dataset(result[0])
+  url: https://github.com/EnergySystemsModellingLab/MUSE_OS/blob/bc1454f4140b5427ff183f5357d909c7d0125a04/tests/test_outputs.py#L123
+  verdict: correct
+  reason: xr.open_dataset of the .nc file MUSE's output sink wrote, to check it opens; shows the tool writes NetCDF, not that it reads it
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-5bb1de6715
+  repo: https://github.com/centre-for-ai-and-climate/weave
+  commit: cd72f69467a02649b168437b4703594e4005bcc2
+  method: code
+  term: csv
+  role: writes
+  file: weave_tests/assets/test_dno_lv_feeder_monthly_parquet.py
+  line: 143
+  where: tests
+  count: 6
+  evidence: day_df.to_csv(
+  url: https://github.com/centre-for-ai-and-climate/weave/blob/cd72f69467a02649b168437b4703594e4005bcc2/weave_tests/assets/test_dno_lv_feeder_monthly_parquet.py#L143
+  verdict: correct
+  reason: DataFrame.to_csv of gzip CSV input fixtures in a test
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-814e932888
+  repo: https://github.com/Electa-Git/FlexPlan.jl
+  commit: 9c2e99030032bbabc3a8a69b54b6a8eb92ca62af
+  method: code
+  term: csv
+  role: reads
+  file: test/benders/perf.jl
+  line: 135
+  where: tests
+  count: 19
+  evidence: results = CSV.read(results_file, DataFrame; pool=false, stringtype=String)
+  url: https://github.com/Electa-Git/FlexPlan.jl/blob/9c2e99030032bbabc3a8a69b54b6a8eb92ca62af/test/benders/perf.jl#L135
+  verdict: correct
+  reason: CSV.read of results.csv in a benchmark harness under test/benders
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-ea28e8cd84
+  repo: https://github.com/eigenergy/powerio
+  commit: d5f937631a4f7c60460c610a02eb949e35812252
+  method: code
+  term: pypsa
+  role: reads
+  file: evals/validation/validate_pypsa.py
+  line: 40
   where: examples
   count: 1
-  evidence: data = json.load(json_file)
-  url: https://github.com/slipx06/sunsynk-power-flow-card/blob/43d2a8039400d7f739cb17ad9d612755b3013b3e/docs/conf.py#L17
+  evidence: net.import_from_csv_folder(tmp)
+  url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/evals/validation/validate_pypsa.py#L40
   verdict: correct
-  reason: json.load of package.json in Sphinx docs/conf.py to get the version
+  reason: PyPSA's import_from_csv_folder reading what powerio.emit wrote, in a validation script; shows the tool writes PyPSA CSV, not that it reads it
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
-- id: c-5cf7777552
-  repo: https://github.com/Electa-Git/PowerModelsACDC.jl
-  commit: 55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab
+- id: c-f5bdae380a
+  repo: https://github.com/pvlib/pvanalytics
+  commit: 06fd59694b2a9461ff29c5d22d691bb23c4f956e
   method: code
-  term: json
-  role: writes
-  file: tutorials/cba_german_hvdc.jl
-  line: 314
+  term: parquet
+  role: reads
+  file: docs/examples/pvfleets-qa-pipeline/pvfleets-irradiance-qa.py
+  line: 36
   where: examples
   count: 4
-  evidence: JSON.print(f, zonal_result, 4)
-  url: https://github.com/Electa-Git/PowerModelsACDC.jl/blob/55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab/tutorials/cba_german_hvdc.jl#L314
+  evidence: time_series = pd.read_parquet(file)
+  url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/docs/examples/pvfleets-qa-pipeline/pvfleets-irradiance-qa.py#L36
   verdict: correct
-  reason: JSON.print of results in a tutorial script
+  reason: pd.read_parquet of bundled sample data in a docs example script
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-3cc2bd8427
+  repo: https://github.com/pypsa/technology-data
+  commit: fa9645b159ab14686ab32c0d06eafff8b006375a
+  method: code
+  term: yaml
+  role: reads
+  file: test/conftest.py
+  line: 27
+  where: tests
+  count: 1
+  evidence: config_dict = yaml.safe_load(file)
+  url: https://github.com/pypsa/technology-data/blob/fa9645b159ab14686ab32c0d06eafff8b006375a/test/conftest.py#L27
+  verdict: correct
+  reason: yaml.safe_load of config.yaml in a pytest fixture
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-6534804528
+  repo: https://github.com/YsoSirius/windfarmGA
+  commit: e969baac4135049a955d59caf9917856bfcd4cf1
+  method: code
+  term: csv
+  role: writes
+  file: tests/testthat/test_coverage_offline.R
+  line: 212
+  where: tests
+  count: 1
+  evidence: write.csv(
+  url: https://github.com/YsoSirius/windfarmGA/blob/e969baac4135049a955d59caf9917856bfcd4cf1/tests/testthat/test_coverage_offline.R#L212
+  verdict: correct
+  reason: write.csv of a power-curve fixture to a tempfile, then read by read_power_curve (line 217); the test writes it, the tool reads it
+  checked_by: agent
+  confirmed_by: null
+  about_tool: 'no'
+- id: c-5b82930ca8
+  repo: https://github.com/antaressimulatorteam/antares_simulator
+  commit: de4bd5c900e69da1cb0f8edf7dc7816231b80110
+  method: code
+  term: yaml
+  role: reads
+  file: src/tests/cucumber/features/steps/common_steps/modeler_steps.py
+  line: 217
+  where: tests
+  count: 1
+  evidence: config = yaml.safe_load(f)
+  url: https://github.com/antaressimulatorteam/antares_simulator/blob/de4bd5c900e69da1cb0f8edf7dc7816231b80110/src/tests/cucumber/features/steps/common_steps/modeler_steps.py#L217
+  verdict: correct
+  reason: yaml.safe_load of a study's optim-config.yml in a cucumber test step
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
@@ -266,37 +316,38 @@ items:
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
-- id: c-47cda63c72
-  repo: https://github.com/openego/eDisGo
-  commit: e87f7ab408629fc485b32079edcf28b4128303b5
+  carried_from: previous sample (tests/accuracy at b21ba7e)
+- id: c-4573bf442c
+  repo: https://github.com/natlabrockies/pras
+  commit: 0deb4353b7c81215f317206a13778b36d24f2628
   method: code
-  term: yaml
-  role: writes
-  file: tests/run/test_config.py
-  line: 40
+  term: json
+  role: reads
+  file: PRASFiles.jl/test/runtests.jl
+  line: 121
   where: tests
-  count: 1
-  evidence: path.write_text(yaml.safe_dump(data))
-  url: https://github.com/openego/eDisGo/blob/e87f7ab408629fc485b32079edcf28b4128303b5/tests/run/test_config.py#L40
+  count: 2
+  evidence: exp_results_1 = JSON3.read(joinpath(exp_location_1, "pras_results.json"), PRASFiles.SystemResult)
+  url: https://github.com/natlabrockies/pras/blob/0deb4353b7c81215f317206a13778b36d24f2628/PRASFiles.jl/test/runtests.jl#L121
   verdict: correct
-  reason: yaml.safe_dump into a temporary config file written by a test helper
+  reason: JSON3.read of the pras_results.json that PRASFiles.saveshortfall wrote (line 119), in a test; shows the tool writes JSON, not that it reads it
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
-- id: c-abad9e759e
-  repo: https://github.com/oemof/oemof-solph
-  commit: a4611edb8a225ee6faa360f86afc49d2986c1105
+- id: c-a56356cb73
+  repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
+  commit: e9ade9059c419ccbd55250748910f74cb7063b7e
   method: code
-  term: csv
-  role: reads
-  file: docs/_files/code/Visio_grid_plot.py
-  line: 70
-  where: examples
-  count: 41
-  evidence: data = pd.read_csv(file_name)
-  url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/docs/_files/code/Visio_grid_plot.py#L70
+  term: json
+  role: writes
+  file: py_wake/tests/notebook.py
+  line: 41
+  where: tests
+  count: 1
+  evidence: json.dump(self.nb, fid, indent=4)
+  url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/py_wake/tests/notebook.py#L41
   verdict: correct
-  reason: pd.read_csv of example time series in a docs code file
+  reason: json.dump of a Jupyter notebook in a test utility for running notebooks
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
@@ -317,109 +368,7 @@ items:
   checked_by: agent
   confirmed_by: null
   about_tool: 'no'
-- id: c-36bad3f22e
-  repo: https://github.com/renewables-ninja/gsee
-  commit: b2988a12fa5c85195e4fe723dc3eaadf77eee75e
-  method: code
-  term: csv
-  role: writes
-  file: tests/reference/generate.py
-  line: 162
-  where: tests
-  count: 3
-  evidence: data.to_csv(cases.input_path(case_id), compression="xz")
-  url: https://github.com/renewables-ninja/gsee/blob/b2988a12fa5c85195e4fe723dc3eaadf77eee75e/tests/reference/generate.py#L162
-  verdict: correct
-  reason: to_csv of xz-compressed reference cases in a test-data generator
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-045059e01a
-  repo: https://gitlab.com/SmartGridToolbox/SmartGridToolbox
-  commit: 5c0d5d86008fb608de2b2ba5311a8255011ca4d5
-  method: code
-  term: yaml
-  role: reads
-  file: python_bindings/test/test_sgt.py
-  line: 81
-  where: tests
-  count: 1
-  evidence: netw_yaml = yaml.load(f, Loader=yaml.FullLoader)
-  url: https://gitlab.com/SmartGridToolbox/SmartGridToolbox/-/blob/5c0d5d86008fb608de2b2ba5311a8255011ca4d5/python_bindings/test/test_sgt.py#L81
-  verdict: correct
-  reason: yaml.load of a test network file that the test only prints
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-- id: c-4093cca8ef
-  repo: https://github.com/natlabrockies/nrwal
-  commit: dc7e65fce35fa24c3152eb208ebb792a6f9a9494
-  method: code
-  term: csv
-  role: reads
-  file: tests/test_orca_baseline.py
-  line: 126
-  where: tests
-  count: 2
-  evidence: inputs = pd.read_csv(data_fp).to_dict(orient='list')
-  url: https://github.com/natlabrockies/nrwal/blob/dc7e65fce35fa24c3152eb208ebb792a6f9a9494/tests/test_orca_baseline.py#L126
-  verdict: correct
-  reason: pd.read_csv of baseline inputs in a regression test
-  checked_by: agent
-  confirmed_by: null
-  about_tool: 'no'
-reserve:
-- id: c-707632d90a
-  repo: https://github.com/pnnl/geocluster
-  commit: 6c34e0986bc5f3b08c3ed6943cb59a03b7df4acc
-  method: code
-  term: json
-  role: reads
-  file: API/tests/main_test.py
-  line: 56
-  where: tests
-  count: 1
-  evidence: expected_result_vars = json.load(f)
-  url: https://github.com/pnnl/geocluster/blob/6c34e0986bc5f3b08c3ed6943cb59a03b7df4acc/API/tests/main_test.py#L56
-  verdict: null
-  reason: null
-  checked_by: null
-  confirmed_by: null
-  about_tool: null
-- id: c-dc6a86ae90
-  repo: https://github.com/Electa-Git/FlexPlan.jl
-  commit: 9c2e99030032bbabc3a8a69b54b6a8eb92ca62af
-  method: code
-  term: matpower
-  role: reads
-  file: test/bfarad.jl
-  line: 4
-  where: tests
-  count: 1
-  evidence: data = _FP.parse_file(normpath(@__DIR__,"../test/data/cigre_mv_eu/cigre_mv_eu_unit_test.m"))
-  url: https://github.com/Electa-Git/FlexPlan.jl/blob/9c2e99030032bbabc3a8a69b54b6a8eb92ca62af/test/bfarad.jl#L4
-  verdict: null
-  reason: null
-  checked_by: null
-  confirmed_by: null
-  about_tool: null
-- id: c-e04e733c97
-  repo: https://github.com/e2nIEE/pandapipes
-  commit: ab2529bcfaab70940d8266062f098512bc449b85
-  method: code
-  term: pandapower
-  role: reads
-  file: src/pandapipes/test/api/test_convert_format.py
-  line: 48
-  where: tests
-  count: 1
-  evidence: net = pp.from_json(filename, convert=False)
-  url: https://github.com/e2nIEE/pandapipes/blob/ab2529bcfaab70940d8266062f098512bc449b85/src/pandapipes/test/api/test_convert_format.py#L48
-  verdict: null
-  reason: null
-  checked_by: null
-  confirmed_by: null
-  about_tool: null
+  carried_from: previous sample (tests/accuracy at b21ba7e)
 - id: c-35af2469bb
   repo: https://github.com/mzy2240/ESA
   commit: 0c24c608313e316cb80e44c6555e1dca8ee45bca
@@ -432,108 +381,177 @@ reserve:
   count: 1
   evidence: report_dict = json.load(f)
   url: https://github.com/mzy2240/ESA/blob/0c24c608313e316cb80e44c6555e1dca8ee45bca/docs/rst/coverage_to_rst.py#L49
-  verdict: null
-  reason: null
-  checked_by: null
+  verdict: correct
+  reason: json.load of a coverage.py JSON report in a docs-generation script
+  checked_by: agent
   confirmed_by: null
-  about_tool: null
-- id: c-90f9990791
-  repo: https://github.com/project-sea-stack/hydrochrono
-  commit: 0648a2f880ae4237760b745b2f9ff4696559b76b
+  about_tool: 'no'
+reserve:
+- id: c-045059e01a
+  repo: https://gitlab.com/SmartGridToolbox/SmartGridToolbox
+  commit: 5c0d5d86008fb608de2b2ba5311a8255011ca4d5
   method: code
-  term: csv
+  term: yaml
   role: reads
-  file: data/demos/run_hydrochrono/f3of/decay_dt3/inputs/compare_rirfs.py
-  line: 19
-  where: examples
-  count: 51
-  evidence: df = pd.read_csv(path)
-  url: https://github.com/project-sea-stack/hydrochrono/blob/0648a2f880ae4237760b745b2f9ff4696559b76b/data/demos/run_hydrochrono/f3of/decay_dt3/inputs/compare_rirfs.py#L19
-  verdict: null
-  reason: null
-  checked_by: null
-  confirmed_by: null
-  about_tool: null
-- id: c-d9de87961a
-  repo: https://github.com/open-energy-transition/mapyourgrid
-  commit: 26fceab3380e628c204e2c1e6362ef428a4cf46d
-  method: code
-  term: osm
-  role: pulls
-  file: docs/py-scripts/line-length.py
-  line: 12
-  where: examples
-  count: 4
-  evidence: OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-  url: https://github.com/open-energy-transition/mapyourgrid/blob/26fceab3380e628c204e2c1e6362ef428a4cf46d/docs/py-scripts/line-length.py#L12
-  verdict: null
-  reason: null
-  checked_by: null
-  confirmed_by: null
-  about_tool: null
-- id: c-6951ee01a5
-  repo: https://github.com/byuflowlab/flowfarm.jl
-  commit: 9d427cd519fc67fd6e61d335969638939302c4e6
-  method: code
-  term: csv
-  role: writes
-  file: test/examples/example_opt_5_yaw.jl
-  line: 174
+  file: python_bindings/test/test_sgt.py
+  line: 81
   where: tests
-  count: 11
-  evidence: CSV.write("./yaw/optyawdiraep.csv", dataforcsv_diraep)
-  url: https://github.com/byuflowlab/flowfarm.jl/blob/9d427cd519fc67fd6e61d335969638939302c4e6/test/examples/example_opt_5_yaw.jl#L174
+  count: 1
+  evidence: netw_yaml = yaml.load(f, Loader=yaml.FullLoader)
+  url: https://gitlab.com/SmartGridToolbox/SmartGridToolbox/-/blob/5c0d5d86008fb608de2b2ba5311a8255011ca4d5/python_bindings/test/test_sgt.py#L81
   verdict: null
   reason: null
   checked_by: null
   confirmed_by: null
   about_tool: null
-- id: c-3023885a8e
-  repo: https://github.com/project-sea-stack/hydrochrono
-  commit: 0648a2f880ae4237760b745b2f9ff4696559b76b
+- id: c-3ef8ed8b30
+  repo: https://github.com/open-energy-transition/solver-benchmark
+  commit: 4a558a92851d8af3580204775af5b4e00662bf69
+  method: code
+  term: pypsa
+  role: reads
+  file: archive/pocs/measure-memory/tracemalloc_pypsa_test.py
+  line: 16
+  where: tests
+  count: 1
+  evidence: n = pypsa.Network("pocs/measure-memory/" + file_path)
+  url: https://github.com/open-energy-transition/solver-benchmark/blob/4a558a92851d8af3580204775af5b4e00662bf69/archive/pocs/measure-memory/tracemalloc_pypsa_test.py#L16
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-6558b77ae4
+  repo: https://github.com/ImperialCollegeLondon/sharpy
+  commit: c4c44c3eaf55e7b736da57a333dea108e2d21541
+  method: code
+  term: json
+  role: reads
+  file: docs/source/content/example_notebooks/UDP_control/pazy_PID_controller_UDP.py
+  line: 114
+  where: examples
+  count: 2
+  evidence: dict_simulation_parameters = json.load(fp)
+  url: https://github.com/ImperialCollegeLondon/sharpy/blob/c4c44c3eaf55e7b736da57a333dea108e2d21541/docs/source/content/example_notebooks/UDP_control/pazy_PID_controller_UDP.py#L114
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-d45de7c3c4
+  repo: https://github.com/NatLabRockies/WAVES
+  commit: cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30
+  method: code
+  term: excel
+  role: writes
+  file: examples/iea49_analysis.py
+  line: 527
+  where: examples
+  count: 3
+  evidence: 'with pd.ExcelWriter(results_file) as writer:'
+  url: https://github.com/NatLabRockies/WAVES/blob/cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30/examples/iea49_analysis.py#L527
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-e0a31680a5
+  repo: https://github.com/resgroup/wind-up
+  commit: 3201aa50ebae10b67d0bdf8407a5956019a13810
+  method: code
+  term: json
+  role: reads
+  file: tests/test_models.py
+  line: 173
+  where: tests
+  count: 1
+  evidence: data = json.load(f)
+  url: https://github.com/resgroup/wind-up/blob/3201aa50ebae10b67d0bdf8407a5956019a13810/tests/test_models.py#L173
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-352eb0ebef
+  repo: https://github.com/PyPSA/PyPSA
+  commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+  method: code
+  term: json
+  role: reads
+  file: test/test_docs.py
+  line: 215
+  where: tests
+  count: 1
+  evidence: notebook = json.load(f)
+  url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/test/test_docs.py#L215
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-84e078bfa1
+  repo: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2
+  commit: fdc275bf351e991432010f716e0ba77e0314398b
   method: code
   term: json
   role: writes
-  file: tests/regression/compare_template.py
-  line: 602
+  file: topfarm/tests/notebook.py
+  line: 36
   where: tests
-  count: 2
-  evidence: json.dump(payload, f, indent=2)
-  url: https://github.com/project-sea-stack/hydrochrono/blob/0648a2f880ae4237760b745b2f9ff4696559b76b/tests/regression/compare_template.py#L602
-  verdict: null
-  reason: null
-  checked_by: null
-  confirmed_by: null
-  about_tool: null
-- id: c-391522391c
-  repo: https://github.com/turbinesfoam/turbinesfoam
-  commit: 9ba9e80d4d97a28909f8082c0ee7868b551fcee5
-  method: code
-  term: csv
-  role: writes
-  file: tutorials/actuatorLine/static/paramsweep.py
-  line: 70
-  where: examples
   count: 1
-  evidence: df.to_csv(df_fname, index=False)
-  url: https://github.com/turbinesfoam/turbinesfoam/blob/9ba9e80d4d97a28909f8082c0ee7868b551fcee5/tutorials/actuatorLine/static/paramsweep.py#L70
+  evidence: json.dump(self.nb, fid, indent=4)
+  url: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2/-/blob/fdc275bf351e991432010f716e0ba77e0314398b/topfarm/tests/notebook.py#L36
   verdict: null
   reason: null
   checked_by: null
   confirmed_by: null
   about_tool: null
-- id: c-5ac60ba89d
-  repo: https://github.com/fzj-iek3-vsa/glaes
-  commit: a3eca72b5762e852d353af34d075c3bc9575fe24
+- id: c-d1d00e9791
+  repo: https://github.com/gmlc-dispatches/dispatches
+  commit: a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37
+  method: code
+  term: yaml
+  role: reads
+  file: dispatches/tests/test_headers.py
+  line: 47
+  where: tests
+  count: 1
+  evidence: conf_data = yaml.safe_load(f)
+  url: https://github.com/gmlc-dispatches/dispatches/blob/a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37/dispatches/tests/test_headers.py#L47
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-5f7c100995
+  repo: https://github.com/gridoptics/gridpack
+  commit: b32969b05ab40284b0bc289a6d709ae017a32f61
   method: code
   term: csv
   role: reads
-  file: glaes/test/test_ExclusionCalculator.py
-  line: 377
-  where: tests
+  file: python/src/example/14bus/14bus_test_example_linestripping_delay_UFLS.py
+  line: 119
+  where: examples
   count: 1
-  evidence: exclusion_set = pd.read_csv(gl._test_data_["sample_exclusion_set.csv"])
-  url: https://github.com/fzj-iek3-vsa/glaes/blob/a3eca72b5762e852d353af34d075c3bc9575fe24/glaes/test/test_ExclusionCalculator.py#L377
+  evidence: linedf = pd.read_csv(tielinefile)
+  url: https://github.com/gridoptics/gridpack/blob/b32969b05ab40284b0bc289a6d709ae017a32f61/python/src/example/14bus/14bus_test_example_linestripping_delay_UFLS.py#L119
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+  about_tool: null
+- id: c-3016754138
+  repo: https://gitlab.com/lheea/CN-AeroModels
+  commit: f2ec3867988fe94df1e34e3c34f3de310ebf3ffe
+  method: code
+  term: yaml
+  role: writes
+  file: examples/15- 2024 Malmek/makePlots.py
+  line: 36
+  where: examples
+  count: 19
+  evidence: yaml.dump(config,file)
+  url: https://gitlab.com/lheea/CN-AeroModels/-/blob/f2ec3867988fe94df1e34e3c34f3de310ebf3ffe/examples/15- 2024 Malmek/makePlots.py#L36
   verdict: null
   reason: null
   checked_by: null

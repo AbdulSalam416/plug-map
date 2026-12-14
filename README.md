@@ -168,6 +168,7 @@ To update the live site, re-run locally, commit `data/` and `site/data/`, and pu
 | [docs/architecture.md](docs/architecture.md) | understand the pipeline and design choices |
 | [docs/vocabulary.md](docs/vocabulary.md) | add or fix a term, write patterns |
 | [docs/claims.md](docs/claims.md) | use the dataset (file formats, every field) |
+| [docs/corrections.md](docs/corrections.md) | report a wrong claim or a missing plug; link to the issue forms |
 | [docs/adding-a-category.md](docs/adding-a-category.md) | map the next category |
 | [docs/ai.md](docs/ai.md) | run the AI step and review proposals |
 | [docs/deploy.md](docs/deploy.md) | publish and update the site |

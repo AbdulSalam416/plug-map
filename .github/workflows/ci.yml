@@ -17,6 +17,10 @@ jobs:
         run: python -m plugmap validate
       - name: Tests (no network, no API keys)
         run: python -m unittest discover -s tests -t . -v
+      - name: data/accuracy.json is up to date with the verdict files in tests/accuracy/
+        run: |
+          python -m plugmap accuracy
+          git diff --exit-code -- data/accuracy.json
       - name: Site data is up to date with data/
         run: |
           python -m plugmap site

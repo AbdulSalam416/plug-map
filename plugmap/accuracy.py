@@ -14,6 +14,7 @@ import glob
 import json
 import math
 import os
+import re
 
 import yaml
 
@@ -55,9 +56,22 @@ def rate(k, n):
     return {"k": k, "n": n, "rate": round(k / n, 3) if n else None, "wilson95": wilson(k, n)}
 
 
+class _Loader(yaml.SafeLoader):
+    """YAML 1.1 reads yes/no/on/off as booleans, so a hand-written `fit: no` or `about_tool: yes`
+    would turn into False/True. Here only true/false are booleans."""
+
+
+_Loader.yaml_implicit_resolvers = {
+    first: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:bool"]
+    for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+_Loader.add_implicit_resolver("tag:yaml.org,2002:bool",
+                              re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"), list("tTfF"))
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=_Loader)  # noqa: S506 (a SafeLoader subclass)
 
 
 def dump(obj, path):

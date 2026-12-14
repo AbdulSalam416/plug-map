@@ -1,0 +1,31 @@
+stratum: links-deps-x
+kind: deplink
+label: fixture dependency links
+seed: 7
+drawn: '2026-01-02'
+population: 10
+size: 3
+items:
+- id: d-1
+  scope: runtime
+  stated: correct
+  fit: fits
+  reason: imported in main code
+  checked_by: agent
+  confirmed_by: null
+- id: d-2
+  scope: runtime
+  stated: correct
+  fit: no
+  reason: declared, never imported
+  checked_by: agent
+  confirmed_by: null
+- id: d-3
+  scope: dev
+  stated: correct
+  fit: partly
+  reason: imported in examples only
+  checked_by: agent
+  confirmed_by: null
+reserve: []
+skipped: []

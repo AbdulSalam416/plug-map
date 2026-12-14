@@ -1,0 +1,38 @@
+stratum: links-x
+kind: link
+label: fixture links
+seed: 7
+drawn: '2026-01-02'
+population: 100
+size: 4
+items:
+- id: l-1
+  stated: correct
+  fit: fits
+  evidence_ok: true
+  reason: same network format, general importer
+  checked_by: agent
+  confirmed_by: null
+- id: l-2
+  stated: correct
+  fit: partly
+  evidence_ok: false
+  reason: reader expects its own pipeline's files
+  checked_by: agent
+  confirmed_by: Jane Doe
+- id: l-3
+  stated: wrong
+  fit: no
+  evidence_ok: false
+  reason: the reader opens GRIB
+  checked_by: agent
+  confirmed_by: null
+- id: l-4
+  stated: correct
+  fit: format_only
+  evidence_ok: true
+  reason: generic writer
+  checked_by: agent
+  confirmed_by: null
+reserve: []
+skipped: []

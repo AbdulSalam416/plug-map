@@ -6,8 +6,16 @@ and only calls in main code (`where: main`), because a test that writes a fixtur
 about what the tool itself writes. Generic terms (`kind: generic`) and weak claims never make a link,
 and a tool is never linked to itself.
 
+A second kind of link comes from the manifests (data/deplinks.json, see deplinks.py): tool A declares
+tool B's package as a dependency. It is oriented B → A, in the same writer → reader slots: the
+dependency is upstream, the dependent builds on it. Only `runtime` and `optional` dependencies
+count; one needed only for tests, docs or tooling (`dev`) doesn't, just as a code call found only
+in tests doesn't.
+
 Each link gets one tier, the strongest that the evidence supports (TIERS, strongest first):
 
+    direct      the reader declares the writer's package as a dependency; a pair that also shares
+                formats in the same direction keeps those terms
     names       the writer's and the reader's files for some shared term have a profile entry in
                 common (vocab/profiles.yml: the same variable name or convention)
     domain      some shared term is a domain format (`semantic: true` in the vocabulary), which
@@ -19,7 +27,9 @@ renumbering anything. The site gets the order from `tiers` in index.json.
 """
 import re
 
-TIERS = ("names", "domain", "container")
+TIERS = ("direct", "names", "domain", "container")
+# Dependency scopes that make a link (see extract/deps.py); `dev` doesn't.
+LINK_SCOPES = ("runtime", "optional")
 
 
 def tool_key(url):
@@ -53,17 +63,31 @@ def tier_of(shared_terms, terms):
     return "container"
 
 
-def build_links(tools, terms):
+def dependency_evidence(deplinks):
+    """{(dependency key, dependent key): [evidence rows]} from data/deplinks.json links, keeping
+    only the rows whose scope makes a link. Pairs left with no row are dropped."""
+    out = {}
+    for d in deplinks:
+        rows = [e for e in d["evidence"] if e.get("scope") in LINK_SCOPES]
+        if rows:
+            out.setdefault((tool_key(d["to"]), tool_key(d["from"])), []).extend(rows)
+    return out
+
+
+def build_links(tools, terms, deplinks=()):
     """Every directed link between `tools`.
 
     tools: [(key, claims)] in site order, where claims is the tool's list of non-weak claims in the
     order the site lists them (so a claim index here is an index into the tool's `cl`).
     terms: vocabulary {id: {"kind": ..., "semantic": ...}}.
+    deplinks: the links of data/deplinks.json (dependent "from", dependency "to", "evidence").
 
     Returns a list of links ordered by writer, then reader (positions in `tools`), each
     {"writer": key, "reader": key, "tier": tier id,
      "terms": [{"term": id, "w": writer claim index, "r": reader claim index,
                 "shared": sorted profile entries in common}]} with terms in id order.
+    A `direct` link also has "deps": the reader's manifest entries naming the writer's package
+    ({file, name, scope, extra?, cross_registry?}); its terms may be empty.
     A key listed twice is kept at its first position only."""
     seen, sides = set(), []
     for key, claims in tools:
@@ -74,7 +98,7 @@ def build_links(tools, terms):
     for pos, (key, d) in enumerate(sides):
         for term in d["reads"]:
             readers_of.setdefault(term, []).append(pos)
-    links = []
+    found = {}  # (writer position, reader position) -> link
     for w_pos, (w_key, w) in enumerate(sides):
         through = {}  # reader position -> [term entries]
         for term in sorted(w["writes"]):
@@ -85,11 +109,24 @@ def build_links(tools, terms):
                 r_idx, r_pf = sides[r_pos][1]["reads"][term]
                 through.setdefault(r_pos, []).append(
                     {"term": term, "w": w_idx, "r": r_idx, "shared": sorted(w_pf & r_pf)})
-        for r_pos in sorted(through):
-            via = through[r_pos]
-            links.append({"writer": w_key, "reader": sides[r_pos][0],
-                          "tier": tier_of([(v["term"], v["shared"]) for v in via], terms), "terms": via})
-    return links
+        for r_pos, via in through.items():
+            found[(w_pos, r_pos)] = {"writer": w_key, "reader": sides[r_pos][0],
+                                     "tier": tier_of([(v["term"], v["shared"]) for v in via], terms), "terms": via}
+    # One pair, one tier: a dependency makes the pair direct, keeping any formats shared the same way.
+    pos = {key: i for i, (key, _) in enumerate(sides)}
+    for (w_key, r_key), rows in dependency_evidence(deplinks).items():
+        if w_key not in pos or r_key not in pos or w_key == r_key:
+            continue
+        link = found.setdefault((pos[w_key], pos[r_key]), {"writer": w_key, "reader": r_key, "terms": []})
+        link.update(tier="direct", deps=[{k: e[k] for k in ("file", "name", "scope", "extra", "cross_registry") if e.get(k)}
+                                         for e in rows])
+    return [found[k] for k in sorted(found)]
+
+
+def _trim(row):
+    while row and row[-1] is None:
+        row = row[:-1]
+    return row
 
 
 def compact(links):
@@ -99,7 +136,9 @@ def compact(links):
          "links": {tier: [[writer, reader, [[term, writer claim, reader claim, [shared...]?], ...]], ...]}}
 
     writer and reader are positions in "tools"; the shared list is left out when empty. Every tier
-    in TIERS has a list, possibly empty."""
+    in TIERS has a list, possibly empty. A direct link has a fourth element, the dependency entries
+    in the reader's manifests: [[file, name as written, scope, extra or null, cross registry]...],
+    with trailing empty values left out."""
     keys, pos = [], {}
 
     def ref(key):
@@ -111,5 +150,9 @@ def compact(links):
     by_tier = {t: [] for t in TIERS}
     for link in links:
         via = [[v["term"], v["w"], v["r"]] + ([v["shared"]] if v["shared"] else []) for v in link["terms"]]
-        by_tier[link["tier"]].append([ref(link["writer"]), ref(link["reader"]), via])
+        row = [ref(link["writer"]), ref(link["reader"]), via]
+        if link.get("deps"):
+            row.append([_trim([d["file"], d["name"], d["scope"], d.get("extra"), d.get("cross_registry")])
+                        for d in link["deps"]])
+        by_tier[link["tier"]].append(row)
     return {"tools": keys, "links": by_tier}

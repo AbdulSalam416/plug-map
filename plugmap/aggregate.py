@@ -2,7 +2,8 @@
 
     site/data/index.json        categories, vocabulary, proposals, headline numbers, snapshot dates
     site/data/<slug>.json       one per mapped category: tools with their claims (compact keys)
-    site/data/links.json        every link between tools, across categories (see links.py)
+    site/data/links.json        every link between tools, across categories, including declared
+                                dependencies from data/deplinks.json (see links.py)
     site/data/converters.json   tools that read one format and write another (see converters.py)
 """
 import json
@@ -14,7 +15,7 @@ import yaml
 from . import converters
 from .catalog import category_counts
 from .links import TIERS, build_links, compact, tool_key
-from .paths import CLAIMS_DIR, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
+from .paths import CLAIMS_DIR, DEPLINKS, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
 from .paths import project_repo
 from .vocab import Vocabulary, load_profiles, pack_names
 
@@ -88,7 +89,11 @@ def build_site_data(log=print):
             entry.update(read=len(out))
             log(f"  site/data/{slug}.json: {len(out)} tools")
         cats.append(entry)
-    links = build_links(linkable, vocab.terms)
+    deplinks = []  # tool A declares tool B's package as a dependency (plugmap deps)
+    if os.path.exists(DEPLINKS):
+        with open(DEPLINKS, encoding="utf-8") as f:
+            deplinks = json.load(f)["links"]
+    links = build_links(linkable, vocab.terms, deplinks)
     with open(os.path.join(SITE_DATA, "links.json"), "w", encoding="utf-8") as f:
         json.dump(compact(links), f, separators=(",", ":"), ensure_ascii=False)
     log(f"  site/data/links.json: {len(links)} links")

@@ -60,7 +60,7 @@ class LinkRulesTest(unittest.TestCase):
         names = pairs([("w", [code("dom", "writes"), code("box", "writes", profile=["cf:x"])]),
                        ("r", [code("dom", "reads"), code("box", "reads", profile=["cf:x"])])])[("w", "r")]
         self.assertEqual(names["tier"], "names", "a profile match beats a domain format")
-        self.assertEqual(TIERS[:3], ("names", "domain", "container"), "strongest first")
+        self.assertEqual(TIERS, ("direct", "names", "domain", "container"), "strongest first")
 
     def test_profile_match(self):
         def link(w_pf, r_pf):
@@ -93,6 +93,60 @@ class LinkRulesTest(unittest.TestCase):
     def test_tool_key(self):
         self.assertEqual(tool_key("https://github.com/PyPSA/PyPSA/"), "github.com/PyPSA/PyPSA")
         self.assertEqual(tool_key("http://gitlab.example.org/a/b"), "gitlab.example.org/a/b")
+
+
+def dep(dependent, dependency, *rows):
+    """A data/deplinks.json link: `dependent` declares `dependency`'s package."""
+    return {"from": "https://" + dependent, "to": "https://" + dependency,
+            "evidence": [dict({"registry": "pypi", "file": "pyproject.toml"}, **r) for r in rows]}
+
+
+class DirectTierTest(unittest.TestCase):
+    TOOLS = [("lib", [code("box", "writes"), code("dom", "writes")]),
+             ("app", [code("box", "reads"), code("dom", "reads")]),
+             ("other", [])]
+
+    def links(self, *deplinks, tools=None):
+        return {(l["writer"], l["reader"]): l for l in build_links(tools or self.TOOLS, TERMS, deplinks)}
+
+    def test_dependency_is_upstream(self):
+        found = self.links(dep("other", "lib", {"name": "lib", "scope": "runtime"}))
+        link = found[("lib", "other")]
+        self.assertEqual((link["tier"], link["terms"]), ("direct", []), "no shared format: no terms")
+        self.assertEqual(link["deps"], [{"file": "pyproject.toml", "name": "lib", "scope": "runtime"}])
+        self.assertNotIn(("other", "lib"), found)
+
+    def test_dev_only_dependencies_make_no_link(self):
+        found = self.links(dep("other", "lib", {"name": "lib", "scope": "dev", "extra": "test"}))
+        self.assertNotIn(("lib", "other"), found)
+        mixed = self.links(dep("other", "lib", {"name": "lib", "scope": "dev", "extra": "docs"},
+                               {"name": "lib", "scope": "optional", "extra": "io"}))[("lib", "other")]
+        self.assertEqual(mixed["deps"], [{"file": "pyproject.toml", "name": "lib", "scope": "optional", "extra": "io"}],
+                         "only the entries that count are kept")
+
+    def test_one_pair_one_tier(self):
+        found = self.links(dep("app", "lib", {"name": "lib", "scope": "runtime"}))
+        self.assertEqual(len(found), 1)
+        link = found[("lib", "app")]
+        self.assertEqual(link["tier"], "direct", "the dependency outranks the domain format")
+        self.assertEqual([v["term"] for v in link["terms"]], ["box", "dom"], "shared formats are kept")
+
+    def test_format_link_the_other_way_stays(self):
+        # app depends on lib, but lib reads what app writes: two directed links, each with its own tier.
+        tools = [("lib", [code("box", "reads")]), ("app", [code("box", "writes")])]
+        found = self.links(dep("app", "lib", {"name": "lib", "scope": "runtime"}), tools=tools)
+        self.assertEqual({k: v["tier"] for k, v in found.items()}, {("lib", "app"): "direct", ("app", "lib"): "container"})
+
+    def test_unknown_tools_and_compact(self):
+        found = self.links(dep("other", "gone", {"name": "gone", "scope": "runtime"}))
+        self.assertNotIn(("gone", "other"), found, "only tools on the site")
+        links = build_links(self.TOOLS, TERMS, [dep("other", "lib", {"name": "Lib", "scope": "optional", "extra": "io"},
+                                                    {"name": "lib", "scope": "runtime", "registry": "conda",
+                                                     "file": "environment.yml", "cross_registry": "conda→pypi"})])
+        out = compact(links)
+        self.assertEqual(out["links"]["direct"], [[0, 2, [], [["pyproject.toml", "Lib", "optional", "io"],
+                                                              ["environment.yml", "lib", "runtime", None, "conda→pypi"]]]])
+        self.assertEqual(out["links"]["domain"], [[0, 1, [["box", 0, 0], ["dom", 1, 1]]]], "format links keep three parts")
 
 
 if __name__ == "__main__":

@@ -4,13 +4,14 @@
  *   data/index.json        categories, vocabulary, layers, proposals, method counts
  *   data/<slug>.json       one per mapped category: { category, tools: [...] }
  *   data/links.json        every link between tools, tiered (plugmap/links.py; format in docs/claims.md)
+ *   data/converters.json   tools that read one format and write another (plugmap/converters.py; same doc)
  *
  * Tool keys:  n name, u repo URL, c category, sc sub-category, st stars, a last commit date,
  *             d description, k commit hash read, p Package-URL, pb how the PURL was derived,
  *             cl claims: [{ i term id, r role, m method, e evidence, f file, l line, n count,
  *                           x where a code call was found when not in main code: tests | examples }]
  *
- * Routes:  #/  ·  #/category/<slug>  ·  #/tool/<host/owner/repo>  ·  #/term/<term id>  ·  #/vocabulary  ·  #/about
+ * Routes:  #/  ·  #/category/<slug>  ·  #/tool/<host/owner/repo>  ·  #/term/<term id>  ·  #/converters  ·  #/vocabulary  ·  #/about
  *
  * All text from the data (descriptions, README quotes, code lines) is inserted as text nodes,
  * never as HTML, because it comes from third-party repositories.
@@ -21,6 +22,7 @@
   var main = document.getElementById('main');
   var D = null;          // prepared data
   var catState = {};     // per-category UI state: { sub, q, limit }
+  var convQ = '';        // filter on the converters page
   var PAGE = 30;
 
   // ---------- tiny DOM helper ----------
@@ -139,6 +141,8 @@
       renderTerm(decode(parts.slice(1).join('/')));
     } else if (view === 'vocabulary') {
       renderVocab();
+    } else if (view === 'converters') {
+      renderConverters();
     } else if (view === 'about') {
       renderAbout();
     } else {
@@ -147,7 +151,7 @@
     window.scrollTo(0, 0);
   }
   function setNav(view) {
-    var current = view === 'vocabulary' || view === 'about' ? view : view === 'term' ? 'vocabulary' : 'catalog';
+    var current = view === 'vocabulary' || view === 'about' || view === 'converters' ? view : view === 'term' ? 'vocabulary' : 'catalog';
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
       if (a.getAttribute('data-nav') === current) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
     });
@@ -162,7 +166,7 @@
   }
 
   // ---------- data preparation ----------
-  function prep(index, catFiles, linkFile) {
+  function prep(index, catFiles, linkFile, convFile) {
     var V = index.vocab;
     var spec = function (k) { return V[k] && V[k].k !== 'generic'; };
     var tools = [];
@@ -210,10 +214,22 @@
         links.push(l); w.down.push(l); r.up.push(l);
       });
     });
+    // Converters, also from Python (plugmap/converters.py): { a from term, b to term, items: [{ t tool, rc read claim, wc write claim }] }.
+    var conv = [], convFrom = {}, convTo = {};
+    var convTools = convFile.tools.map(function (k) { return byKey[k]; });
+    convFile.pairs.forEach(function (row) {
+      if (!V[row[0]] || !V[row[1]]) { return; }
+      var p = { a: row[0], b: row[1], items: row[2].map(function (v) { return { t: convTools[v[0]], rc: v[1], wc: v[2] }; })
+        .filter(function (it) { return it.t && it.t.cl[it.rc] && it.t.cl[it.wc]; }) };
+      if (!p.items.length) { return; }
+      conv.push(p);
+      (convFrom[p.a] = convFrom[p.a] || []).push(p);
+      (convTo[p.b] = convTo[p.b] || []).push(p);
+    });
     var layerTitle = {};
     (index.layers || []).forEach(function (l) { layerTitle[l.id] = l.id === 'core' ? 'core' : l.title.toLowerCase(); });
     return { raw: index, V: V, spec: spec, sem: function (k) { return !!(V[k] && V[k].sem); }, tools: tools, N: N, df: df, anyCount: anyCount, idf: idf,
-      byTerm: byTerm, tiers: tiers, links: links, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
+      byTerm: byTerm, tiers: tiers, links: links, conv: conv, convFrom: convFrom, convTo: convTo, byCat: byCat, catBySlug: catBySlug, byKey: byKey,
       layerTitle: layerTitle,
       mapped: index.cats.filter(function (c) { return c.s === 'mapped'; }) };
   }
@@ -697,8 +713,70 @@
     }
     add(main, h('div', { class: 'stack', style: 'gap:40px' }, sections.length ? sections
       : h('p', { class: 'muted' }, 'No mapped tool has a claim about this term yet.')));
+    var convs = termConverters(k);
+    if (convs) { add(main, convs); }
     var through = termLinks(k);
     if (through) { add(main, through); }
+  }
+
+  // ---------- converters ----------
+  var CONV_NOTE = 'Tools that read one format and write another in their own code, so they could turn one into the other. ' +
+    'Both calls are in the tool, but they may belong to different features: check the two evidence lines.';
+  // One format pair: from -> to, the number of tools, and each tool with the read and the write behind it.
+  function convBlock(p, headTag) {
+    return h('div', { class: 'conv' },
+      h(headTag || 'div', { class: 'conv-head' }, termName(p.a, 'sm'),
+        h('span', { class: 'conv-arrow', 'aria-hidden': 'true' }, '→'), h('span', { class: 'sr-only' }, ' to '),
+        termName(p.b, 'sm'), h('span', { class: 'chip-count' }, plural(p.items.length, 'tool'))),
+      growList(p.items, function (it) {
+        var rc = it.t.cl[it.rc], wc = it.t.cl[it.wc];
+        return h('div', { class: 'trow' },
+          h('span', { class: 'trow-head' }, h('a', { class: 'name', href: toolHref(it.t) }, it.t.n),
+            h('span', { class: 'small muted' }, it.t.c),
+            rc.f && rc.f === wc.f ? h('span', { class: 'tag', title: 'The read and the write shown are in the same file' }, 'same file') : null),
+          h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'reads'), evidence(it.t, rc)),
+          h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'writes'), evidence(it.t, wc)));
+      }, 3, 50, 'tool'));
+  }
+  function termConverters(k) {
+    var from = D.convFrom[k] || [], into = D.convTo[k] || [];
+    if (!from.length && !into.length) { return null; }
+    var label = D.V[k].l;
+    return h('section', { class: 'section' },
+      h('h2', null, 'Converters'),
+      h('p', { class: 'small muted' }, CONV_NOTE, ' ', h('a', { href: '#/converters' }, 'All format pairs')),
+      from.length ? [h('h3', { class: 'nb-tier' }, 'Read ' + label + ', write another format', h('span', { class: 'chip-count' }, from.length)),
+        h('div', { class: 'rows' }, from.map(function (p) { return convBlock(p); }))] : null,
+      into.length ? [h('h3', { class: 'nb-tier' }, 'Read another format, write ' + label, h('span', { class: 'chip-count' }, into.length)),
+        h('div', { class: 'rows' }, into.map(function (p) { return convBlock(p); }))] : null);
+  }
+  function renderConverters() {
+    var V = D.V;
+    add(main, crumbs([{ label: 'Converters' }]));
+    add(main, h('section', { class: 'page-head' },
+      h('h1', null, 'Converters'),
+      h('p', null, CONV_NOTE),
+      h('p', { class: 'small' }, 'Specific formats only: general ones such as CSV and JSON are left out, and calls found only in tests or examples don’t count, the same rules as for links between tools.')));
+    var listBox = h('div', { class: 'stack', style: 'gap:12px' });
+    function draw() {
+      listBox.textContent = '';
+      var q = convQ.trim().toLowerCase();
+      var rows = D.conv.filter(function (p) {
+        if (!q) { return true; }
+        var hay = [p.a, p.b, V[p.a].l, V[p.b].l].concat(p.items.map(function (it) { return it.t.n; })).join(' ').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+      add(listBox, h('span', { class: 'small muted', role: 'status' }, (q ? rows.length + ' of ' : '') + plural(D.conv.length, 'format pair')));
+      if (rows.length) { add(listBox, growList(rows, function (p) { return convBlock(p, 'h3'); }, 20, 20, 'pair')); }
+    }
+    draw();
+    var input = h('input', { id: 'convFilter', class: 'search', type: 'search', value: convQ, placeholder: 'e.g. NetCDF, MATPOWER or a tool name',
+      oninput: function (e) { convQ = e.target.value; draw(); } });
+    add(main, h('section', { class: 'section' },
+      h('h2', null, 'Format pairs'),
+      h('p', { class: 'small muted' }, 'Most tools first. Each tool links to its page and to the two lines of code behind the pair.'),
+      h('div', { class: 'toolbar' }, h('label', { class: 'sr-only', 'for': 'convFilter' }, 'Filter format pairs by format or tool'), input),
+      listBox));
   }
 
   // Links between tools that run through a term, strongest label first, then rarer formats, then stars.
@@ -881,8 +959,8 @@
     if (index.snapshot) { built.textContent = ' · data snapshot ' + snapshotText(index.snapshot); }
     var mapped = index.cats.filter(function (c) { return c.s === 'mapped'; });
     return Promise.all(mapped.map(function (c) { return getJSON('data/' + c.slug + '.json'); })
-      .concat([getJSON('data/links.json')])).then(function (files) {
-      D = prep(index, files.slice(0, -1), files[files.length - 1]);
+      .concat([getJSON('data/links.json'), getJSON('data/converters.json')])).then(function (files) {
+      D = prep(index, files.slice(0, -2), files[files.length - 2], files[files.length - 1]);
       main.removeAttribute('aria-busy');
       route();
     });

@@ -15,6 +15,7 @@ config/categories.yml ─┐
  4. record     pipeline.py    data/claims/<slug>.jsonl + data/tools/<slug>.json   (committed)
  5. aggregate  aggregate.py   site/data/index.json + site/data/<slug>.json        (committed)
                links.py       site/data/links.json: every link between tools, tiered
+               converters.py  site/data/converters.json: tools that read one format and write another
  6. view       site/          static HTML/JS reads site/data/
 
  optional      ai.py          README → model → verified proposals → vocab/proposals.yml → human review
@@ -62,6 +63,7 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/pipeline.py` | run a category; exclude "home" terms (PyPSA doesn't *use* PyPSA) |
 | `plugmap/aggregate.py` | compact JSON for the site; catalog totals cache |
 | `plugmap/links.py` | the one definition of a link between tools: which pairs, which direction, which tier, and the claims behind each side; written to `site/data/links.json` |
+| `plugmap/converters.py` | tools that read one term and write another in their own code, by the same rules as links; written to `site/data/converters.json` |
 | `plugmap/remap_summary.py` | per-category before/after counts for the monthly re-map pull request |
 | `plugmap/ai.py` | providers (OpenAI Responses API, Anthropic Messages API), prompt, verification, proposals file |
 | `plugmap/cli.py` | the `python -m plugmap` commands |
@@ -73,11 +75,14 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 - `#/`: catalog overview, category cards, cross-category bridges, how facts were found
 - `#/category/<slug>`: coverage, read/write chart, sources, ecosystems, protocols, filterable tool list
 - `#/tool/<host/owner/repo>`: claims grouped by role, each linking to the exact file and line at the commit that was read; upstream and downstream tools
-- `#/term/<term id>`: one term: its kind, layer and whether it is a domain format; the tools that read, write, speak or pull it (main code first, calls only in tests or examples apart) and the ones that only mention it in a dependency or README, each with its evidence; the categories that use it; the links between tools that run through it, by tier. Every term name on the site links here
+- `#/term/<term id>`: one term: its kind, layer and whether it is a domain format; the tools that read, write, speak or pull it (main code first, calls only in tests or examples apart) and the ones that only mention it in a dependency or README, each with its evidence; the categories that use it; the converters from and to it; the links between tools that run through it, by tier. Every term name on the site links here
+- `#/converters`: format pairs A → B with the tools that read A and write B in their own code, most tools first, filterable by format or tool, each tool with the two evidence lines
 - `#/vocabulary`: proposals and every term per layer with usage counts
 - `#/about`: method and caveats
 
 **Upstream and downstream** use code claims only, because direction is needed, and only calls in the tool's own code: a call found only in tests or examples (`where` in the claims) is shown on the tool page but not counted. Tool B is upstream of A if B writes a specific term (not CSV or JSON) that A reads; a tool is never linked to itself. `plugmap/links.py` works out every such link once, when the site data is built, and writes them to `site/data/links.json` with their tier (below) and the claim behind each side; the site reads that file and doesn't decide links itself. Each link gets the strongest tier its evidence supports: `names` (a shared profile entry, below), `domain` (a shared domain format, `semantic: true` in the vocabulary) or `container` (only container formats). Tier ids are strings and their order is `tiers` in `index.json`, so a stronger tier can go in front later. Within a tier, the tool page ranks matches by inverse document frequency, `log(N / tools using term)`, so a shared MATPOWER file counts for more than shared NetCDF; that weighting is done in the browser, from the category files.
+
+**Converters** (`plugmap/converters.py`, `site/data/converters.json`) follow the same rules as links, within one tool: T reads A and writes B, both in its own code, A and B specific and different. Both calls are in T, but nothing shows they are one code path, so the site says T *could* turn A into B and shows both evidence lines.
 
 **Profiles** (`vocab/profiles.yml`) say what's inside a file beyond its format. For a read or write of NetCDF, Zarr or HDF5 in main code, the code reader records the CF standard names, ERA5 variable names and CF conventions marker found as string literals in the code of the same file (`profile` on the claim, `pf` on the site). Neighbours that share a profile entry are listed first and show the shared names. It's file-scoped on purpose: names in another module aren't linked to the call, so a missing match is not evidence of a mismatch.
 

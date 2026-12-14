@@ -3,6 +3,7 @@
     site/data/index.json        categories, vocabulary, proposals, headline numbers, snapshot dates
     site/data/<slug>.json       one per mapped category: tools with their claims (compact keys)
     site/data/links.json        every link between tools, across categories (see links.py)
+    site/data/converters.json   tools that read one format and write another (see converters.py)
 """
 import json
 import os
@@ -10,6 +11,7 @@ from collections import Counter, defaultdict
 
 import yaml
 
+from . import converters
 from .catalog import category_counts
 from .links import TIERS, build_links, compact, tool_key
 from .paths import CLAIMS_DIR, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
@@ -90,6 +92,10 @@ def build_site_data(log=print):
     with open(os.path.join(SITE_DATA, "links.json"), "w", encoding="utf-8") as f:
         json.dump(compact(links), f, separators=(",", ":"), ensure_ascii=False)
     log(f"  site/data/links.json: {len(links)} links")
+    pairs = converters.build_converters(linkable, vocab.terms)
+    with open(os.path.join(SITE_DATA, "converters.json"), "w", encoding="utf-8") as f:
+        json.dump(converters.compact(pairs), f, separators=(",", ":"), ensure_ascii=False)
+    log(f"  site/data/converters.json: {len(pairs)} format pairs")
     proposals = []
     if os.path.exists(PROPOSALS):
         with open(PROPOSALS, encoding="utf-8") as f:

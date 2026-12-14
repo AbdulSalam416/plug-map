@@ -152,8 +152,12 @@ def cmd_serve(a):
     if not os.path.exists(os.path.join(SITE_DATA, "index.json")):
         sys.exit("No site data yet: run `python -m plugmap site` first.")
     handler = partial(_NoCacheHandler, directory=site)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", a.port), handler) as httpd:
+    # Threaded: the site fetches its data files in parallel (seven at once with the report), and a
+    # single-threaded server with a short listen queue drops some of them.
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    socketserver.ThreadingTCPServer.request_queue_size = 64
+    with socketserver.ThreadingTCPServer(("127.0.0.1", a.port), handler) as httpd:
         print(f"Plug Map on http://localhost:{a.port}  (Ctrl+C to stop)")
         try:
             httpd.serve_forever()

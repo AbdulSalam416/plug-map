@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map direct dependency links",
+  "description": "data/deplinks.json: tool A (from) declares tool B's (to) package as a dependency. Fields as documented in docs/claims.md.",
+  "type": "object",
+  "required": ["links"],
+  "additionalProperties": false,
+  "properties": {
+    "links": {"type": "array", "items": {"$ref": "#/$defs/link"}}
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "purl": {"type": ["string", "null"], "pattern": "^pkg:[a-z]+/"},
+    "scope": {"enum": ["runtime", "optional", "dev"]},
+    "cross_registry": {"enum": ["conda→pypi"]},
+    "link": {
+      "type": "object",
+      "required": ["from", "from_purl", "commit", "to", "to_purl", "to_commit", "declared_in", "evidence", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"type": "string", "description": "Repository URL of the dependent tool."},
+        "from_purl": {"$ref": "#/$defs/purl"},
+        "commit": {"$ref": "#/$defs/commit", "description": "Commit of `from` whose manifests were read."},
+        "to": {"type": "string", "description": "Repository URL of the tool whose package it depends on."},
+        "to_purl": {"$ref": "#/$defs/purl"},
+        "to_commit": {"$ref": "#/$defs/commit"},
+        "declared_in": {"type": "string", "minLength": 1, "description": "Manifest of `to` that declares the matched name."},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+        "scope": {"$ref": "#/$defs/scope", "description": "Strongest scope among the evidence rows."},
+        "cross_registry": {"$ref": "#/$defs/cross_registry", "description": "Present when every evidence row is a cross-registry match."},
+        "terms": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+        "shared_name": {"type": "integer", "minimum": 2, "description": "Number of tools that declare the matched name."}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["registry", "name", "file", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "registry": {"enum": ["pypi", "conda", "npm", "composer", "gem", "cargo", "julia", "golang", "cran", "maven"]},
+        "name": {"type": "string", "minLength": 1},
+        "file": {"type": "string", "minLength": 1, "description": "Manifest in `from`, at `commit`."},
+        "scope": {"$ref": "#/$defs/scope"},
+        "extra": {"type": "string", "minLength": 1},
+        "uuid": {"const": true, "description": "The Julia dependency's UUID equals the one `to` declares."},
+        "cross_registry": {"$ref": "#/$defs/cross_registry"}
+      }
+    }
+  }
+}

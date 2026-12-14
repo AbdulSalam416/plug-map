@@ -36,11 +36,20 @@ jobs:
       - name: Keep a copy of the data before the run
         run: cp -r data "$RUNNER_TEMP/data-before"
 
+      # `run` also rewrites data/deps/ and data/deplinks.json from the fresh clones, so the
+      # dependency data in the pull request is at the same commits as the claims.
       - name: Re-map every category (clones fresh)
         run: python -m plugmap run --all --refresh
 
       - name: Rebuild site data
         run: python -m plugmap site
+
+      # Writes data/changes/<snapshot date>.json (committed with the data) and a capped Markdown
+      # summary of the top changes for the pull request body.
+      - name: Record what changed per tool
+        run: |
+          python -m plugmap changes "$RUNNER_TEMP/data-before" data --write --limit 25 --max-chars 20000 \
+            > "$RUNNER_TEMP/changes.md"
 
       - name: Write the pull request body
         id: body
@@ -56,11 +65,17 @@ jobs:
             echo
             echo "*Read/write in own code* counts code reads and writes outside tests and examples: what upstream and downstream are computed from. Weak dependency claims are left out, as on the site."
             echo
+            echo "## What changed per tool"
+            echo
+            echo "Claims are compared per tool as (term, role); a claim whose evidence only moved to another line is counted under *Evidence moved*, not listed. Tools that could be read on one side only are listed by read status, not claim by claim."
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+            echo
             echo "## Before merging, check"
             echo
             echo "- The snapshot date changed to the run date for each category (\`data/snapshots.json\`)."
             echo "- *Tools read* didn't drop sharply. A large drop usually means clones failed (rate limits, network), not that tools vanished; the reason per tool is \`error\` in \`data/tools/<slug>.json\`. Re-run the workflow rather than merge."
-            echo "- Claim counts moved by plausible amounts. Spot-check a few changed claims in \`data/claims/\` at their pinned commit."
+            echo "- Claim counts moved by plausible amounts. Spot-check a few changed claims in \`data/claims/\` at their pinned commit; every change per tool is in \`data/changes/\`."
             echo "- CI passes. A pull request opened by this workflow doesn't start CI on its own (GitHub doesn't trigger workflows from \`GITHUB_TOKEN\` events); close and reopen it to run the checks."
           } > "$RUNNER_TEMP/pr-body.md"
 
@@ -72,6 +87,7 @@ jobs:
           add-paths: |
             data
             site/data
+            datapackage.json
           commit-message: "Re-map all categories (${{ steps.body.outputs.date }})"
           title: "Re-map all categories (${{ steps.body.outputs.date }})"
           body-path: ${{ runner.temp }}/pr-body.md

@@ -20,7 +20,7 @@ def cmd_catalog(a):
 
 
 def cmd_run(a):
-    from . import aggregate, catalog, pipeline
+    from . import aggregate, catalog, datapackage, deplinks, pipeline
     catalog.fetch()
     if a.all:
         names = [c["name"] for c in load_config()["categories"] if c.get("pack")]
@@ -30,6 +30,11 @@ def cmd_run(a):
         sys.exit("Give --category NAME (repeatable) or --all.")
     for name in names:
         pipeline.run_category(name, refresh=a.refresh, workers=a.workers)
+    # The clones are now at the commits just recorded: record their dependencies too, so
+    # data/deps and data/deplinks.json don't stay pinned to the previous snapshot.
+    print("Recording dependencies…")
+    _report_links(*deplinks.refresh(names))
+    datapackage.write()
     print("Building site data…")
     aggregate.build_site_data()
 
@@ -41,22 +46,17 @@ def cmd_site(a):
 
 def cmd_deps(a):
     from . import deplinks
-    from .paths import TOOLS_DIR, slugify
-    from .vocab import Vocabulary
-    mapped = [c for c in load_config()["categories"]
-              if os.path.exists(os.path.join(TOOLS_DIR, slugify(c["name"]) + ".json"))]
     if a.all:
-        names = [c["name"] for c in mapped]
+        names = [c["name"] for c in deplinks.mapped_categories()]
     elif a.category:
         names = a.category
     else:
         sys.exit("Give --category NAME (repeatable) or --all.")
-    for name in names:
-        deplinks.capture_category(name)
-    # Links are matched across every mapped category, so a dependency can cross categories.
-    vocab = Vocabulary(sorted({p for c in mapped for p in c.get("pack", [])}))
-    found = deplinks.links(deplinks.load_records([slugify(c["name"]) for c in mapped]), vocab)
-    deplinks.write_links(found)
+    _report_links(*deplinks.refresh(names))
+
+
+def _report_links(found, vocab):
+    from . import deplinks
     s = deplinks.summary(found, vocab)
     print(f"{s['links']} direct links -> data/deplinks.json")
     print("  by registry: " + ", ".join(f"{k} {v}" for k, v in s["by_registry"].items())
@@ -66,13 +66,32 @@ def cmd_deps(a):
           f"{s['shared_name']} go to a name more than one tool declares")
 
 
+def cmd_changes(a):
+    from . import changes
+    changes.run(a.before, a.after, from_git=a.from_git, write_file=a.write, as_json=a.json,
+                limit=a.limit, max_chars=a.max_chars)
+
+
 def cmd_validate(a):
+    from . import datapackage, schema
     from .vocab import validate
-    problems = validate()
-    if problems:
-        print("\n".join(problems))
+    failed = False
+    for what, check in (("Vocabulary", validate), ("data/ (against schema/)", schema.validate_data),
+                        ("datapackage.json", datapackage.check)):
+        problems = check()
+        if problems:
+            failed = True
+            print(f"{what}: {len(problems)} problem(s)\n  " + "\n  ".join(problems))
+        else:
+            print(f"{what} is valid.")
+    if failed:
         sys.exit(1)
-    print("Vocabulary is valid.")
+
+
+def cmd_datapackage(a):
+    from . import datapackage
+    path = datapackage.write()
+    print(f"{len(datapackage.build()['resources'])} resources -> {os.path.relpath(path)}")
 
 
 def cmd_propose(a):
@@ -138,8 +157,21 @@ def main(argv=None):
     s.add_argument("--category", action="append", help="mapped category (repeatable)")
     s.add_argument("--all", action="store_true", help="every mapped category")
     s.set_defaults(func=cmd_deps)
-    s = sub.add_parser("validate", help="check the vocabulary files")
+    s = sub.add_parser("changes", help="what changed per tool between two copies of data/ (Markdown, or JSON)",
+                       description="Compare two data folders tool by tool: claims per (term, role), read status, "
+                                   "commits and direct dependency links. Prints a Markdown summary.")
+    s.add_argument("before", nargs="?", help="data folder before (or, with --from-git, the folder after)")
+    s.add_argument("after", nargs="?", help="data folder after (default: data/)")
+    s.add_argument("--from-git", metavar="REF", help="read the before data from data/ at this git ref (e.g. main, HEAD~3)")
+    s.add_argument("--write", action="store_true", help="also write <after>/changes/<after snapshot date>.json")
+    s.add_argument("--json", action="store_true", help="print the JSON record instead of Markdown")
+    s.add_argument("--limit", type=int, default=30, help="items per Markdown section (default 30)")
+    s.add_argument("--max-chars", type=int, default=12000, help="cap on the Markdown length (default 12000)")
+    s.set_defaults(func=cmd_changes)
+    s = sub.add_parser("validate", help="check the vocabulary, data/ against schema/, and datapackage.json")
     s.set_defaults(func=cmd_validate)
+    s = sub.add_parser("datapackage", help="rewrite datapackage.json from the files in data/")
+    s.set_defaults(func=cmd_datapackage)
     s = sub.add_parser("propose", help="AI step: propose new vocabulary terms from READMEs")
     s.add_argument("--category", required=True)
     s.add_argument("--limit", type=int, default=20, help="number of READMEs to send (default 20)")

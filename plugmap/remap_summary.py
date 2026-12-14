@@ -5,7 +5,7 @@
     python -m plugmap.remap_summary "$RUNNER_TEMP/before" data > body.md
 
 Compares two copies of data/ (before and after) category by category: snapshot date, tools read,
-claims, and read/write claims in the tools' own code. Counts only; a per-tool changelog is separate.
+claims, and read/write claims in the tools' own code. Counts only; what changed per tool is plugmap/changes.py (`python -m plugmap changes`).
 """
 import json
 import os

@@ -1,5 +1,7 @@
 """End to end: map a category made of the fixture repository, then build the site data.
 Cloning and the catalog are replaced by fakes, so no network is needed."""
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -7,7 +9,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from plugmap import aggregate, harvest, pipeline
+from plugmap import aggregate, cli, datapackage, deplinks, harvest, pipeline
+from plugmap import catalog as cli_catalog
 from plugmap.harvest import repo_dir, top_files
 from plugmap.paths import load_config, project_repo
 
@@ -23,6 +26,7 @@ class PipelineTest(unittest.TestCase):
                "sub_category": "Photovoltaics and Solar Energy", "description": "Synthetic fixture",
                "stars": "12.0", "latest_commit_activity": "2026-10-01 10:00:00"}
         rec = {"url": URL, "dir": REPO, "ok": True, "files": top_files(REPO), "commit": "abc123", "error": None}
+        self.rec = rec
         self.patches = [
             mock.patch.object(pipeline, "CLAIMS_DIR", d["claims"]),
             mock.patch.object(pipeline, "TOOLS_DIR", d["tools"]),
@@ -74,6 +78,46 @@ class PipelineTest(unittest.TestCase):
         with open(os.path.join(self.d["site"], "links.json"), encoding="utf-8") as f:
             links = json.load(f)
         self.assertEqual(links["links"], {"direct": [], "names": [], "domain": [], "container": []}, "one tool has no links")
+
+    def test_run_refreshes_dependency_data(self):
+        """`run` records the dependencies of what it mapped, at the new commit, and relinks
+        across every mapped category, so a re-map doesn't leave data/deps on old commits."""
+        commit = "d" * 40
+        clone = os.path.join(self.tmp, "clone")
+        shutil.copytree(REPO, clone)
+        os.makedirs(os.path.join(clone, ".git"))
+        with open(os.path.join(clone, ".git", "HEAD"), "w") as f:
+            f.write(commit + "\n")
+        self.rec.update(dir=clone, commit=commit)
+        deps_dir, deplinks_path = os.path.join(self.tmp, "deps"), os.path.join(self.tmp, "deplinks.json")
+        # Another mapped category, not re-mapped in this run: pvlib lives there.
+        os.makedirs(deps_dir)
+        pvlib = {"name": "pvlib", "repo": "https://github.com/pvlib/pvlib-python", "commit": "e" * 40,
+                 "purl": "pkg:pypi/pvlib", "declares": [{"registry": "pypi", "name": "pvlib", "file": "pyproject.toml"}],
+                 "deps": []}
+        with open(os.path.join(deps_dir, "energy-systems.json"), "w", encoding="utf-8") as f:
+            json.dump({"category": "Energy Systems", "tools": [pvlib]}, f)
+        os.makedirs(self.d["tools"])
+        with open(os.path.join(self.d["tools"], "energy-systems.json"), "w", encoding="utf-8") as f:
+            json.dump([], f)  # mapped
+        with mock.patch.object(cli_catalog, "fetch", lambda **kw: None), \
+                mock.patch.object(deplinks, "TOOLS_DIR", self.d["tools"]), \
+                mock.patch.object(deplinks, "DEPS_DIR", deps_dir), \
+                mock.patch.object(deplinks, "DEPLINKS", deplinks_path), \
+                mock.patch.object(harvest, "repo_dir", lambda url: clone), \
+                mock.patch.object(datapackage, "write") as write_package, \
+                contextlib.redirect_stdout(io.StringIO()):
+            cli.main(["run", "--category", "Renewable Energy"])
+        write_package.assert_called_once_with()  # datapackage.json follows the files in data/
+        with open(os.path.join(deps_dir, "renewable-energy.json"), encoding="utf-8") as f:
+            tool = json.load(f)["tools"][0]
+        self.assertEqual(tool["commit"], commit, "dependencies are read at the commit just mapped")
+        self.assertNotIn("skipped", tool)
+        self.assertIn({"registry": "pypi", "name": "pvlib", "file": "pyproject.toml", "scope": "runtime"}, tool["deps"])
+        with open(deplinks_path, encoding="utf-8") as f:
+            links = json.load(f)["links"]
+        self.assertEqual([(x["from"], x["to"], x["commit"]) for x in links],
+                         [(URL, pvlib["repo"], commit)], "links cross into categories not re-mapped")
 
     def test_repo_url_comes_from_config(self):
         pipeline.run_category("Renewable Energy", log=lambda *a: None)

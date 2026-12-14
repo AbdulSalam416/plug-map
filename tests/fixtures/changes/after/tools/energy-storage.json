@@ -1,0 +1,17 @@
+[
+ {
+  "name": "storagetool",
+  "repo": "https://github.com/example/storagetool",
+  "category": "Energy Storage",
+  "sub_category": "Photovoltaics and Solar Energy",
+  "description": "Synthetic storagetool",
+  "stars": 10,
+  "last_commit": "2026-09-01",
+  "read": true,
+  "error": null,
+  "commit": "1111111111111111111111111111111111111111",
+  "source_files": 3,
+  "purl": "pkg:github/example/storagetool",
+  "purl_basis": "repository"
+ }
+]

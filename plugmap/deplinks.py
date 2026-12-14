@@ -19,9 +19,9 @@ from collections import Counter, defaultdict
 
 from . import harvest
 from .extract.deps import SCOPES, manifest_deps, read_text
-from .paths import DEPLINKS, DEPS_DIR, TOOLS_DIR, category_entry, slugify
+from .paths import DEPLINKS, DEPS_DIR, TOOLS_DIR, category_entry, load_config, slugify
 from .purl import declared_names, pep503
-from .vocab import norm_dep
+from .vocab import Vocabulary, norm_dep
 
 # How names compare within each registry; anything not listed compares exactly as written.
 NORMALIZE = {
@@ -167,9 +167,29 @@ def links(records, vocab=None):
     return sorted(out.values(), key=lambda x: (x["from"].lower(), x["to"].lower()))
 
 
-def write_links(found, path=DEPLINKS):
-    with open(path, "w", encoding="utf-8") as f:
+def write_links(found, path=None):
+    with open(path or DEPLINKS, "w", encoding="utf-8") as f:
         f.write(dumps({"links": found}))
+
+
+def mapped_categories():
+    """Config entries of the categories that have data/tools/<slug>.json, in config order."""
+    return [c for c in load_config()["categories"]
+            if os.path.exists(os.path.join(TOOLS_DIR, slugify(c["name"]) + ".json"))]
+
+
+def refresh(names, log=print):
+    """Write data/deps/<slug>.json for the named categories, then rebuild data/deplinks.json from
+    every mapped category's records, so links can cross categories. Used by `deps`, and by `run`
+    so that a re-map moves the dependency data to the commits the new claims cite.
+    Returns (links, vocabulary)."""
+    for name in names:
+        capture_category(name, log=log)
+    mapped = mapped_categories()
+    vocab = Vocabulary(sorted({p for c in mapped for p in c.get("pack", [])}))
+    found = links(load_records([slugify(c["name"]) for c in mapped]), vocab)
+    write_links(found)
+    return found, vocab
 
 
 def summary(found, vocab=None):

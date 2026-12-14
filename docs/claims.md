@@ -1,5 +1,19 @@
 # Data formats
 
+Each kind of file in `data/` has a JSON Schema (draft 2020-12) in `schema/`, and `datapackage.json` at the repository root describes every file as a [Frictionless Data Package](https://datapackage.org) (v2), with licence, source and schema. `python -m plugmap validate` checks all of `data/` against the schemas and CI runs it on every push. The tables below are the reference; the schemas say the same in machine-readable form.
+
+| file | schema |
+|---|---|
+| `data/claims/<slug>.jsonl` | `schema/claim.schema.json` (each line) |
+| `data/tools/<slug>.json` | `schema/tools.schema.json` |
+| `data/deps/<slug>.json` | `schema/deps.schema.json` |
+| `data/deplinks.json` | `schema/deplinks.schema.json` |
+| `data/changes/<date>.json` | `schema/changes.schema.json` |
+| `data/snapshots.json` | `schema/snapshots.schema.json` |
+| `data/catalog_counts.json` | `schema/catalog_counts.schema.json` |
+
+The schemas don't allow fields that aren't documented here, so a new field means updating this page and the schema together.
+
 ## `data/claims/<slug>.jsonl`: the dataset
 
 One JSON object per line, one claim each. Example:
@@ -23,7 +37,7 @@ One JSON object per line, one claim each. Example:
 | `count` | code | number of matching lines in the repository for this term and role, wherever they are |
 | `where` | code | where the evidence was found: `main` (the tool's own code), `examples` (examples, docs, notebooks, tutorials, demos, benchmarks, gallery) or `tests`. It is `main` whenever any match is in main code. |
 | `profile` | code reads/writes of NetCDF, Zarr or HDF5 in main code, when found | sorted list of what's inside the file, from `vocab/profiles.yml`: `cf:<CF standard name>`, `era5:<ERA5 short name>`, or `cf_conventions`. Taken from string literals in the code of the files with the call. At most 100 entries |
-| `tool` | yes | Package-URL of the tool |
+| `tool` | yes | Package-URL of the tool; `null` when none could be made (a repository on a host without a Package-URL type, such as gitee.com or a self-hosted GitLab, that declares no package name) |
 | `repo` | yes | repository URL from the catalog |
 | `layer` | yes | `core` or the pack the term came from |
 | `commit` | yes | commit hash that was read; with `file` and `line` this pins the evidence |
@@ -34,23 +48,24 @@ Code claims are deduplicated per (term, role): one row with a `count` and the be
 
 ## `data/tools/<slug>.json`
 
-All catalog projects in the category, including ones that couldn't be read.
+All catalog projects in the category, including ones that couldn't be read. A JSON list of records; every field is always present except `warning`.
 
 | field | meaning |
 |---|---|
-| `name`, `repo`, `category`, `sub_category`, `description`, `stars`, `last_commit` | from the catalog |
+| `name`, `repo`, `category`, `sub_category`, `description`, `stars`, `last_commit` | from the catalog (`last_commit` is `""` when unknown) |
 | `read` | whether the repository was cloned |
-| `error` | why not, if `read` is false |
-| `commit` | commit hash read |
-| `source_files` | number of .py/.jl/.R files scanned |
-| `purl` | Package-URL |
-| `purl_basis` | `declared in pyproject.toml` (or setup.py, package.json, …), or `repository` for the fallback |
+| `error` | why not, if `read` is false; `null` otherwise |
+| `commit` | commit hash read; `null` if `read` is false |
+| `source_files` | number of source files scanned |
+| `purl` | Package-URL; `null` when none could be made (see `tool` above) |
+| `purl_basis` | `declared in pyproject.toml` (or setup.py, package.json, …), or `repository` for the fallback; may be `null` when `purl` is |
+| `warning` | only when the repository was read but its clone may have fewer source files than the current sparse checkout list (an update of an older clone failed); running again retries |
 
 Declared package names aren't checked against the registry, so `pkg:pypi/x` means "the manifest says x", not necessarily "x is on PyPI".
 
 ## `data/deps/<slug>.json`
 
-Every dependency each tool declares, not only the ones that match a vocabulary term. Written by `python -m plugmap deps` from the cached clones, without re-reading the repositories: a tool is recorded only if its clone is still at the commit in `data/tools/<slug>.json`, so the evidence is pinned to the same commit as its claims.
+Every dependency each tool declares, not only the ones that match a vocabulary term. Written by `python -m plugmap run` for the categories it maps, right after reading them, and by `python -m plugmap deps` on its own. Both work from the cached clones, without re-reading the repositories: a tool is recorded only if its clone is still at the commit in `data/tools/<slug>.json`, so the evidence is pinned to the same commit as its claims.
 
 ```json
 {"category": "Energy Storage",
@@ -88,7 +103,7 @@ Registries, named as Package-URL types: `pypi` (requirements*.txt, pyproject.tom
 
 ## `data/deplinks.json`
 
-Direct links: tool A declares tool B's package as a dependency. Computed by `python -m plugmap deps` from all `data/deps/*.json`, so a link can cross categories.
+Direct links: tool A declares tool B's package as a dependency. Computed by `python -m plugmap run` and `python -m plugmap deps` from all `data/deps/*.json`, so a link can cross categories, including into categories the run didn't re-map.
 
 ```json
 {"links": [
@@ -118,6 +133,46 @@ To link to the evidence on GitHub: `{from}/blob/{commit}/{file}`.
 
 Limits: a tool that declares no publishable package name (218 of the 520 energy tools: `declares` is empty or all `private`) can't be depended on in this sense. Declared names aren't checked against the registry: if a tool declares a name that it never published and someone else owns, a dependency on that name links to the wrong tool. `shared_name` flags the case where two tools in the catalog declare the same name. Only top-level manifests are read: an environment file in a subfolder (such as `envs/environment.yaml`) isn't in the sparse checkout. A conda→pypi match assumes the conda-forge package of that name is the PyPI project's; that isn't checked either. Scopes come from section and extra names, so an extra called `all` or `full` counts as optional even when it bundles test tools.
 
+## `data/changes/<date>.json`
+
+What changed per tool in one re-map, named after the latest snapshot date after it. Written by `python -m plugmap changes BEFORE AFTER --write` (the monthly re-map workflow does this), from two copies of `data/`. `python -m plugmap changes --from-git REF` compares the current `data/` with `data/` at any git ref without writing anything, e.g. `--from-git main` or `--from-git HEAD~5`.
+
+```json
+{
+ "before": {"snapshots": {"renewable-energy": "2026-10-11"}},
+ "after": {"snapshots": {"energy-storage": "2026-11-01", "renewable-energy": "2026-11-01"}},
+ "categories": {"compared": ["renewable-energy"], "added": ["energy-storage"], "removed": []},
+ "summary": {"tools": {"newly_read": 1, "no_longer_read": 1, "added": 1, "removed": 1, "new_commit": 1},
+             "claims": {"code": {"added": 2, "removed": 1, "moved": 1}, "code_other": {…}, "dependency": {…}, "readme": {…}},
+             "links": {"added": 1, "removed": 1, "rescoped": 1}},
+ "tools": [
+  {"repo": "https://github.com/pvlib/pvlib-python", "name": "pvlib", "categories": ["renewable-energy"],
+   "commit": ["aaaa…", "dddd…"], "added": {"code": [["parquet", "writes"]]}, "removed": {"code": [["hdf5", "writes"]]},
+   "moved": 1, "links": {"rescoped": [{"to": "https://github.com/PyPSA/PyPSA", "scope": ["dev", "runtime"]}]}},
+  {"repo": "https://github.com/PyPSA/PyPSA", "name": "PyPSA", "categories": ["renewable-energy"],
+   "read": "no_longer_read", "error": "fatal: unable to access: timed out", "claims": 2}]}
+```
+
+Only categories mapped on both sides (`categories.compared`) are compared tool by tool; the others are listed under `categories.added` or `categories.removed`. Tools are matched by repository URL. A tool is listed only if something about it changed.
+
+| field | always | meaning |
+|---|---|---|
+| `before`, `after` | yes | `snapshots`: `data/snapshots.json` on each side |
+| `categories` | yes | `compared`, `added` (mapped only after), `removed` (mapped only before): category slugs |
+| `summary.tools` | yes | number of tools `newly_read`, `no_longer_read`, `added` to and `removed` from the catalog, and read at a `new_commit` |
+| `summary.claims` | yes | per claim group, the number of (tool, term, role) keys `added`, `removed`, and `moved` (kept, but with another file, line or evidence line) |
+| `summary.links` | yes | direct dependency links `added`, `removed`, `rescoped`; `null` when either side has no `data/deplinks.json` (not compared, rather than "all new") |
+| `tools[].repo`, `name`, `categories` | yes | the tool, as in `data/tools/` |
+| `tools[].read` | when it changed | `newly_read`, `no_longer_read`, `added` (new in the catalog), `removed` (gone from the catalog) |
+| `tools[].error` | when `no_longer_read` | why, from `data/tools/`, cut to 200 characters |
+| `tools[].claims` | when `read` is set | number of (group, term, role) keys on the side where the tool was read. Its claims aren't listed as added or removed: a failed clone isn't a tool that stopped writing everything |
+| `tools[].commit` | when it changed | `[before, after]` |
+| `tools[].added`, `removed` | when any | claim group → list of `[term, role]` |
+| `tools[].moved` | when > 0 | number of claim keys whose evidence moved |
+| `tools[].links` | when any | `added`, `removed`: `{to, scope}`; `rescoped`: `{to, scope: [before, after]}`. Links are listed under the dependent tool (`from`) |
+
+Claim groups: `code` (`method: code`, `where: main`: the tool's own code), `code_other` (code calls found only in tests or examples), `dependency`, `readme`. Weak claims are left out, as on the site. Changes in `count` or `profile` alone aren't recorded. The file has one line per tool, so a diff shows which tools changed.
+
 ## `data/snapshots.json`
 
 The date each category was last mapped, i.e. when its repositories were read: `{"<slug>": "YYYY-MM-DD"}`. Written by `python -m plugmap run`. The site shows it as the data snapshot. Cite this date, not the date the site files were generated.
@@ -125,6 +180,14 @@ The date each category was last mapped, i.e. when its repositories were read: `{
 ## `data/catalog_counts.json`
 
 Number of catalog projects per category at the last catalog fetch. Used when the site is rebuilt offline.
+
+## `datapackage.json` and `schema/`
+
+`datapackage.json` is a [Data Package](https://datapackage.org/standard/data-package/) (v2, `$schema: https://datapackage.org/profiles/2.0/datapackage.json`) with one resource per file in `data/`: `name`, `path`, `format` (`json` or `jsonl`), `mediatype`, `encoding` and `schema`, plus the package licence (CC-BY-4.0, see `LICENSE-DATA.md`) and source (the OpenSustain.tech catalog). It is generated by `python -m plugmap datapackage` (and by `run` and `changes --write`); `validate` fails when it doesn't list exactly the files in `data/`.
+
+These files aren't tables, so each resource's `schema` is a JSON Schema, as in the Data Package recipe for [JSON Data Resources](https://datapackage.org/recipes/json-data-resources/), not a Table Schema. Tools that expect every `schema` to be a Table Schema won't read them. For the `.jsonl` claim files the schema describes one line.
+
+`python -m plugmap validate` checks the data with a small validator in `plugmap/schema.py` that implements only the JSON Schema keywords the schemas use and refuses any other, so Plug Map still needs nothing beyond PyYAML. The schemas are plain draft 2020-12 and work with any validator: in CI the tests check them against the draft 2020-12 meta-schema and check that the `jsonschema` package (`requirements-dev.txt`) agrees with `plugmap/schema.py` on the committed data and on a set of invalid examples.
 
 ## `site/data/` (generated; don't edit)
 

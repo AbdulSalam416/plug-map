@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map claim",
+  "description": "One line of data/claims/<slug>.jsonl: tool X reads/writes/speaks/pulls/uses term Y, with the evidence. Fields as documented in docs/claims.md.",
+  "type": "object",
+  "required": ["term", "role", "method", "weak", "evidence", "tool", "repo", "layer", "commit"],
+  "additionalProperties": false,
+  "properties": {
+    "term": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "Vocabulary id (vocab/*.yml)."},
+    "role": {"enum": ["reads", "writes", "speaks", "pulls", "uses"]},
+    "method": {"enum": ["code", "dependency", "readme"]},
+    "weak": {"type": "boolean", "description": "Hint-only dependency (e.g. xarray -> NetCDF); the site leaves these out."},
+    "evidence": {"type": "string", "minLength": 1, "maxLength": 220,
+                 "description": "The code line (at most 180 characters), 'declares dependency <name>', or the README line (at most 220)."},
+    "file": {"type": "string", "minLength": 1, "description": "Path within the repository."},
+    "line": {"type": "integer", "minimum": 1, "description": "1-based line number of the evidence."},
+    "count": {"type": "integer", "minimum": 1, "description": "Matching lines in the repository for this term and role."},
+    "where": {"enum": ["main", "examples", "tests"]},
+    "profile": {"type": "array", "maxItems": 100,
+                "items": {"type": "string", "pattern": "^(cf:.+|era5:.+|cf_conventions)$"},
+                "description": "What's inside the file, from vocab/profiles.yml."},
+    "tool": {"type": ["string", "null"], "pattern": "^pkg:[a-z]+/",
+             "description": "Package-URL of the tool; null when none could be made (a repository on a host without a Package-URL type)."},
+    "repo": {"type": "string", "minLength": 1, "description": "Repository URL from the catalog."},
+    "layer": {"type": "string", "pattern": "^[a-z0-9_-]+$", "description": "'core' or the vocabulary pack the term came from."},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Commit that was read."}
+  },
+  "allOf": [
+    {
+      "$comment": "Code claims have a direction, a line, a count and a place; dependency and README claims don't.",
+      "if": {"properties": {"method": {"const": "code"}}},
+      "then": {"required": ["file", "line", "count", "where"],
+               "properties": {"role": {"enum": ["reads", "writes", "speaks", "pulls"]}}},
+      "else": {"properties": {"role": {"const": "uses"}, "line": false, "count": false, "where": false, "profile": false}}
+    },
+    {
+      "if": {"properties": {"method": {"const": "readme"}}},
+      "then": {"required": ["file"]}
+    },
+    {
+      "if": {"properties": {"method": {"const": "dependency"}}},
+      "then": {"properties": {"file": false, "evidence": {"pattern": "^declares dependency "}}}
+    },
+    {
+      "$comment": "Only dependencies can be weak.",
+      "if": {"properties": {"weak": {"const": true}}},
+      "then": {"properties": {"method": {"const": "dependency"}}}
+    },
+    {
+      "$comment": "Profiles are recorded for reads and writes of NetCDF, Zarr or HDF5 in main code.",
+      "if": {"required": ["profile"]},
+      "then": {"properties": {"term": {"enum": ["netcdf", "zarr", "hdf5"]}, "role": {"enum": ["reads", "writes"]},
+                              "where": {"const": "main"}}}
+    },
+    {
+      "if": {"properties": {"method": {"const": "code"}}},
+      "then": {"properties": {"evidence": {"maxLength": 180}}}
+    }
+  ]
+}

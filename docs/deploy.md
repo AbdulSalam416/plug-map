@@ -32,9 +32,9 @@ The site uses relative paths and hash routing, so it works at the project URL (`
 
 `.github/workflows/remap.yml` re-maps every category with a vocabulary pack on the 1st of each month (and on demand: Actions → remap → Run workflow). It:
 
-1. runs `python -m plugmap run --all --refresh`, then `python -m plugmap site`. The runner has no `cache/`, so every repository is cloned fresh: about 530 clones and 1 GB. Locally that takes 10–20 minutes; the time on a GitHub runner hasn't been measured yet, and the job times out after 2 hours;
+1. runs `python -m plugmap run --all --refresh`, then `python -m plugmap site`. `run` also records each tool's dependencies at the commit it just read (`data/deps/`) and rebuilds `data/deplinks.json`, so the dependency data moves with the claims. The runner has no `cache/`, so every repository is cloned fresh: about 530 clones and 1 GB. Locally that takes 10–20 minutes; the time on a GitHub runner hasn't been measured yet, and the job times out after 2 hours;
 2. opens a pull request from a branch `remap/<date>` with the changes to `data/` and `site/data/`. It never pushes to `main`;
-3. writes a per-category table into the pull request (snapshot date, tools read, claims, read/write claims in the tools' own code, each before → after), made by `python -m plugmap.remap_summary <before> <after>`. The body lists what to check before merging; a sharp drop in tools read usually means clones failed, not that tools went away.
+3. writes a per-category table into the pull request (snapshot date, tools read, claims, read/write claims in the tools' own code, each before → after), made by `python -m plugmap.remap_summary <before> <after>`, and the top changes per tool (capped in length), made by `python -m plugmap changes <before> data --write`, which also commits every change per tool as `data/changes/<date>.json` (see [claims.md](claims.md#datachangesdatejson)). The body lists what to check before merging; a sharp drop in tools read usually means clones failed, not that tools went away.
 
 It needs no API key: the AI step isn't run. It uses only `GITHUB_TOKEN`, with `contents: write` and `pull-requests: write`.
 
@@ -48,8 +48,10 @@ The pipeline also runs on your machine; it needs `cache/` and network access to 
 
 ```bash
 python -m plugmap run --all        # or --category "…"
+python -m plugmap changes --from-git HEAD   # what changed per tool against the committed data
 python -m plugmap serve            # check
-git add data site/data vocab
+python -m plugmap validate         # data/ against schema/, datapackage.json in sync
+git add data site/data vocab datapackage.json
 git commit -m "Refresh map"
 git push                           # the host redeploys
 ```

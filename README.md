@@ -58,11 +58,13 @@ A first run of all three energy categories clones about 530 repositories into `c
 | Command | What it does |
 |---|---|
 | `python -m plugmap catalog [--refresh]` | Download the OpenSustain.tech catalog CSV; list categories |
-| `python -m plugmap run --category NAME` | Map one category (repeatable) and rebuild site data |
+| `python -m plugmap run --category NAME` | Map one category (repeatable), record its dependencies (as `deps` does), and rebuild site data |
 | `python -m plugmap run --all` | Map every category with a vocabulary pack in `config/categories.yml` |
-| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot date |
+| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot date. `run` does this too, so you need it only to redo the dependency step on its own |
 | `python -m plugmap site` | Rebuild `site/data/` from `data/` (fast, no network needed) |
-| `python -m plugmap validate` | Check the vocabulary files |
+| `python -m plugmap changes BEFORE_DIR [AFTER_DIR]` | What changed per tool between two copies of `data/`: claims per (term, role), read status, commits, direct dependency links. `--from-git REF` takes the before data from git (e.g. `main`); `--write` saves `data/changes/<date>.json`; `--json` prints the record |
+| `python -m plugmap validate` | Check the vocabulary files, every file in `data/` against its JSON Schema in `schema/`, and that `datapackage.json` lists every data file |
+| `python -m plugmap datapackage` | Rewrite `datapackage.json` from the files in `data/` (`run` and `changes --write` do this too) |
 | `python -m plugmap propose --category NAME` | Optional AI step: propose new vocabulary terms |
 | `python -m plugmap status` | Show which categories are mapped |
 | `python -m plugmap serve [--port 8080]` | Serve the site locally |
@@ -75,7 +77,7 @@ Run `python -m plugmap <command> --help` for options.
 python -m unittest discover -s tests -t . -v
 ```
 
-The tests need no network and no API keys. The AI tests use a fake model.
+The tests need no network and no API keys. The AI tests use a fake model. `pip install -r requirements-dev.txt` adds `jsonschema`, which the tests use to cross-check `schema/` and the built-in validator; without it those tests are skipped.
 
 ---
 
@@ -123,6 +125,9 @@ plug-map/
 │   ├── deplinks.py         every declared dependency, and tool-to-tool dependency links
 │   ├── pipeline.py         run one category end to end
 │   ├── aggregate.py        build site/data from data/
+│   ├── changes.py          what changed per tool between two snapshots
+│   ├── schema.py           check data/ against schema/ (no third-party library)
+│   ├── datapackage.py      write datapackage.json from the files in data/
 │   ├── vocab.py            load, compile and validate the vocabulary
 │   └── ai.py               the optional AI step
 ├── data/
@@ -130,7 +135,10 @@ plug-map/
 │   ├── tools/<slug>.json   one record per tool (including tools that couldn't be read)
 │   ├── deps/<slug>.json    every dependency and package name each tool declares
 │   ├── deplinks.json       tool A declares tool B's package as a dependency
+│   ├── changes/<date>.json what changed per tool in the re-map of that date
 │   └── catalog_counts.json catalog size per category
+├── schema/                 JSON Schema (draft 2020-12) for each kind of file in data/
+├── datapackage.json        Frictionless Data Package describing data/ (generated)
 ├── site/                   static website: index.html, app.js, styles.css, data/
 ├── tests/                  unittest suite and a small fixture repository
 └── docs/                   detailed documentation (start with architecture.md)
@@ -155,7 +163,7 @@ git push -u origin main
 
 Before your first commit, check that `git status` doesn't list `.env` or `cache/`. The `.gitignore` excludes both.
 
-The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push. It validates the vocabulary, runs the tests, and checks that `site/data` matches `data/`. A second one (`.github/workflows/remap.yml`) re-maps the data monthly and opens a pull request with the changes; see [docs/deploy.md](docs/deploy.md#updating-the-data).
+The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push. It validates the vocabulary and every data file against its schema, runs the tests, and checks that `site/data` matches `data/`. A second one (`.github/workflows/remap.yml`) re-maps the data monthly and opens a pull request with the changes; see [docs/deploy.md](docs/deploy.md#updating-the-data).
 
 ## Deploying the site
 

@@ -20,6 +20,7 @@ config/categories.yml ─┐
 
  deps          deplinks.py    cached clones at the recorded commit → data/deps/<slug>.json
                               (every declared dependency) → data/deplinks.json (tool A depends on B)
+                              run after step 4 by `run`, or alone by `deps`
 
  optional      ai.py          README → model → verified proposals → vocab/proposals.yml → human review
 ```
@@ -71,6 +72,9 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/links.py` | the one definition of a link between tools: which pairs, which direction, which tier, and the claims behind each side; written to `site/data/links.json` |
 | `plugmap/converters.py` | tools that read one term and write another in their own code, by the same rules as links; written to `site/data/converters.json` |
 | `plugmap/remap_summary.py` | per-category before/after counts for the monthly re-map pull request |
+| `plugmap/schema.py` | check every file in `data/` against its JSON Schema in `schema/`, with a validator for the subset of draft 2020-12 the schemas use (no third-party library) |
+| `plugmap/datapackage.py` | `datapackage.json` (Frictionless Data Package v2) generated from the files in `data/` |
+| `plugmap/changes.py` | `python -m plugmap changes`: what changed per tool between two copies of `data/` (a folder, or `data/` at a git ref read with `git show`); `data/changes/<date>.json` and the Markdown for the re-map pull request |
 | `plugmap/ai.py` | providers (OpenAI Responses API, Anthropic Messages API), prompt, verification, proposals file |
 | `plugmap/cli.py` | the `python -m plugmap` commands |
 

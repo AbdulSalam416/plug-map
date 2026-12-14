@@ -500,6 +500,7 @@
    {
     "tier": "direct",
     "links": 152,
+    "terms": [],
     "measure": "imported",
     "sample": {
      "k": 24,
@@ -514,6 +515,20 @@
    {
     "tier": "domain",
     "links": 403,
+    "terms": [
+     {
+      "term": "pypsa",
+      "links": 344
+     },
+     {
+      "term": "matpower",
+      "links": 35
+     },
+     {
+      "term": "pandapower",
+      "links": 20
+     }
+    ],
     "measure": "fits",
     "sample": {
      "k": 5,
@@ -536,6 +551,12 @@
    {
     "tier": "names",
     "links": 21,
+    "terms": [
+     {
+      "term": "netcdf",
+      "links": 21
+     }
+    ],
     "measure": "fits",
     "sample": {
      "k": 1,
@@ -558,6 +579,20 @@
    {
     "tier": "container",
     "links": 6523,
+    "terms": [
+     {
+      "term": "netcdf",
+      "links": 2157
+     },
+     {
+      "term": "vector_gis",
+      "links": 2110
+     },
+     {
+      "term": "hdf5",
+      "links": 1289
+     }
+    ],
     "measure": "fits",
     "sample": {
      "k": 0,

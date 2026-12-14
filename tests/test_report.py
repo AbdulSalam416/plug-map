@@ -130,6 +130,18 @@ class TierTest(unittest.TestCase):
         self.assertEqual(s["tiers"][3]["sample"], {"k": 0, "n": 30})
         self.assertEqual(rate_of(s["format_links_fit"]), (6, 80), "format tiers only, not direct")
 
+    def test_terms_behind_each_tier(self):
+        by_tier = {"direct": [[0, 1, [["box", 0, 0]]]],
+                   "domain": [[0, 1, [["dom", 0, 0], ["box", 1, 1]]], [1, 2, [["dom2", 0, 0]]], [2, 3, [["dom", 0, 0]]]],
+                   "names": [[0, 1, [["box", 0, 0, ["era5:t2m"]], ["box2", 1, 1]]]],
+                   "container": [[0, 1, [["box", 0, 0], ["box2", 1, 1]]], [1, 2, [["box", 0, 0]]]]}
+        terms = dict(TERMS, box2={"kind": "format"})
+        self.assertEqual(report.tier_terms(by_tier["direct"], "direct", terms), [])
+        self.assertEqual(report.tier_terms(by_tier["domain"], "domain", terms),
+                         [{"term": "dom", "links": 2}, {"term": "dom2", "links": 1}])
+        self.assertEqual(report.tier_terms(by_tier["names"], "names", terms), [{"term": "box", "links": 1}])
+        self.assertEqual(report.tier_terms(by_tier["container"], "container", terms, top=1), [{"term": "box", "links": 2}])
+
     def test_missing_stratum(self):
         s = report.tier_summary({"direct": 1}, {}, {"imported": None})
         self.assertIsNone(s["tiers"][1]["sample"])

@@ -127,13 +127,29 @@ def domain_summary(domain_links, terms, items, stratum):
     }
 
 
-def tier_summary(link_counts, strata, direct):
+def tier_terms(rows, tier, terms, top=3):
+    """The terms that most often give links their tier, as [{term, links}]: domain formats for
+    `domain`, terms with shared names for `names`, every term for `container`; none for `direct`,
+    whose tier comes from a manifest."""
+    if tier == "direct":
+        return []
+    c = Counter()
+    for row in rows:
+        for k in {t[0] for t in row[2] if (tier == "container" or (tier == "domain" and terms.get(t[0], {}).get("semantic"))
+                                          or (tier == "names" and len(t) > 3 and t[3]))}:
+            c[k] += 1
+    return [{"term": k, "links": n} for k, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))[:top]]
+
+
+def tier_summary(link_counts, strata, direct, by_tier=None, terms=None):
     """Links per tier next to the sampled share that fits. `direct` is the direct_sample() result:
-    for a dependency the sample asked whether the dependent imports it in main code."""
+    for a dependency the sample asked whether the dependent imports it in main code.
+    by_tier: the link rows of links.json per tier, for the terms behind each tier (optional)."""
     total = sum(link_counts.get(t, 0) for t in TIERS)
     rows = []
     for t in TIERS:
-        row = {"tier": t, "links": link_counts.get(t, 0)}
+        row = {"tier": t, "links": link_counts.get(t, 0),
+               "terms": tier_terms((by_tier or {}).get(t, []), t, terms or {})}
         if t == "direct":
             row.update(measure="imported", sample=direct["imported"])
         else:
@@ -201,7 +217,7 @@ def summarize(*, deplinks, claims, names, terms, layers, links, accuracy, domain
                    "confirmed_by_person": accuracy.get("confirmed_by_person"), "agent_only": accuracy.get("agent_only")},
         "direct": direct,
         "domain": domain_summary(links["links"].get("domain", []), terms, domain_items, strata.get("links-domain")),
-        "tiers": tier_summary(counts, strata, direct["sample"]),
+        "tiers": tier_summary(counts, strata, direct["sample"], links["links"], terms),
         "gaps": gaps(claims, terms, layers),
     }
 

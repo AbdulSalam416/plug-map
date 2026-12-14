@@ -26,9 +26,9 @@
   "plugmap_commit": "b21ba7e3db16526a4db4a7dba4a9d81a00671a4b",
   "verdict_files": "tests/accuracy/<stratum>.yml"
  },
- "checked": 104,
+ "checked": 280,
  "confirmed_by_person": 0,
- "agent_only": 104,
+ "agent_only": 280,
  "order": [
   "claims-code",
   "claims-dependency",
@@ -45,23 +45,23 @@
    "label": "code claims in main code",
    "population": 1818,
    "sample_size": 50,
-   "n_checked": 11,
-   "n_correct": 11,
-   "precision": 1.0,
+   "n_checked": 50,
+   "n_correct": 49,
+   "precision": 0.98,
    "wilson95": [
-    0.741,
-    1.0
+    0.895,
+    0.996
    ],
    "verdicts": {
-    "correct": 11,
+    "correct": 49,
     "wrong_term": 0,
     "wrong_role": 0,
-    "not_io": 0,
+    "not_io": 1,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 11,
-   "not_checked": 39,
+   "agent_only": 50,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14"
@@ -97,23 +97,23 @@
    "label": "README claims",
    "population": 569,
    "sample_size": 50,
-   "n_checked": 3,
-   "n_correct": 3,
-   "precision": 1.0,
+   "n_checked": 50,
+   "n_correct": 48,
+   "precision": 0.96,
    "wilson95": [
-    0.438,
-    1.0
+    0.865,
+    0.989
    ],
    "verdicts": {
-    "correct": 3,
+    "correct": 48,
     "wrong_term": 0,
     "wrong_role": 0,
-    "not_io": 0,
+    "not_io": 2,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 3,
-   "not_checked": 47,
+   "agent_only": 50,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14"
@@ -123,38 +123,38 @@
    "label": "code claims found only in tests or examples (not counted on the site)",
    "population": 214,
    "sample_size": 20,
-   "n_checked": 5,
-   "n_correct": 5,
-   "precision": 1.0,
+   "n_checked": 20,
+   "n_correct": 19,
+   "precision": 0.95,
    "wilson95": [
-    0.566,
-    1.0
+    0.764,
+    0.991
    ],
    "verdicts": {
-    "correct": 5,
-    "wrong_term": 0,
+    "correct": 19,
+    "wrong_term": 1,
     "wrong_role": 0,
     "not_io": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 5,
-   "not_checked": 15,
+   "agent_only": 20,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14",
    "about_tool": {
-    "yes": 0,
-    "no": 4,
+    "yes": 1,
+    "no": 18,
     "unclear": 1
    },
    "about_tool_rate": {
-    "k": 0,
-    "n": 5,
-    "rate": 0.0,
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
     "wilson95": [
-     0.0,
-     0.434
+     0.009,
+     0.236
     ]
    }
   },
@@ -163,55 +163,55 @@
    "label": "links, tier names (shared profile entry)",
    "population": 21,
    "sample_size": 20,
-   "n_checked": 4,
-   "n_correct": 4,
+   "n_checked": 20,
+   "n_correct": 20,
    "precision": 1.0,
    "wilson95": [
-    0.51,
+    0.839,
     1.0
    ],
    "verdicts": {
-    "correct": 4,
+    "correct": 20,
     "wrong": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 4,
-   "not_checked": 16,
+   "agent_only": 20,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14",
    "fit": {
-    "fits": 0,
-    "partly": 0,
+    "fits": 1,
+    "partly": 7,
     "format_only": 0,
-    "no": 4,
+    "no": 12,
     "unknown": 0
    },
    "fit_rate": {
-    "k": 0,
-    "n": 4,
-    "rate": 0.0,
+    "k": 1,
+    "n": 20,
+    "rate": 0.05,
     "wilson95": [
-     0.0,
-     0.49
+     0.009,
+     0.236
     ]
    },
    "fit_or_partly_rate": {
-    "k": 0,
-    "n": 4,
-    "rate": 0.0,
+    "k": 8,
+    "n": 20,
+    "rate": 0.4,
     "wilson95": [
-     0.0,
-     0.49
+     0.219,
+     0.613
     ]
    },
    "evidence_ok": {
-    "k": 4,
-    "n": 4,
+    "k": 20,
+    "n": 20,
     "rate": 1.0,
     "wilson95": [
-     0.51,
+     0.839,
      1.0
     ]
    }
@@ -221,56 +221,56 @@
    "label": "links, tier domain (shared domain format)",
    "population": 403,
    "sample_size": 30,
-   "n_checked": 1,
-   "n_correct": 1,
+   "n_checked": 30,
+   "n_correct": 30,
    "precision": 1.0,
    "wilson95": [
-    0.207,
+    0.886,
     1.0
    ],
    "verdicts": {
-    "correct": 1,
+    "correct": 30,
     "wrong": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 1,
-   "not_checked": 29,
+   "agent_only": 30,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14",
    "fit": {
-    "fits": 1,
-    "partly": 0,
+    "fits": 5,
+    "partly": 14,
     "format_only": 0,
-    "no": 0,
+    "no": 11,
     "unknown": 0
    },
    "fit_rate": {
-    "k": 1,
-    "n": 1,
-    "rate": 1.0,
+    "k": 5,
+    "n": 30,
+    "rate": 0.167,
     "wilson95": [
-     0.207,
-     1.0
+     0.073,
+     0.336
     ]
    },
    "fit_or_partly_rate": {
-    "k": 1,
-    "n": 1,
-    "rate": 1.0,
+    "k": 19,
+    "n": 30,
+    "rate": 0.633,
     "wilson95": [
-     0.207,
-     1.0
+     0.455,
+     0.781
     ]
    },
    "evidence_ok": {
-    "k": 1,
-    "n": 1,
-    "rate": 1.0,
+    "k": 28,
+    "n": 30,
+    "rate": 0.933,
     "wilson95": [
-     0.207,
-     1.0
+     0.787,
+     0.982
     ]
    }
   },
@@ -279,45 +279,57 @@
    "label": "links, tier container (only container formats shared)",
    "population": 6523,
    "sample_size": 30,
-   "n_checked": 0,
-   "n_correct": 0,
-   "precision": null,
-   "wilson95": null,
+   "n_checked": 30,
+   "n_correct": 30,
+   "precision": 1.0,
+   "wilson95": [
+    0.886,
+    1.0
+   ],
    "verdicts": {
-    "correct": 0,
+    "correct": 30,
     "wrong": 0,
     "unclear": 0
    },
    "confirmed_by_person": 0,
-   "agent_only": 0,
-   "not_checked": 30,
+   "agent_only": 30,
+   "not_checked": 0,
    "skipped_at_draw": 0,
    "seed": 20261214,
    "drawn": "2026-12-14",
    "fit": {
     "fits": 0,
-    "partly": 0,
-    "format_only": 0,
-    "no": 0,
+    "partly": 3,
+    "format_only": 4,
+    "no": 23,
     "unknown": 0
    },
    "fit_rate": {
     "k": 0,
-    "n": 0,
-    "rate": null,
-    "wilson95": null
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.114
+    ]
    },
    "fit_or_partly_rate": {
-    "k": 0,
-    "n": 0,
-    "rate": null,
-    "wilson95": null
+    "k": 3,
+    "n": 30,
+    "rate": 0.1,
+    "wilson95": [
+     0.035,
+     0.256
+    ]
    },
    "evidence_ok": {
-    "k": 0,
-    "n": 0,
-    "rate": null,
-    "wilson95": null
+    "k": 28,
+    "n": 30,
+    "rate": 0.933,
+    "wilson95": [
+     0.787,
+     0.982
+    ]
    }
   },
   "links-deps": {
@@ -356,6 +368,15 @@
     "wilson95": [
      0.627,
      0.905
+    ]
+   },
+   "import_ok": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.886,
+     1.0
     ]
    },
    "by_scope": {

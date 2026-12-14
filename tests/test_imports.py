@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 from plugmap import harvest, imports, schema
+from plugmap.links import build_links, compact
 
 COMMIT = "a" * 40
 
@@ -201,6 +202,21 @@ class SchemaTest(unittest.TestCase):
         for imp in bad:
             self.assertTrue(v.errors({"links": [dict(link, **{"import": imp})]}), imp)
         self.assertTrue(v.errors({"links": [link]}), "every link has it")
+
+
+class SiteTest(unittest.TestCase):
+    def test_direct_links_carry_the_import_compactly(self):
+        imp = {"imported": "main", "names": ["lib"], "names_from": "source tree",
+               "evidence": {"file": "app/x.py", "line": 3, "text": "import lib"}}
+        dep = {"from": "https://app", "to": "https://lib", "import": imp,
+               "evidence": [{"registry": "pypi", "file": "pyproject.toml", "name": "lib", "scope": "runtime"}]}
+        no = dict(dep, **{"from": "https://other", "import": {"imported": "no", "names": ["lib"], "names_from": "source tree"}})
+        links = build_links([("lib", []), ("app", []), ("other", [])], {}, [dep, no])
+        self.assertEqual(links[0]["import"], imp)
+        self.assertEqual(compact(links)["links"]["direct"],
+                         [[0, 1, [], [["pyproject.toml", "lib", "runtime"]], ["main", "app/x.py", 3]],
+                          [0, 2, [], [["pyproject.toml", "lib", "runtime"]], ["no"]]],
+                         "a declared dependency that isn't imported stays a direct link")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,8 @@ A second kind of link comes from the manifests (data/deplinks.json, see deplinks
 tool B's package as a dependency. It is oriented B → A, in the same writer → reader slots: the
 dependency is upstream, the dependent builds on it. Only `runtime` and `optional` dependencies
 count; one needed only for tests, docs or tooling (`dev`) doesn't, just as a code call found only
-in tests doesn't.
+in tests doesn't. Whether A's own code imports B's package (imports.py) travels with the link but
+doesn't change its tier: a declared dependency that isn't imported stays a direct link, shown as such.
 
 Each link gets one tier, the strongest that the evidence supports (TIERS, strongest first):
 
@@ -70,13 +71,15 @@ def tier_of(shared_terms, terms):
 
 
 def dependency_evidence(deplinks):
-    """{(dependency key, dependent key): [evidence rows]} from data/deplinks.json links, keeping
-    only the rows whose scope makes a link. Pairs left with no row are dropped."""
+    """{(dependency key, dependent key): ([evidence rows], import or None)} from data/deplinks.json
+    links, keeping only the rows whose scope makes a link. Pairs left with no row are dropped.
+    `import` is the link's import evidence (imports.py): whether the dependent imports it."""
     out = {}
     for d in deplinks:
         rows = [e for e in d["evidence"] if e.get("scope") in LINK_SCOPES]
         if rows:
-            out.setdefault((tool_key(d["to"]), tool_key(d["from"])), []).extend(rows)
+            prev = out.get((tool_key(d["to"]), tool_key(d["from"])), ([], None))
+            out[(tool_key(d["to"]), tool_key(d["from"]))] = (prev[0] + rows, prev[1] or d.get("import"))
     return out
 
 
@@ -93,7 +96,9 @@ def build_links(tools, terms, deplinks=()):
      "terms": [{"term": id, "w": writer claim index, "r": reader claim index,
                 "shared": sorted profile entries in common}]} with terms in id order.
     A `direct` link also has "deps": the reader's manifest entries naming the writer's package
-    ({file, name, scope, extra?, cross_registry?}); its terms may be empty.
+    ({file, name, scope, extra?, cross_registry?}), and "import" when data/deplinks.json has it:
+    whether the reader imports the writer's package ({imported, evidence?: {file, line, text}});
+    its terms may be empty.
     A key listed twice is kept at its first position only."""
     seen, sides = set(), []
     for key, claims in tools:
@@ -120,12 +125,14 @@ def build_links(tools, terms, deplinks=()):
                                      "tier": tier_of([(v["term"], v["shared"]) for v in via], terms), "terms": via}
     # One pair, one tier: a dependency makes the pair direct, keeping any formats shared the same way.
     pos = {key: i for i, (key, _) in enumerate(sides)}
-    for (w_key, r_key), rows in dependency_evidence(deplinks).items():
+    for (w_key, r_key), (rows, imp) in dependency_evidence(deplinks).items():
         if w_key not in pos or r_key not in pos or w_key == r_key:
             continue
         link = found.setdefault((pos[w_key], pos[r_key]), {"writer": w_key, "reader": r_key, "terms": []})
         link.update(tier="direct", deps=[{k: e[k] for k in ("file", "name", "scope", "extra", "cross_registry") if e.get(k)}
                                          for e in rows])
+        if imp:
+            link["import"] = imp
     return [found[k] for k in sorted(found)]
 
 
@@ -144,7 +151,9 @@ def compact(links):
     writer and reader are positions in "tools"; the shared list is left out when empty. Every tier
     in TIERS has a list, possibly empty. A direct link has a fourth element, the dependency entries
     in the reader's manifests: [[file, name as written, scope, extra or null, cross registry]...],
-    with trailing empty values left out."""
+    with trailing empty values left out, and, when known, a fifth: whether the reader imports the
+    writer's package, [imported, file, line] with the first import line (file and line only for
+    `main` and `examples_or_tests`)."""
     keys, pos = [], {}
 
     def ref(key):
@@ -160,5 +169,9 @@ def compact(links):
         if link.get("deps"):
             row.append([_trim([d["file"], d["name"], d["scope"], d.get("extra"), d.get("cross_registry")])
                         for d in link["deps"]])
+            imp = link.get("import")
+            if imp:
+                ev = imp.get("evidence") or {}
+                row.append(_trim([imp["imported"], ev.get("file"), ev.get("line")]))
         by_tier[link["tier"]].append(row)
     return {"tools": keys, "links": by_tier}

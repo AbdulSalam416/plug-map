@@ -124,6 +124,8 @@ Fit is judged on what each tool reads and writes for that term in its main code,
 
 Jupyter notebooks aren't in the sparse clones, so a dependency used only in notebooks shows up as `no`; the reason says so where that's likely.
 
+**`import_ok`** (`true`/`false`): each link in `data/deplinks.json` carries an `import` result computed by `plugmap/imports.py` (`main`, `examples_or_tests`, `no` or `unknown`, with the first main-code import as evidence), and the site shows it. `import_ok` says whether that result is what the dependent's code shows, and whether the evidence line really imports the dependency's package. Its rate is `import_ok` in the stratum's figures. `fit` is the person's or agent's own reading; `import_ok` checks the program's.
+
 ## Confirming a verdict (for a person)
 
 1. Open the verdict file and pick items. The `url` fields link to the exact lines at the pinned commit.
@@ -140,6 +142,10 @@ When the data is re-mapped, the old sample still describes the old snapshot (its
 1. Make sure the cache holds the clones at the new recorded commits.
 2. Optionally change `SEED` in `tests/accuracy/draw.py` (a new seed avoids re-checking the same items by habit; the old seed keeps continuity where items still exist).
 3. Run `draw.py --force`, check every item, run `python -m plugmap accuracy`, and commit the verdict files with `data/accuracy.json`. Git history keeps the earlier sample and its verdicts.
+
+**Carried verdicts.** An item of the new draw that is identical to an item of the previous sample (same id, and every pointer and evidence field equal: repository, commit, file, line, term, role, evidence text) is the same question about the same code, so its verdict may be copied rather than judged again. A copied verdict keeps its `checked_by` and `confirmed_by` and gets `carried_from`, naming the commit of the earlier verdict files. Fields the earlier sample didn't have (such as `import_ok`) are judged fresh. Anything that differs, even only the evidence line, is judged again.
+
+The draw of 14 December 2026, on the re-extraction of that day (same repository commits as 11 October, extraction fixes in [trials/extraction-fixes.md](trials/extraction-fixes.md)), carried 104 of 280 verdicts this way: every dependency claim and direct dependency link (those populations didn't change), and a few code, README and link items whose evidence was unchanged.
 
 ## Limits
 

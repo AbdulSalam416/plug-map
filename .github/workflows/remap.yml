@@ -1,0 +1,77 @@
+name: remap
+
+# Re-map every category with a vocabulary pack once a month and open a pull request with the new
+# data. Nothing is pushed to main: a maintainer reviews and merges the pull request.
+# No API key is needed; the optional AI step (python -m plugmap propose) is not run.
+#
+# One-time setup: Settings → Actions → General → Workflow permissions →
+# "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: "17 4 1 * *"   # 04:17 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write          # push the remap/<date> branch
+  pull-requests: write     # open the pull request
+
+concurrency:
+  group: remap
+  cancel-in-progress: false
+
+jobs:
+  remap:
+    runs-on: ubuntu-latest
+    # The runner has no cache/, so every repository is cloned fresh: about 530 clones, ~1 GB.
+    # Locally that takes 10–20 minutes; the runner time hasn't been measured yet.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Keep a copy of the data before the run
+        run: cp -r data "$RUNNER_TEMP/data-before"
+
+      - name: Re-map every category (clones fresh)
+        run: python -m plugmap run --all --refresh
+
+      - name: Rebuild site data
+        run: python -m plugmap site
+
+      - name: Write the pull request body
+        id: body
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          echo "date=$day" >> "$GITHUB_OUTPUT"
+          {
+            echo "Monthly re-map of every category with a vocabulary pack (\`python -m plugmap run --all --refresh\`), run on $day by the \`remap\` workflow. Nothing is merged until a maintainer merges this pull request."
+            echo
+            echo "## Per category (before → after)"
+            echo
+            python -m plugmap.remap_summary "$RUNNER_TEMP/data-before" data
+            echo
+            echo "*Read/write in own code* counts code reads and writes outside tests and examples: what upstream and downstream are computed from. Weak dependency claims are left out, as on the site."
+            echo
+            echo "## Before merging, check"
+            echo
+            echo "- The snapshot date changed to the run date for each category (\`data/snapshots.json\`)."
+            echo "- *Tools read* didn't drop sharply. A large drop usually means clones failed (rate limits, network), not that tools vanished; the reason per tool is \`error\` in \`data/tools/<slug>.json\`. Re-run the workflow rather than merge."
+            echo "- Claim counts moved by plausible amounts. Spot-check a few changed claims in \`data/claims/\` at their pinned commit."
+            echo "- CI passes. A pull request opened by this workflow doesn't start CI on its own (GitHub doesn't trigger workflows from \`GITHUB_TOKEN\` events); close and reopen it to run the checks."
+          } > "$RUNNER_TEMP/pr-body.md"
+
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8.1.3
+        with:
+          branch: remap/${{ steps.body.outputs.date }}
+          delete-branch: true
+          add-paths: |
+            data
+            site/data
+          commit-message: "Re-map all categories (${{ steps.body.outputs.date }})"
+          title: "Re-map all categories (${{ steps.body.outputs.date }})"
+          body-path: ${{ runner.temp }}/pr-body.md

@@ -27,6 +27,20 @@ def load_config():
         return yaml.safe_load(f)
 
 
+def project_repo(cfg=None):
+    """Plug Map's own repository URL (`repo:` in config/categories.yml), or None when unset.
+
+    The site uses it to link to issue forms, so it must be an https URL; a trailing slash or
+    `.git` is dropped so `<repo>/issues/new` works."""
+    url = ((cfg if cfg is not None else load_config()).get("repo") or "").strip()
+    if not url:
+        return None
+    if not url.startswith("https://"):
+        raise SystemExit(f'config/categories.yml: repo must be an https URL, got "{url}"')
+    url = url.rstrip("/")
+    return url[:-4] if url.endswith(".git") else url
+
+
 def category_entry(name):
     for c in load_config()["categories"]:
         if c["name"].lower() == name.lower():

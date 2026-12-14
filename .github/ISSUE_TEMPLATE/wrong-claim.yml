@@ -1,0 +1,75 @@
+# Report a claim on the map that is wrong. The site links here with the claim pre-filled:
+#   <repo>/issues/new?template=wrong-claim.yml&tool=…&term=…&role=…&evidence=…&commit=…
+# Field ids are the URL parameter names; see docs/corrections.md before renaming any of them.
+name: This claim is wrong
+description: Report a read, write or other claim on the map that doesn't hold up. A maintainer reviews it.
+title: "[claim] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. This opens an issue for a maintainer to review; **it does not change the map**.
+        If the claim is wrong, the fix is made in the vocabulary or the extraction rules, and the map changes
+        on the next re-run. The issue stays as the record of why.
+
+        A claim says that a tool reads, writes, speaks, pulls or uses a term, because of one piece of evidence
+        (a code line, a declared dependency or a README sentence) at a pinned commit.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: The tool's repository URL, as shown on its Plug Map page.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The format, protocol, standard, data source or ecosystem in the claim (its vocabulary id or label).
+      placeholder: netcdf
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Role
+      description: "What the claim says the tool does with the term: reads, writes, speaks, pulls or uses."
+      placeholder: writes
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - Not a real read or write (the line doesn't do what the claim says)
+        - Wrong direction (reads instead of writes, or the other way round)
+        - Wrong format or term (it's real, but a different format or term)
+        - Found only in tests or examples, not in the tool's own code
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What the code actually does, and how you checked. Links to lines are welcome.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Evidence link
+      description: Link to the file and line the claim is based on (optional; pre-filled when you come from the site).
+      placeholder: https://github.com/owner/repo/blob/<commit>/path/to/file.py#L42
+    validations:
+      required: false
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The commit that was read (optional; pre-filled when you come from the site).
+    validations:
+      required: false

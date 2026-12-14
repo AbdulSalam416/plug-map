@@ -28,7 +28,23 @@ The site uses relative paths and hash routing, so it works at the project URL (`
 
 ## Updating the data
 
-The pipeline runs on your machine, because it needs `cache/` and network access to clone repositories:
+### Monthly, as a pull request
+
+`.github/workflows/remap.yml` re-maps every category with a vocabulary pack on the 1st of each month (and on demand: Actions → remap → Run workflow). It:
+
+1. runs `python -m plugmap run --all --refresh`, then `python -m plugmap site`. The runner has no `cache/`, so every repository is cloned fresh: about 530 clones and 1 GB. Locally that takes 10–20 minutes; the time on a GitHub runner hasn't been measured yet, and the job times out after 2 hours;
+2. opens a pull request from a branch `remap/<date>` with the changes to `data/` and `site/data/`. It never pushes to `main`;
+3. writes a per-category table into the pull request (snapshot date, tools read, claims, read/write claims in the tools' own code, each before → after), made by `python -m plugmap.remap_summary <before> <after>`. The body lists what to check before merging; a sharp drop in tools read usually means clones failed, not that tools went away.
+
+It needs no API key: the AI step isn't run. It uses only `GITHUB_TOKEN`, with `contents: write` and `pull-requests: write`.
+
+One-time setup: Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests**. Without it the run fails at the last step.
+
+GitHub doesn't start other workflows for events made with `GITHUB_TOKEN`, so CI doesn't run on the pull request by itself. Close and reopen the pull request to run the checks before merging. Merging it publishes the new data through the usual push to `main`.
+
+### By hand
+
+The pipeline also runs on your machine; it needs `cache/` and network access to clone repositories:
 
 ```bash
 python -m plugmap run --all        # or --category "…"

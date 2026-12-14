@@ -8,6 +8,12 @@
 # To map a new category: make sure its pack exists, then run
 #   python -m plugmap run --category "<name>"
 
+# Plug Map's own GitHub repository. `python -m plugmap site` copies it into site/data/index.json
+# as `repo`, and the site builds its "report a correction" issue links from it. Change it here
+# (and only here) when the repository moves. Leave it empty to hide those links.
+repo: https://github.com/AbdulSalam416/plug-map
+
+# Where the OpenSustain.tech catalog comes from (not Plug Map's own repository; see `repo` above).
 catalog:
   repo: https://github.com/protontypes/opensustain.analytics
   path: data/projects.csv

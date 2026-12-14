@@ -9,6 +9,7 @@ from unittest import mock
 
 from plugmap import aggregate, harvest, pipeline
 from plugmap.harvest import repo_dir, top_files
+from plugmap.paths import load_config, project_repo
 
 REPO = os.path.join(os.path.dirname(__file__), "fixtures", "sample_repo")
 URL = "https://github.com/example/sample-solar"
@@ -68,6 +69,33 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(rows[("hdf5", "writes", "code")]["x"], "tests", "test-only calls are marked for the site")
         self.assertNotIn("x", rows[("netcdf", "reads", "code")])
         self.assertFalse([c for c in tool["cl"] if c["e"] == "declares dependency xarray"], "weak claims stay out")
+
+    def test_repo_url_comes_from_config(self):
+        pipeline.run_category("Renewable Energy", log=lambda *a: None)
+        index = aggregate.build_site_data(log=lambda *a: None)
+        self.assertEqual(index["repo"], load_config()["repo"].rstrip("/"))
+        self.assertTrue(index["repo"].startswith("https://github.com/"), "issue forms need a GitHub repository")
+        with open(os.path.join(self.d["site"], "index.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["repo"], index["repo"])
+        cfg = dict(load_config(), repo=None)
+        with mock.patch.object(aggregate, "load_config", lambda: cfg):
+            index = aggregate.build_site_data(log=lambda *a: None)
+        self.assertIsNone(index["repo"], "unset: null, so the site hides the issue links")
+
+
+class ProjectRepoTest(unittest.TestCase):
+    def test_normalised(self):
+        self.assertEqual(project_repo({"repo": " https://github.com/org/plug-map.git/ "}),
+                         "https://github.com/org/plug-map")
+        self.assertEqual(project_repo({"repo": "https://github.com/org/plug-map"}), "https://github.com/org/plug-map")
+
+    def test_missing_or_empty(self):
+        self.assertIsNone(project_repo({}))
+        self.assertIsNone(project_repo({"repo": ""}))
+
+    def test_rejects_non_https(self):
+        with self.assertRaises(SystemExit):
+            project_repo({"repo": "git@github.com:org/plug-map.git"})
 
 
 class RepoDirTest(unittest.TestCase):

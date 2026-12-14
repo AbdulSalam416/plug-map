@@ -108,7 +108,7 @@ plug-map/
 ├── .env.example            template for API keys (copy to .env)
 ├── render.yaml             one-click static deploy on Render
 ├── config/
-│   └── categories.yml      categories in rollout order, which vocabulary pack each uses, AI settings
+│   └── categories.yml      this repository's URL, categories in rollout order, which vocabulary pack each uses, AI settings
 ├── vocab/
 │   ├── core.yml            terms for every category (NetCDF, Parquet, ERA5, OpenStreetMap, …)
 │   ├── packs/energy.yml    energy terms (PyPSA, MATPOWER, CIM, OCPP, ENTSO-E, …)
@@ -151,7 +151,7 @@ git push -u origin main
 
 Before your first commit, check that `git status` doesn't list `.env` or `cache/`. The `.gitignore` excludes both.
 
-The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push. It validates the vocabulary, runs the tests, and checks that `site/data` matches `data/`.
+The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push. It validates the vocabulary, runs the tests, and checks that `site/data` matches `data/`. A second one (`.github/workflows/remap.yml`) re-maps the data monthly and opens a pull request with the changes; see [docs/deploy.md](docs/deploy.md#updating-the-data).
 
 ## Deploying the site
 
@@ -168,6 +168,7 @@ To update the live site, re-run locally, commit `data/` and `site/data/`, and pu
 | [docs/architecture.md](docs/architecture.md) | understand the pipeline and design choices |
 | [docs/vocabulary.md](docs/vocabulary.md) | add or fix a term, write patterns |
 | [docs/claims.md](docs/claims.md) | use the dataset (file formats, every field) |
+| [docs/corrections.md](docs/corrections.md) | report a wrong claim or a missing plug; link to the issue forms |
 | [docs/adding-a-category.md](docs/adding-a-category.md) | map the next category |
 | [docs/ai.md](docs/ai.md) | run the AI step and review proposals |
 | [docs/deploy.md](docs/deploy.md) | publish and update the site |

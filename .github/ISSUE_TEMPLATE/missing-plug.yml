@@ -1,0 +1,60 @@
+# Report a format, protocol or data source a tool uses that the map doesn't show.
+#   <repo>/issues/new?template=missing-plug.yml&tool=…&term=…&location=…
+# Field ids are the URL parameter names; see docs/corrections.md before renaming any of them.
+name: A plug is missing
+description: A tool reads, writes, speaks or pulls something the map doesn't show. A maintainer reviews it.
+title: "[missing] "
+labels: ["missing-plug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping fill the gaps. This opens an issue for a maintainer to review; **it does not change
+        the map**. If the plug is confirmed, a maintainer adds the term or a pattern to the vocabulary, and it
+        shows up after the next re-run. The issue stays as the record of why.
+
+        Point to the code if you can: the map only records claims with evidence someone else can check.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: The tool's repository URL.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Format, protocol or data source
+      description: What the tool reads, writes, speaks or pulls. Use the vocabulary id if the term already exists.
+      placeholder: "e.g. GeoTIFF, OCPP, ENTSO-E Transparency Platform"
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Direction
+      options:
+        - Reads it
+        - Writes it
+        - Reads and writes it
+        - Speaks it (a protocol or API it serves or talks to)
+        - Pulls it (downloads from a data source)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where in the code
+      description: Link to the file and line, ideally pinned to a commit (press `y` on a GitHub file page to get one).
+      placeholder: https://github.com/owner/repo/blob/<commit>/path/to/file.py#L42
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything else that helps check it, such as the function or library call that does the reading or writing.
+    validations:
+      required: false

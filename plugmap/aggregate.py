@@ -11,6 +11,7 @@ import yaml
 
 from .catalog import category_counts
 from .paths import CLAIMS_DIR, PROPOSALS, SITE_DATA, SNAPSHOTS, TOOLS_DIR, load_config, slugify
+from .paths import project_repo
 from .vocab import Vocabulary, load_profiles, pack_names
 
 
@@ -90,6 +91,7 @@ def build_site_data(log=print):
         # file was generated, which changes on every rebuild even if the data didn't.
         "snapshot": {"first": mapped_on[0], "last": mapped_on[-1]} if mapped_on else None,
         "built": __import__("datetime").date.today().isoformat(),
+        "repo": project_repo(cfg),  # Plug Map's own repository, for issue links; null hides them
         "catalog_total": sum(totals.values()) or None,
         "cats": cats,
         "vocab": {k: dict({"l": t["label"], "k": t["kind"], "layer": t["layer"]}, **({"sem": 1} if t.get("semantic") else {}))

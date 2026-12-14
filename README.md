@@ -108,7 +108,7 @@ plug-map/
 ├── .env.example            template for API keys (copy to .env)
 ├── render.yaml             one-click static deploy on Render
 ├── config/
-│   └── categories.yml      categories in rollout order, which vocabulary pack each uses, AI settings
+│   └── categories.yml      this repository's URL, categories in rollout order, which vocabulary pack each uses, AI settings
 ├── vocab/
 │   ├── core.yml            terms for every category (NetCDF, Parquet, ERA5, OpenStreetMap, …)
 │   ├── packs/energy.yml    energy terms (PyPSA, MATPOWER, CIM, OCPP, ENTSO-E, …)

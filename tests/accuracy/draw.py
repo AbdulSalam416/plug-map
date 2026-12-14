@@ -209,7 +209,7 @@ def link_population(tier):
         vocab = json.load(f)["vocab"]
     tools = {}
     for p in sorted(glob.glob(os.path.join(ROOT, "site/data/*.json"))):
-        if os.path.basename(p) in ("index.json", "links.json", "converters.json", "accuracy.json"):
+        if os.path.basename(p) in ("index.json", "links.json", "converters.json", "accuracy.json", "report.json"):
             continue
         with open(p, encoding="utf-8") as f:
             for t in json.load(f)["tools"]:

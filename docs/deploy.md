@@ -50,7 +50,8 @@ The pipeline also runs on your machine; it needs `cache/` and network access to 
 python -m plugmap run --all        # or --category "…"
 python -m plugmap changes --from-git HEAD   # what changed per tool against the committed data
 python -m plugmap serve            # check
-git add data site/data vocab
+python -m plugmap validate         # data/ against schema/, datapackage.json in sync
+git add data site/data vocab datapackage.json
 git commit -m "Refresh map"
 git push                           # the host redeploys
 ```

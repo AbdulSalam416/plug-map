@@ -1,0 +1,160 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "plug-map",
+  "title": "Plug Map: which open-source sustainability tools share data formats",
+  "description": "Which data formats, protocols, standards, data sources and code ecosystems the tools in the OpenSustain.tech catalog read, write, speak, pull or use, one claim per line with its evidence (file and line of code, declared dependency, or README sentence) pinned to a commit; plus every declared dependency and the direct dependency links between tools. Plug Map shows shared formats, not verified compatibility.\n\nCite the snapshot date of each category in data/snapshots.json. Field documentation: docs/claims.md. The data is CC BY 4.0, except fields that keep their source's licence: `stars` and `last_commit` in data/tools come from ecosyste.ms (CC BY-SA 4.0) through the catalog, and evidence quotes come from each tool's repository under its own licence. See LICENSE-DATA.md.",
+  "homepage": "https://plug-map.onrender.com",
+  "keywords": [
+    "open source",
+    "sustainability",
+    "climate",
+    "energy systems",
+    "interoperability",
+    "data formats",
+    "research software"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenSustain.tech catalog",
+      "path": "https://opensustain.tech"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "AbdulSalam416",
+      "path": "https://github.com/AbdulSalam416",
+      "roles": [
+        "creator"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "catalog-counts",
+      "title": "Catalog counts",
+      "description": "Number of catalog projects per category at the last catalog fetch.",
+      "path": "data/catalog_counts.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/catalog_counts.schema.json"
+    },
+    {
+      "name": "claims-energy-storage",
+      "title": "Claims: Energy Storage",
+      "description": "One claim per line: tool, term, role (reads, writes, speaks, pulls, uses), method (code, dependency, readme) and the evidence, pinned to a commit. The schema applies to each line.",
+      "path": "data/claims/energy-storage.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "schema": "schema/claim.schema.json"
+    },
+    {
+      "name": "claims-energy-systems",
+      "title": "Claims: Energy Systems",
+      "description": "One claim per line: tool, term, role (reads, writes, speaks, pulls, uses), method (code, dependency, readme) and the evidence, pinned to a commit. The schema applies to each line.",
+      "path": "data/claims/energy-systems.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "schema": "schema/claim.schema.json"
+    },
+    {
+      "name": "claims-renewable-energy",
+      "title": "Claims: Renewable Energy",
+      "description": "One claim per line: tool, term, role (reads, writes, speaks, pulls, uses), method (code, dependency, readme) and the evidence, pinned to a commit. The schema applies to each line.",
+      "path": "data/claims/renewable-energy.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "schema": "schema/claim.schema.json"
+    },
+    {
+      "name": "deplinks",
+      "title": "Direct dependency links",
+      "description": "Tool A declares tool B's package as a dependency, across every mapped category.",
+      "path": "data/deplinks.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/deplinks.schema.json"
+    },
+    {
+      "name": "deps-energy-storage",
+      "title": "Dependencies: Energy Storage",
+      "description": "Every dependency and package name each tool that was read declares, with manifest, registry and scope.",
+      "path": "data/deps/energy-storage.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/deps.schema.json"
+    },
+    {
+      "name": "deps-energy-systems",
+      "title": "Dependencies: Energy Systems",
+      "description": "Every dependency and package name each tool that was read declares, with manifest, registry and scope.",
+      "path": "data/deps/energy-systems.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/deps.schema.json"
+    },
+    {
+      "name": "deps-renewable-energy",
+      "title": "Dependencies: Renewable Energy",
+      "description": "Every dependency and package name each tool that was read declares, with manifest, registry and scope.",
+      "path": "data/deps/renewable-energy.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/deps.schema.json"
+    },
+    {
+      "name": "snapshots",
+      "title": "Snapshot dates",
+      "description": "The date each category was last mapped. Cite this date.",
+      "path": "data/snapshots.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/snapshots.schema.json"
+    },
+    {
+      "name": "tools-energy-storage",
+      "title": "Tools: Energy Storage",
+      "description": "One record per catalog project in the category, including projects that couldn't be read. `stars` and `last_commit` are CC BY-SA 4.0 (ecosyste.ms).",
+      "path": "data/tools/energy-storage.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/tools.schema.json"
+    },
+    {
+      "name": "tools-energy-systems",
+      "title": "Tools: Energy Systems",
+      "description": "One record per catalog project in the category, including projects that couldn't be read. `stars` and `last_commit` are CC BY-SA 4.0 (ecosyste.ms).",
+      "path": "data/tools/energy-systems.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/tools.schema.json"
+    },
+    {
+      "name": "tools-renewable-energy",
+      "title": "Tools: Renewable Energy",
+      "description": "One record per catalog project in the category, including projects that couldn't be read. `stars` and `last_commit` are CC BY-SA 4.0 (ecosyste.ms).",
+      "path": "data/tools/renewable-energy.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/tools.schema.json"
+    }
+  ]
+}

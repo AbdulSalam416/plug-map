@@ -1,0 +1,5 @@
+# For CI and development only; Plug Map itself needs only requirements.txt.
+# jsonschema cross-checks schema/ and plugmap/schema.py in tests/test_schema.py
+# (those tests are skipped when it isn't installed).
+-r requirements.txt
+jsonschema>=4.18

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from plugmap import aggregate, cli, deplinks, harvest, pipeline
+from plugmap import aggregate, cli, datapackage, deplinks, harvest, pipeline
 from plugmap import catalog as cli_catalog
 from plugmap.harvest import repo_dir, top_files
 from plugmap.paths import load_config, project_repo
@@ -104,8 +104,10 @@ class PipelineTest(unittest.TestCase):
                 mock.patch.object(deplinks, "DEPS_DIR", deps_dir), \
                 mock.patch.object(deplinks, "DEPLINKS", deplinks_path), \
                 mock.patch.object(harvest, "repo_dir", lambda url: clone), \
+                mock.patch.object(datapackage, "write") as write_package, \
                 contextlib.redirect_stdout(io.StringIO()):
             cli.main(["run", "--category", "Renewable Energy"])
+        write_package.assert_called_once_with()  # datapackage.json follows the files in data/
         with open(os.path.join(deps_dir, "renewable-energy.json"), encoding="utf-8") as f:
             tool = json.load(f)["tools"][0]
         self.assertEqual(tool["commit"], commit, "dependencies are read at the commit just mapped")

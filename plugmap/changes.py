@@ -24,7 +24,7 @@ import re
 import subprocess
 import sys
 
-from .paths import ROOT
+from .paths import DATA_DIR, ROOT
 
 GROUPS = ("code", "code_other", "dependency", "readme")
 GROUP_LABELS = {"code": "Own code", "code_other": "Tests/examples only", "dependency": "Dependency",
@@ -367,6 +367,9 @@ def run(before=None, after=None, from_git=None, write_file=False, as_json=False,
         path = write(rec, after)
         hint = os.path.relpath(path, os.path.dirname(os.path.abspath(after)))  # data/changes/<date>.json
         print(f"wrote {hint}", file=err)
+        if os.path.abspath(after) == os.path.abspath(DATA_DIR):  # the new file is a resource too
+            from . import datapackage
+            datapackage.write()
     if as_json:
         out.write(dumps(rec))
     else:

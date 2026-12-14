@@ -12,8 +12,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Vocabulary files are valid
+      # requirements-dev.txt adds jsonschema, used only by the tests to cross-check schema/ and
+      # the built-in validator; `validate` itself needs nothing beyond requirements.txt.
+      - run: pip install -r requirements-dev.txt
+      - name: Vocabulary, data/ (against schema/) and datapackage.json are valid
         run: python -m plugmap validate
       - name: Tests (no network, no API keys)
         run: python -m unittest discover -s tests -t . -v

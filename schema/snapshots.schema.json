@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map snapshot dates",
+  "description": "data/snapshots.json: the date each category was last mapped (its repositories read), by category slug. Cite this date.",
+  "type": "object",
+  "propertyNames": {"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+  "additionalProperties": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map catalog counts",
+  "description": "data/catalog_counts.json: number of catalog projects per category name at the last catalog fetch.",
+  "type": "object",
+  "propertyNames": {"minLength": 1},
+  "additionalProperties": {"type": "integer", "minimum": 0}
+}

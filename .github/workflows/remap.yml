@@ -87,6 +87,7 @@ jobs:
           add-paths: |
             data
             site/data
+            datapackage.json
           commit-message: "Re-map all categories (${{ steps.body.outputs.date }})"
           title: "Re-map all categories (${{ steps.body.outputs.date }})"
           body-path: ${{ runner.temp }}/pr-body.md

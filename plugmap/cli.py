@@ -20,7 +20,7 @@ def cmd_catalog(a):
 
 
 def cmd_run(a):
-    from . import aggregate, catalog, deplinks, pipeline
+    from . import aggregate, catalog, datapackage, deplinks, pipeline
     catalog.fetch()
     if a.all:
         names = [c["name"] for c in load_config()["categories"] if c.get("pack")]
@@ -34,6 +34,7 @@ def cmd_run(a):
     # data/deps and data/deplinks.json don't stay pinned to the previous snapshot.
     print("Recording dependencies…")
     _report_links(*deplinks.refresh(names))
+    datapackage.write()
     print("Building site data…")
     aggregate.build_site_data()
 
@@ -72,12 +73,25 @@ def cmd_changes(a):
 
 
 def cmd_validate(a):
+    from . import datapackage, schema
     from .vocab import validate
-    problems = validate()
-    if problems:
-        print("\n".join(problems))
+    failed = False
+    for what, check in (("Vocabulary", validate), ("data/ (against schema/)", schema.validate_data),
+                        ("datapackage.json", datapackage.check)):
+        problems = check()
+        if problems:
+            failed = True
+            print(f"{what}: {len(problems)} problem(s)\n  " + "\n  ".join(problems))
+        else:
+            print(f"{what} is valid.")
+    if failed:
         sys.exit(1)
-    print("Vocabulary is valid.")
+
+
+def cmd_datapackage(a):
+    from . import datapackage
+    path = datapackage.write()
+    print(f"{len(datapackage.build()['resources'])} resources -> {os.path.relpath(path)}")
 
 
 def cmd_propose(a):
@@ -154,8 +168,10 @@ def main(argv=None):
     s.add_argument("--limit", type=int, default=30, help="items per Markdown section (default 30)")
     s.add_argument("--max-chars", type=int, default=12000, help="cap on the Markdown length (default 12000)")
     s.set_defaults(func=cmd_changes)
-    s = sub.add_parser("validate", help="check the vocabulary files")
+    s = sub.add_parser("validate", help="check the vocabulary, data/ against schema/, and datapackage.json")
     s.set_defaults(func=cmd_validate)
+    s = sub.add_parser("datapackage", help="rewrite datapackage.json from the files in data/")
+    s.set_defaults(func=cmd_datapackage)
     s = sub.add_parser("propose", help="AI step: propose new vocabulary terms from READMEs")
     s.add_argument("--category", required=True)
     s.add_argument("--limit", type=int, default=20, help="number of READMEs to send (default 20)")

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map tool records",
+  "description": "data/tools/<slug>.json: one record per catalog project in the category, including projects that couldn't be read. Fields as documented in docs/claims.md.",
+  "type": "array",
+  "items": {"$ref": "#/$defs/tool"},
+  "$defs": {
+    "tool": {
+      "title": "Plug Map tool record",
+      "type": "object",
+      "required": ["name", "repo", "category", "sub_category", "description", "stars", "last_commit", "read", "error",
+                   "commit", "source_files", "purl", "purl_basis"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "description": "From the catalog."},
+        "repo": {"type": "string", "description": "Repository URL from the catalog, as written there."},
+        "category": {"type": "string"},
+        "sub_category": {"type": "string"},
+        "description": {"type": "string", "maxLength": 300},
+        "stars": {"type": "integer", "minimum": 0, "description": "From ecosyste.ms through the catalog (CC BY-SA 4.0)."},
+        "last_commit": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+                        "description": "Last activity date from ecosyste.ms through the catalog (CC BY-SA 4.0); empty when unknown."},
+        "read": {"type": "boolean", "description": "Whether the repository was cloned."},
+        "error": {"type": ["string", "null"], "description": "Why not, if read is false."},
+        "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$", "description": "Commit hash read."},
+        "source_files": {"type": "integer", "minimum": 0},
+        "purl": {"type": ["string", "null"], "pattern": "^pkg:[a-z]+/", "description": "Package-URL; null when none could be made."},
+        "purl_basis": {"type": ["string", "null"], "pattern": "^(declared in .+|repository)$"},
+        "warning": {"type": "string", "description": "Read, but possibly with fewer source files than the current sparse checkout list."}
+      },
+      "if": {"properties": {"read": {"const": true}}},
+      "then": {"properties": {"commit": {"type": "string"}, "error": {"type": "null"}}},
+      "else": {"properties": {"commit": {"type": "null"}, "error": {"type": "string"}, "source_files": {"const": 0}}}
+    }
+  }
+}

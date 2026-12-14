@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map changes between two snapshots",
+  "description": "data/changes/<date>.json: what changed per tool in the re-map of that date, written by `python -m plugmap changes --write`. Fields as documented in docs/claims.md.",
+  "type": "object",
+  "required": ["before", "after", "categories", "summary", "tools"],
+  "additionalProperties": false,
+  "properties": {
+    "before": {"$ref": "#/$defs/side"},
+    "after": {"$ref": "#/$defs/side"},
+    "categories": {
+      "type": "object",
+      "required": ["compared", "added", "removed"],
+      "additionalProperties": false,
+      "properties": {
+        "compared": {"$ref": "#/$defs/slugs"},
+        "added": {"$ref": "#/$defs/slugs"},
+        "removed": {"$ref": "#/$defs/slugs"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["tools", "claims", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "tools": {
+          "type": "object",
+          "required": ["newly_read", "no_longer_read", "added", "removed", "new_commit"],
+          "additionalProperties": false,
+          "properties": {
+            "newly_read": {"$ref": "#/$defs/count"},
+            "no_longer_read": {"$ref": "#/$defs/count"},
+            "added": {"$ref": "#/$defs/count"},
+            "removed": {"$ref": "#/$defs/count"},
+            "new_commit": {"$ref": "#/$defs/count"}
+          }
+        },
+        "claims": {
+          "type": "object",
+          "required": ["code", "code_other", "dependency", "readme"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"$ref": "#/$defs/claim_counts"},
+            "code_other": {"$ref": "#/$defs/claim_counts"},
+            "dependency": {"$ref": "#/$defs/claim_counts"},
+            "readme": {"$ref": "#/$defs/claim_counts"}
+          }
+        },
+        "links": {
+          "type": ["object", "null"],
+          "description": "null when either side has no data/deplinks.json: links not compared.",
+          "required": ["added", "removed", "rescoped"],
+          "additionalProperties": false,
+          "properties": {
+            "added": {"$ref": "#/$defs/count"},
+            "removed": {"$ref": "#/$defs/count"},
+            "rescoped": {"$ref": "#/$defs/count"}
+          }
+        }
+      }
+    },
+    "tools": {"type": "array", "items": {"$ref": "#/$defs/tool"}}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "slugs": {"type": "array", "items": {"$ref": "#/$defs/slug"}},
+    "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+    "scope": {"enum": ["runtime", "optional", "dev", null], "description": "null: not recorded in older data."},
+    "side": {
+      "type": "object",
+      "required": ["snapshots"],
+      "additionalProperties": false,
+      "properties": {
+        "snapshots": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/slug"},
+          "additionalProperties": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        }
+      }
+    },
+    "claim_counts": {
+      "type": "object",
+      "required": ["added", "removed", "moved"],
+      "additionalProperties": false,
+      "properties": {
+        "added": {"$ref": "#/$defs/count"},
+        "removed": {"$ref": "#/$defs/count"},
+        "moved": {"$ref": "#/$defs/count"}
+      }
+    },
+    "claim_keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {"$ref": "#/$defs/term_roles"},
+        "code_other": {"$ref": "#/$defs/term_roles"},
+        "dependency": {"$ref": "#/$defs/term_roles"},
+        "readme": {"$ref": "#/$defs/term_roles"}
+      }
+    },
+    "term_roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array", "minItems": 2, "maxItems": 2,
+        "items": {"type": "string"},
+        "description": "[term, role]"
+      }
+    },
+    "link_rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["to", "scope"],
+        "additionalProperties": false,
+        "properties": {"to": {"type": "string"}, "scope": {"$ref": "#/$defs/scope"}}
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": ["repo", "name", "categories"],
+      "additionalProperties": false,
+      "properties": {
+        "repo": {"type": "string"},
+        "name": {"type": "string"},
+        "categories": {"$ref": "#/$defs/slugs"},
+        "read": {"enum": ["newly_read", "no_longer_read", "added", "removed"]},
+        "error": {"type": "string", "maxLength": 200},
+        "claims": {"type": "integer", "minimum": 1},
+        "commit": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/commit"},
+                   "description": "[before, after]"},
+        "added": {"$ref": "#/$defs/claim_keys"},
+        "removed": {"$ref": "#/$defs/claim_keys"},
+        "moved": {"type": "integer", "minimum": 1},
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "added": {"$ref": "#/$defs/link_rows"},
+            "removed": {"$ref": "#/$defs/link_rows"},
+            "rescoped": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["to", "scope"],
+                "additionalProperties": false,
+                "properties": {
+                  "to": {"type": "string"},
+                  "scope": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/scope"},
+                            "description": "[before, after]"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

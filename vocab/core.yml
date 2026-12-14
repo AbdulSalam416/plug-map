@@ -39,7 +39,8 @@ terms:
   - role: reads
     languages:
     - julia
-    pattern: '\bNCDataset\s*\((?![^)]*\"c\")'
+    # NCDatasets.jl: Dataset is the same type as NCDataset
+    pattern: '\b(NC)?Dataset\s*\((?![^)]*\"c\")'
   - role: reads
     languages:
     - r
@@ -51,7 +52,7 @@ terms:
   - role: writes
     languages:
     - julia
-    pattern: '\bNCDataset\s*\([^)]*\"c\"'
+    pattern: '\b(NC)?Dataset\s*\([^)]*\"c\"'
   - role: writes
     languages:
     - r

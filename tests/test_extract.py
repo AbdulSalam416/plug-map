@@ -186,6 +186,26 @@ class MultiLanguageTest(unittest.TestCase):
 
 
 
+class ProfileScopeTest(unittest.TestCase):
+    def test_names_go_to_the_format_of_the_nearest_call_and_evidence_follows_them(self):
+        by = claims_for({
+            "pkg/a_io.py": 'ds = xr.open_dataset("other.nc")\n',
+            "pkg/b_convert.py": ('def convert(src, dst):\n    ds = xr.open_dataset(src)\n'
+                                 '    t = ds["t2m"]\n    u = ds["u100"]\n' + "    x = 1\n" * 10 +
+                                 '    f = h5py.File(dst, "w")\n    f["GTI"] = gti\n'),
+            "src/Grid.jl": 'h5open(fn, "w") do file\n    write(file, "x", x)\nend\n' + "y = 1\n" * 20 +
+                           'nc = Dataset(erafile)\nssrd = nc["ssrd"][:,:,:]\n'})
+        read = by[("netcdf", "reads")]
+        self.assertEqual(read["profile"], ["era5:ssrd", "era5:t2m", "era5:u100"])
+        self.assertEqual((read["file"], read["line"]), ("pkg/b_convert.py", 2),
+                         "the evidence is a call in a file that holds the names")
+        self.assertNotIn("profile", by[("hdf5", "writes")], "NetCDF names don't go to the HDF5 write")
+
+    def test_one_format_in_a_file_keeps_every_name(self):
+        by = claims_for({"pkg/io.py": 'NAMES = ["t2m"]\n' + "x = 1\n" * 40 + 'ds.to_netcdf(path)\n'})
+        self.assertEqual(by[("netcdf", "writes")]["profile"], ["era5:t2m"])
+
+
 class ReadmeFalseMatchTest(unittest.TestCase):
     README = (".. image:: https://github.com/o/t/actions/workflows/ci.svg\n"
               "   :target: https://github.com/o/t/actions/workflows/automated-testing.yaml\n\n"

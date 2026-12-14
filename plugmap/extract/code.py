@@ -299,10 +299,12 @@ def claims(vocab, repo_dir):
     says which. A claim found only in tests or examples has where != "main".
 
     A read or write of a format that has profiles (vocab/profiles.yml) in main code also gets
-    "profile": the variable names and conventions found in the code of the same file.
+    "profile": the variable names and conventions found in the code of the files with the call
+    (see file_profiles), and its evidence is a call in a file that holds profile entries, when
+    there is one.
     """
     exts = {e for _, _, es, _ in vocab.code for e in es}
-    found, per_lang = {}, Counter()
+    found, rank, per_lang = {}, {}, Counter()
     for path in source_files(repo_dir, exts):
         ext = os.path.splitext(path)[1]
         lang = EXT_LANG.get(ext, ext)
@@ -317,7 +319,9 @@ def claims(vocab, repo_dir):
         except OSError:
             continue
         rows = list(code_lines(lines, ext))
-        code_parts, here, joined = [code for _, _, code in rows], set(), None
+        code_parts, joined = [code for _, _, code in rows], None
+        first = {}  # (term, role) -> first matching line in this file: (line number, stripped line)
+        hits = {}  # (term, role) -> line numbers of every match in this file
         for k, (i, s, code) in enumerate(rows):
             for n, (term, role, term_exts, rx) in enumerate(vocab.code):
                 m = rx.search(code) if ext in term_exts else None
@@ -332,14 +336,20 @@ def claims(vocab, repo_dir):
                         c = found[(term, role)] = {"term": term, "role": role, "method": "code", "weak": False,
                                                    "count": 0}
                     c["count"] += 1
-                    here.add((term, role))
-                    if "where" not in c or PRIORITY[place] < PRIORITY[c["where"]]:
-                        c.update(evidence=s[:180], file=rel, line=i, where=place)
-        if place == "main":
-            for term, role in here:
-                if term in vocab.profiles and role in ("reads", "writes"):
-                    joined = joined if joined is not None else "".join(code_parts)
-                    found[(term, role)].setdefault("profile", set()).update(file_profile(vocab, term, joined))
+                    first.setdefault((term, role), (i, s))
+                    hits.setdefault((term, role), []).append(i)
+        profiles = file_profiles(vocab, rows, hits) if place == "main" else {}
+        for key, (i, s) in first.items():
+            c = found[key]
+            entries = profiles.get(key[0])
+            if entries is not None and key[1] in ("reads", "writes"):
+                c.setdefault("profile", set()).update(entries)
+            # Lower is better: main code first, then (for a profiled format) a file whose code
+            # holds profile entries, so the evidence line sits next to the names.
+            r = (PRIORITY[place], 0 if entries or key[0] not in vocab.profiles else 1)
+            if key not in rank or r < rank[key]:
+                rank[key] = r
+                c.update(evidence=s[:180], file=rel, line=i, where=place)
     for c in found.values():
         if "profile" in c:
             if c["profile"]:
@@ -347,3 +357,25 @@ def claims(vocab, repo_dir):
             else:
                 del c["profile"]
     return list(found.values()), sum(per_lang.values())
+
+
+def file_profiles(vocab, rows, hits):
+    """{format term: profile entries} for one main-code file, given the line numbers of every
+    call in it ({(term, role): [line, ...]}). Only reads and writes of formats with profiles
+    count. With one such format the whole file's code counts. With several (a file that reads
+    NetCDF and writes HDF5), each line's names go to the format whose call is nearest to that
+    line, so one format's variable names don't turn up on another's."""
+    calls = {}  # format term -> line numbers of its read and write calls in this file
+    for (term, role), lines in hits.items():
+        if term in vocab.profiles and role in ("reads", "writes"):
+            calls.setdefault(term, []).extend(lines)
+    if len(calls) <= 1:
+        return {term: file_profile(vocab, term, "".join(code for _, _, code in rows)) for term in calls}
+    out = {term: set() for term in calls}
+    for i, _, code in rows:
+        dist = {term: min(abs(i - j) for j in lines) for term, lines in calls.items()}
+        best = min(dist.values())
+        for term, d in dist.items():
+            if d == best:
+                out[term] |= file_profile(vocab, term, code)
+    return out

@@ -49,7 +49,7 @@ python -m plugmap run --all                            # every category that has
 python -m plugmap status                               # which categories are mapped
 ```
 
-A first run of all three energy categories clones about 530 repositories into `cache/` (about 1 GB) and takes 10–20 minutes, depending on your connection. Later runs reuse the cache. Add `--refresh` to pull fresh copies.
+A first run of all three energy categories clones about 530 repositories into `cache/` (about 1 GB) and takes 10–20 minutes, depending on your connection. Later runs reuse the cache. Add `--refresh` to pull fresh copies. After a change to the vocabulary or the extractors, `--reextract` makes the claims again from the cached clones at the commits already recorded, without cloning anything, and stops if a clone is missing or has moved; the date the repositories were read stays, and only the extraction date changes (see [Citing Plug Map](#citing-plug-map)).
 
 **Nothing from a cloned repository is ever executed.** Files are only read as text.
 
@@ -60,9 +60,10 @@ A first run of all three energy categories clones about 530 repositories into `c
 | `python -m plugmap catalog [--refresh]` | Download the OpenSustain.tech catalog CSV; list categories |
 | `python -m plugmap run --category NAME` | Map one category (repeatable), record its dependencies (as `deps` does), and rebuild site data |
 | `python -m plugmap run --all` | Map every category with a vocabulary pack in `config/categories.yml` |
-| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot date. `run` does this too, so you need it only to redo the dependency step on its own |
+| `python -m plugmap run --all --reextract` | Extract the claims again from the cached clones at the recorded commits: no cloning or fetching, and nothing is written unless every tool read before has its clone at its recorded commit. Keeps the read dates, updates the extraction date (`data/snapshots.json`); also refreshes `data/deps/` |
+| `python -m plugmap deps --category NAME` | Record every declared dependency of a mapped category from the cached clones (`data/deps/`), then link tools that depend on each other's packages (`data/deplinks.json`). `--all` for every mapped category. No network; doesn't change the claims or the snapshot dates. `run` does this too, so you need it only to redo the dependency step on its own |
 | `python -m plugmap site` | Rebuild `site/data/` from `data/` (fast, no network needed) |
-| `python -m plugmap changes BEFORE_DIR [AFTER_DIR]` | What changed per tool between two copies of `data/`: claims per (term, role), read status, commits, direct dependency links. `--from-git REF` takes the before data from git (e.g. `main`); `--write` saves `data/changes/<date>.json`; `--json` prints the record |
+| `python -m plugmap changes BEFORE_DIR [AFTER_DIR]` | What changed per tool between two copies of `data/`: claims per (term, role), read status, commits, direct dependency links. `--from-git REF` takes the before data from git (e.g. `main`); `--write` saves `data/changes/<read date>.json`; `--json` prints the record |
 | `python -m plugmap validate` | Check the vocabulary files, every file in `data/` against its JSON Schema in `schema/`, and that `datapackage.json` lists every data file |
 | `python -m plugmap datapackage` | Rewrite `datapackage.json` from the files in `data/` (`run` and `changes --write` do this too) |
 | `python -m plugmap propose --category NAME` | Optional AI step: propose new vocabulary terms |
@@ -203,4 +204,4 @@ To update the live site, re-run locally, commit `data/` and `site/data/`, and pu
 
 ## Citing Plug Map
 
-Use [`CITATION.cff`](CITATION.cff); GitHub shows it as "Cite this repository". Please say which data snapshot you used: the date shown on the site, recorded per category in `data/snapshots.json`.
+Use [`CITATION.cff`](CITATION.cff); GitHub shows it as "Cite this repository". Please say which data snapshot you used: the date the repositories were read, shown on the site as the data snapshot and recorded per category as `read` in `data/snapshots.json`. Each claim also names the commit it was read at. If the claims were extracted again later from the same commits (after a fix to the vocabulary or the extractors), the site and `data/snapshots.json` also give the extraction date (`extracted`, with `extractor`, a hash of the rules used); give it too when you cite specific claims, since a re-extraction can add, drop or change claims without any repository changing.

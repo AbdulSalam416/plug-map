@@ -48,7 +48,7 @@ Code claims are deduplicated per (term, role): one row with a `count` and the be
 
 ## `data/tools/<slug>.json`
 
-All catalog projects in the category, including ones that couldn't be read. A JSON list of records; every field is always present except `warning`.
+All catalog projects in the category, including ones that couldn't be read. A JSON list of records; every field is always present except `read_on` and `warning`.
 
 | field | meaning |
 |---|---|
@@ -56,10 +56,11 @@ All catalog projects in the category, including ones that couldn't be read. A JS
 | `read` | whether the repository was cloned |
 | `error` | why not, if `read` is false; `null` otherwise |
 | `commit` | commit hash read; `null` if `read` is false |
+| `read_on` | when `read` is true: the day `commit` was obtained from the repository (`YYYY-MM-DD`). It stays while the commit does: a run that reuses the cached clone at the recorded commit (including `run --reextract`) keeps it; a run that clones (`--refresh`, or no cached clone) sets that day. Absent in data mapped before December 2026, where the category's `read` in `data/snapshots.json` applies |
 | `source_files` | number of source files scanned |
 | `purl` | Package-URL; `null` when none could be made (see `tool` above) |
 | `purl_basis` | `declared in pyproject.toml` (or setup.py, package.json, …), or `repository` for the fallback; may be `null` when `purl` is |
-| `warning` | only when the repository was read but its clone may have fewer source files than the current sparse checkout list (an update of an older clone failed); running again retries |
+| `warning` | only when the repository was read but its clone may have fewer source files than the current sparse checkout list (an update of an older clone failed, or `run --reextract` didn't update it because that would download files); running again without `--reextract` retries |
 
 Declared package names aren't checked against the registry, so `pkg:pypi/x` means "the manifest says x", not necessarily "x is on PyPI".
 
@@ -135,12 +136,13 @@ Limits: a tool that declares no publishable package name (218 of the 520 energy 
 
 ## `data/changes/<date>.json`
 
-What changed per tool in one re-map, named after the latest snapshot date after it. Written by `python -m plugmap changes BEFORE AFTER --write` (the monthly re-map workflow does this), from two copies of `data/`. `python -m plugmap changes --from-git REF` compares the current `data/` with `data/` at any git ref without writing anything, e.g. `--from-git main` or `--from-git HEAD~5`.
+What changed per tool in one re-map, named after the latest `read` date after it (`data/snapshots.json`). When the claims were extracted later than that, i.e. extracted again from the same commits with `run --reextract`, the name is `<read date>.extracted-<extraction date>.json`, so it doesn't replace the record of the re-map that read those commits. Written by `python -m plugmap changes BEFORE AFTER --write` (the monthly re-map workflow does this), from two copies of `data/`. `python -m plugmap changes --from-git REF` compares the current `data/` with `data/` at any git ref without writing anything, e.g. `--from-git main` or `--from-git HEAD~5`.
 
 ```json
 {
- "before": {"snapshots": {"renewable-energy": "2026-10-11"}},
- "after": {"snapshots": {"energy-storage": "2026-11-01", "renewable-energy": "2026-11-01"}},
+ "before": {"snapshots": {"renewable-energy": {"extracted": "2026-10-11", "read": "2026-10-11", "read_from": "2026-10-11"}}},
+ "after": {"snapshots": {"energy-storage": {"extracted": "2026-11-01", "extractor": "3f2a9c41d07e", "read": "2026-11-01", "read_from": "2026-11-01"},
+                         "renewable-energy": {"extracted": "2026-11-01", "extractor": "3f2a9c41d07e", "read": "2026-11-01", "read_from": "2026-11-01"}}},
  "categories": {"compared": ["renewable-energy"], "added": ["energy-storage"], "removed": []},
  "summary": {"tools": {"newly_read": 1, "no_longer_read": 1, "added": 1, "removed": 1, "new_commit": 1},
              "claims": {"code": {"added": 2, "removed": 1, "moved": 1}, "code_other": {…}, "dependency": {…}, "readme": {…}},
@@ -157,7 +159,7 @@ Only categories mapped on both sides (`categories.compared`) are compared tool b
 
 | field | always | meaning |
 |---|---|---|
-| `before`, `after` | yes | `snapshots`: `data/snapshots.json` on each side |
+| `before`, `after` | yes | `snapshots`: `data/snapshots.json` on each side. Data from before December 2026 had one date per category; it is given as `read`, `read_from` and `extracted` alike |
 | `categories` | yes | `compared`, `added` (mapped only after), `removed` (mapped only before): category slugs |
 | `summary.tools` | yes | number of tools `newly_read`, `no_longer_read`, `added` to and `removed` from the catalog, and read at a `new_commit` |
 | `summary.claims` | yes | per claim group, the number of (tool, term, role) keys `added`, `removed`, and `moved` (kept, but with another file, line or evidence line) |
@@ -175,7 +177,25 @@ Claim groups: `code` (`method: code`, `where: main`: the tool's own code), `code
 
 ## `data/snapshots.json`
 
-The date each category was last mapped, i.e. when its repositories were read: `{"<slug>": "YYYY-MM-DD"}`. Written by `python -m plugmap run`. The site shows it as the data snapshot. Cite this date, not the date the site files were generated.
+Per category: when its repositories were read, and when the claims were extracted from them. Written by `python -m plugmap run`, one line per category:
+
+```json
+{
+ "energy-storage": {"extracted": "2026-12-20", "extractor": "3f2a9c41d07e", "read": "2026-10-11", "read_from": "2026-10-11"},
+ "renewable-energy": {"extracted": "2026-10-11", "read": "2026-10-11", "read_from": "2026-10-11"}
+}
+```
+
+| field | always | meaning |
+|---|---|---|
+| `read` | yes | the latest day on which one of the category's recorded commits was obtained from its repository: the latest `read_on` in `data/tools/<slug>.json`. The site shows it as the data snapshot. **Cite this date**, not the extraction date or the date the site files were generated |
+| `read_from` | yes | the earliest such day. Equal to `read` after a run with `--refresh` (every repository cloned that day); earlier when a run without `--refresh` cloned only some repositories and reused the cache for the rest, so the data mixes commits obtained on different days |
+| `extracted` | yes | when the claims were last made from those commits: the day of the last `run`. Never earlier than `read` |
+| `extractor` | no | the first 12 hex digits of a SHA-256 over `vocab/` (without `proposals.yml`), `plugmap/extract/`, `plugmap/vocab.py`, `plugmap/pipeline.py` and `plugmap/purl.py` (`plugmap/snapshots.py`). Two extractions with the same value used the same vocabulary and rules; a different value means something in those files changed, not necessarily the claims. Absent for data extracted before it was recorded |
+
+How `read` is set, per tool (`read_on`) and so per category: a repository cloned in a run (always with `--refresh`; otherwise only when it has no cached clone) was read that day. A cached clone at the commit already recorded for the tool keeps the date recorded for it, so extracting claims again at unchanged commits, with `run --reextract` or a plain `run`, keeps `read` and moves only `extracted`. A cached clone at a commit the category hasn't recorded (another category's run cloned the same repository) takes the date recorded there for that commit, or the day of the run if there is none.
+
+Until December 2026 the file held one date per category (`{"<slug>": "YYYY-MM-DD"}`), stamped on every run. That date became all three dates of the energy categories; their cached clones were all made on that day, so it is also when the repositories were read. `python -m plugmap changes` and `plugmap.remap_summary` still read the older format, e.g. from an older git ref.
 
 ## `data/catalog_counts.json`
 
@@ -193,7 +213,7 @@ These files aren't tables, so each resource's `schema` is a JSON Schema, as in t
 
 Compact versions for the browser, made by `python -m plugmap site`.
 
-- `index.json`: `snapshot` (`first`, `last`: the earliest and latest mapping dates), `built` (when this file was generated; not the data date), `repo` (Plug Map's own repository URL, from `repo:` in `config/categories.yml`, without a trailing slash; `null` when unset, and then the site hides everything that links to it, such as the correction issue forms in [corrections.md](corrections.md)), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read`, `mapped`), `vocab` (`id → {l label, k kind, layer, sem}`; `sem: 1` marks a domain format), `profiles`, `tiers` (link tier ids, strongest first; see `links.json`), `layers`, `methods` (claim counts), `proposed`.
+- `index.json`: `snapshot` (`first`, `last`: the earliest `read_from` and the latest `read` in `data/snapshots.json`, i.e. when the repositories were read), `extracted` (`first`, `last`: the earliest and latest extraction dates), `built` (when this file was generated; not the data date), `repo` (Plug Map's own repository URL, from `repo:` in `config/categories.yml`, without a trailing slash; `null` when unset, and then the site hides everything that links to it, such as the correction issue forms in [corrections.md](corrections.md)), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read` (number of tools read), `mapped` (the category's `read` date), `mapped_from` (its `read_from`, only when different), `extracted`), `vocab` (`id → {l label, k kind, layer, sem}`; `sem: 1` marks a domain format), `profiles`, `tiers` (link tier ids, strongest first; see `links.json`), `layers`, `methods` (claim counts), `proposed`.
 - `<slug>.json`: `{category, tools: [...]}`, one entry per tool that was read. Keys are shortened versions of the fields above.
 - `links.json`: every link between tools across the mapped categories, made by `plugmap/links.py` (below).
 - `converters.json`: tools that read one format and write another, made by `plugmap/converters.py` (below).

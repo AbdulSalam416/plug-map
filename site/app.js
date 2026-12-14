@@ -254,6 +254,11 @@
     if (!snap) { return ''; }
     return snap.first === snap.last ? fmtDay(snap.last) : fmtDay(snap.first) + ' – ' + fmtDay(snap.last);
   }
+  // When the claims were made from those repositories: shown when a re-extraction made it differ.
+  function extractedText(idx) {
+    var t = snapshotText(idx.extracted);
+    return t && t !== snapshotText(idx.snapshot) ? t : '';
+  }
   // Labels for the link tiers in data/links.json, by id. The order, strongest first, is `tiers` in index.json.
   // Colours: ink for a declared dependency, green for a name match, blue for a domain format, grey for a container.
   // A tier listed here but not yet in `tiers` is simply never shown.
@@ -532,7 +537,9 @@
     add(main, h('section', { class: 'page-head' },
       h('h1', null, meta.n),
       h('p', { title: 'The rest could not be cloned (moved, private or not a git host).' },
-        ts.length + ' of ' + meta.total + ' catalog tools read' + (meta.mapped ? ' · mapped ' + fmtDay(meta.mapped) : ''))));
+        ts.length + ' of ' + meta.total + ' catalog tools read' +
+        (meta.mapped ? ' · read ' + snapshotText({ first: meta.mapped_from || meta.mapped, last: meta.mapped }) : '') +
+        (meta.extracted && meta.extracted !== meta.mapped ? ' · claims extracted ' + fmtDay(meta.extracted) : ''))));
 
     var rd = {}, wr = {};
     ts.forEach(function (t) {
@@ -1066,14 +1073,15 @@
             h('li', null, h('b', null, 'Domain format'), ': a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'),
             h('li', null, h('b', null, 'Container format only'), ': a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.')),
           'Within each label, matches on rarer formats rank higher.'),
-        h('li', null, h('b', null, 'Data snapshot'), ': the day a category’s repositories were read. Each claim links to the commit read that day, so it stays checkable after the tool changes. Categories are re-mapped from time to time, so the date can differ between categories.'),
+        h('li', null, h('b', null, 'Data snapshot'), ': the day a category’s repositories were read. Each claim links to the commit read that day, so it stays checkable after the tool changes. Categories are re-mapped from time to time, so the date can differ between categories. When the extraction rules improve, claims can be extracted again from the same commits: the snapshot date stays and the extraction date moves.'),
         h('li', null, h('b', null, 'Same variable names'), ': for NetCDF, Zarr and HDF5, Plug Map also records the CF standard names, ERA5 variable names and CF conventions in the code of the file that reads or writes. Two tools that share them are more likely to really fit together than two that only share a format, so they are listed first. Names elsewhere in a tool’s code are not seen, so a missing match doesn’t mean the tools don’t fit.'),
         h('li', null, 'Claims are machine-made. A spot check of code claims found them accurate, but a README mention can be loose. Each claim shows its evidence so you can judge.')),
       h('h2', null, 'Licence and citation'),
       h('p', null, 'The data is published under ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/' }, 'CC BY 4.0'),
         ' and the code under the MIT licence. Star counts and last-commit dates come from ', h('a', { href: 'https://ecosyste.ms' }, 'ecosyste.ms'),
-        ' (CC BY-SA 4.0); evidence quotes come from each tool’s own repository. To cite Plug Map, use its CITATION.cff and give the data build date.'),
-      h('p', { class: 'small' }, 'Plug Map by AbdulSalam416, CC BY 4.0. Data snapshot ' + snapshotText(D.raw.snapshot) + '.')));
+        ' (CC BY-SA 4.0); evidence quotes come from each tool’s own repository. To cite Plug Map, use its CITATION.cff and give the data snapshot date: when the repositories were read.'),
+      h('p', { class: 'small' }, 'Plug Map by AbdulSalam416, CC BY 4.0. Data snapshot ' + snapshotText(D.raw.snapshot) +
+        (D.raw.extracted ? '; claims extracted ' + snapshotText(D.raw.extracted) : '') + '.')));
     add(main, h('section', { class: 'stack', style: 'gap:48px' },
       h('h2', { class: 'section-title', id: 'data' }, 'The data so far'), dataSections()));
   }
@@ -1117,7 +1125,10 @@
   }
   getJSON('data/index.json').then(function (index) {
     var built = document.getElementById('built');
-    if (index.snapshot) { built.textContent = ' · data snapshot ' + snapshotText(index.snapshot); }
+    if (index.snapshot) {
+      built.textContent = ' · data snapshot ' + snapshotText(index.snapshot) +
+        (extractedText(index) ? ' · extracted ' + extractedText(index) : '');
+    }
     var mapped = index.cats.filter(function (c) { return c.s === 'mapped'; });
     return Promise.all(mapped.map(function (c) { return getJSON('data/' + c.slug + '.json'); })
       .concat([getJSON('data/links.json'), getJSON('data/converters.json')])).then(function (files) {

@@ -47,9 +47,70 @@ class ManifestAttributionTest(unittest.TestCase):
                          ("pkg:npm/dashboard", "declared in package.json"), "the PURL is unchanged")
 
 
+def scopes(items):
+    """{written name: [(scope, extra), ...]} from a parser's .names output."""
+    out = {}
+    for item in items:
+        name, info = (item, {}) if isinstance(item, str) else item
+        out.setdefault(name, []).append((info.get("scope"), info.get("extra")))
+    return out
+
+
+class ScopeTest(unittest.TestCase):
+    def test_pyproject_sections(self):
+        text = ('[build-system]\nrequires = ["hatchling"]\n'
+                '[project]\nname = "x"\n'
+                '# ----------------------------------------\n'  # must not leak into the key below
+                'dependencies = ["pandas>=2", "pvlib"]\n'
+                '[project.optional-dependencies]\ngeo = ["geopandas"]\ntest = ["pytest", "pvlib"]\ndev-tools = ["ruff"]\n'
+                '[dependency-groups]\nlint = ["flake8"]\n'
+                '[tool.hatch.envs.default]\ndependencies = ["coverage"]\n'
+                '[tool.poetry.dependencies]\nshapely = "*"\n[tool.poetry.group.docs.dependencies]\nsphinx = "*"\n')
+        s = scopes(deps.pyproject.names(text))
+        self.assertEqual(s["pandas"], [("runtime", None)])
+        self.assertEqual(s["pvlib"], [("runtime", None), ("dev", "test")], "every section is kept")
+        self.assertEqual(s["geopandas"], [("optional", "geo")])
+        self.assertEqual(s["ruff"], [("dev", "dev-tools")])
+        for name in ("hatchling", "flake8", "coverage", "sphinx"):
+            self.assertEqual(s[name][0][0], "dev", name)
+        self.assertEqual(s["shapely"], [("runtime", None)])
+
+    def test_setup_py_and_setup_cfg(self):
+        s = scopes(deps.setup_py.names(
+            'setup(name="x", install_requires=["numpy"],\n'
+            '      extras_require={"geo": ["geopandas"], "docs": ["sphinx"]}, tests_require=["pytest"])\n'))
+        self.assertEqual(s, {"numpy": [("runtime", None)], "geopandas": [("optional", "geo")],
+                             "sphinx": [("dev", "docs")], "pytest": [("dev", None)]})
+        s = scopes(deps.setup_cfg.names('[options]\ninstall_requires =\n    pandas\n'
+                                        '[options.extras_require]\nio = netcdf4\ntesting =\n    pytest\n'))
+        self.assertEqual(s, {"pandas": [("runtime", None)], "netcdf4": [("optional", "io")],
+                             "pytest": [("dev", "testing")]})
+
+    def test_other_manifests(self):
+        s = scopes(deps.package_json.names('{"dependencies": {"a": "1"}, "devDependencies": {"b": "1"},'
+                                           ' "peerDependencies": {"c": "1"}, "optionalDependencies": {"d": "1"}}'))
+        self.assertEqual({k: v[0][0] for k, v in s.items()}, {"a": "runtime", "b": "dev", "c": "optional", "d": "optional"})
+        s = scopes(deps.r_description.names("Package: x\nImports: dplyr, sf\nSuggests: testthat\n"))
+        self.assertEqual({k: v[0][0] for k, v in s.items()}, {"dplyr": "runtime", "sf": "runtime", "testthat": "optional"})
+        s = scopes(deps.gemfile.names("gem 'rails'\ngroup :development, :test do\n  gem 'rspec'\nend\ngem 'pg'\n"))
+        self.assertEqual({k: v[0][0] for k, v in s.items()}, {"rails": "runtime", "rspec": "dev", "pg": "runtime"})
+        s = scopes(deps.java.names("<dependency><artifactId>core</artifactId></dependency>"
+                                   "<dependency><artifactId>junit</artifactId><scope>test</scope></dependency>"))
+        self.assertEqual({k: v[0][0] for k, v in s.items()}, {"core": "runtime", "junit": "dev"})
+
+    def test_file_names_and_extras(self):
+        self.assertEqual([deps._file_scope(f) for f in ("requirements.txt", "requirements_dev.txt",
+                          "requirements.test.txt", "requirements-core.txt", "environment_docs.yaml",
+                          "environment-windows-latest.yml")],
+                         ["runtime", "dev", "dev", "runtime", "dev", "runtime"])
+        self.assertEqual(deps.extra_scope("all"), {"scope": "optional", "extra": "all"})
+        self.assertEqual(deps.extra_scope("build_docs")["scope"], "dev")
+        self.assertEqual(deps.extra_scope("testkit")["scope"], "optional", "whole words only")
+
+
 def record(repo, declares=(), deps_=(), commit=COMMIT):
     return {"name": repo, "repo": repo, "commit": commit, "purl": None,
-            "declares": [dict(d) for d in declares], "deps": [dict(d) for d in deps_]}
+            "declares": [dict(d) for d in declares], "deps": [dict({"scope": "runtime"}, **d) for d in deps_]}
 
 
 class MatchTest(unittest.TestCase):
@@ -61,15 +122,36 @@ class MatchTest(unittest.TestCase):
 
     def test_same_registry_only(self):
         a = record("A", deps_=[{"registry": "pypi", "name": "grid-tool-core", "file": "requirements.txt"},
-                               {"registry": "conda", "name": "solarlib", "file": "environment.yml"}])
+                               {"registry": "npm", "name": "solarlib", "file": "package.json"}])
         b = record("B", declares=[{"registry": "pypi", "name": "Grid_Tool.Core", "file": "pyproject.toml"}])
         c = record("C", declares=[{"registry": "pypi", "name": "solarlib", "file": "setup.py"}])
         found = deplinks.links([a, b, c])
         self.assertEqual([(x["from"], x["to"]) for x in found], [("A", "B")],
-                         "a conda package is not matched to a PyPI name")
+                         "an npm package is not matched to a PyPI name")
         x = found[0]
-        self.assertEqual((x["commit"], x["declared_in"]), (COMMIT, "pyproject.toml"))
-        self.assertEqual(x["evidence"], [{"registry": "pypi", "name": "grid-tool-core", "file": "requirements.txt"}])
+        self.assertEqual((x["commit"], x["declared_in"], x["scope"]), (COMMIT, "pyproject.toml", "runtime"))
+        self.assertNotIn("cross_registry", x)
+        self.assertEqual(x["evidence"], [{"registry": "pypi", "name": "grid-tool-core", "file": "requirements.txt",
+                                          "scope": "runtime"}])
+
+    def test_conda_matches_pypi_flagged(self):
+        a = record("A", deps_=[{"registry": "conda", "name": "Solar_Lib", "file": "environment.yml"}])
+        both = record("A2", deps_=[{"registry": "conda", "name": "solar-lib", "file": "environment.yml"},
+                                   {"registry": "pypi", "name": "solar-lib", "file": "requirements.txt"}])
+        c = record("C", declares=[{"registry": "pypi", "name": "solar.lib", "file": "setup.py"}])
+        found = {x["from"]: x for x in deplinks.links([a, both, c])}
+        self.assertEqual(found["A"]["cross_registry"], "conda→pypi", "equal after PEP 503 normalization")
+        self.assertEqual(found["A"]["evidence"][0]["cross_registry"], "conda→pypi")
+        self.assertNotIn("cross_registry", found["A2"], "a PyPI entry makes the link same-registry")
+
+    def test_link_scope_is_the_strongest(self):
+        b = record("B", declares=[{"registry": "pypi", "name": "b", "file": "pyproject.toml"}])
+        a = record("A", deps_=[{"registry": "pypi", "name": "b", "file": "pyproject.toml", "scope": "dev", "extra": "test"},
+                               {"registry": "pypi", "name": "b", "file": "pyproject.toml", "scope": "optional", "extra": "io"}])
+        d = record("D", deps_=[{"registry": "pypi", "name": "b", "file": "requirements-docs.txt", "scope": "dev"}])
+        found = {x["from"]: x for x in deplinks.links([a, b, d])}
+        self.assertEqual((found["A"]["scope"], found["D"]["scope"]), ("optional", "dev"))
+        self.assertEqual([e["extra"] for e in found["A"]["evidence"]], ["test", "io"], "every section is kept")
 
     def test_no_self_links(self):
         a = record("A", declares=[{"registry": "pypi", "name": "a-tool", "file": "pyproject.toml"}],
@@ -149,10 +231,15 @@ class CaptureTest(unittest.TestCase):
         self.git("HEAD", COMMIT + "\n")
         rec = deplinks.capture_tool(self.tool())
         self.assertNotIn("skipped", rec)
-        row = next(d for d in rec["deps"] if d["name"] == "PowerCore")
-        self.assertEqual(row, {"registry": "julia", "name": "PowerCore", "file": "Project.toml",
-                               "uuid": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"})
-        self.assertIn({"registry": "pypi", "name": "Wind_Lib", "file": "environment.yml"}, rec["deps"])
+        rows = {d["name"]: d for d in rec["deps"]}
+        self.assertEqual(rows["PowerCore"], {"registry": "julia", "name": "PowerCore", "file": "Project.toml",
+                                             "scope": "runtime", "uuid": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"})
+        self.assertEqual((rows["PlotKit"]["scope"], rows["TestKit"]["scope"]), ("optional", "dev"),
+                         "[weakdeps] is optional, [extras] is for tests")
+        self.assertEqual(rows["TestKit"]["uuid"], "88888888-bbbb-cccc-dddd-eeeeeeeeeeee")
+        self.assertNotIn("testkit", deps.dependencies(self.clone, top_files(self.clone)), "[extras] makes no claims")
+        self.assertIn({"registry": "pypi", "name": "Wind_Lib", "file": "environment.yml", "scope": "runtime"}, rec["deps"])
+        self.assertEqual(rows["sphinx"]["scope"], "dev", "requirements-docs.txt")
         self.assertTrue(all("purl" not in d for d in rec["declares"]))
 
 

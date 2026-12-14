@@ -59,7 +59,9 @@ def cmd_deps(a):
     deplinks.write_links(found)
     s = deplinks.summary(found, vocab)
     print(f"{s['links']} direct links -> data/deplinks.json")
-    print("  by registry: " + ", ".join(f"{k} {v}" for k, v in s["by_registry"].items()))
+    print("  by registry: " + ", ".join(f"{k} {v}" for k, v in s["by_registry"].items())
+          + f" ({s['cross_registry']} conda dependencies matched to a PyPI name)")
+    print("  by scope: " + ", ".join(f"{k} {v}" for k, v in s["by_scope"].items()))
     print(f"  {s['with_terms']} also match a vocabulary term ({s['with_ecosystem_terms']} an ecosystem term); "
           f"{s['shared_name']} go to a name more than one tool declares")
 

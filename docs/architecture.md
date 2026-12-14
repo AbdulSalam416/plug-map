@@ -64,7 +64,7 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/extract/readme.py` | strip badges, images, HTML and code blocks; match line by line |
 | `plugmap/extract/code.py` | walk source files (up to 4,000 per language per repo), skip comments (in each language's syntax), docstrings, vendored folders and minified bundles, class each file as main code, examples or tests, one claim per (term, role) with a count and the best evidence line (main code first) |
 | `plugmap/purl.py` | Package-URL from the declared package name, falling back to `pkg:github/...`; all declared names (including Julia's) for matching dependencies |
-| `plugmap/deplinks.py` | `python -m plugmap deps`: every declared dependency with its manifest and registry, read from the cached clones (skipped when a clone's HEAD, read from `.git` as text, isn't the recorded commit); direct links where a dependency matches a name another tool declares in the same registry |
+| `plugmap/deplinks.py` | `python -m plugmap deps`: every declared dependency with its manifest, registry and scope (runtime, optional or dev), read from the cached clones (skipped when a clone's HEAD, read from `.git` as text, isn't the recorded commit); direct links where a dependency matches a name another tool declares in the same registry (or a conda package matches a PyPI name, flagged) |
 | `plugmap/pipeline.py` | run a category; exclude "home" terms (PyPSA doesn't *use* PyPSA) |
 | `plugmap/aggregate.py` | compact JSON for the site; catalog totals cache |
 | `plugmap/links.py` | the one definition of a link between tools: which pairs, which direction, which tier, and the claims behind each side; written to `site/data/links.json` |

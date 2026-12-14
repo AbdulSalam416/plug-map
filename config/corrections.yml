@@ -1,0 +1,83 @@
+# Reviewed corrections: claims the extractor gets wrong in a way no general rule can fix without
+# naming a tool. Fixing the vocabulary or the extraction rules stays the first choice; see
+# docs/corrections.md for when to add an entry here and how.
+#
+# The raw extraction in data/claims and data/deplinks.json is left as it is. These entries are
+# applied when the site data is built (`run`, `run --reextract`, `site`): a removed claim is gone
+# from the site, its links and the report; a corrected one is shown as corrected, with its source.
+#
+# Each entry is pinned to the commit it was checked at. When the tool or the commit changes and an
+# entry matches nothing, `python -m plugmap validate` fails: check the claim again at the new
+# commit, then update or remove the entry.
+#
+# reviewed_by: the person who confirmed the correction, or null. The entries below were found by
+# an AI agent's check (the accuracy sample, docs/accuracy.md) and no person has confirmed them yet;
+# the site says so.
+#
+# Schema: schema/corrections.schema.json.
+
+corrections:
+
+- id: quartz-frontend-readme-netcdf
+  kind: claim
+  repo: https://github.com/openclimatefix/quartz-frontend
+  commit: aa2fa62550eef5cef95324930e7561d191d835c3
+  term: netcdf
+  role: uses
+  method: readme
+  file: README.md
+  action: remove
+  reason: >-
+    The README line describes another Open Climate Fix repository (nowcasting_dataset) in a list of
+    related repositories (README.md:44). quartz-frontend itself has no NetCDF I/O in its code.
+  source: tests/accuracy/claims-readme.yml#c-5a1d05e871
+  reviewed_by: null
+
+- id: quartz-frontend-readme-osm
+  kind: claim
+  repo: https://github.com/openclimatefix/quartz-frontend
+  commit: aa2fa62550eef5cef95324930e7561d191d835c3
+  term: osm
+  role: uses
+  method: readme
+  file: README.md
+  action: remove
+  reason: >-
+    The README line describes another Open Climate Fix repository (solar-power-mapping-data) in a
+    list of related repositories (README.md:70). quartz-frontend itself makes no use of OpenStreetMap.
+  source: tests/accuracy/claims-readme.yml#c-5b7f428be1
+  reviewed_by: null
+
+- id: gasmodels-tests-matpower-read
+  kind: claim
+  repo: https://github.com/lanl-ansi/GasModels.jl
+  commit: 16ee27c996c2178957b836090c6c3866b5e943be
+  term: matpower
+  role: reads
+  method: code
+  file: test/contingency.jl
+  line: 31
+  action: remove
+  reason: >-
+    GasModels' parse_file on a .m file calls parse_matgas (src/io/common.jl:8): MATGAS is its own
+    gas-network format in MATPOWER-like syntax, not a MATPOWER power-flow case. All 138 matching calls
+    open files under test/data/matgas/.
+  source: tests/accuracy/claims-code-nonmain.yml#c-2de0ce5ee5
+  reviewed_by: null
+
+- id: andes-imports-pypowsybl
+  kind: import
+  from: https://github.com/CURENT/andes
+  dependency: https://github.com/powsybl/pypowsybl
+  commit: eda5163c9ee8d19945a1dd5d1771fec5da608c27
+  imported: main
+  evidence:
+    file: andes/shared.py
+    line: 103
+    text: pypowsybl = LazyImport('import pypowsybl')
+  reason: >-
+    ANDES imports pypowsybl through its lazy-import helper, a string no import statement shows
+    (andes/shared.py:103). andes/interop/pypowsybl.py:10 takes it from andes.shared and calls it, e.g.
+    pp.network.create_empty() at line 78.
+  source: docs/findings.md#accuracy-sample
+  reviewed_by: null

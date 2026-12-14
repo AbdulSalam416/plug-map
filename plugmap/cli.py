@@ -96,11 +96,12 @@ def cmd_accuracy(a):
 
 
 def cmd_validate(a):
-    from . import datapackage, schema
+    from . import corrections, datapackage, schema
     from .vocab import validate
     failed = False
     for what, check in (("Vocabulary", validate), ("data/ (against schema/)", schema.validate_data),
-                        ("datapackage.json", datapackage.check)):
+                        ("datapackage.json", datapackage.check),
+                        ("config/corrections.yml (against schema/ and data/)", corrections.validate)):
         problems = check()
         if problems:
             failed = True
@@ -205,7 +206,8 @@ def main(argv=None):
     s.set_defaults(func=cmd_changes)
     s = sub.add_parser("accuracy", help="compute data/accuracy.json from the verdict files in tests/accuracy/")
     s.set_defaults(func=cmd_accuracy)
-    s = sub.add_parser("validate", help="check the vocabulary, data/ against schema/, and datapackage.json")
+    s = sub.add_parser("validate", help="check the vocabulary, data/ against schema/, datapackage.json, "
+                                        "and config/corrections.yml (every entry must still match the data)")
     s.set_defaults(func=cmd_validate)
     s = sub.add_parser("datapackage", help="rewrite datapackage.json from the files in data/")
     s.set_defaults(func=cmd_datapackage)

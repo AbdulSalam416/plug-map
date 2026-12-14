@@ -69,6 +69,10 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(rows[("hdf5", "writes", "code")]["x"], "tests", "test-only calls are marked for the site")
         self.assertNotIn("x", rows[("netcdf", "reads", "code")])
         self.assertFalse([c for c in tool["cl"] if c["e"] == "declares dependency xarray"], "weak claims stay out")
+        self.assertEqual(index["tiers"], ["names", "domain", "container"], "link tiers, strongest first")
+        with open(os.path.join(self.d["site"], "links.json"), encoding="utf-8") as f:
+            links = json.load(f)
+        self.assertEqual(links["links"], {"names": [], "domain": [], "container": []}, "one tool has no links")
 
     def test_repo_url_comes_from_config(self):
         pipeline.run_category("Renewable Energy", log=lambda *a: None)

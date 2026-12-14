@@ -34,10 +34,13 @@ terms:
     languages:
     - python
     pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\(|netCDF4\.Dataset\s*\((?![^)]*[''\"](w|a)[''\"])'
+    # xarray also opens GRIB, GeoTIFF and Zarr: not NetCDF when the engine or the path says so
+    unless_args: 'engine\s*=\s*[''"](cfgrib|rasterio|zarr|pynio)[''"]|[''"][^''"\n]*\.(tiff?|grib2?|grb2?|zarr)/?[''"]'
   - role: reads
     languages:
     - julia
-    pattern: '\bNCDataset\s*\((?![^)]*\"c\")'
+    # NCDatasets.jl: Dataset is the same type as NCDataset
+    pattern: '\b(NC)?Dataset\s*\((?![^)]*\"c\")'
   - role: reads
     languages:
     - r
@@ -49,7 +52,7 @@ terms:
   - role: writes
     languages:
     - julia
-    pattern: '\bNCDataset\s*\([^)]*\"c\"'
+    pattern: '\b(NC)?Dataset\s*\([^)]*\"c\"'
   - role: writes
     languages:
     - r
@@ -273,6 +276,11 @@ terms:
     languages:
     - python
     pattern: '\bopen_zarr\s*\('
+  - role: reads
+    languages:
+    - python
+    pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\('
+    if_args: 'engine\s*=\s*[''"]zarr[''"]|[''"][^''"\n]*\.zarr/?[''"]'
   - role: writes
     languages:
     - python
@@ -314,6 +322,8 @@ terms:
     languages:
     - python
     pattern: '\.to_file\s*\('
+    # many projects have a to_file method of their own: count it only in files that deal with GIS data
+    if_file: 'geopandas|\bgpd\.|GeoDataFrame|GeoSeries|fiona|pyogrio|\.shp\b|\.gpkg\b|geojson|GPKG|ESRI Shapefile|\.geometry\b|\bto_crs\s*\(|\bset_crs\s*\(|\bcrs\s*='
   - role: writes
     languages:
     - r
@@ -377,6 +387,11 @@ terms:
     languages:
     - python
     pattern: '\brasterio\.open\s*\((?![^)]*[''\"]w)|\bopen_rasterio\s*\('
+  - role: reads
+    languages:
+    - python
+    pattern: '\b(xr|xarray)\.(open_dataset|open_mfdataset|load_dataset|open_dataarray)\s*\('
+    if_args: 'engine\s*=\s*[''"]rasterio[''"]|[''"][^''"\n]*\.tiff?[''"]'
   - role: reads
     languages:
     - r
@@ -837,7 +852,8 @@ terms:
   - ruamel.yaml
   - yaml
   - yaml.jl
-  readme: '\byaml\b'
+  # not on lines about installing: a conda environment or pre-commit file is YAML, but not data the tool reads
+  readme: '^(?!.*\b(conda|pip|install\w*|environments?|requirements|pre-commit)\b).*\byaml\b'
   code:
   - role: reads
     languages:

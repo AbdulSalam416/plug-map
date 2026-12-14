@@ -270,6 +270,8 @@ terms:
     languages:
     - python
     pattern: '\bto_mpc\s*\('
+    # to_mpc(net) only converts in memory; it writes a file when given one (second argument or filename=)
+    if_args: '^\(\s*[^,()]+,\s*(?![A-Za-z_]\w*\s*=[^=])[^\s)]|\bfilename\s*='
   - role: writes
     languages:
     - julia
@@ -341,7 +343,7 @@ terms:
   - oemof-thermal
   - oemof.thermal
   - tespy
-  readme: '\boemof\b'
+  readme: '\boemof\b|open energy modell?ing framework'
   home_repos:
   - oemof
   - oemof solph

@@ -35,8 +35,8 @@ One JSON object per line, one claim each. Example:
 | `file` | code, readme | path within the repository |
 | `line` | code | 1-based line number of the evidence |
 | `count` | code | number of matching lines in the repository for this term and role, wherever they are |
-| `where` | code | where the evidence was found: `main` (the tool's own code), `examples` (examples, docs, notebooks, tutorials, demos, benchmarks, gallery) or `tests`. It is `main` whenever any match is in main code. |
-| `profile` | code reads/writes of NetCDF, Zarr or HDF5 in main code, when found | sorted list of what's inside the file, from `vocab/profiles.yml`: `cf:<CF standard name>`, `era5:<ERA5 short name>`, or `cf_conventions`. Taken from string literals in the code of the files with the call. At most 100 entries |
+| `where` | code | where the evidence was found: `main` (the tool's own code), `examples` (examples, docs, notebooks, tutorials, demos, benchmarks, gallery, experiments, evals, archived scripts: folders named `bench`, `benches`, `experiment(s)`, `eval(s)`, `archive(s)`, `archived` count too) or `tests`. Vendored copies of other projects (`vendor/`, `third_party/`, `thirdParty/`, `3rdparty/`, `external/`, in any case and with or without `-`/`_`) aren't read at all, except a Java package of that name, which is the project's own code. It is `main` whenever any match is in main code. |
+| `profile` | code reads/writes of NetCDF, Zarr or HDF5 in main code, when found | sorted list of what's inside the file, from `vocab/profiles.yml`: `cf:<CF standard name>`, `era5:<ERA5 short name>`, or `cf_conventions`. Taken from string literals in the code of the files with the call; in a file with calls for more than one of these formats, each line's entries go to the format whose call is nearest. When a claim has a profile, its evidence is a call in the main-code file with the most profile entries. At most 100 entries |
 | `tool` | yes | Package-URL of the tool; `null` when none could be made (a repository on a host without a Package-URL type, such as gitee.com or a self-hosted GitLab, that declares no package name) |
 | `repo` | yes | repository URL from the catalog |
 | `layer` | yes | `core` or the pack the term came from |
@@ -44,7 +44,7 @@ One JSON object per line, one claim each. Example:
 
 To link to the evidence on GitHub: `{repo}/blob/{commit}/{file}#L{line}`. On GitLab: `{repo}/-/blob/{commit}/{file}#L{line}`.
 
-Code claims are deduplicated per (term, role): one row with a `count` and the best evidence: the first match in main code, else in examples, else in tests. A claim with `where` other than `main` was found only in tests or examples. The site shows it but doesn't count it as a read/write direction, because a test that writes a fixture file says little about what the tool itself writes. Comments and docstrings are not scanned. Dependency claims are one per (term, dependency). README claims are one per term.
+Code claims are deduplicated per (term, role): one row with a `count` and the best evidence: the first match in main code, else in examples, else in tests, taking a call over a line that defines or imports the function (`def read_csv(`, `use parquet::…`), which still counts. A claim with `where` other than `main` was found only in tests or examples. The site shows it but doesn't count it as a read/write direction, because a test that writes a fixture file says little about what the tool itself writes. Comments and docstrings are not scanned. Dependency claims are one per (term, dependency). README claims are one per term.
 
 ## `data/tools/<slug>.json`
 

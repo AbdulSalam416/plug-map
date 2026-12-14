@@ -1,12 +1,15 @@
 import os
+import re
+import tempfile
 import unittest
 from unittest import mock
 
+from plugmap import vocab as vocab_module
 from plugmap.extract import code, deps
 from plugmap.harvest import top_files
 from plugmap.pipeline import extract_tool, home_terms
 from plugmap.purl import from_repo_url, purl_for
-from plugmap.vocab import Vocabulary, pack_names
+from plugmap.vocab import Vocabulary, pack_names, validate
 
 REPO = os.path.join(os.path.dirname(__file__), "fixtures", "sample_repo")
 
@@ -90,9 +93,25 @@ class FileClassTest(unittest.TestCase):
                  "tests/testthat/test-read.R": "tests", "docs/conf.py": "examples",
                  "examples/solar.py": "examples", "notebooks/a.py": "examples", "src/latest.py": "main",
                  "src/ReaderTest.java": "tests", "src/Latest.java": "main", "web/app.spec.tsx": "tests",
-                 "src/contest.cpp": "main", "src/io_test.cpp": "tests"}
+                 "src/contest.cpp": "main", "src/io_test.cpp": "tests",
+                 "experiments/validation/run_4D.py": "examples", "evals/performance/bench_julia.jl": "examples",
+                 "scripts/archive/aggregate.py": "examples", "benches/io.rs": "examples",
+                 "src/experimental_cases.py": "main", "pkg/evaluation/metrics.py": "main"}
         for path, want in cases.items():
             self.assertEqual(code.where(path), want, path)
+
+    def test_vendored_folders_are_not_read_in_any_spelling(self):
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ("src", "tools/thirdParty/lib", "Third-Party", "3rdparty", "vendored", "src/External"):
+                os.makedirs(os.path.join(d, sub))
+                with open(os.path.join(d, sub, "io.py"), "w") as f:
+                    f.write('df.to_csv("x.csv")\n')
+            os.makedirs(os.path.join(d, "src", "org", "x", "thirdparty", "api"))
+            with open(os.path.join(d, "src", "org", "x", "thirdparty", "api", "Api.java"), "w") as f:
+                f.write('String URI = "https://web-api.tp.entsoe.eu/api";\n')
+            files = [os.path.relpath(p, d).replace(os.sep, "/") for p in code.source_files(d, {".py", ".java"})]
+        self.assertEqual(files, ["src/io.py", "src/org/x/thirdparty/api/Api.java"],
+                         "a Java package named thirdparty is the project's own code")
 
 
 class CodeLinesTest(unittest.TestCase):
@@ -165,6 +184,136 @@ class MultiLanguageTest(unittest.TestCase):
                          "names in comments don't count")
         self.assertNotIn("profile", self.by[("netcdf", "reads")])
 
+
+
+class EvidenceTest(unittest.TestCase):
+    def test_a_call_is_better_evidence_than_a_definition_or_an_import(self):
+        by = claims_for({"pkg/a.py": "def from_mpc(path):\n    return 1\n",
+                         "pkg/b.py": "def read_csv(f):\n    return pd.read_csv(f)\n",
+                         "src/r.rs": "use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;\n"
+                                     "let r = ParquetRecordBatchReaderBuilder::try_new(bytes)?;\n"})
+        self.assertEqual((by[("csv", "reads")]["file"], by[("csv", "reads")]["line"]), ("pkg/b.py", 2))
+        self.assertEqual(by[("parquet", "reads")]["line"], 2)
+        self.assertEqual(by[("matpower", "reads")]["evidence"], "def from_mpc(path):",
+                         "a definition is still evidence when there is no call")
+
+
+class ProfileScopeTest(unittest.TestCase):
+    def test_names_go_to_the_format_of_the_nearest_call_and_evidence_follows_them(self):
+        by = claims_for({
+            "pkg/a_io.py": 'ds = xr.open_dataset("other.nc")\n',
+            "pkg/a_temp.py": 'ds = xr.open_dataset(p)\nx = ds["t2m"]\n',
+            "pkg/b_convert.py": ('def convert(src, dst):\n    ds = xr.open_dataset(src)\n'
+                                 '    t = ds["t2m"]\n    u = ds["u100"]\n' + "    x = 1\n" * 10 +
+                                 '    f = h5py.File(dst, "w")\n    f["GTI"] = gti\n'),
+            "src/Grid.jl": 'h5open(fn, "w") do file\n    write(file, "x", x)\nend\n' + "y = 1\n" * 20 +
+                           'nc = Dataset(erafile)\nssrd = nc["ssrd"][:,:,:]\n'})
+        read = by[("netcdf", "reads")]
+        self.assertEqual(read["profile"], ["era5:ssrd", "era5:t2m", "era5:u100"])
+        self.assertEqual((read["file"], read["line"]), ("pkg/b_convert.py", 2),
+                         "the evidence is a call in a file that holds the names")
+        self.assertNotIn("profile", by[("hdf5", "writes")], "NetCDF names don't go to the HDF5 write")
+
+    def test_one_format_in_a_file_keeps_every_name(self):
+        by = claims_for({"pkg/io.py": 'NAMES = ["t2m"]\n' + "x = 1\n" * 40 + 'ds.to_netcdf(path)\n'})
+        self.assertEqual(by[("netcdf", "writes")]["profile"], ["era5:t2m"])
+
+
+class ReadmeFalseMatchTest(unittest.TestCase):
+    README = (".. image:: https://github.com/o/t/actions/workflows/ci.svg\n"
+              "   :target: https://github.com/o/t/actions/workflows/automated-testing.yaml\n\n"
+              "PyPSA-USA is an open-source model. See our [readthedocs](https://pypsa-usa.readthedocs.io/) docs.\n"
+              "It is used as the data container for [PowerSimulations.jl](https://github.com/Sienna-Platform/X).\n"
+              "Requirements are in the `requirements.yaml` file; install them with conda.\n"
+              "[docs-url]: https://pandapower.readthedocs.io/\n"
+              "Weather data is read from ERA5 ([CDS](https://cds.climate.copernicus.eu)).\n")
+
+    def found(self, name="PyPSA-USA", url="https://github.com/PyPSA/pypsa-usa"):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "README.md"), "w") as f:
+                f.write(self.README)
+            claims, _ = extract_tool(Vocabulary(pack_names()), d, ["README.md"], name, url)
+        return {c["term"]: c for c in claims if c["method"] == "readme"}
+
+    def test_names_in_urls_ci_files_env_files_and_the_tool_name_dont_count(self):
+        found = self.found()
+        for term in ("yaml", "pypsa", "sienna", "pandapower"):
+            self.assertNotIn(term, found)
+        self.assertEqual(found["era5"]["evidence"], "Weather data is read from ERA5 ([CDS] ).")
+
+    def test_link_text_still_counts(self):
+        self.README = "Built on [PyPSA](https://pypsa.org) networks.\n"
+        self.assertIn("pypsa", self.found("Other tool", "https://github.com/o/other"))
+
+
+def claims_for(files, vocab=None):
+    """Code claims for a throwaway repository: {relative path: source}."""
+    with tempfile.TemporaryDirectory() as d:
+        for rel, src in files.items():
+            os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+            with open(os.path.join(d, rel), "w") as f:
+                f.write(src)
+        found, _ = code.claims(vocab or Vocabulary(pack_names()), d)
+    return {(c["term"], c["role"]): c for c in found}
+
+
+class CallConditionsTest(unittest.TestCase):
+    """Conditions on code patterns (if_args, unless_args, if_file in the vocabulary)."""
+
+    def test_call_args_span_lines_and_follow_a_bare_name(self):
+        src = ('p = os.path.join(\n    d,\n    f"GDP{y}.tif",\n)\n'
+               'ds = xr.open_dataset(\n    p,  # the path\n    engine="cfgrib",\n)\nnext_line(1)\n')
+        rows = list(code.code_lines(src.splitlines(True), ".py"))
+        k = next(n for n, r in enumerate(rows) if "open_dataset" in r[2])
+        m = re.search(r"open_dataset\s*\(", rows[k][2])
+        args = code.call_args(rows, k, m)
+        self.assertIn('engine="cfgrib"', args)
+        self.assertNotIn("next_line", args)
+        self.assertIn('f"GDP{y}.tif"', args, "the bare first argument's assignment is added")
+
+    def test_xarray_opens_of_other_formats_are_not_netcdf(self):
+        by = claims_for({"pkg/grib.py": 'ds = xr.open_dataset(\n    grib_path,\n    engine="cfgrib",\n)\n',
+                         "pkg/gdp.py": 'path = os.path.join(d, "downloads", f"GDP{y}.tif")\n'
+                                       'gdp = xarray.open_dataarray(path)\n',
+                         "pkg/store.py": 'ds = xr.open_dataset(store, chunks={}, engine="zarr")\n'})
+        self.assertNotIn(("netcdf", "reads"), by)
+        self.assertEqual(by[("raster_gis", "reads")]["file"], "pkg/gdp.py")
+        self.assertEqual(by[("zarr", "reads")]["file"], "pkg/store.py")
+        by = claims_for({"pkg/era5.py": 'ds = xr.open_dataset(path, engine="h5netcdf")\n'})
+        self.assertIn(("netcdf", "reads"), by)
+        self.assertNotIn(("raster_gis", "reads"), by)
+
+    def test_own_to_file_method_is_not_a_gis_write(self):
+        by = claims_for({"pkg/results.py": "class Results:\n    def to_file(self, folder):\n        pass\n\n"
+                                            "def save(segment):\n    segment.to_file(folder=f)\n"})
+        self.assertNotIn(("vector_gis", "writes"), by)
+        by = claims_for({"pkg/regions.py": "def save(regions, out):\n    regions.to_crs(4326).to_file(out)\n"})
+        self.assertIn(("vector_gis", "writes"), by)
+
+    def test_in_memory_conversion_is_not_a_file_write(self):
+        by = claims_for({"pkg/omt.py": "mpc = to_mpc(pp_net, init='flat', check_connectivity=False)\n"})
+        self.assertNotIn(("matpower", "writes"), by)
+        for call in ('to_mpc(net, tmp_path)\n', 'to_mpc(net, filename="case.mat")\n',
+                     'to_mpc(\n    net,\n    os.path.join(d, "case.mat"),\n)\n'):
+            self.assertIn(("matpower", "writes"), claims_for({"pkg/io.py": call}), call)
+
+    def test_conditions_are_checked_by_validate(self):
+        with mock.patch("plugmap.vocab._load", side_effect=self._vocab_with({"if_args": "(", "when": "x"})):
+            problems = validate()
+        self.assertTrue(any("if_args must be a regex" in p for p in problems), problems)
+        self.assertTrue(any("unknown code field" in p for p in problems), problems)
+
+    @staticmethod
+    def _vocab_with(extra):
+        real = vocab_module._load
+
+        def load(path):
+            data = real(path)
+            if path.endswith("core.yml"):
+                data = dict(data, terms=[dict(t) for t in data["terms"]])
+                data["terms"][0]["code"] = [dict(data["terms"][0]["code"][0], **extra)]
+            return data
+        return load
 
 
 class ManifestTest(unittest.TestCase):

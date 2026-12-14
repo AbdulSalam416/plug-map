@@ -11,6 +11,7 @@
   "error": null,
   "commit": "0d6b3180e0859c00a05d48b34b73e53c42ba0be4",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/marei-epmg/times-ireland-model",
   "purl_basis": "repository"
  },
@@ -26,6 +27,7 @@
   "error": null,
   "commit": "48713653e92e0eba483676d2b12ef50c684aefe0",
   "source_files": 13,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/jump-dev/open-energy-modeling-benchmarks",
   "purl_basis": "repository"
  },
@@ -41,6 +43,7 @@
   "error": null,
   "commit": "a42354cd2be4ccd9cf0411cb31c8f0d0f1ae015b",
   "source_files": 228,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/slacgismo/tess",
   "purl_basis": "repository"
  },
@@ -70,7 +73,8 @@
   "read": true,
   "error": null,
   "commit": "80ca80830f8213aa46c135d5d86b1a13ede02634",
-  "source_files": 584,
+  "source_files": 564,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/gmlc-tdc/helics",
   "purl_basis": "repository"
  },
@@ -86,6 +90,7 @@
   "error": null,
   "commit": "849c24c6a953ccd0d7d69d43f28a7cd10a345054",
   "source_files": 3,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-energy-transition/awesome-electricity-demand",
   "purl_basis": "repository"
  },
@@ -101,6 +106,7 @@
   "error": null,
   "commit": "e4410b403dcea97081b86dd9bfed1ad977afbfce",
   "source_files": 112,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/open-energy-view",
   "purl_basis": "declared in setup.py"
  },
@@ -116,6 +122,7 @@
   "error": null,
   "commit": "a81e522594c4048aa63ae0cfdc2ea4682ca98307",
   "source_files": 122,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/openmodelica-microgrid-gym",
   "purl_basis": "declared in setup.py"
  },
@@ -131,6 +138,7 @@
   "error": null,
   "commit": "08f8146c8cc6c4f4de756de10df4a635d260add2",
   "source_files": 17,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/natlabrockies/atb-calc",
   "purl_basis": "repository"
  },
@@ -146,6 +154,7 @@
   "error": null,
   "commit": "486c26039ecbf8614d68da90c7b4968b2f4a5b13",
   "source_files": 19,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/onsset",
   "purl_basis": "declared in setup.py"
  },
@@ -161,6 +170,7 @@
   "error": null,
   "commit": "e7be53c224d1656762ff24487b270c5a483a7e5d",
   "source_files": 20,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pommesdispatch",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -176,6 +186,7 @@
   "error": null,
   "commit": "46a4c43054bb47501342068652e2a7c1e2552fe2",
   "source_files": 16,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openenergymonitor/emonpi",
   "purl_basis": "repository"
  },
@@ -191,6 +202,7 @@
   "error": null,
   "commit": "cb61d47a47e82cb56d0bbc4deefdd70079bb6d80",
   "source_files": 22,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/sesit/copper",
   "purl_basis": "repository"
  },
@@ -206,6 +218,7 @@
   "error": null,
   "commit": "1bb830001cd44563ab7d42a2fd254289f0bfe9fd",
   "source_files": 213,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/fame-framework/fame-core",
   "purl_basis": "repository"
  },
@@ -221,6 +234,7 @@
   "error": null,
   "commit": "435543a41f2ecac0b90d01704a32b76417633e31",
   "source_files": 70,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openinframap/openinframap",
   "purl_basis": "repository"
  },
@@ -236,6 +250,7 @@
   "error": null,
   "commit": "0cae4006c5fc81952c4717323417a3dbe94a8222",
   "source_files": 19,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/entsoe-py",
   "purl_basis": "declared in setup.py"
  },
@@ -251,6 +266,7 @@
   "error": null,
   "commit": "ef94fdf4ed543a5f905cd03d8f58a966753f0503",
   "source_files": 109,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/mtress",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -266,6 +282,7 @@
   "error": null,
   "commit": "d5f937631a4f7c60460c610a02eb949e35812252",
   "source_files": 413,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/powerio",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -281,6 +298,7 @@
   "error": null,
   "commit": "3ba042b201470e1f8b74e4356247565b4f8aee0d",
   "source_files": 57,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa/pypsa-china",
   "purl_basis": "repository"
  },
@@ -295,7 +313,8 @@
   "read": true,
   "error": null,
   "commit": "71f76067d0591aa852a3ba646c7265964152cb65",
-  "source_files": 276,
+  "source_files": 275,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/thales1330/psp",
   "purl_basis": "repository"
  },
@@ -310,7 +329,8 @@
   "read": true,
   "error": null,
   "commit": "28c324f9bf4fb3913b0a60dba3dd732b46084c3b",
-  "source_files": 97,
+  "source_files": 90,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gridx-egret",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -326,6 +346,7 @@
   "error": null,
   "commit": "dede89b9e9875d4a4c0abb3cd0ef401cc724c46a",
   "source_files": 16,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/leonardgoeke/anymod.jl",
   "purl_basis": "repository"
  },
@@ -341,6 +362,7 @@
   "error": null,
   "commit": "192c1c829d53d77dde8520bc569fa7b04ae33d72",
   "source_files": 15,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pyeia",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -356,6 +378,7 @@
   "error": null,
   "commit": "87d17158d0737485877e6fd14217f2a298097b93",
   "source_files": 17,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nyisotoolkit",
   "purl_basis": "declared in setup.py"
  },
@@ -386,6 +409,7 @@
   "error": null,
   "commit": "57dc98d54db5979721085c43796006463d641d4a",
   "source_files": 18,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sei-international/nemomod.jl",
   "purl_basis": "repository"
  },
@@ -416,6 +440,7 @@
   "error": null,
   "commit": "6c45594596cbc5612511ee9202a9e269e5001d88",
   "source_files": 186,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pypsa",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -431,6 +456,7 @@
   "error": null,
   "commit": "d9a6a25ad25ca080202a53d694de816ac3f7324e",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/etsap-times/times_model",
   "purl_basis": "repository"
  },
@@ -446,6 +472,7 @@
   "error": null,
   "commit": "93792632ae7862f9c0fdaf681763c9c89b4cece4",
   "source_files": 85,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/juliaenergy/powerdynamics.jl",
   "purl_basis": "repository"
  },
@@ -461,6 +488,7 @@
   "error": null,
   "commit": "8b2a4770fdc69ec723d2bbe102c3a96677702763",
   "source_files": 24,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/breakthrough-energy/reise.jl",
   "purl_basis": "repository"
  },
@@ -476,6 +504,7 @@
   "error": null,
   "commit": "8a8defbc9ab41caa65b07c75e8e1ee23636877cd",
   "source_files": 79,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gridfm-graphkit",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -491,6 +520,7 @@
   "error": null,
   "commit": "cffce4797d4bbee2166f268b1e1040c2e468567e",
   "source_files": 645,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/natlabrockies/reopt_api",
   "purl_basis": "repository"
  },
@@ -506,6 +536,7 @@
   "error": null,
   "commit": "37487e67e905af3a21360f72c7075be20c533ad9",
   "source_files": 28,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/tum-ens/urbs",
   "purl_basis": "repository"
  },
@@ -520,7 +551,8 @@
   "read": true,
   "error": null,
   "commit": "5c0d5d86008fb608de2b2ba5311a8255011ca4d5",
-  "source_files": 324,
+  "source_files": 2012,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/SmartGridToolbox/SmartGridToolbox",
   "purl_basis": "repository"
  },
@@ -536,6 +568,7 @@
   "error": null,
   "commit": "c3f9ef2e70b482839a609b2f6af2a822a4a1530a",
   "source_files": 210,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sienna-platform/powersimulations.jl",
   "purl_basis": "repository"
  },
@@ -551,6 +584,7 @@
   "error": null,
   "commit": "61050bfeb3b36388e6cda2a9e303f92ccd7f585d",
   "source_files": 1055,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gridpath",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -566,6 +600,7 @@
   "error": null,
   "commit": "3cd4af6142cca586ec04d8f4e11c13be6d347b88",
   "source_files": 411,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/natlabrockies/sam",
   "purl_basis": "repository"
  },
@@ -581,6 +616,7 @@
   "error": null,
   "commit": "08eddc74aa827b6f016f49c9b3dbfcc1e70a4bda",
   "source_files": 36,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/usepa/egrid",
   "purl_basis": "repository"
  },
@@ -596,6 +632,7 @@
   "error": null,
   "commit": "d689b3ea33abc633d5e042ebaa65150df0052276",
   "source_files": 20,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openkfw/germanrenewableenergy",
   "purl_basis": "repository"
  },
@@ -611,6 +648,7 @@
   "error": null,
   "commit": "0adc73c238aec77ba4367890ac41bc2bbbbe782f",
   "source_files": 422,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/open-energy-dashboard",
   "purl_basis": "declared in package.json"
  },
@@ -626,6 +664,7 @@
   "error": null,
   "commit": "d0ed2476ec545d9604831569470c498bd6010296",
   "source_files": 13,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/energypy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -641,6 +680,7 @@
   "error": null,
   "commit": "b76a32dd3651fd293f8cf89092ecd335b3f227bc",
   "source_files": 77,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/microgridspy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -656,6 +696,7 @@
   "error": null,
   "commit": "6dde530908943a5a0d8a8784bf94a20917d3353e",
   "source_files": 1956,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/solarnetwork/solarnetwork-node",
   "purl_basis": "repository"
  },
@@ -671,6 +712,7 @@
   "error": null,
   "commit": "eb0f56e918cc0df1280c30cc0bb07c60bf00c8cd",
   "source_files": 173,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-energy-transition/demandcast",
   "purl_basis": "repository"
  },
@@ -686,6 +728,7 @@
   "error": null,
   "commit": "fa5f53aa7d6acc14d6ca2059b5c775d5fb47ec93",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/openentrance",
   "purl_basis": "declared in setup.cfg"
  },
@@ -701,6 +744,7 @@
   "error": null,
   "commit": "4d9632c66a1bf1c255bac97f0e03a2ff464c42f8",
   "source_files": 47,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pielube/messpy",
   "purl_basis": "repository"
  },
@@ -716,6 +760,7 @@
   "error": null,
   "commit": "0c24c608313e316cb80e44c6555e1dca8ee45bca",
   "source_files": 27,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/esa",
   "purl_basis": "declared in setup.py"
  },
@@ -731,6 +776,7 @@
   "error": null,
   "commit": "076e78a6c16b2fbe472a31854f87bfee6deae5a9",
   "source_files": 848,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/arras-energy/gridlabd",
   "purl_basis": "repository"
  },
@@ -746,6 +792,7 @@
   "error": null,
   "commit": "7d4c55f8874f0a1217a51ed50f3bf723c212c6c1",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa/247-cfe",
   "purl_basis": "repository"
  },
@@ -761,6 +808,7 @@
   "error": null,
   "commit": "f6ebc41e2e771459a4d64d91571196555240b38c",
   "source_files": 544,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/toop-loadflow-solver",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -776,6 +824,7 @@
   "error": null,
   "commit": "33cb0085c41b454fc3775292fd76657e76c22c6b",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/energytransition/esdl",
   "purl_basis": "repository"
  },
@@ -791,6 +840,7 @@
   "error": null,
   "commit": "411116c7239c4b74bdc8e2d9918e7fbe19b03b61",
   "source_files": 164,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/hamlet",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -806,6 +856,7 @@
   "error": null,
   "commit": "39bf5d63510299ea9f0764f848d7d390f3a56600",
   "source_files": 1085,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/opfab/operatorfabric-core",
   "purl_basis": "repository"
  },
@@ -821,6 +872,7 @@
   "error": null,
   "commit": "7089181e7fd6b4801778e83c09691b30da9a44c5",
   "source_files": 320,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/octopusenergy",
   "purl_basis": "declared in package.json"
  },
@@ -836,6 +888,7 @@
   "error": null,
   "commit": "a24a8373027ad7832d5d7ddfe6dbaf420cdfbc75",
   "source_files": 154,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/opennem",
   "purl_basis": "declared in package.json"
  },
@@ -851,6 +904,7 @@
   "error": null,
   "commit": "0973b03c34e4477ccb69b70da5f9db9831f7a581",
   "source_files": 623,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/elexonpy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -866,6 +920,7 @@
   "error": null,
   "commit": "70fb9d7cb3a54a7761050ebff812cce7522e2abd",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/klaasnicolaas/home-assistant-glow",
   "purl_basis": "repository"
  },
@@ -881,6 +936,7 @@
   "error": null,
   "commit": "9e3f63b1f71bd04210a035f5db17238baa7bfa86",
   "source_files": 522,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/prospect-energy/prospect-server",
   "purl_basis": "repository"
  },
@@ -896,6 +952,7 @@
   "error": null,
   "commit": "3276fd5c46c5626044c77493c3406a7fd938c84c",
   "source_files": 46,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/openleadr",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -911,6 +968,7 @@
   "error": null,
   "commit": "30d33811e6c7f5b8f4bb1b7cfbe9b2bf0e30d31c",
   "source_files": 31,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/quintel/etlocal",
   "purl_basis": "repository"
  },
@@ -926,6 +984,7 @@
   "error": null,
   "commit": "84700f13090b63213883cd1c10235cc7cf163f3f",
   "source_files": 413,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/spinetoolbox",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -941,6 +1000,7 @@
   "error": null,
   "commit": "b2c75842871cf83fba9f639ee464a48645ff352f",
   "source_files": 330,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/osemosys/muio",
   "purl_basis": "repository"
  },
@@ -956,6 +1016,7 @@
   "error": null,
   "commit": "31e2c18694098bcdfa18e0814c7ae09654bdc07b",
   "source_files": 155,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/reskit",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -971,6 +1032,7 @@
   "error": null,
   "commit": "619d2ea67572e41bc125d37b13a146185a691644",
   "source_files": 276,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sienna-platform/powersystems.jl",
   "purl_basis": "repository"
  },
@@ -986,6 +1048,7 @@
   "error": null,
   "commit": "7e3fd42d239aa9f3748f913207c8146f7157f1c6",
   "source_files": 83,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/omegalpes",
   "purl_basis": "declared in setup.py"
  },
@@ -1001,6 +1064,7 @@
   "error": null,
   "commit": "3a6ce82a44f3777ba67072616a3982e5000dc1ed",
   "source_files": 85,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/epm",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1016,6 +1080,7 @@
   "error": null,
   "commit": "a2b0bf24cc0dd2a99570ae48772316341e79c0b5",
   "source_files": 195,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/temoa",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1031,6 +1096,7 @@
   "error": null,
   "commit": "cd417e18dd28c7b5240843a34e0bce3d38ed5c9b",
   "source_files": 42,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/vessim",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1046,6 +1112,7 @@
   "error": null,
   "commit": "06d8a5ec7681f51a7a6c29df61b36412d9876925",
   "source_files": 74,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nrel-erad",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1061,6 +1128,7 @@
   "error": null,
   "commit": "2d3cef0e5545c820067fecddfa2e2fd984ac5583",
   "source_files": 60,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nempy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1076,6 +1144,7 @@
   "error": null,
   "commit": "fdc5d0e18b791fcacf5e439079e4ed1024b57c9f",
   "source_files": 228,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-energy-transition/open-tyndp",
   "purl_basis": "repository"
  },
@@ -1091,6 +1160,7 @@
   "error": null,
   "commit": "eac2a4d5ce4ccf44b13c290edac72532c68e30f5",
   "source_files": 46,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/sustaingym",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1106,6 +1176,7 @@
   "error": null,
   "commit": "a1736886d18c14f6e19520813d2b3e432179e3b9",
   "source_files": 558,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/grid2op",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1121,6 +1192,7 @@
   "error": null,
   "commit": "b931e95f134ad0bd52a9886a2cbb6d87b8c9f35a",
   "source_files": 39,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/anl-ceeesa/stream",
   "purl_basis": "repository"
  },
@@ -1136,6 +1208,7 @@
   "error": null,
   "commit": "fc858a8b16aa6afe429b62d55973094fd98b10e8",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pyesios",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1151,6 +1224,7 @@
   "error": null,
   "commit": "26c59621662ab9d200624dd75f618949547d1631",
   "source_files": 340,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/%40cityssm/emile",
   "purl_basis": "declared in package.json"
  },
@@ -1166,6 +1240,7 @@
   "error": null,
   "commit": "850c2b6d6c79d65d9864ae2b3107292398f9460c",
   "source_files": 307,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/power-grid-model",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1181,6 +1256,7 @@
   "error": null,
   "commit": "8e084afe4fb2d4be86f270d3f12ad3315eee2a3a",
   "source_files": 247,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/andrewlyden/pypsa-gb",
   "purl_basis": "repository"
  },
@@ -1196,6 +1272,7 @@
   "error": null,
   "commit": "0382242d5217602c997c15939d02457f8fd728ac",
   "source_files": 24,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/dieterpy",
   "purl_basis": "declared in setup.py"
  },
@@ -1211,6 +1288,7 @@
   "error": null,
   "commit": "926649aaaa751150c2ac3effbf28ecad37413f09",
   "source_files": 186,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/spine-tools/spineopt.jl",
   "purl_basis": "repository"
  },
@@ -1226,6 +1304,7 @@
   "error": null,
   "commit": "1bc8b4ac106af236902385b87e46c540b4864815",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/cristianst85/geonucleardata",
   "purl_basis": "repository"
  },
@@ -1241,6 +1320,7 @@
   "error": null,
   "commit": "d973c4f48300cd139c09315d126c1bc3e70a4ccd",
   "source_files": 95,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/lanl-ansi/powermodels.jl",
   "purl_basis": "repository"
  },
@@ -1256,6 +1336,7 @@
   "error": null,
   "commit": "22d0db6cab8141ec6afe86b739b3f49346d82f88",
   "source_files": 37,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/open-mastr",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1271,6 +1352,7 @@
   "error": null,
   "commit": "a4611edb8a225ee6faa360f86afc49d2986c1105",
   "source_files": 167,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/oemof-solph",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1286,6 +1368,7 @@
   "error": null,
   "commit": "800787c405c88f4fe03a4338892a072d4564d481",
   "source_files": 36,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/agoenergy/pypsa-spice",
   "purl_basis": "repository"
  },
@@ -1301,6 +1384,7 @@
   "error": null,
   "commit": "02d21ad457d4bc42b386c9952e21e552d7847e41",
   "source_files": 2,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openenergymonitor/emonlib",
   "purl_basis": "repository"
  },
@@ -1316,6 +1400,7 @@
   "error": null,
   "commit": "fca07a0c6237ad179cd963f3c9187d2fea8c476a",
   "source_files": 284,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/akkudoktor-eos",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1331,6 +1416,7 @@
   "error": null,
   "commit": "a4936188aaadf978b2168a6d99311bb81c14acd3",
   "source_files": 82,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/emoncms/emoncms",
   "purl_basis": "repository"
  },
@@ -1345,7 +1431,8 @@
   "read": true,
   "error": null,
   "commit": "019a6694f7f3e7185d58d41904aa6fa39eb176a0",
-  "source_files": 490,
+  "source_files": 489,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/villasframework/node",
   "purl_basis": "repository"
  },
@@ -1361,6 +1448,7 @@
   "error": null,
   "commit": "f8de88a4f6f9cab44f1cf606047cbd6c4414042c",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/owid/energy-data",
   "purl_basis": "repository"
  },
@@ -1376,6 +1464,7 @@
   "error": null,
   "commit": "89429a7ca7ea9f3b0d1e7e4840dd053c01cce4c7",
   "source_files": 387,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ie3-institute/powersystemdatamodel",
   "purl_basis": "repository"
  },
@@ -1391,6 +1480,7 @@
   "error": null,
   "commit": "c1453887d372cd0877dbc68f9017dfc87a767b56",
   "source_files": 824,
+  "read_on": "2026-10-11",
   "purl": "pkg:golang/electra",
   "purl_basis": "declared in go.mod"
  },
@@ -1406,6 +1496,7 @@
   "error": null,
   "commit": "5e51567b315a25a4ed0057b4a23afe02f1109482",
   "source_files": 882,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/idaes-pse",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1421,6 +1512,7 @@
   "error": null,
   "commit": "d5c3f376aba105646da46d12d12ceb58dab99eb5",
   "source_files": 525,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pandapower",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1436,6 +1528,7 @@
   "error": null,
   "commit": "efc8e571ff0f0a47dba512e3fe94443f56a1f110",
   "source_files": 168,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/entise",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1451,6 +1544,7 @@
   "error": null,
   "commit": "7a8c1c0a22bbcdfb89cca71cb39366729d4f2cc6",
   "source_files": 25,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ibm/rl-testbed-for-energyplus",
   "purl_basis": "repository"
  },
@@ -1466,6 +1560,7 @@
   "error": null,
   "commit": "be38e2ffdf6f90f0989691db5b8f8ad7d638bb3a",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sonycsl/apis",
   "purl_basis": "repository"
  },
@@ -1481,6 +1576,7 @@
   "error": null,
   "commit": "9f587ce7f23a37cc899a4551e4a3d0ea90707208",
   "source_files": 14,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa/whobs-server",
   "purl_basis": "repository"
  },
@@ -1496,6 +1592,7 @@
   "error": null,
   "commit": "a1d2a3ae290203e5ceb26a58a025035743928f28",
   "source_files": 23,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/amirispy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1511,6 +1608,7 @@
   "error": null,
   "commit": "955c137b38a0cfcfedf61b812755c257d396ec83",
   "source_files": 44,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/minpower",
   "purl_basis": "declared in setup.py"
  },
@@ -1526,6 +1624,7 @@
   "error": null,
   "commit": "b30cc1a4a16b51ef2a1b33b1647647766180864f",
   "source_files": 79,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/dispaset",
   "purl_basis": "declared in setup.py"
  },
@@ -1541,6 +1640,7 @@
   "error": null,
   "commit": "84b9f0cf5b24b299facef0bffc686689b0c2b83a",
   "source_files": 115,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/eiagov/bluesky",
   "purl_basis": "repository"
  },
@@ -1556,6 +1656,7 @@
   "error": null,
   "commit": "524114f5203e4d6a87463f1a51b0778b5fbcce39",
   "source_files": 5,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -1571,6 +1672,7 @@
   "error": null,
   "commit": "839304f04a9a37e317e69009ea2f9a05e4883362",
   "source_files": 14,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/osuked/power-station-dictionary",
   "purl_basis": "repository"
  },
@@ -1586,6 +1688,7 @@
   "error": null,
   "commit": "ac400d43c015afc4ac58e7e833b91fcba6f32812",
   "source_files": 504,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/cimpy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1601,6 +1704,7 @@
   "error": null,
   "commit": "d1451ce8ebf15a3ce49f2610ee1e232c8f55b7c0",
   "source_files": 63,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pyehub",
   "purl_basis": "declared in setup.py"
  },
@@ -1616,6 +1720,7 @@
   "error": null,
   "commit": "363a18b86d48df4af4f4215abeef9f50f80ee214",
   "source_files": 4,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa-meets-earth/pypsa-kz-data",
   "purl_basis": "repository"
  },
@@ -1631,6 +1736,7 @@
   "error": null,
   "commit": "01113f06ffcfe7a32d6c529abe105ddf187e332b",
   "source_files": 361,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/aggm-ag/pypsa-at",
   "purl_basis": "repository"
  },
@@ -1646,6 +1752,7 @@
   "error": null,
   "commit": "7e23a31f42720e8fdacff65fa51252e68012b24c",
   "source_files": 3,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/eiapy",
   "purl_basis": "declared in setup.py"
  },
@@ -1661,6 +1768,7 @@
   "error": null,
   "commit": "09089ccfaab3e95becfda1b26fbce6f9c6195f6a",
   "source_files": 137,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/python-microgrid",
   "purl_basis": "declared in setup.py"
  },
@@ -1676,6 +1784,7 @@
   "error": null,
   "commit": "c01f3262fa929d399514cc82655b6bbbb902f8b7",
   "source_files": 3675,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/osgp/open-smart-grid-platform",
   "purl_basis": "repository"
  },
@@ -1691,6 +1800,7 @@
   "error": null,
   "commit": "80366945d2444ed24af3dc8e6e8cead62d0c7884",
   "source_files": 1,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ie3-institute/osmogrid",
   "purl_basis": "repository"
  },
@@ -1706,6 +1816,7 @@
   "error": null,
   "commit": "b75e44f2270e319bd4dc78512a010a478ca9448b",
   "source_files": 20,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/nve/jules",
   "purl_basis": "repository"
  },
@@ -1721,6 +1832,7 @@
   "error": null,
   "commit": "42c8a804d7d093eed2754e0a754127e9734b2355",
   "source_files": 175,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/powersimdata",
   "purl_basis": "declared in setup.cfg"
  },
@@ -1736,6 +1848,7 @@
   "error": null,
   "commit": "d1a4298ca2a88f3e40166d612f641586ec0a49f1",
   "source_files": 214,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pnnl/exago",
   "purl_basis": "repository"
  },
@@ -1751,6 +1864,7 @@
   "error": null,
   "commit": "7d1905ea2b1db17600eeb04be02d7a59e365540a",
   "source_files": 248,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/hopp",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1766,6 +1880,7 @@
   "error": null,
   "commit": "7fda6f737780ec5ba49e1aa3e809760d45ef2abe",
   "source_files": 32,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/tell",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1781,6 +1896,7 @@
   "error": null,
   "commit": "ad83a055b7078d9a49af089eeeddeb93482bda60",
   "source_files": 138,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-energy-transition/pypsa-wal",
   "purl_basis": "repository"
  },
@@ -1796,6 +1912,7 @@
   "error": null,
   "commit": "876e7a7be470258cefa524a36eeb08293008b5dc",
   "source_files": 28,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/simbench",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1811,6 +1928,7 @@
   "error": null,
   "commit": "568cb7985a0be4b311fbed8a532018fb0ea06aec",
   "source_files": 18,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/tum-ens/pygreta",
   "purl_basis": "repository"
  },
@@ -1826,6 +1944,7 @@
   "error": null,
   "commit": "d6fe5cfbddc613b31a1924daf61a280706ab05a2",
   "source_files": 29,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/onstove",
   "purl_basis": "declared in setup.py"
  },
@@ -1841,6 +1960,7 @@
   "error": null,
   "commit": "361023256b1bfee80988797d70e4c5555c7e432c",
   "source_files": 91,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/incentives-api",
   "purl_basis": "declared in package.json"
  },
@@ -1856,6 +1976,7 @@
   "error": null,
   "commit": "8b2567d7bac59c41165f4ff09430309ca4512c84",
   "source_files": 257,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/opendsm",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1871,6 +1992,7 @@
   "error": null,
   "commit": "df970188f625d76146179ff55162e65f12c20d57",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -1886,6 +2008,7 @@
   "error": null,
   "commit": "67e7568458065db6e909b43bbad56ce1780dd551",
   "source_files": 80,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/tsam",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -1901,6 +2024,7 @@
   "error": null,
   "commit": "682e460fecb4f4212393434c628bfc43dedfaa30",
   "source_files": 1,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/hvdc-wise/hvdc-wise_lib",
   "purl_basis": "repository"
  },
@@ -1931,6 +2055,7 @@
   "error": null,
   "commit": "ae804f41a5cf7d034488c3192e51f5364bf7e31b",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/quintel/etsource",
   "purl_basis": "repository"
  },
@@ -1945,7 +2070,8 @@
   "read": true,
   "error": null,
   "commit": "dfa9ff3957a6bd6c101260367a6264c889bbc1b8",
-  "source_files": 3656,
+  "source_files": 3608,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/veragrid-doc-meta",
   "purl_basis": "declared in setup.py"
  },
@@ -1961,6 +2087,7 @@
   "error": null,
   "commit": "2e0ef79a6c4526858ee923491d92781ad4507fb7",
   "source_files": 966,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/matpower/matpower",
   "purl_basis": "repository"
  },
@@ -1976,6 +2103,7 @@
   "error": null,
   "commit": "3b413ef5a199a61a9c38bec09917fb47b830d3e9",
   "source_files": 45,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/nielsbasjes/dsmr-tools",
   "purl_basis": "repository"
  },
@@ -1991,6 +2119,7 @@
   "error": null,
   "commit": "8f1344d5112452661fab48cf7443d2c71c092747",
   "source_files": 137,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/sesmg",
   "purl_basis": "declared in setup.py"
  },
@@ -2006,6 +2135,7 @@
   "error": null,
   "commit": "c1121fb064fd4d98decb73fade9b40319a0a6713",
   "source_files": 377,
+  "read_on": "2026-10-11",
   "purl": "pkg:cran/energyRt",
   "purl_basis": "declared in DESCRIPTION"
  },
@@ -2021,6 +2151,7 @@
   "error": null,
   "commit": "6ac91d654df6ca2f9558101e9c7f7aff543150f3",
   "source_files": 92,
+  "read_on": "2026-10-11",
   "purl": "pkg:cran/antaresViz",
   "purl_basis": "declared in DESCRIPTION"
  },
@@ -2036,6 +2167,7 @@
   "error": null,
   "commit": "4f001f5ffc3364a510ec4b92532ea9c38e34c338",
   "source_files": 59,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/model-for-analysis-of-energy-demand/maed-code",
   "purl_basis": "repository"
  },
@@ -2051,6 +2183,7 @@
   "error": null,
   "commit": "27dd491ab1e816e69c818b8777c2dc5da77887d8",
   "source_files": 18,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/youngfaithful/capacityexpansion.jl",
   "purl_basis": "repository"
  },
@@ -2066,6 +2199,7 @@
   "error": null,
   "commit": "08fd18d58f214edbbf5219bb2070451ba627921f",
   "source_files": 69,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pownet",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2081,6 +2215,7 @@
   "error": null,
   "commit": "819767ca2d936198d433e8ad9647a2cd61b97a9a",
   "source_files": 76,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/centrefornetzero/pypsa-fes",
   "purl_basis": "repository"
  },
@@ -2096,6 +2231,7 @@
   "error": null,
   "commit": "e36c6308b9e0d5b4512cbbeaeebf067307a5dca7",
   "source_files": 890,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/dpsim",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2111,6 +2247,7 @@
   "error": null,
   "commit": "a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd",
   "source_files": 47,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/deflex",
   "purl_basis": "declared in setup.py"
  },
@@ -2126,6 +2263,7 @@
   "error": null,
   "commit": "7a91cfbb2a4e272597acbc00506d61fc1ec73b3d",
   "source_files": 33,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/wri/global-power-plant-database",
   "purl_basis": "repository"
  },
@@ -2141,6 +2279,7 @@
   "error": null,
   "commit": "57ebcb38349c7910aaa7aad508f76801f987f2e9",
   "source_files": 122,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/fameio",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2156,6 +2295,7 @@
   "error": null,
   "commit": "8d05a160e74586f0107830d3f4af54fe3dc974f0",
   "source_files": 99,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/calliope",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2171,6 +2311,7 @@
   "error": null,
   "commit": "a3032fa85883745c351c19c01931d0d1e2f25664",
   "source_files": 21,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pypsa-pl",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2186,6 +2327,7 @@
   "error": null,
   "commit": "2889ad9d1754a7ee4368b9282d7af835bf572ca2",
   "source_files": 24,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/powerplantmatching",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2201,6 +2343,7 @@
   "error": null,
   "commit": "9095014d054b26e1c0a02b51d237840e1b8e9ea6",
   "source_files": 29,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/offgridders",
   "purl_basis": "declared in setup.py"
  },
@@ -2216,6 +2359,7 @@
   "error": null,
   "commit": "2f583ff5af61b36b0bed43a2deb6a2c1a1104650",
   "source_files": 157,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/reeds",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2231,6 +2375,7 @@
   "error": null,
   "commit": "0e9e400bb871f20d325f04212bb8f60e3650c412",
   "source_files": 80,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/muse2-docs",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2246,6 +2391,7 @@
   "error": null,
   "commit": "4a558a92851d8af3580204775af5b4e00662bf69",
   "source_files": 269,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-energy-transition/solver-benchmark",
   "purl_basis": "repository"
  },
@@ -2261,6 +2407,7 @@
   "error": null,
   "commit": "d8be59c56dda41bd8f2a9efbb3620b4b563710da",
   "source_files": 28,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/osuked/elexondataportal",
   "purl_basis": "repository"
  },
@@ -2276,6 +2423,7 @@
   "error": null,
   "commit": "12aff48c161ba1be11f4ddf63b2762f1365ea4a8",
   "source_files": 136,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/assume-framework",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2291,6 +2439,7 @@
   "error": null,
   "commit": "a742d2af9c481ca395aac710920aad6869ecb887",
   "source_files": 11,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/assetra",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2306,6 +2455,7 @@
   "error": null,
   "commit": "3d9596ad9ce69e66ed0404754e58250059bf612b",
   "source_files": 176,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/genxproject/genx.jl",
   "purl_basis": "repository"
  },
@@ -2320,7 +2470,8 @@
   "read": true,
   "error": null,
   "commit": "f76114f2a4bae3ac18646cc770c536432ae88848",
-  "source_files": 2499,
+  "source_files": 2410,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/dynawo/dynawo",
   "purl_basis": "repository"
  },
@@ -2336,6 +2487,7 @@
   "error": null,
   "commit": "160c5aa2a55c9ed9c7cd1b3a32ea8988bf317912",
   "source_files": 17,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/epgoxford/open",
   "purl_basis": "repository"
  },
@@ -2351,6 +2503,7 @@
   "error": null,
   "commit": "cd72f69467a02649b168437b4703594e4005bcc2",
   "source_files": 28,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/weave",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2366,6 +2519,7 @@
   "error": null,
   "commit": "9894a6296c588fa5ced0f7c944463c78f5eda9df",
   "source_files": 54,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/draf",
   "purl_basis": "declared in setup.py"
  },
@@ -2381,6 +2535,7 @@
   "error": null,
   "commit": "ff244ae274dbcc846fe8e4a9c043318127c61a59",
   "source_files": 24,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/quintel/etengine",
   "purl_basis": "repository"
  },
@@ -2396,6 +2551,7 @@
   "error": null,
   "commit": "9096983f5dfc93bfda3e0c138d4584f4c2c41204",
   "source_files": 74,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/app",
   "purl_basis": "declared in package.json"
  },
@@ -2411,6 +2567,7 @@
   "error": null,
   "commit": "c5f8e77645e4940af6759bb97328a0e428b8d801",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/juliaenergy/joulia.jl",
   "purl_basis": "repository"
  },
@@ -2426,6 +2583,7 @@
   "error": null,
   "commit": "c18b053889ce6e24433a489a6370b1ed0b85848b",
   "source_files": 414,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/h2integrate",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2441,6 +2599,7 @@
   "error": null,
   "commit": "8839d90b11f0241844355594184156c42b1d1ef6",
   "source_files": 45,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pypownet",
   "purl_basis": "declared in setup.py"
  },
@@ -2456,6 +2615,7 @@
   "error": null,
   "commit": "b8aa005a132f8b6da88c61885242ab8f9a26f710",
   "source_files": 561,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/flexmeasures",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2471,6 +2631,7 @@
   "error": null,
   "commit": "f037894b73b85b37cb7340053d890b3a5c1d3435",
   "source_files": 163,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/roseau-load-flow",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2486,6 +2647,7 @@
   "error": null,
   "commit": "e87f7ab408629fc485b32079edcf28b4128303b5",
   "source_files": 134,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/edisgo",
   "purl_basis": "declared in setup.py"
  },
@@ -2501,6 +2663,7 @@
   "error": null,
   "commit": "ddafed0f1fac044d888954d20965bbe0ed24a5d0",
   "source_files": 257,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/omf",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2516,6 +2679,7 @@
   "error": null,
   "commit": "6d8c0bdc07db22119a118c1aac463546a77d23f0",
   "source_files": 216,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/dsgrid-toolkit",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2531,6 +2695,7 @@
   "error": null,
   "commit": "1d6f8b25b10d356658e660254f6313896d93c548",
   "source_files": 3,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ie3-institute/simona",
   "purl_basis": "repository"
  },
@@ -2546,6 +2711,7 @@
   "error": null,
   "commit": "db7c3f55ba5d3edf08e6e029ab6515ce6aeef5e5",
   "source_files": 432,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/muiogo",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2561,6 +2727,7 @@
   "error": null,
   "commit": "7e78280cf4dc5e12130f5fccecbd4aea9880ed04",
   "source_files": 3,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/seapath/meta-seapath",
   "purl_basis": "repository"
  },
@@ -2576,6 +2743,7 @@
   "error": null,
   "commit": "3240f7bce797ee3acebf2c976585571164173bf9",
   "source_files": 4966,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openems/openems",
   "purl_basis": "repository"
  },
@@ -2591,6 +2759,7 @@
   "error": null,
   "commit": "b5905941f081bf7d3368ec1612e4f9ef92bfd871",
   "source_files": 77,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa-meets-earth/pypsa-earth",
   "purl_basis": "repository"
  },
@@ -2606,6 +2775,7 @@
   "error": null,
   "commit": "de4bd5c900e69da1cb0f8edf7dc7816231b80110",
   "source_files": 1730,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/antaressimulatorteam/antares_simulator",
   "purl_basis": "repository"
  },
@@ -2621,6 +2791,7 @@
   "error": null,
   "commit": "33feeed1ec81459e93e502e784f94036c7520843",
   "source_files": 781,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/oeplatform",
   "purl_basis": "declared in package.json"
  },
@@ -2636,6 +2807,7 @@
   "error": null,
   "commit": "02c3c6fa5095277329f715eecbd8a2a53762172d",
   "source_files": 50,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/revoletion",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2651,6 +2823,7 @@
   "error": null,
   "commit": "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3",
   "source_files": 64,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/power-grid-lib/pglib-opf",
   "purl_basis": "repository"
  },
@@ -2666,6 +2839,7 @@
   "error": null,
   "commit": "f3f3fc83976d714962a45f6b90f10af8b05b5cc1",
   "source_files": 25,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/lanl-ansi/powermodelsannex.jl",
   "purl_basis": "repository"
  },
@@ -2681,6 +2855,7 @@
   "error": null,
   "commit": "a4c4f910a81d606c15e75a105550ea516cfd1c5b",
   "source_files": 63,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/fluxopt",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2696,6 +2871,7 @@
   "error": null,
   "commit": "843bbdc7ac372b7b4a735ed0f000d8bef3db0847",
   "source_files": 119,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/emflow",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2711,6 +2887,7 @@
   "error": null,
   "commit": "0a7e5410d41a7eee3ccf61fc8f6b39f145ab648d",
   "source_files": 3818,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/powsybl/powsybl-core",
   "purl_basis": "repository"
  },
@@ -2726,6 +2903,7 @@
   "error": null,
   "commit": "ec371523b084b07e76ed8878962992232ff2b655",
   "source_files": 339,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/catalystcoop-pudl",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2741,6 +2919,7 @@
   "error": null,
   "commit": "50d19b093d721ddbfb0630ba7d80b8e80dac082a",
   "source_files": 2655,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/root",
   "purl_basis": "declared in package.json"
  },
@@ -2756,6 +2935,7 @@
   "error": null,
   "commit": "87a8129c0299345691c0da24a70a3003e1cdf46f",
   "source_files": 637,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/powercalc",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2771,6 +2951,7 @@
   "error": null,
   "commit": "726d07232aff949fb461e6f381cf3137f8b4bbe2",
   "source_files": 35,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/energyscope",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2801,6 +2982,7 @@
   "error": null,
   "commit": "0fb0d75e3c8acb51e4c891aa8fcdb0b7932ab943",
   "source_files": 30,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/genesys-mod/genesysmod.jl",
   "purl_basis": "repository"
  },
@@ -2816,6 +2998,7 @@
   "error": null,
   "commit": "e9cb908a5b4c6274148a16b59e5dd0b412aaf560",
   "source_files": 76,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/calliope-project/euro-calliope",
   "purl_basis": "repository"
  },
@@ -2831,6 +3014,7 @@
   "error": null,
   "commit": "785ce905e892a099606ff77bb1053ad6dcad195a",
   "source_files": 152,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/eelib",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2846,6 +3030,7 @@
   "error": null,
   "commit": "bf1b84dcef9b5eceb09cc6ddc6eb4890737ca951",
   "source_files": 9,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-power-system-data/renewable_power_plants",
   "purl_basis": "repository"
  },
@@ -2861,6 +3046,7 @@
   "error": null,
   "commit": "34dd5df3843447b02d52847379c79299d3a05141",
   "source_files": 62,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/energypylinear",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2876,6 +3062,7 @@
   "error": null,
   "commit": "d534f3083a7a090fa06ed36dc77d0b47ca781973",
   "source_files": 92,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/exerpy",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2891,6 +3078,7 @@
   "error": null,
   "commit": "2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b",
   "source_files": 128,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/fine",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2906,6 +3094,7 @@
   "error": null,
   "commit": "7c61229bd7d7135f2abbb1300dc05d30963a4c97",
   "source_files": 71,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/optihood",
   "purl_basis": "declared in setup.py"
  },
@@ -2921,6 +3110,7 @@
   "error": null,
   "commit": "a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37",
   "source_files": 141,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/dispatches",
   "purl_basis": "declared in setup.py"
  },
@@ -2936,6 +3126,7 @@
   "error": null,
   "commit": "8c4a54212039340dd538031e52e18841962f9f03",
   "source_files": 64,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/iiasa/re4afagri_platform",
   "purl_basis": "repository"
  },
@@ -2951,6 +3142,7 @@
   "error": null,
   "commit": "e1d671dbddf222dbaeb80cf7c4fa8d56b25fa365",
   "source_files": 7,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-power-system-data/time_series",
   "purl_basis": "repository"
  },
@@ -2966,6 +3158,7 @@
   "error": null,
   "commit": "94b7dac5a5e0ae8e753422aad877d7ab6c87057d",
   "source_files": 33,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/earth-osm",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -2981,6 +3174,7 @@
   "error": null,
   "commit": "baf0a81d4f06b7c0b92a752bfc278b0d77479da0",
   "source_files": 635,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/powsybl/powsybl-open-loadflow",
   "purl_basis": "repository"
  },
@@ -2996,6 +3190,7 @@
   "error": null,
   "commit": "f5cc9016c54d7fd4440cfbbe16625b9be80bf841",
   "source_files": 47,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/enaccess/opensmartmeter",
   "purl_basis": "repository"
  },
@@ -3011,6 +3206,7 @@
   "error": null,
   "commit": "03bf1fa0a9819aaae275a1cad344d60682a42b2d",
   "source_files": 63,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/multi-vector-simulator",
   "purl_basis": "declared in setup.py"
  },
@@ -3026,6 +3222,7 @@
   "error": null,
   "commit": "efb19774f51a0ae4bd36bde3e5c10256824f6aa2",
   "source_files": 141,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nlr-revx",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3040,7 +3237,8 @@
   "read": true,
   "error": null,
   "commit": "79bea28d73b026cb1e6b5b0793d9e478b79b2ed1",
-  "source_files": 2033,
+  "source_files": 999,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -3056,6 +3254,7 @@
   "error": null,
   "commit": "ef9aa4fe1d1cf6e5aeab24716c3134700f507acb",
   "source_files": 40,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/rumi",
   "purl_basis": "declared in setup.py"
  },
@@ -3071,6 +3270,7 @@
   "error": null,
   "commit": "5983d6b9c14160537c5c36cb5c1346a8cd882d3c",
   "source_files": 114,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/osemosys-global",
   "purl_basis": "declared in setup.cfg"
  },
@@ -3086,6 +3286,7 @@
   "error": null,
   "commit": "dcafc496da4da621e8c36a139e473c02321d6887",
   "source_files": 548,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pypowsybl",
   "purl_basis": "declared in setup.cfg"
  },
@@ -3101,6 +3302,7 @@
   "error": null,
   "commit": "55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab",
   "source_files": 141,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/electa-git/powermodelsacdc.jl",
   "purl_basis": "repository"
  },
@@ -3116,6 +3318,7 @@
   "error": null,
   "commit": "340bc5c6acbe8e918c7dfc0f331f59890febf86c",
   "source_files": 79,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/reho",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3131,6 +3334,7 @@
   "error": null,
   "commit": "b9d80748102efd2fe195a32e7b98f90ba56d2cc1",
   "source_files": 70,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gridstatus",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3146,6 +3350,7 @@
   "error": null,
   "commit": "8f7e2c919255c1187e6fdfd727965429937a6b81",
   "source_files": 2,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/open-power-system-data/conventional_power_plants",
   "purl_basis": "repository"
  },
@@ -3161,6 +3366,7 @@
   "error": null,
   "commit": "a1080e7da9137631af0c6c3b9326c1243626a983",
   "source_files": 82,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa-meets-earth/pypsa-asean",
   "purl_basis": "repository"
  },
@@ -3176,6 +3382,7 @@
   "error": null,
   "commit": "239d62cbe9baeec3bb05e56487241bdea60740af",
   "source_files": 124,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/switch-model",
   "purl_basis": "declared in setup.py"
  },
@@ -3191,6 +3398,7 @@
   "error": null,
   "commit": "0fd0c0f1b0409043da49e44db5527c1f1f1f74ca",
   "source_files": 162,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nlr-sup3r",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3206,6 +3414,7 @@
   "error": null,
   "commit": "98cabf0a89d105936a9ebc95f4bdef7153dd2507",
   "source_files": 55,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/diw-evu/oet/openenergytracker",
   "purl_basis": "repository"
  },
@@ -3221,6 +3430,7 @@
   "error": null,
   "commit": "834575c1a0194c8ae9d648ae858376a94dfceb78",
   "source_files": 151,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/citylearn",
   "purl_basis": "declared in setup.py"
  },
@@ -3236,6 +3446,7 @@
   "error": null,
   "commit": "a865fbde598b1ff6226889fb87c48659e3d9fb9c",
   "source_files": 136,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nlr-rev",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3251,6 +3462,7 @@
   "error": null,
   "commit": "5dd9771549961e9c7b5d94077629cdb4c37ffb07",
   "source_files": 185,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/cristobal-gc/pypsa-spain",
   "purl_basis": "repository"
  },
@@ -3266,6 +3478,7 @@
   "error": null,
   "commit": "3ece0d3725c844056132393ee252b3083dd4eab4",
   "source_files": 22,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/gridmod/rts-gmlc",
   "purl_basis": "repository"
  },
@@ -3281,6 +3494,7 @@
   "error": null,
   "commit": "37d610ad316a9fbcb60564276075ad90c7a6b28b",
   "source_files": 1584,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/shyft-os/shyft",
   "purl_basis": "repository"
  },
@@ -3296,6 +3510,7 @@
   "error": null,
   "commit": "955f828e6273eb7204003f377e5ddb6a2ae20cba",
   "source_files": 14,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/google-cfe",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3311,6 +3526,7 @@
   "error": null,
   "commit": "33d21280d85af17d064deda1d7252307759ee3f9",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/genesys-mod/genesys_mod.gms",
   "purl_basis": "repository"
  },
@@ -3326,6 +3542,7 @@
   "error": null,
   "commit": "e0c3c6dc68daca7df7f893c52bb0de2585b60cf4",
   "source_files": 37,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/oemof-thermal",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3341,6 +3558,7 @@
   "error": null,
   "commit": "e6f416855a5cd956428929d8eaa27b77dcc3646e",
   "source_files": 6,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/balmorelcommunity/balmorel",
   "purl_basis": "repository"
  },
@@ -3356,6 +3574,7 @@
   "error": null,
   "commit": "a06ffc90477592b89b94e5e9b03865f4ec5d8f46",
   "source_files": 189,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa/pypsa-eur",
   "purl_basis": "repository"
  },
@@ -3371,6 +3590,7 @@
   "error": null,
   "commit": "1f7954b96269a5a24f3e3e453f5527d413f31b1d",
   "source_files": 23,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/b3nn0/epexpredictor",
   "purl_basis": "repository"
  },
@@ -3386,6 +3606,7 @@
   "error": null,
   "commit": "736d95b1e12b36250941a210a1b4190f466775e3",
   "source_files": 57,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/powergenome",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3401,6 +3622,7 @@
   "error": null,
   "commit": "573445064e33e05724613fa5bae0429303360acb",
   "source_files": 130,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/sienna-platform/infrastructuresystems.jl",
   "purl_basis": "repository"
  },
@@ -3416,6 +3638,7 @@
   "error": null,
   "commit": "9c2e99030032bbabc3a8a69b54b6a8eb92ca62af",
   "source_files": 89,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/electa-git/flexplan.jl",
   "purl_basis": "repository"
  },
@@ -3431,6 +3654,7 @@
   "error": null,
   "commit": "fa9645b159ab14686ab32c0d06eafff8b006375a",
   "source_files": 14,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa/technology-data",
   "purl_basis": "repository"
  },
@@ -3446,6 +3670,7 @@
   "error": null,
   "commit": "628a1b1fb288c55fcc8b9d3df4e6c890ce184208",
   "source_files": 86,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/opentepes",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3461,6 +3686,7 @@
   "error": null,
   "commit": "fa7ec34c4d0f9398db8f04a26ca0fd739be2d2ab",
   "source_files": 132,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nlr-pysam",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3476,6 +3702,7 @@
   "error": null,
   "commit": "4050ffcc09d10d45e1bf65eea088c043742e05dc",
   "source_files": 9,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/nielsbasjes/modbus-schema",
   "purl_basis": "repository"
  },
@@ -3491,6 +3718,7 @@
   "error": null,
   "commit": "3917f8974f69284256446773977edf6bd30bc23f",
   "source_files": 231,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/worldbank/geoe3",
   "purl_basis": "repository"
  },
@@ -3506,6 +3734,7 @@
   "error": null,
   "commit": "de399593be8f6171b58113211d2cac8abe231b2b",
   "source_files": 120,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/twin4build",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3521,6 +3750,7 @@
   "error": null,
   "commit": "e15a7bdd881ea16574316c390e51aa30cb1f8694",
   "source_files": 149,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/mosaik",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3551,6 +3781,7 @@
   "error": null,
   "commit": "1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba",
   "source_files": 357,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/eiagov/nems",
   "purl_basis": "repository"
  },
@@ -3566,6 +3797,7 @@
   "error": null,
   "commit": "1995a9b265fc8d288fb76d4093ddce62c4f55bdd",
   "source_files": 231,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/powertac/powertac-server",
   "purl_basis": "repository"
  },
@@ -3581,6 +3813,7 @@
   "error": null,
   "commit": "26fceab3380e628c204e2c1e6362ef428a4cf46d",
   "source_files": 9,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/mapyourgrid-website",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3596,6 +3829,7 @@
   "error": null,
   "commit": "43fdfd8b4683094d50a577bbd8a2ab780766ee5f",
   "source_files": 26,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/dea-ge/lava",
   "purl_basis": "repository"
  },
@@ -3611,6 +3845,7 @@
   "error": null,
   "commit": "3057471a1e55d4626236b98721864f70fcb815d9",
   "source_files": 37,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/upb-lea/electricgrid.jl",
   "purl_basis": "repository"
  },
@@ -3626,6 +3861,7 @@
   "error": null,
   "commit": "3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27",
   "source_files": 41,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pomato",
   "purl_basis": "declared in setup.py"
  },
@@ -3641,6 +3877,7 @@
   "error": null,
   "commit": "07ce557bc99f296626b1759dd86451acc9a5975d",
   "source_files": 7,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/demandregioteam/disaggregator",
   "purl_basis": "repository"
  },
@@ -3656,6 +3893,7 @@
   "error": null,
   "commit": "8583642861c39a673c68f6e4a5089d338e0bffa1",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:golang/github.com/enbility/eebus-go",
   "purl_basis": "declared in go.mod"
  },
@@ -3671,6 +3909,7 @@
   "error": null,
   "commit": "3ba8117a15c3bdb07fd7a9db17de7c978c78d889",
   "source_files": 13,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/wbg-energydata",
   "purl_basis": "declared in package.json"
  },
@@ -3686,6 +3925,7 @@
   "error": null,
   "commit": "5148a73830d79e63f75ebdb0aa484cef8d40ab1d",
   "source_files": 6,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/cisco-open/green-monitoring",
   "purl_basis": "repository"
  },
@@ -3701,6 +3941,7 @@
   "error": null,
   "commit": "6b161d3aabc28acaeecf260eadecd7be32ff9f2a",
   "source_files": 5,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/gams-dev/times_miro",
   "purl_basis": "repository"
  },
@@ -3716,6 +3957,7 @@
   "error": null,
   "commit": "d5d1e865c7a234cdcb8ced8984938bdfa4bf6607",
   "source_files": 113,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/clover-energy",
   "purl_basis": "declared in setup.cfg"
  },
@@ -3731,6 +3973,7 @@
   "error": null,
   "commit": "20b71907c56aeeeacae1e47fbf3ce44b05efd5ad",
   "source_files": 166,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/pypsa-usa",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3746,6 +3989,7 @@
   "error": null,
   "commit": "6c82a5c99390bd396704f8e910da6a381646d732",
   "source_files": 59,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/website",
   "purl_basis": "declared in package.json"
  },
@@ -3761,6 +4005,7 @@
   "error": null,
   "commit": "8ed9d664273e95de0dbc3bb220e26aa5d1ebf982",
   "source_files": 389,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/enaccess/micropowermanager",
   "purl_basis": "repository"
  },
@@ -3776,6 +4021,7 @@
   "error": null,
   "commit": "a411bb09e54624989f8cf0d1ae441e0de38af5ae",
   "source_files": 101,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/prepshot",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3791,6 +4037,7 @@
   "error": null,
   "commit": "0deb4353b7c81215f317206a13778b36d24f2628",
   "source_files": 70,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/natlabrockies/pras",
   "purl_basis": "repository"
  },
@@ -3806,6 +4053,7 @@
   "error": null,
   "commit": "2f3dc75d41bced0e008196702a91f7814ce88083",
   "source_files": 75,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/emhass",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3821,6 +4069,7 @@
   "error": null,
   "commit": "c56f0ef3a66cba071374de4fe8324e0235a95feb",
   "source_files": 38,
+  "read_on": "2026-10-11",
   "purl": "pkg:npm/ha-sankey-chart",
   "purl_basis": "declared in package.json"
  },
@@ -3836,6 +4085,7 @@
   "error": null,
   "commit": "6525815ff162e4551f59febe8bc9b94c695e9222",
   "source_files": 37,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pyaf/load_forecasting",
   "purl_basis": "repository"
  },
@@ -3851,6 +4101,7 @@
   "error": null,
   "commit": "5e8d1810a7714131833e283fefbfc243e6e037d8",
   "source_files": 139,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/flixopt",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3866,6 +4117,7 @@
   "error": null,
   "commit": "2337a85f3bd8e6b5fd66d393cacf9e2aa9b5a412",
   "source_files": 29,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/niclasmattsson/globalenergygis",
   "purl_basis": "repository"
  },
@@ -3880,7 +4132,8 @@
   "read": true,
   "error": null,
   "commit": "d32621a05559d06ee3799495bce6085df0fadfc2",
-  "source_files": 2765,
+  "source_files": 2752,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/idaholab/hybrid",
   "purl_basis": "repository"
  },
@@ -3896,6 +4149,7 @@
   "error": null,
   "commit": "bca6286a31ca08baf82c47129a28104913198621",
   "source_files": 131,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/ait-energy/iesopt.jl",
   "purl_basis": "repository"
  },
@@ -3911,6 +4165,7 @@
   "error": null,
   "commit": "963ef00c69bd4e6c1aeca89371a41c3bfd5484c8",
   "source_files": 21,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/microsoft/global-renewables-watch",
   "purl_basis": "repository"
  },
@@ -3926,6 +4181,7 @@
   "error": null,
   "commit": "0251ee41cf806915905ad43934520d8d258d8810",
   "source_files": 41,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/nemopt",
   "purl_basis": "declared in setup.py"
  },
@@ -3941,6 +4197,7 @@
   "error": null,
   "commit": "660b72ba5303690f6b9b4ce51306ed987b0d9317",
   "source_files": 41,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/posted",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3971,6 +4228,7 @@
   "error": null,
   "commit": "47f8fc77d506fe3bbda1082ac45e2fe312702fcc",
   "source_files": 19,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/jao-py",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -3986,6 +4244,7 @@
   "error": null,
   "commit": "d1f4d344df65ef42a05c5a111d33f00c170d6e1a",
   "source_files": 33,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/mescal",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4000,7 +4259,8 @@
   "read": true,
   "error": null,
   "commit": "eda5163c9ee8d19945a1dd5d1771fec5da608c27",
-  "source_files": 252,
+  "source_files": 249,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/andes",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4016,6 +4276,7 @@
   "error": null,
   "commit": "fcdf98f56bda82f0d8ef150771a4405cdd0b3a0c",
   "source_files": 56,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/oedi",
   "purl_basis": "declared in setup.py"
  },
@@ -4031,6 +4292,7 @@
   "error": null,
   "commit": "ce5aca11dfe87b1644d73962d38d5797a21bcde4",
   "source_files": 21,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/cjne/ha-myenergi",
   "purl_basis": "repository"
  },
@@ -4046,6 +4308,7 @@
   "error": null,
   "commit": "db8f2eff657834d5063b71f481401da38589778d",
   "source_files": 134,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/tulipaenergy/tulipaenergymodel.jl",
   "purl_basis": "repository"
  },
@@ -4061,6 +4324,7 @@
   "error": null,
   "commit": "fe7877c664bc6c5eb3832499bf05e0f1dd1825c8",
   "source_files": 97,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/opender",
   "purl_basis": "declared in setup.py"
  },
@@ -4076,6 +4340,7 @@
   "error": null,
   "commit": "25930c5fd6ef5b1058fae923ed48cb833f3cbce2",
   "source_files": 23,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/oemof-demand",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4091,6 +4356,7 @@
   "error": null,
   "commit": "d0494ffa9bd798484620119e0b08d5b2a1e8d7f8",
   "source_files": 33,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/charlesgillanders/homeassistant-alphaess",
   "purl_basis": "repository"
  },
@@ -4106,6 +4372,7 @@
   "error": null,
   "commit": "97142ecd66870f097f15b917d9f3037b1892ca40",
   "source_files": 483,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gsy-e",
   "purl_basis": "declared in setup.py"
  },
@@ -4121,6 +4388,7 @@
   "error": null,
   "commit": "94651c4aaa7e6aec644c4569984b4d69da4c1f85",
   "source_files": 11,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/energyinnovation/eps-us",
   "purl_basis": "repository"
  },
@@ -4136,6 +4404,7 @@
   "error": null,
   "commit": "d14fa68b077adcb35245a4eb448471e1eae3ec0e",
   "source_files": 426,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/openstef",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4151,6 +4420,7 @@
   "error": null,
   "commit": "2c95ef395858ad530fb38a0dfb5c142283964d24",
   "source_files": 120,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/tz-osemosys",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4166,6 +4436,7 @@
   "error": null,
   "commit": "4df416b27860e1ae8c68c8602f3fb4fbe4c398b6",
   "source_files": 1535,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openipsl/openipsl",
   "purl_basis": "repository"
  },
@@ -4181,6 +4452,7 @@
   "error": null,
   "commit": "e7ab2cb8a253bef4182b97671e19ba530e28616e",
   "source_files": 225,
+  "read_on": "2026-10-11",
   "purl": null,
   "purl_basis": null
  },
@@ -4196,6 +4468,7 @@
   "error": null,
   "commit": "2021d5069cd2092552e7582b9aa7c75bf94814f4",
   "source_files": 29,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/powergama",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4211,6 +4484,7 @@
   "error": null,
   "commit": "7da3e2cd90febc9ec06ea04d2c93cebab543f55c",
   "source_files": 65,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/opensynth-energy",
   "purl_basis": "declared in setup.py"
  },
@@ -4226,6 +4500,7 @@
   "error": null,
   "commit": "ba0b66eaf8177ff490db40d3426069b12310fc8e",
   "source_files": 18,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/osier",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4241,6 +4516,7 @@
   "error": null,
   "commit": "831c8ca48443d61787a3de48d4c91f66257a3abc",
   "source_files": 5,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/vub-hydr/revub",
   "purl_basis": "repository"
  },
@@ -4256,6 +4532,7 @@
   "error": null,
   "commit": "f2801e84c574aa5ab53dd7f262b832f955f21b49",
   "source_files": 3,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/osemosys/osemosys",
   "purl_basis": "repository"
  },
@@ -4271,6 +4548,7 @@
   "error": null,
   "commit": "f65a46c9fefd9342ece41c70dd350564586282f9",
   "source_files": 5,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/kth-desa/osembe_ecemf",
   "purl_basis": "repository"
  },
@@ -4286,6 +4564,7 @@
   "error": null,
   "commit": "13e0ceeb7a7314881b814c527d0688a95ba83d65",
   "source_files": 37,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/rampdemand",
   "purl_basis": "declared in setup.py"
  },
@@ -4301,6 +4580,7 @@
   "error": null,
   "commit": "5537def86a4cb80e35633d05b2ddd26d8616e188",
   "source_files": 16,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/xl2times",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4316,6 +4596,7 @@
   "error": null,
   "commit": "caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180",
   "source_files": 36,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/atlite",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4331,6 +4612,7 @@
   "error": null,
   "commit": "e9bf25036f905cc3e93c9fbaacf368251cb5d7b0",
   "source_files": 56,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/remix-framework",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4346,6 +4628,7 @@
   "error": null,
   "commit": "f7c95cbe52ad1683298e29dbac0af495af6d9057",
   "source_files": 211,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/pypsa/pypsa-de",
   "purl_basis": "repository"
  },
@@ -4361,6 +4644,7 @@
   "error": null,
   "commit": "3c98e83381695f47fcbf2c7afc678d9372570660",
   "source_files": 22,
+  "read_on": "2026-10-11",
   "purl": "pkg:cran/eia",
   "purl_basis": "declared in DESCRIPTION"
  },
@@ -4391,6 +4675,7 @@
   "error": null,
   "commit": "e6c4be6747f0e17846917a3576aa347dfb991b9b",
   "source_files": 13,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/flexigis/flexigis",
   "purl_basis": "repository"
  },
@@ -4406,6 +4691,7 @@
   "error": null,
   "commit": "b32969b05ab40284b0bc289a6d709ae017a32f61",
   "source_files": 698,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/gridoptics/gridpack",
   "purl_basis": "repository"
  },
@@ -4421,6 +4707,7 @@
   "error": null,
   "commit": "7cfbd256bc00d21d264eedb86d62a8a610256cce",
   "source_files": 14,
+  "read_on": "2026-10-11",
   "purl": "pkg:cran/UKgrid",
   "purl_basis": "declared in DESCRIPTION"
  },
@@ -4451,6 +4738,7 @@
   "error": null,
   "commit": "66d2333e4bb369c423784b092096adf5166ea9bd",
   "source_files": 262,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/cea-liten/cairnopen",
   "purl_basis": "repository"
  },
@@ -4466,6 +4754,7 @@
   "error": null,
   "commit": "bc1454f4140b5427ff183f5357d909c7d0125a04",
   "source_files": 91,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/muse-os",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4481,6 +4770,7 @@
   "error": null,
   "commit": "691c581b7d51600a3389a8738d510de459591469",
   "source_files": 0,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/com-pas/compas-architecture",
   "purl_basis": "repository"
  },
@@ -4496,6 +4786,7 @@
   "error": null,
   "commit": "fd30d37edaf1fbb5026f299b0fcbbdc09d158ca1",
   "source_files": 132,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/resolve",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4511,6 +4802,7 @@
   "error": null,
   "commit": "5d1cf4ac25ee94d955ba911f5d541f822bc742be",
   "source_files": 237,
+  "read_on": "2026-10-11",
   "purl": "pkg:gitlab/dlr-ve/esy/amiris/amiris",
   "purl_basis": "repository"
  },
@@ -4526,6 +4818,7 @@
   "error": null,
   "commit": "a3eca72b5762e852d353af34d075c3bc9575fe24",
   "source_files": 15,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/glaes",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4541,6 +4834,7 @@
   "error": null,
   "commit": "1f9008c58ae866517fb6b537260e175d5a91f9cc",
   "source_files": 80,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/e4st-dev/e4st.jl",
   "purl_basis": "repository"
  },
@@ -4556,6 +4850,7 @@
   "error": null,
   "commit": "47082c74b39f8075dbca9b643c64d069604bd22f",
   "source_files": 40,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gelectrical",
   "purl_basis": "declared in setup.py"
  },
@@ -4571,6 +4866,7 @@
   "error": null,
   "commit": "65d72556911dd41d7dd62262f3cb14c045082736",
   "source_files": 107,
+  "read_on": "2026-10-11",
   "purl": "pkg:cran/antaresRead",
   "purl_basis": "declared in DESCRIPTION"
  },
@@ -4586,6 +4882,7 @@
   "error": null,
   "commit": "d2d7502862c8eec6963de97d9710bc27e4a41a5c",
   "source_files": 8,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/oemof",
   "purl_basis": "declared in setup.py"
  },
@@ -4601,6 +4898,7 @@
   "error": null,
   "commit": "d6d1a2d0cec4818ac86e4408dbbf7e1621ffb13a",
   "source_files": 2270,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/openenergymonitor/stm32",
   "purl_basis": "repository"
  },
@@ -4616,6 +4914,7 @@
   "error": null,
   "commit": "4a5f1676058048381777f302c901c3d655b8d639",
   "source_files": 1,
+  "read_on": "2026-10-11",
   "purl": "pkg:cran/EIAdata",
   "purl_basis": "declared in DESCRIPTION"
  },
@@ -4631,6 +4930,7 @@
   "error": null,
   "commit": "ca65710dbf6a0ec160b7421691046c6986248552",
   "source_files": 52,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/mesmo",
   "purl_basis": "declared in pyproject.toml"
  },
@@ -4646,6 +4946,7 @@
   "error": null,
   "commit": "98b6b37c51a153c1ec43510d5559a420543cd601",
   "source_files": 23,
+  "read_on": "2026-10-11",
   "purl": "pkg:github/opencemorg/opencem",
   "purl_basis": "repository"
  },
@@ -4661,6 +4962,7 @@
   "error": null,
   "commit": "a2e57df598643975382d74d4933130c29a4b53fa",
   "source_files": 58,
+  "read_on": "2026-10-11",
   "purl": "pkg:pypi/gym-anm",
   "purl_basis": "declared in pyproject.toml"
  }

@@ -11,6 +11,12 @@ from .paths import VOCAB_DIR
 
 KINDS = {"format", "protocol", "standard", "source", "ecosystem", "generic"}
 ROLES = {"reads", "writes", "speaks", "pulls"}
+# Optional conditions on a code pattern, each a regex (see docs/vocabulary.md):
+#   if_args      the call's arguments must match
+#   unless_args  the call's arguments must not match
+#   if_file      the code of the file with the call must match somewhere (^ and $ match per line)
+CONDITIONS = ("if_args", "unless_args", "if_file")
+CODE_FIELDS = {"role", "languages", "pattern"} | set(CONDITIONS)
 LANGUAGES = {
     "python": (".py",), "julia": (".jl",), "r": (".R", ".r"),
     "c": (".c", ".h"), "cpp": (".cpp", ".cc", ".cxx", ".hpp", ".hh", ".hxx", ".h"),
@@ -62,10 +68,13 @@ class Vocabulary:
         self.usage_words = re.compile(self.settings.get("ecosystem_usage_words", "."), re.I)
         self.readme = {k: re.compile(t["readme"], re.I) for k, t in self.terms.items() if t.get("readme")}
         self.code = []  # (term_id, role, extensions, compiled)
+        self.code_when = []  # per entry of self.code: (if_args, unless_args, if_file) compiled, or None
         for k, t in self.terms.items():
             for c in t.get("code", []):
                 exts = tuple(e for lang in c["languages"] for e in LANGUAGES[lang])
                 self.code.append((k, c["role"], exts, re.compile(c["pattern"])))
+                when = tuple(re.compile(c[f], re.M) if c.get(f) else None for f in CONDITIONS)
+                self.code_when.append(when if any(when) else None)
         self.dep_index = {}
         for k, t in self.terms.items():
             for d in t.get("dependencies", []):
@@ -126,6 +135,16 @@ def validate():
                     re.compile(c.get("pattern", ""))
                 except re.error as e:
                     problems.append(f"{where}: code pattern does not compile ({e})")
+                if set(c) - CODE_FIELDS:
+                    problems.append(f"{where}: unknown code field(s) {sorted(set(c) - CODE_FIELDS)}")
+                for f in CONDITIONS:
+                    if f in c:
+                        try:
+                            re.compile(c[f] or "")
+                            if not c[f]:
+                                raise re.error("empty")
+                        except (re.error, TypeError) as e:
+                            problems.append(f"{where}: {f} must be a regex that compiles ({e})")
     formats = set(seen)
     ids = set()
     try:

@@ -42,4 +42,4 @@ CI checks that `site/data` is in sync with `data/`. If it fails, run `python -m 
 
 ## Size
 
-The three energy categories produce about 600 KB of JSON. Every mapped category file is loaded at start, because upstream and downstream span categories. Once the whole catalog is mapped (roughly 5 MB), consider loading category files on demand and precomputing neighbours in `aggregate.py`.
+The three energy categories produce about 660 KB of JSON, plus about 230 KB for `links.json` (about 40 KB gzipped). Every mapped category file is loaded at start, because upstream and downstream span categories. Links are already computed in Python (`plugmap/links.py`); once the whole catalog is mapped (roughly 5 MB), consider loading category files on demand.

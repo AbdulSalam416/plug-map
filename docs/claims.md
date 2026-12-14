@@ -60,8 +60,9 @@ Number of catalog projects per category at the last catalog fetch. Used when the
 
 Compact versions for the browser, made by `python -m plugmap site`.
 
-- `index.json`: `snapshot` (`first`, `last`: the earliest and latest mapping dates), `built` (when this file was generated; not the data date), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read`, `mapped`), `vocab` (`id → {l label, k kind, layer}`), `layers`, `methods` (claim counts), `proposed`.
+- `index.json`: `snapshot` (`first`, `last`: the earliest and latest mapping dates), `built` (when this file was generated; not the data date), `catalog_total`, `cats` (`n` name, `slug`, `s` status, `pack`, `total`, `read`, `mapped`), `vocab` (`id → {l label, k kind, layer, sem}`; `sem: 1` marks a domain format), `profiles`, `tiers` (link tier ids, strongest first; see `links.json`), `layers`, `methods` (claim counts), `proposed`.
 - `<slug>.json`: `{category, tools: [...]}`, one entry per tool that was read. Keys are shortened versions of the fields above.
+- `links.json`: every link between tools across the mapped categories, made by `plugmap/links.py` (below).
 
 Tool keys:
 
@@ -94,6 +95,45 @@ Claim keys (weak claims are left out):
 | `pf` | `profile` | when present | profile entries, see above. `index.json` has `profiles`: id → label |
 
 `n` is the name in a tool but the count in a claim. Evidence link: `{u}/blob/{k}/{f}#L{l}`.
+
+### `links.json`
+
+A link W → R means tool W writes a term in its own code and tool R reads the same term in its own code. Only claims with `method: code`, `where: main`, role `reads` or `writes`, a non-generic term and not `weak` count; a tool is never linked to itself. There is one link per (writer, reader) pair, through every term they share that way.
+
+```json
+{"tools": ["github.com/WEC-Sim/WEC-Sim", "gitlab.windenergy.dtu.dk/pyconturb/pyconturb", …],
+ "links": {"names":     [[125, 129, [["netcdf", 8, 9, ["era5:t2m"]]]], …],
+           "domain":    […, [16, 90, [["netcdf", 14, 5], ["pypsa", 7, 6], ["vector_gis", 13, 8]]], …],
+           "container": [[0, 1, [["hdf5", 2, 3]]], …]}}
+```
+
+Here tool 125 (solarforecastarbiter-core) writes NetCDF, with the claim at position 8 in its `cl`, and tool 129 (feedinlib) reads it, claim 9; both files use the ERA5 variable `t2m`.
+
+| part | meaning |
+|---|---|
+| `tools` | tool keys: the repository URL without scheme and trailing slash (`u` in the category files, and the `#/tool/` route) |
+| `links` | links grouped by tier id; every tier in `index.json` → `tiers` has a list, possibly empty |
+| link | `[writer, reader, terms]`; writer and reader are positions in `tools` |
+| term | `[term id, writer claim, reader claim, shared]`; the claims are positions in each tool's `cl` list, so the evidence of each side is `cl[i]` (file `f`, line `l`) |
+| `shared` | profile entries found on both sides for this term, sorted; left out when there are none |
+
+A link's tier is the strongest its terms support, strongest first:
+
+| tier | when |
+|---|---|
+| `names` | for some term, the writer's and the reader's files share a profile entry (same CF standard name, ERA5 variable or CF conventions marker) |
+| `domain` | some term is a domain format (`semantic: true` in the vocabulary, `sem` in `index.json`) |
+| `container` | otherwise: only container formats are shared |
+
+Tier ids are strings and their order lives in `index.json`, so a new, stronger tier can be added at the front without renumbering. The file holds which links exist and their tier; ranking within a tier (by rarer formats) is left to the reader of the file.
+
+```python
+import json
+links = json.load(open("site/data/links.json"))
+tools = links["tools"]
+for w, r, terms in links["links"]["domain"]:
+    print(tools[w], "→", tools[r], "via", ", ".join(t[0] for t in terms))
+```
 
 ## Using the data
 

@@ -191,7 +191,7 @@
       (linkFile.links[id] || []).forEach(function (row) {
         var w = ends[row[0]], r = ends[row[1]];
         if (!w || !r) { return; }
-        var l = { w: w, r: r, tier: id, rank: rank, terms: row[2].map(function (v) { return { k: v[0], wc: v[1], rc: v[2], shared: v[3] || [] }; }) };
+        var l = { w: w, r: r, tier: id, rank: rank, terms: (row[2] || []).map(function (v) { return { k: v[0], wc: v[1], rc: v[2], shared: v[3] || [] }; }) };
         links.push(l); w.down.push(l); r.up.push(l);
       });
     });
@@ -214,8 +214,11 @@
     return snap.first === snap.last ? fmtDay(snap.last) : fmtDay(snap.first) + ' – ' + fmtDay(snap.last);
   }
   // Labels for the link tiers in data/links.json, by id. The order, strongest first, is `tiers` in index.json.
-  // Colours: green for a name match, blue for a domain format, grey for a container.
+  // Colours: ink for a declared dependency, green for a name match, blue for a domain format, grey for a container.
+  // A tier listed here but not yet in `tiers` is simply never shown.
   var TIER = {
+    direct: { name: 'Direct dependency', tone: 'ink',
+      note: 'One tool declares the other as a package dependency.' },
     names: { name: 'Same variable names', tone: 'green',
       note: 'They use the same variable names or conventions in the files that read and write this format.' },
     domain: { name: 'Domain format', tone: 'blue',
@@ -355,7 +358,7 @@
     return h('section', { class: 'panel strength' },
       h('h2', null, 'How strong are the links between tools?'),
       h('p', { class: 'small muted' }, s.total
-        ? fmt(s.total) + ' links: one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
+        ? fmt(s.total) + ' links: ' + (D.tiers.indexOf('direct') >= 0 ? 'one tool declares the other as a dependency, or ' : '') + 'one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
         : 'No links yet: they appear once tools in the mapped categories write and read the same format in their code.'),
       s.total ? [
         h('div', { class: 'spectrum', role: 'img', 'aria-label': label }, D.tiers.map(function (id) {
@@ -368,7 +371,7 @@
             h('span', { class: 'tier-share' }, share(s.n[id])),
             h('span', { class: 'tier-count' }, plural(s.n[id], 'link')),
             h('span', { class: 'small muted' }, ti.note),
-            s.n[id] ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })),
+            s.n[id] && via[id].length ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })),
               h('span', { class: 'tiny muted' }, detail[id])) : null);
         }))] : null,
       h('p', { class: 'tiny muted' }, 'Counted across the ' + plural(cats.length, 'mapped category', 'mapped categories') + ' (' + cats.join(', ') +
@@ -535,7 +538,7 @@
       return links.map(function (l) {
         var mine = function (v) { return upstream ? v.rc : v.wc; };  // this tool's claim for the term
         var terms = l.terms.slice().sort(function (a, b) { return mine(a) - mine(b); });
-        var e = { u: upstream ? l.w : l.r, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: mine(terms[0]) };
+        var e = { u: upstream ? l.w : l.r, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: terms.length ? mine(terms[0]) : -1 };
         terms.forEach(function (v) {
           e.w += D.idf[v.k] || 0;
           if (v.shared.length) { e.named[v.k] = true; e.shared = e.shared.concat(v.shared); }
@@ -563,7 +566,7 @@
         }
         rows.push(h('a', { class: 'nb', href: toolHref(e.u) }, h('span', { class: 'name' }, e.u.n),
           h('span', { class: 'nb-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, e.keys.slice(0, 3).map(function (k) { return mark(k, 'sm'); })),
-            h('span', { class: 'tiny muted' }, verb + ' ' + e.via.slice(0, 3).join(', ') + ' · ' + e.u.c)),
+            h('span', { class: 'tiny muted' }, (e.via.length ? verb + ' ' + e.via.slice(0, 3).join(', ') : tierInfo(e.tier).name) + ' · ' + e.u.c)),
           e.shared.length ? h('span', { class: 'tiny' }, 'Same ' + profileText(e.shared, 3)) : null));
       });
       return h('section', { class: 'section', style: 'gap:4px' },
@@ -658,7 +661,8 @@
         h('li', null, h('b', null, 'Plug'), ': a specific format, protocol, standard, data source or ecosystem. General formats (CSV, JSON, YAML, Excel and similar) are shown on tool pages but not counted.'),
         h('li', null, h('b', null, 'Upstream / downstream'), ': tools that write what this one reads, or read what it writes, from calls in their own code (not tests or examples). A shared format shows the tools could fit together, not that they do, so each link is labelled by how much the evidence shows:',
           h('ul', null,
-            h('li', null, h('b', null, 'Same variable names'), ': the files that read and write the format also use the same variable names or conventions (see below). The strongest sign.'),
+            D.tiers.indexOf('direct') >= 0 ? h('li', null, h('b', null, 'Direct dependency'), ': one tool declares the other as a package dependency in its manifest. The strongest sign, though a declared dependency can go unused.') : null,
+            h('li', null, h('b', null, 'Same variable names'), ': the files that read and write the format also use the same variable names or conventions (see below).' + (D.tiers.indexOf('direct') >= 0 ? '' : ' The strongest sign.')),
             h('li', null, h('b', null, 'Domain format'), ': a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'),
             h('li', null, h('b', null, 'Container format only'), ': a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.')),
           'Within each label, matches on rarer formats rank higher.'),

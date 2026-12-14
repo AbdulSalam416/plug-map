@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plug Map accuracy figures",
+  "description": "data/accuracy.json: precision of claims and links per stratum on a fixed random sample, computed by `python -m plugmap accuracy` from the verdict files in tests/accuracy/. Method: docs/accuracy.md. Strata carry further breakdowns (fit, evidence_ok, by_scope, about_tool) that depend on their kind, so extra fields are allowed inside a stratum.",
+  "type": "object",
+  "required": ["about", "sample", "checked", "confirmed_by_person", "agent_only", "order", "strata"],
+  "additionalProperties": false,
+  "properties": {
+    "about": {"type": "string"},
+    "sample": {
+      "type": "object",
+      "required": ["seed", "drawn", "data_snapshot", "verdict_files"],
+      "properties": {
+        "seed": {"type": "integer"},
+        "drawn": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "data_snapshot": {"type": "object"},
+        "plugmap_commit": {"type": ["string", "null"]},
+        "verdict_files": {"type": "string"}
+      }
+    },
+    "checked": {"type": "integer", "minimum": 0},
+    "confirmed_by_person": {"type": "integer", "minimum": 0},
+    "agent_only": {"type": "integer", "minimum": 0},
+    "order": {"type": "array", "items": {"type": "string"}},
+    "strata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["kind", "label", "population", "sample_size", "n_checked", "n_correct", "precision",
+                     "wilson95", "verdicts", "confirmed_by_person", "agent_only"],
+        "properties": {
+          "kind": {"type": "string"},
+          "label": {"type": "string"},
+          "population": {"type": "integer", "minimum": 0},
+          "sample_size": {"type": "integer", "minimum": 0},
+          "n_checked": {"type": "integer", "minimum": 0},
+          "n_correct": {"type": "integer", "minimum": 0},
+          "precision": {"type": ["number", "null"]},
+          "wilson95": {"type": ["array", "null"], "items": {"type": "number"}},
+          "verdicts": {"type": "object"},
+          "confirmed_by_person": {"type": "integer", "minimum": 0},
+          "agent_only": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

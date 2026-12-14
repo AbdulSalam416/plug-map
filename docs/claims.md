@@ -189,6 +189,10 @@ These files aren't tables, so each resource's `schema` is a JSON Schema, as in t
 
 `python -m plugmap validate` checks the data with a small validator in `plugmap/schema.py` that implements only the JSON Schema keywords the schemas use and refuses any other, so Plug Map still needs nothing beyond PyYAML. The schemas are plain draft 2020-12 and work with any validator: in CI the tests check them against the draft 2020-12 meta-schema and check that the `jsonschema` package (`requirements-dev.txt`) agrees with `plugmap/schema.py` on the committed data and on a set of invalid examples.
 
+## `data/accuracy.json`
+
+Precision of claims and links on a fixed random sample, written by `python -m plugmap accuracy` from the verdict files in `tests/accuracy/`; CI checks the two are in sync. Top level: `sample` (`seed`, `drawn`, `data_snapshot`: the mapping dates the sample was drawn from, `plugmap_commit`), `checked`, `confirmed_by_person`, `agent_only`, `order` and `strata`. Per stratum: `kind` (`claim`, `link`, `deplink`), `population`, `sample_size`, `n_checked`, `n_correct`, `precision`, `wilson95` (95% Wilson interval), `verdicts` (count per verdict), `confirmed_by_person`, `agent_only`. Links add `fit` (count per fit value), `fit_rate` (share that `fits`, with its interval) and, for tool links, `fit_or_partly_rate` and `evidence_ok` (share whose cited lines themselves show the I/O); dependency links add `by_scope`. Rates are `{k, n, rate, wilson95}`. Verdicts with `confirmed_by: null` were made by an AI agent and await a person's review. See [accuracy.md](accuracy.md).
+
 ## `site/data/` (generated; don't edit)
 
 Compact versions for the browser, made by `python -m plugmap site`.

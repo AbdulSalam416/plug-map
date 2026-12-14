@@ -60,6 +60,9 @@ KINDS = {
                                    "Number of catalog projects per category at the last catalog fetch."),
     "changes.schema.json": ("changes", "Changes in the re-map of {name}",
                             "What changed per tool between the previous snapshot and this one."),
+    "accuracy.schema.json": ("accuracy", "Accuracy figures",
+                             "Precision of claims and links per stratum on a fixed random sample, and how many "
+                             "verdicts a person has confirmed. Method: docs/accuracy.md."),
 }
 
 

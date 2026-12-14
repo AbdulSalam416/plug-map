@@ -1,0 +1,41 @@
+stratum: claims-x
+kind: claim
+label: fixture claims
+seed: 7
+drawn: '2026-01-02'
+snapshot:
+  data:
+    demo: '2026-01-01'
+  plugmap_commit: abc
+population: 40
+size: 5
+items:
+- id: c-1
+  verdict: correct
+  reason: a real read
+  checked_by: agent
+  confirmed_by: Jane Doe
+- id: c-2
+  verdict: correct
+  reason: a real write
+  checked_by: agent
+  confirmed_by: null
+- id: c-3
+  verdict: not_io
+  reason: a URL in a string
+  checked_by: agent
+  confirmed_by: null
+- id: c-4
+  verdict: unclear
+  reason: dynamic path, can't tell
+  checked_by: agent
+  confirmed_by: null
+- id: c-5
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+reserve: []
+skipped:
+- id: c-0
+  reason: clone at another commit

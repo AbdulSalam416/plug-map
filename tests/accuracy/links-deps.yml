@@ -1,0 +1,1401 @@
+stratum: links-deps
+kind: deplink
+label: direct dependency links
+seed: 20261214
+drawn: '2026-12-14'
+snapshot:
+  data:
+    energy-storage: '2026-10-11'
+    energy-systems: '2026-10-11'
+    renewable-energy: '2026-10-11'
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+  sha256:
+    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
+    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
+    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
+    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
+    data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
+    data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
+    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
+    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
+    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
+    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
+    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
+    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
+    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
+    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+scopes:
+  runtime: 16
+  optional: 10
+  dev: 4
+population: 160
+size: 30
+items:
+- id: d-97b316ba77
+  scope: runtime
+  from:
+    repo: https://github.com/open-pv/website
+    commit: 106496a4fc72d29be9bcf4a588bc4c2dfbe299fe
+    purl: pkg:github/open-pv/website
+  to:
+    repo: https://github.com/open-pv/simshady
+    commit: d6fa3d411186b61f35ccfa579c801cd0d410d07f
+    purl: pkg:npm/%40openpv/simshady
+    declared_in: package.json
+  evidence:
+  - registry: npm
+    name: '@openpv/simshady'
+    file: package.json
+    scope: runtime
+    line: 16
+    url: https://github.com/open-pv/website/blob/106496a4fc72d29be9bcf4a588bc4c2dfbe299fe/package.json#L16
+  stated: correct
+  fit: fits
+  reason: '@openpv/simshady in package.json dependencies; imported in src/features/simulation/core/main.js:1 (ShadingScene)'
+  checked_by: agent
+  confirmed_by: null
+- id: d-81e75935e2
+  scope: runtime
+  from:
+    repo: https://github.com/slacgismo/StatisticalClearSky
+    commit: f827df9688f761a37dc190a4b65eeb534e6650e9
+    purl: pkg:pypi/statistical-clear-sky
+  to:
+    repo: https://github.com/natlabrockies/solar-data-tools
+    commit: e1cd896e6bd86f2fb12bd4c588af4f3a64103e92
+    purl: pkg:pypi/solar-data-tools
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: solar-data-tools
+    file: requirements.txt
+    scope: runtime
+    line: 7
+    url: https://github.com/slacgismo/StatisticalClearSky/blob/f827df9688f761a37dc190a4b65eeb534e6650e9/requirements.txt#L7
+  stated: correct
+  fit: fits
+  reason: solar-data-tools in requirements.txt; imported in statistical_clear_sky/algorithm/initialization/weight_setting.py:23
+  checked_by: agent
+  confirmed_by: null
+- id: d-107da52520
+  scope: runtime
+  from:
+    repo: https://github.com/pvlib/pvanalytics
+    commit: 06fd59694b2a9461ff29c5d22d691bb23c4f956e
+    purl: pkg:pypi/pvanalytics
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: runtime
+    line: 16
+    url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/pyproject.toml#L16
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: optional
+    extra: all
+    line: 16
+    url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/pyproject.toml#L16
+  - registry: pypi
+    name: pvlib
+    file: requirements-min.txt
+    scope: runtime
+    line: 3
+    url: https://github.com/pvlib/pvanalytics/blob/06fd59694b2a9461ff29c5d22d691bb23c4f956e/requirements-min.txt#L3
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib in pyproject dependencies; imported in pvanalytics/metrics.py:3 and system.py:7
+  checked_by: agent
+  confirmed_by: null
+- id: d-f8b2149866
+  scope: runtime
+  from:
+    repo: https://gitlab.windenergy.dtu.dk/sys/windgym
+    commit: b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70
+    purl: pkg:pypi/windgym
+  to:
+    repo: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox
+    commit: 65d314f40f85f9d49e683748112e5ea7cc75b5ef
+    purl: pkg:pypi/wetb
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: wetb
+    file: pyproject.toml
+    scope: runtime
+    line: 28
+    url: https://gitlab.windenergy.dtu.dk/sys/windgym/-/blob/b4bb4d17a3ab15b56ebc17c5f0e74d56243f9b70/pyproject.toml#L28
+  stated: correct
+  fit: fits
+  reason: wetb in pyproject dependencies; imported in WindGym/core/derating.py:40 (HTCFile) and evaluation/hawc2_loads.py:14
+  checked_by: agent
+  confirmed_by: null
+- id: d-cfae5e078c
+  scope: runtime
+  from:
+    repo: https://github.com/tumftm/revol-e-tion
+    commit: 02c3c6fa5095277329f715eecbd8a2a53762172d
+    purl: pkg:pypi/revoletion
+  to:
+    repo: https://github.com/oemof/oemof-solph
+    commit: a4611edb8a225ee6faa360f86afc49d2986c1105
+    purl: pkg:pypi/oemof-solph
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: oemof.solph
+    file: pyproject.toml
+    scope: runtime
+    line: 22
+    url: https://github.com/tumftm/revol-e-tion/blob/02c3c6fa5095277329f715eecbd8a2a53762172d/pyproject.toml#L22
+  terms:
+  - oemof
+  stated: correct
+  fit: fits
+  reason: oemof.solph==0.6.3 in pyproject dependencies; imported in revoletion/run.py:20 and optimization/constraints.py:6
+  checked_by: agent
+  confirmed_by: null
+- id: d-bf5adf767e
+  scope: runtime
+  from:
+    repo: https://github.com/wouterpeere/GHEtool
+    commit: 2dd430248ce64ac55df3a282afc7678469330c43
+    purl: pkg:pypi/ghetool
+  to:
+    repo: https://github.com/MassimoCimmino/pygfunction
+    commit: 443d866b3ac2d24aeb7dd3ca1a262f1d39589244
+    purl: pkg:pypi/pygfunction
+    declared_in: setup.cfg
+  evidence:
+  - registry: pypi
+    name: pygfunction
+    file: requirements.txt
+    scope: runtime
+    line: 5
+    url: https://github.com/wouterpeere/GHEtool/blob/2dd430248ce64ac55df3a282afc7678469330c43/requirements.txt#L5
+  - registry: pypi
+    name: pygfunction
+    file: setup.cfg
+    scope: runtime
+    line: 24
+    url: https://github.com/wouterpeere/GHEtool/blob/2dd430248ce64ac55df3a282afc7678469330c43/setup.cfg#L24
+  stated: correct
+  fit: fits
+  reason: pygfunction in requirements.txt and setup.cfg; imported in GHEtool/Borefield.py:14
+  checked_by: agent
+  confirmed_by: null
+- id: d-44fd948872
+  scope: runtime
+  from:
+    repo: https://github.com/NatLabRockies/HOPP
+    commit: 7d1905ea2b1db17600eeb04be02d7a59e365540a
+    purl: pkg:pypi/hopp
+  to:
+    repo: https://github.com/natlabrockies/floris
+    commit: 6b27f3acadd6d1e37748e639b23091b027a8478a
+    purl: pkg:pypi/floris
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: floris
+    file: pyproject.toml
+    scope: runtime
+    line: 19
+    url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/pyproject.toml#L19
+  stated: correct
+  fit: fits
+  reason: floris==4.3 in pyproject dependencies; imported in hopp/simulation/technologies/wind/floris.py:7
+  checked_by: agent
+  confirmed_by: null
+- id: d-a992df4a2e
+  scope: runtime
+  from:
+    repo: https://github.com/mtress/mtress
+    commit: ef94fdf4ed543a5f905cd03d8f58a966753f0503
+    purl: pkg:pypi/mtress
+  to:
+    repo: https://github.com/oemof/oemof-solph
+    commit: a4611edb8a225ee6faa360f86afc49d2986c1105
+    purl: pkg:pypi/oemof-solph
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: oemof.solph
+    file: pyproject.toml
+    scope: runtime
+    line: 43
+    url: https://github.com/mtress/mtress/blob/ef94fdf4ed543a5f905cd03d8f58a966753f0503/pyproject.toml#L43
+  terms:
+  - oemof
+  stated: correct
+  fit: fits
+  reason: oemof.solph in pyproject dependencies; imported throughout src/mtress (e.g. _solph_model.py:15)
+  checked_by: agent
+  confirmed_by: null
+- id: d-b30869e92d
+  scope: runtime
+  from:
+    repo: https://github.com/sunpower/pvfactors
+    commit: 21d48655ce6acd3ab1955f98212cbdd3e3cc8351
+    purl: pkg:github/sunpower/pvfactors
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: requirements.txt
+    scope: runtime
+    line: 1
+    url: https://github.com/sunpower/pvfactors/blob/21d48655ce6acd3ab1955f98212cbdd3e3cc8351/requirements.txt#L1
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib in requirements.txt; imported in pvfactors/geometry/pvrow.py:10 and irradiance/models.py:3
+  checked_by: agent
+  confirmed_by: null
+- id: d-74dd04ad99
+  scope: runtime
+  from:
+    repo: https://github.com/oemof/oemof
+    commit: d2d7502862c8eec6963de97d9710bc27e4a41a5c
+    purl: pkg:pypi/oemof
+  to:
+    repo: https://github.com/wind-python/windpowerlib
+    commit: 191d8ca894d6d830997630fa3599f048d6e8c7b4
+    purl: pkg:pypi/windpowerlib
+    declared_in: setup.py
+  evidence:
+  - registry: pypi
+    name: windpowerlib
+    file: setup.py
+    scope: runtime
+    line: 89
+    url: https://github.com/oemof/oemof/blob/d2d7502862c8eec6963de97d9710bc27e4a41a5c/setup.py#L89
+  stated: correct
+  fit: 'no'
+  reason: windpowerlib is in install_requires of the oemof meta-package, whose code is only a CLI stub (src/oemof/cli.py); nothing imports windpowerlib. It installs the library for users rather than using it
+  checked_by: agent
+  confirmed_by: null
+- id: d-f7f6a7e519
+  scope: runtime
+  from:
+    repo: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2
+    commit: fdc275bf351e991432010f716e0ba77e0314398b
+    purl: pkg:pypi/topfarm
+  to:
+    repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
+    commit: e9ade9059c419ccbd55250748910f74cb7063b7e
+    purl: pkg:pypi/py-wake
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: py-wake
+    file: pyproject.toml
+    scope: runtime
+    line: 10
+    url: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2/-/blob/fdc275bf351e991432010f716e0ba77e0314398b/pyproject.toml#L10
+  stated: correct
+  fit: fits
+  reason: py-wake in pyproject dependencies; imported in topfarm/wind_farm_cluster.py:13-15
+  checked_by: agent
+  confirmed_by: null
+- id: d-f56263c074
+  scope: runtime
+  from:
+    repo: https://github.com/NatLabRockies/HOPP
+    commit: 7d1905ea2b1db17600eeb04be02d7a59e365540a
+    purl: pkg:pypi/hopp
+  to:
+    repo: https://github.com/pingswept/pysolar
+    commit: 5ab944f5b3992306c2c90c18d28aff58d6ded9aa
+    purl: pkg:pypi/pysolar
+    declared_in: setup.py
+  evidence:
+  - registry: pypi
+    name: pysolar
+    file: pyproject.toml
+    scope: runtime
+    line: 33
+    url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/pyproject.toml#L33
+  stated: correct
+  fit: fits
+  reason: pysolar in pyproject dependencies; imported in hopp/simulation/technologies/layout/shadow_flicker.py:11 and clustering.py:6
+  checked_by: agent
+  confirmed_by: null
+- id: d-717206dca0
+  scope: runtime
+  from:
+    repo: https://gitlab.com/elenia1/elenia-energy-library
+    commit: 785ce905e892a099606ff77bb1053ad6dcad195a
+    purl: pkg:pypi/eelib
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: requirements.txt
+    scope: runtime
+    line: 21
+    url: https://gitlab.com/elenia1/elenia-energy-library/-/blob/785ce905e892a099606ff77bb1053ad6dcad195a/requirements.txt#L21
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib==0.10.2 in requirements.txt; imported in eelib/core/devices/pv/pv_lib_model.py:26-28
+  checked_by: agent
+  confirmed_by: null
+- id: d-855a436dbf
+  scope: runtime
+  from:
+    repo: https://github.com/sesmg/sesmg
+    commit: 8f1344d5112452661fab48cf7443d2c71c092747
+    purl: pkg:pypi/sesmg
+  to:
+    repo: https://github.com/oemof/oemof-thermal
+    commit: e0c3c6dc68daca7df7f893c52bb0de2585b60cf4
+    purl: pkg:pypi/oemof-thermal
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: oemof.thermal
+    file: requirements.txt
+    scope: runtime
+    line: 19
+    url: https://github.com/sesmg/sesmg/blob/8f1344d5112452661fab48cf7443d2c71c092747/requirements.txt#L19
+  terms:
+  - oemof
+  stated: correct
+  fit: fits
+  reason: oemof.thermal pinned to an oemof-thermal release archive in requirements.txt; imported in program_files/preprocessing/components/Storage.py:194
+  checked_by: agent
+  confirmed_by: null
+- id: d-b530df1ab5
+  scope: runtime
+  from:
+    repo: https://github.com/PyPSA/powerplantmatching
+    commit: 2889ad9d1754a7ee4368b9282d7af835bf572ca2
+    purl: pkg:pypi/powerplantmatching
+  to:
+    repo: https://github.com/EnergieID/entsoe-py
+    commit: 0cae4006c5fc81952c4717323417a3dbe94a8222
+    purl: pkg:pypi/entsoe-py
+    declared_in: setup.py
+  evidence:
+  - registry: pypi
+    name: entsoe-py
+    file: pyproject.toml
+    scope: runtime
+    line: 48
+    url: https://github.com/PyPSA/powerplantmatching/blob/2889ad9d1754a7ee4368b9282d7af835bf572ca2/pyproject.toml#L48
+  terms:
+  - entsoe
+  stated: correct
+  fit: fits
+  reason: entsoe-py in pyproject dependencies; imported in powerplantmatching/data.py:15
+  checked_by: agent
+  confirmed_by: null
+- id: d-744c5ee9b0
+  scope: runtime
+  from:
+    repo: https://github.com/greco-project/pvcompare
+    commit: 5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e
+    purl: pkg:pypi/pvcompare
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: setup.py
+    scope: runtime
+    line: 35
+    url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/setup.py#L35
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib in setup.py install_requires; imported in pvcompare/pv_feedin.py:14 and era5.py:5
+  checked_by: agent
+  confirmed_by: null
+- id: d-8549bda73a
+  scope: optional
+  from:
+    repo: https://github.com/PyPSA/PyPSA
+    commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+    purl: pkg:pypi/pypsa
+  to:
+    repo: https://github.com/fzj-iek3-vsa/tsam
+    commit: 67e7568458065db6e909b43bbad56ce1780dd551
+    purl: pkg:pypi/tsam
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: tsam
+    file: pyproject.toml
+    scope: optional
+    extra: tsam
+    line: 66
+    url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pyproject.toml#L66
+  - registry: pypi
+    name: tsam
+    file: pyproject.toml
+    scope: dev
+    extra: docs
+    line: 66
+    url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pyproject.toml#L66
+  stated: correct
+  fit: fits
+  reason: tsam in the tsam extra; imported lazily in main code, pypsa/clustering/temporal.py:657
+  checked_by: agent
+  confirmed_by: null
+- id: d-3b553c9b04
+  scope: optional
+  from:
+    repo: https://github.com/pybop-team/pybop
+    commit: 87f1bd566587249ce02fb3d6c84115c33400c276
+    purl: pkg:pypi/pybop
+  to:
+    repo: https://github.com/imperialcollegelondon/pyprobe
+    commit: d0ad5a9b722c3b599d30a7b61cd88f74c5207630
+    purl: pkg:pypi/pyprobe-data
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: PyProBE-Data
+    file: pyproject.toml
+    scope: optional
+    extra: pyprobe
+    line: 54
+    url: https://github.com/pybop-team/pybop/blob/87f1bd566587249ce02fb3d6c84115c33400c276/pyproject.toml#L54
+  stated: correct
+  fit: fits
+  reason: PyProBE-Data in the pyprobe extra; imported in pybop/pybamm/synthetic_utils.py:391 and applications/utils.py:36
+  checked_by: agent
+  confirmed_by: null
+- id: d-a568494ebf
+  scope: optional
+  from:
+    repo: https://github.com/NatLabRockies/reVX
+    commit: efb19774f51a0ae4bd36bde3e5c10256824f6aa2
+    purl: pkg:pypi/nlr-revx
+  to:
+    repo: https://github.com/NatLabRockies/HOPP
+    commit: 7d1905ea2b1db17600eeb04be02d7a59e365540a
+    purl: pkg:pypi/hopp
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: HOPP
+    file: pyproject.toml
+    scope: optional
+    extra: flicker
+    line: 77
+    url: https://github.com/NatLabRockies/reVX/blob/efb19774f51a0ae4bd36bde3e5c10256824f6aa2/pyproject.toml#L77
+  stated: correct
+  fit: fits
+  reason: HOPP in the flicker extra; imported in reVX/exclusions/turbine_flicker/turbine_flicker.py:771
+  checked_by: agent
+  confirmed_by: null
+- id: d-545c536cab
+  scope: optional
+  from:
+    repo: https://github.com/pvcaptest/pvcaptest
+    commit: 1057e83129d080d4f3b9229386f6163c9f024b65
+    purl: pkg:pypi/captest
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: optional
+    extra: optional
+    line: 45
+    url: https://github.com/pvcaptest/pvcaptest/blob/1057e83129d080d4f3b9229386f6163c9f024b65/pyproject.toml#L45
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib in the optional extra; imported in src/captest/calcparams.py:17 and clearsky.py:15
+  checked_by: agent
+  confirmed_by: null
+- id: d-2d129fd36a
+  scope: optional
+  from:
+    repo: https://github.com/assume-framework/assume
+    commit: 12aff48c161ba1be11f4ddf63b2762f1365ea4a8
+    purl: pkg:pypi/assume-framework
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: optional
+    extra: oeds
+    line: 62
+    url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L62
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: dev
+    extra: test
+    line: 62
+    url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L62
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib in the oeds extra (and test); imported in assume/scenario/oeds/infrastructure.py:12-14
+  checked_by: agent
+  confirmed_by: null
+- id: d-96a2afce3c
+  scope: optional
+  from:
+    repo: https://github.com/chrisyeh96/sustaingym
+    commit: eac2a4d5ce4ccf44b13c290edac72532c68e30f5
+    purl: pkg:pypi/sustaingym
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: optional
+    extra: all
+    line: 34
+    url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/pyproject.toml#L34
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: optional
+    extra: building
+    line: 34
+    url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/pyproject.toml#L34
+  terms:
+  - pvlib
+  stated: correct
+  fit: fits
+  reason: pvlib in the all/building extras; imported in sustaingym/envs/building/utils.py:36
+  checked_by: agent
+  confirmed_by: null
+- id: d-2ae35c16ba
+  scope: optional
+  from:
+    repo: https://github.com/flixopt/flixopt
+    commit: 5e8d1810a7714131833e283fefbfc243e6e037d8
+    purl: pkg:pypi/flixopt
+  to:
+    repo: https://github.com/fzj-iek3-vsa/tsam
+    commit: 67e7568458065db6e909b43bbad56ce1780dd551
+    purl: pkg:pypi/tsam
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: tsam
+    file: pyproject.toml
+    scope: optional
+    extra: full
+    line: 74
+    url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/pyproject.toml#L74
+  - registry: pypi
+    name: tsam
+    file: pyproject.toml
+    scope: dev
+    extra: dev
+    line: 74
+    url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/pyproject.toml#L74
+  stated: correct
+  fit: fits
+  reason: tsam in the full extra; imported in flixopt/transform_accessor.py:23 and clustering/__init__.py:9
+  checked_by: agent
+  confirmed_by: null
+- id: d-15620cafa3
+  scope: optional
+  from:
+    repo: https://github.com/reegis/deflex
+    commit: a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd
+    purl: pkg:pypi/deflex
+  to:
+    repo: https://github.com/oemof/oemof
+    commit: d2d7502862c8eec6963de97d9710bc27e4a41a5c
+    purl: pkg:pypi/oemof
+    declared_in: setup.py
+  evidence:
+  - registry: pypi
+    name: oemof
+    file: setup.py
+    scope: optional
+    extra: dummy
+    line: 100
+    url: https://github.com/reegis/deflex/blob/a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd/setup.py#L100
+  terms:
+  - oemof
+  stated: correct
+  fit: 'no'
+  reason: '"oemof" is listed only in an extra called dummy; it resolves to the oemof meta-package (no library code of its own). deflex''s imports (from oemof import solph, oemof.network) come from oemof.solph and oemof.network, which it declares separately'
+  checked_by: agent
+  confirmed_by: null
+- id: d-5b9a279aa0
+  scope: optional
+  from:
+    repo: https://github.com/assume-framework/assume
+    commit: 12aff48c161ba1be11f4ddf63b2762f1365ea4a8
+    purl: pkg:pypi/assume-framework
+  to:
+    repo: https://github.com/PyPSA/PyPSA
+    commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+    purl: pkg:pypi/pypsa
+    declared_in: pyproject.toml
+  evidence:
+  - registry: conda
+    name: pypsa
+    file: environment_docs.yaml
+    scope: dev
+    cross_registry: conda→pypi
+    line: 18
+    url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/environment_docs.yaml#L18
+  - registry: pypi
+    name: pypsa
+    file: pyproject.toml
+    scope: optional
+    extra: network
+    line: 56
+    url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L56
+  terms:
+  - pypsa
+  stated: correct
+  fit: fits
+  reason: pypsa in the network extra (and the docs conda env); imported in assume/common/grid_utils.py:10 and scenario/loader_pypsa.py:8
+  checked_by: agent
+  confirmed_by: null
+- id: d-dde6007899
+  scope: optional
+  from:
+    repo: https://github.com/CURENT/andes
+    commit: eda5163c9ee8d19945a1dd5d1771fec5da608c27
+    purl: pkg:pypi/andes
+  to:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pandapower
+    file: pyproject.toml
+    scope: optional
+    extra: interop
+    line: 76
+    url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/pyproject.toml#L76
+  terms:
+  - pandapower
+  stated: correct
+  fit: fits
+  reason: pandapower in the interop extra; lazily imported in andes/shared.py:102 and used by andes/interop/pandapower.py
+  checked_by: agent
+  confirmed_by: null
+- id: d-fb8c72c508
+  scope: dev
+  from:
+    repo: https://github.com/oemof/oemof-solph
+    commit: a4611edb8a225ee6faa360f86afc49d2986c1105
+    purl: pkg:pypi/oemof-solph
+  to:
+    repo: https://github.com/fzj-iek3-vsa/tsam
+    commit: 67e7568458065db6e909b43bbad56ce1780dd551
+    purl: pkg:pypi/tsam
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: tsam
+    file: pyproject.toml
+    scope: dev
+    extra: dev
+    line: 102
+    url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/pyproject.toml#L102
+  stated: correct
+  fit: partly
+  reason: tsam in the dev dependency group; imported only in examples and tutorials (e.g. tutorials/advanced/time_index/timeindex_2_typical_periods.py:9), not in src
+  checked_by: agent
+  confirmed_by: null
+- id: d-314630cd57
+  scope: dev
+  from:
+    repo: https://gitlab.com/mosaik/mosaik
+    commit: e15a7bdd881ea16574316c390e51aa30cb1f8694
+    purl: pkg:pypi/mosaik
+  to:
+    repo: https://github.com/e2nIEE/simbench
+    commit: 876e7a7be470258cefa524a36eeb08293008b5dc
+    purl: pkg:pypi/simbench
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: simbench
+    file: pyproject.toml
+    scope: dev
+    line: 55
+    url: https://gitlab.com/mosaik/mosaik/-/blob/e15a7bdd881ea16574316c390e51aa30cb1f8694/pyproject.toml#L55
+  stated: correct
+  fit: 'no'
+  reason: simbench in the tutorial dependency group; no import in the scanned sources (tutorial notebooks, if any, are not in the clone)
+  checked_by: agent
+  confirmed_by: null
+- id: d-7115c5da6c
+  scope: dev
+  from:
+    repo: https://gitlab.com/mosaik/mosaik
+    commit: e15a7bdd881ea16574316c390e51aa30cb1f8694
+    purl: pkg:pypi/mosaik
+  to:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pandapower
+    file: pyproject.toml
+    scope: dev
+    line: 53
+    url: https://gitlab.com/mosaik/mosaik/-/blob/e15a7bdd881ea16574316c390e51aa30cb1f8694/pyproject.toml#L53
+  terms:
+  - pandapower
+  stated: correct
+  fit: partly
+  reason: pandapower in the tutorial dependency group; not imported directly, but the tutorial scenarios (docs/tutorials/code/scenario_1.py:13) run the mosaik_components.pandapower simulator
+  checked_by: agent
+  confirmed_by: null
+- id: d-926d1a8640
+  scope: dev
+  from:
+    repo: https://github.com/pvlib/twoaxistracking
+    commit: 64592bceca0b6cbae79a69b7334133aae2b6ba00
+    purl: pkg:pypi/twoaxistracking
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: dev
+    extra: doc
+    line: 54
+    url: https://github.com/pvlib/twoaxistracking/blob/64592bceca0b6cbae79a69b7334133aae2b6ba00/pyproject.toml#L54
+  terms:
+  - pvlib
+  stated: correct
+  fit: 'no'
+  reason: pvlib in the doc extra; only an intersphinx entry in docs/source/conf.py:76, no import in the scanned sources
+  checked_by: agent
+  confirmed_by: null
+reserve:
+- id: d-427f1159d4
+  scope: runtime
+  from:
+    repo: https://github.com/renewables-ninja/gsee
+    commit: b2988a12fa5c85195e4fe723dc3eaadf77eee75e
+    purl: pkg:pypi/gsee
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: requirements.txt
+    scope: runtime
+    line: 3
+    url: https://github.com/renewables-ninja/gsee/blob/b2988a12fa5c85195e4fe723dc3eaadf77eee75e/requirements.txt#L3
+  terms:
+  - pvlib
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-d0da9719ef
+  scope: runtime
+  from:
+    repo: https://github.com/sandialabs/pvOps
+    commit: 28f304133bc6c83034ddc00a8a28a4fab2af799e
+    purl: pkg:github/sandialabs/pvops
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: requirements.txt
+    scope: runtime
+    line: 13
+    url: https://github.com/sandialabs/pvOps/blob/28f304133bc6c83034ddc00a8a28a4fab2af799e/requirements.txt#L13
+  - registry: pypi
+    name: pvlib
+    file: setup.py
+    scope: runtime
+    line: 49
+    url: https://github.com/sandialabs/pvOps/blob/28f304133bc6c83034ddc00a8a28a4fab2af799e/setup.py#L49
+  terms:
+  - pvlib
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-7365d3ba82
+  scope: runtime
+  from:
+    repo: https://github.com/natlabrockies/bifacial_radiance
+    commit: aac0f884484c64d7454471b63d33c9b2d2ce5bbb
+    purl: pkg:pypi/bifacial-radiance
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: runtime
+    line: 32
+    url: https://github.com/natlabrockies/bifacial_radiance/blob/aac0f884484c64d7454471b63d33c9b2d2ce5bbb/pyproject.toml#L32
+  - registry: pypi
+    name: pvlib
+    file: requirements.txt
+    scope: runtime
+    line: 14
+    url: https://github.com/natlabrockies/bifacial_radiance/blob/aac0f884484c64d7454471b63d33c9b2d2ce5bbb/requirements.txt#L14
+  terms:
+  - pvlib
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-fa89c90702
+  scope: runtime
+  from:
+    repo: https://github.com/nreca-bts/omf
+    commit: ddafed0f1fac044d888954d20965bbe0ed24a5d0
+    purl: pkg:pypi/omf
+  to:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pandapower
+    file: pyproject.toml
+    scope: runtime
+    line: 48
+    url: https://github.com/nreca-bts/omf/blob/ddafed0f1fac044d888954d20965bbe0ed24a5d0/pyproject.toml#L48
+  terms:
+  - pandapower
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-49f4091caf
+  scope: runtime
+  from:
+    repo: https://github.com/natlabrockies/h2integrate
+    commit: c18b053889ce6e24433a489a6370b1ed0b85848b
+    purl: pkg:pypi/h2integrate
+  to:
+    repo: https://github.com/natlabrockies/floris
+    commit: 6b27f3acadd6d1e37748e639b23091b027a8478a
+    purl: pkg:pypi/floris
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: floris
+    file: pyproject.toml
+    scope: runtime
+    line: 60
+    url: https://github.com/natlabrockies/h2integrate/blob/c18b053889ce6e24433a489a6370b1ed0b85848b/pyproject.toml#L60
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-63dddb1af0
+  scope: runtime
+  from:
+    repo: https://github.com/oemof/oemof-thermal
+    commit: e0c3c6dc68daca7df7f893c52bb0de2585b60cf4
+    purl: pkg:pypi/oemof-thermal
+  to:
+    repo: https://github.com/oemof/oemof-solph
+    commit: a4611edb8a225ee6faa360f86afc49d2986c1105
+    purl: pkg:pypi/oemof-solph
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: oemof.solph
+    file: pyproject.toml
+    scope: runtime
+    line: 42
+    url: https://github.com/oemof/oemof-thermal/blob/e0c3c6dc68daca7df7f893c52bb0de2585b60cf4/pyproject.toml#L42
+  terms:
+  - oemof
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-46d8d315da
+  scope: runtime
+  from:
+    repo: https://github.com/rte-antares-rpackage/antaresviz
+    commit: 6ac91d654df6ca2f9558101e9c7f7aff543150f3
+    purl: pkg:cran/antaresViz
+  to:
+    repo: https://github.com/rte-antares-rpackage/antaresread
+    commit: 65d72556911dd41d7dd62262f3cb14c045082736
+    purl: pkg:cran/antaresRead
+    declared_in: DESCRIPTION
+  evidence:
+  - registry: cran
+    name: antaresRead
+    file: DESCRIPTION
+    scope: runtime
+    line: 25
+    url: https://github.com/rte-antares-rpackage/antaresviz/blob/6ac91d654df6ca2f9558101e9c7f7aff543150f3/DESCRIPTION#L25
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-1cb703e1dd
+  scope: runtime
+  from:
+    repo: https://github.com/Breakthrough-Energy/PowerSimData
+    commit: 42c8a804d7d093eed2754e0a754127e9734b2355
+    purl: pkg:pypi/powersimdata
+  to:
+    repo: https://github.com/PyPSA/PyPSA
+    commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+    purl: pkg:pypi/pypsa
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pypsa
+    file: Pipfile
+    scope: runtime
+    line: 23
+    url: https://github.com/Breakthrough-Energy/PowerSimData/blob/42c8a804d7d093eed2754e0a754127e9734b2355/Pipfile#L23
+  - registry: pypi
+    name: pypsa
+    file: requirements.txt
+    scope: runtime
+    line: 15
+    url: https://github.com/Breakthrough-Energy/PowerSimData/blob/42c8a804d7d093eed2754e0a754127e9734b2355/requirements.txt#L15
+  - registry: pypi
+    name: pypsa
+    file: setup.cfg
+    scope: runtime
+    line: 35
+    url: https://github.com/Breakthrough-Energy/PowerSimData/blob/42c8a804d7d093eed2754e0a754127e9734b2355/setup.cfg#L35
+  terms:
+  - pypsa
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-584503a8fe
+  scope: runtime
+  from:
+    repo: https://github.com/tum-ens/entise
+    commit: efc8e571ff0f0a47dba512e3fe94443f56a1f110
+    purl: pkg:pypi/entise
+  to:
+    repo: https://github.com/wind-python/windpowerlib
+    commit: 191d8ca894d6d830997630fa3599f048d6e8c7b4
+    purl: pkg:pypi/windpowerlib
+    declared_in: setup.py
+  evidence:
+  - registry: pypi
+    name: windpowerlib
+    file: pyproject.toml
+    scope: runtime
+    line: 43
+    url: https://github.com/tum-ens/entise/blob/efc8e571ff0f0a47dba512e3fe94443f56a1f110/pyproject.toml#L43
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-947145e23f
+  scope: runtime
+  from:
+    repo: https://github.com/NatLabRockies/WAVES
+    commit: cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30
+    purl: pkg:pypi/waves
+  to:
+    repo: https://github.com/nlrwindsystems/wombat
+    commit: 3249f188c0569e399b9f95676511a2178ce1fc41
+    purl: pkg:pypi/wombat
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: wombat
+    file: pyproject.toml
+    scope: runtime
+    line: 15
+    url: https://github.com/NatLabRockies/WAVES/blob/cc843037e5f1d2a2513ecfbef9e6cd93a17fcc30/pyproject.toml#L15
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-2705b4d0f0
+  scope: optional
+  from:
+    repo: https://github.com/Grid2op/grid2op
+    commit: a1736886d18c14f6e19520813d2b3e432179e3b9
+    purl: pkg:pypi/grid2op
+  to:
+    repo: https://github.com/PyPSA/PyPSA
+    commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+    purl: pkg:pypi/pypsa
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pypsa
+    file: pyproject.toml
+    scope: optional
+    extra: chronix2grid
+    line: 118
+    url: https://github.com/Grid2op/grid2op/blob/a1736886d18c14f6e19520813d2b3e432179e3b9/pyproject.toml#L118
+  terms:
+  - pypsa
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-d0c08ae61c
+  scope: optional
+  from:
+    repo: https://github.com/assume-framework/assume
+    commit: 12aff48c161ba1be11f4ddf63b2762f1365ea4a8
+    purl: pkg:pypi/assume-framework
+  to:
+    repo: https://github.com/wind-python/windpowerlib
+    commit: 191d8ca894d6d830997630fa3599f048d6e8c7b4
+    purl: pkg:pypi/windpowerlib
+    declared_in: setup.py
+  evidence:
+  - registry: pypi
+    name: windpowerlib
+    file: pyproject.toml
+    scope: optional
+    extra: oeds
+    line: 63
+    url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L63
+  - registry: pypi
+    name: windpowerlib
+    file: pyproject.toml
+    scope: dev
+    extra: test
+    line: 63
+    url: https://github.com/assume-framework/assume/blob/12aff48c161ba1be11f4ddf63b2762f1365ea4a8/pyproject.toml#L63
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-18c14f7a0c
+  scope: optional
+  from:
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+    purl: pkg:pypi/powerio
+  to:
+    repo: https://github.com/PyPSA/PyPSA
+    commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+    purl: pkg:pypi/pypsa
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pypsa
+    file: pyproject.toml
+    scope: optional
+    extra: bench
+    line: 48
+    url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/pyproject.toml#L48
+  terms:
+  - pypsa
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-9f892b5278
+  scope: optional
+  from:
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+    purl: pkg:pypi/powerio
+  to:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pandapower
+    file: pyproject.toml
+    scope: optional
+    extra: bench
+    line: 45
+    url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/pyproject.toml#L45
+  terms:
+  - pandapower
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-805127b3bd
+  scope: optional
+  from:
+    repo: https://github.com/CURENT/andes
+    commit: eda5163c9ee8d19945a1dd5d1771fec5da608c27
+    purl: pkg:pypi/andes
+  to:
+    repo: https://github.com/powsybl/pypowsybl
+    commit: dcafc496da4da621e8c36a139e473c02321d6887
+    purl: pkg:pypi/pypowsybl
+    declared_in: setup.cfg
+  evidence:
+  - registry: pypi
+    name: pypowsybl
+    file: pyproject.toml
+    scope: optional
+    extra: interop
+    line: 78
+    url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/pyproject.toml#L78
+  terms:
+  - cim
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-8a8d320445
+  scope: optional
+  from:
+    repo: https://github.com/powsybl/pypowsybl
+    commit: dcafc496da4da621e8c36a139e473c02321d6887
+    purl: pkg:pypi/pypowsybl
+  to:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pandapower
+    file: setup.cfg
+    scope: optional
+    extra: pandapower
+    line: 37
+    url: https://github.com/powsybl/pypowsybl/blob/dcafc496da4da621e8c36a139e473c02321d6887/setup.cfg#L37
+  terms:
+  - pandapower
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-c3ce319d00
+  scope: optional
+  from:
+    repo: https://github.com/eigenergy/powerio
+    commit: d5f937631a4f7c60460c610a02eb949e35812252
+    purl: pkg:pypi/powerio
+  to:
+    repo: https://github.com/grid-parity-exchange/Egret
+    commit: 28c324f9bf4fb3913b0a60dba3dd732b46084c3b
+    purl: pkg:pypi/gridx-egret
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: gridx-egret
+    file: pyproject.toml
+    scope: optional
+    extra: bench
+    line: 47
+    url: https://github.com/eigenergy/powerio/blob/d5f937631a4f7c60460c610a02eb949e35812252/pyproject.toml#L47
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-2560ea8166
+  scope: optional
+  from:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+  to:
+    repo: https://github.com/powsybl/pypowsybl
+    commit: dcafc496da4da621e8c36a139e473c02321d6887
+    purl: pkg:pypi/pypowsybl
+    declared_in: setup.cfg
+  evidence:
+  - registry: pypi
+    name: pypowsybl
+    file: pyproject.toml
+    scope: optional
+    extra: converter
+    line: 85
+    url: https://github.com/e2niee/pandapower/blob/d5c3f376aba105646da46d12d12ceb58dab99eb5/pyproject.toml#L85
+  terms:
+  - cim
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-a83dd25127
+  scope: dev
+  from:
+    repo: https://github.com/oemof/oemof-solph
+    commit: a4611edb8a225ee6faa360f86afc49d2986c1105
+    purl: pkg:pypi/oemof-solph
+  to:
+    repo: https://github.com/oemof/oemof-demand
+    commit: 25930c5fd6ef5b1058fae923ed48cb833f3cbce2
+    purl: pkg:pypi/oemof-demand
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: oemof.demand
+    file: pyproject.toml
+    scope: dev
+    extra: dev
+    line: 94
+    url: https://github.com/oemof/oemof-solph/blob/a4611edb8a225ee6faa360f86afc49d2986c1105/pyproject.toml#L94
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-29de1d2160
+  scope: dev
+  from:
+    repo: https://github.com/flixopt/flixopt
+    commit: 5e8d1810a7714131833e283fefbfc243e6e037d8
+    purl: pkg:pypi/flixopt
+  to:
+    repo: https://github.com/pvlib/pvlib-python
+    commit: 88fb562455a43da38329dfc3fe6d5039659a5225
+    purl: pkg:pypi/pvlib
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pvlib
+    file: pyproject.toml
+    scope: dev
+    extra: docs
+    line: 129
+    url: https://github.com/flixopt/flixopt/blob/5e8d1810a7714131833e283fefbfc243e6e037d8/pyproject.toml#L129
+  terms:
+  - pvlib
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-64ff27b989
+  scope: dev
+  from:
+    repo: https://github.com/PyPSA/PyPSA
+    commit: 6c45594596cbc5612511ee9202a9e269e5001d88
+    purl: pkg:pypi/pypsa
+  to:
+    repo: https://github.com/e2niee/pandapower
+    commit: d5c3f376aba105646da46d12d12ceb58dab99eb5
+    purl: pkg:pypi/pandapower
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: pandapower
+    file: pyproject.toml
+    scope: dev
+    extra: dev
+    line: 79
+    url: https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pyproject.toml#L79
+  terms:
+  - pandapower
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: d-c28b9b6326
+  scope: dev
+  from:
+    repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
+    commit: e9ade9059c419ccbd55250748910f74cb7063b7e
+    purl: pkg:pypi/py-wake
+  to:
+    repo: https://gitlab.windenergy.dtu.dk/TOPFARM/TopFarm2
+    commit: fdc275bf351e991432010f716e0ba77e0314398b
+    purl: pkg:pypi/topfarm
+    declared_in: pyproject.toml
+  evidence:
+  - registry: pypi
+    name: topfarm
+    file: pyproject.toml
+    scope: dev
+    extra: docs
+    line: 71
+    url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/pyproject.toml#L71
+  stated: null
+  fit: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+skipped: []

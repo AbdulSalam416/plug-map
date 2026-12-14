@@ -70,6 +70,15 @@ def cmd_changes(a):
     from . import changes
     changes.run(a.before, a.after, from_git=a.from_git, write_file=a.write, as_json=a.json,
                 limit=a.limit, max_chars=a.max_chars)
+def cmd_accuracy(a):
+    from . import accuracy
+    out = accuracy.build()
+    print(f"{out['checked']} verdicts ({out['confirmed_by_person']} confirmed by a person) -> data/accuracy.json")
+    for name, s in out["strata"].items():
+        if s["n_checked"]:
+            lo, hi = s["wilson95"]
+            fit = f"  fits {s['fit_rate']['rate']:.0%}" if "fit_rate" in s and s["fit_rate"]["n"] else ""
+            print(f"  {name:22s} {s['n_correct']:3d}/{s['n_checked']:<3d} {s['precision']:.0%} [{lo:.0%}, {hi:.0%}]{fit}")
 
 
 def cmd_validate(a):
@@ -168,6 +177,8 @@ def main(argv=None):
     s.add_argument("--limit", type=int, default=30, help="items per Markdown section (default 30)")
     s.add_argument("--max-chars", type=int, default=12000, help="cap on the Markdown length (default 12000)")
     s.set_defaults(func=cmd_changes)
+    s = sub.add_parser("accuracy", help="compute data/accuracy.json from the verdict files in tests/accuracy/")
+    s.set_defaults(func=cmd_accuracy)
     s = sub.add_parser("validate", help="check the vocabulary, data/ against schema/, and datapackage.json")
     s.set_defaults(func=cmd_validate)
     s = sub.add_parser("datapackage", help="rewrite datapackage.json from the files in data/")

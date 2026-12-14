@@ -32,6 +32,7 @@ DATA_FILES = [
     ("snapshots.json", "snapshots.schema.json"),
     ("catalog_counts.json", "catalog_counts.schema.json"),
     ("changes/*.json", "changes.schema.json"),
+    ("accuracy.json", "accuracy.schema.json"),
 ]
 
 ANNOTATIONS = {"$schema", "$id", "$comment", "title", "description", "examples", "$defs"}

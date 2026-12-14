@@ -37,6 +37,16 @@
   ],
   "resources": [
     {
+      "name": "accuracy",
+      "title": "Accuracy figures",
+      "description": "Precision of claims and links per stratum on a fixed random sample, and how many verdicts a person has confirmed. Method: docs/accuracy.md.",
+      "path": "data/accuracy.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/accuracy.schema.json"
+    },
+    {
       "name": "catalog-counts",
       "title": "Catalog counts",
       "description": "Number of catalog projects per category at the last catalog fetch.",

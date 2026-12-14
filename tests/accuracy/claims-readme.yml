@@ -1,0 +1,872 @@
+stratum: claims-readme
+kind: claim
+label: README claims
+seed: 20261214
+drawn: '2026-12-14'
+snapshot:
+  data:
+    energy-storage: '2026-10-11'
+    energy-systems: '2026-10-11'
+    renewable-energy: '2026-10-11'
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+  sha256:
+    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
+    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
+    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
+    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
+    data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
+    data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
+    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
+    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
+    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
+    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
+    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
+    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
+    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
+    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+population: 614
+size: 50
+items:
+- id: c-350c9e748b
+  repo: https://github.com/gridfm/gridfm-graphkit
+  commit: 8a8defbc9ab41caa65b07c75e8e1ee23636877cd
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: Interface to train, fine-tune, evaluate, and run inference on GridFM models using YAML configs and MLflow tracking.
+  url: https://github.com/gridfm/gridfm-graphkit/blob/8a8defbc9ab41caa65b07c75e8e1ee23636877cd/README.md
+  verdict: correct
+  reason: '"using YAML configs": the tool is driven by YAML configuration files'
+  checked_by: agent
+  confirmed_by: null
+- id: c-602bb2b795
+  repo: https://github.com/waiwera/waiwera
+  commit: 353515373660aac50744b6bfca484c0d911fcac7
+  method: readme
+  term: hdf5
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- standard file formats for input ([JSON](http://www.json.org)) and output ([HDF5](https://portal.hdfgroup.org/display/HDF5/HDF5), [YAML](http://www.yaml.org/about.html))'
+  url: https://github.com/waiwera/waiwera/blob/353515373660aac50744b6bfca484c0d911fcac7/README.md
+  verdict: correct
+  reason: states HDF5 (and YAML) as output file formats
+  checked_by: agent
+  confirmed_by: null
+- id: c-585bbe7aea
+  repo: https://github.com/sanpen/veragrid
+  commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- Import many formats (PSSe .raw/rawx, epc, dgs, matpower, pypsa, json, cim, cgmes).'
+  url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/README.md
+  verdict: correct
+  reason: lists json among the formats it imports
+  checked_by: agent
+  confirmed_by: null
+- id: c-078c38595b
+  repo: https://github.com/eapd-drb/muiogo
+  commit: db7c3f55ba5d3edf08e6e029ab6515ce6aeef5e5
+  method: readme
+  term: osemosys
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- CLEWS, built on OSeMOSYS, analyzes interactions and trade-offs across land, energy, and water systems under climate scenarios.'
+  url: https://github.com/eapd-drb/muiogo/blob/db7c3f55ba5d3edf08e6e029ab6515ce6aeef5e5/README.md
+  verdict: correct
+  reason: the line describes CLEWS; line 20 says MUIOGO brings OG-Core into MUIO, the GUI for OSeMOSYS, so the tool does work with OSeMOSYS
+  checked_by: agent
+  confirmed_by: null
+- id: c-3ed7c6dbe7
+  repo: https://github.com/FZJ-IEK3-VSA/RESKit
+  commit: 31e2c18694098bcdfa18e0814c7ae09654bdc07b
+  method: readme
+  term: zarr
+  role: uses
+  file: README.md
+  line: null
+  evidence: You can use ERA5 Data from Zarr or netcdf4
+  url: https://github.com/FZJ-IEK3-VSA/RESKit/blob/31e2c18694098bcdfa18e0814c7ae09654bdc07b/README.md
+  verdict: correct
+  reason: '"You can use ERA5 Data from Zarr or netcdf4"'
+  checked_by: agent
+  confirmed_by: null
+- id: c-e0d2be43dc
+  repo: https://github.com/bioenergy-research-centers/bioenergy.org
+  commit: adc10fdb28668b99f73dd6ffe662c6615a94c59c
+  method: readme
+  term: sql
+  role: uses
+  file: README.md
+  line: null
+  evidence: '### Running a postgres container'
+  url: https://github.com/bioenergy-research-centers/bioenergy.org/blob/adc10fdb28668b99f73dd6ffe662c6615a94c59c/README.md
+  verdict: correct
+  reason: setup section runs a Postgres container as the site's database
+  checked_by: agent
+  confirmed_by: null
+- id: c-abe43ac3a5
+  repo: https://github.com/rewiringamerica/api.rewiringamerica.org
+  commit: 361023256b1bfee80988797d70e4c5555c7e432c
+  method: readme
+  term: sql
+  role: uses
+  file: README.md
+  line: null
+  evidence: 6. Run `yarn build` to build the SQLite database of geographic and income data.
+  url: https://github.com/rewiringamerica/api.rewiringamerica.org/blob/361023256b1bfee80988797d70e4c5555c7e432c/README.md
+  verdict: correct
+  reason: the build step creates a SQLite database of geographic and income data
+  checked_by: agent
+  confirmed_by: null
+- id: c-27c8d909e7
+  repo: https://github.com/OpenEnergyPlatform/oeplatform
+  commit: 33feeed1ec81459e93e502e784f94036c7520843
+  method: readme
+  term: yaml
+  role: uses
+  file: README.rst
+  line: null
+  evidence: ':target: https://github.com/OpenEnergyPlatform/oeplatform/actions/workflows/automated-testing.yaml'
+  url: https://github.com/OpenEnergyPlatform/oeplatform/blob/33feeed1ec81459e93e502e784f94036c7520843/README.rst
+  verdict: not_io
+  reason: match is a CI badge link to automated-testing.yaml, not YAML data the tool uses
+  checked_by: agent
+  confirmed_by: null
+- id: c-02c6379d25
+  repo: https://github.com/wri/global-power-plant-database
+  commit: 7a91cfbb2a4e272597acbc00506d61fc1ec73b3d
+  method: readme
+  term: csv
+  role: uses
+  file: README.md
+  line: null
+  evidence: The latest database release (v1.3.0) is available in CSV format [here](http://datasets.wri.org/dataset/globalpowerplantdatabase) under a [Creative Commons-Attribution 4.0 (CC BY 4.0) license](https://creativecommons.org/
+  url: https://github.com/wri/global-power-plant-database/blob/7a91cfbb2a4e272597acbc00506d61fc1ec73b3d/README.md
+  verdict: correct
+  reason: the database release is published in CSV format
+  checked_by: agent
+  confirmed_by: null
+- id: c-6cd885a473
+  repo: https://github.com/tumftm/revol-e-tion
+  commit: 02c3c6fa5095277329f715eecbd8a2a53762172d
+  method: readme
+  term: era5
+  role: uses
+  file: README.md
+  line: null
+  evidence: '| `database` | Radiation database | str or None |  | Name of the radiation database for ''PVGIS-API''. Dependent on location and chosen simulation timeframe. ''PVGIS-SARAH'' for Europe, Africa and Asia or ''PVGIS-NSRDB'' for t'
+  url: https://github.com/tumftm/revol-e-tion/blob/02c3c6fa5095277329f715eecbd8a2a53762172d/README.md
+  verdict: correct
+  reason: full README line lists 'PVGIS-ERA5' as a radiation database option for the PVGIS API, so ERA5 data can be used (via PVGIS)
+  checked_by: agent
+  confirmed_by: null
+- id: c-00f7b6256a
+  repo: https://github.com/citylearn-project/citylearn
+  commit: 834575c1a0194c8ae9d648ae858376a94dfceb78
+  method: readme
+  term: gym
+  role: uses
+  file: README.md
+  line: null
+  evidence: CityLearn is an open-source Gymnasium environment for building energy coordination, demand response and reinforcement learning. Use it to configure renewable energy communities, run controllers and compare energy, cost a
+  url: https://github.com/citylearn-project/citylearn/blob/834575c1a0194c8ae9d648ae858376a94dfceb78/README.md
+  verdict: correct
+  reason: '"an open-source Gymnasium environment"'
+  checked_by: agent
+  confirmed_by: null
+- id: c-0bcea6fd18
+  repo: https://github.com/betsrg/ghedesigner
+  commit: dda975f2a87d4f11f3de8a1044c5ac211f6effad
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: The editor opens in the default browser, works with ordinary GHEDesigner JSON files, and supports unidirectional
+  url: https://github.com/betsrg/ghedesigner/blob/dda975f2a87d4f11f3de8a1044c5ac211f6effad/README.md
+  verdict: correct
+  reason: the editor works with GHEDesigner JSON input files
+  checked_by: agent
+  confirmed_by: null
+- id: c-f3ac54a77c
+  repo: https://github.com/tum-ens/pygreta
+  commit: 568cb7985a0be4b311fbed8a532018fb0ea06aec
+  method: readme
+  term: vector_gis
+  role: uses
+  file: README.md
+  line: null
+  evidence: '* You want to estimate the theoretical and/or technical potential of an area, which you can define through a shapefile'
+  url: https://github.com/tum-ens/pygreta/blob/568cb7985a0be4b311fbed8a532018fb0ea06aec/README.md
+  verdict: correct
+  reason: the area of interest is defined through a shapefile
+  checked_by: agent
+  confirmed_by: null
+- id: c-82b402a4b0
+  repo: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox
+  commit: 65d314f40f85f9d49e683748112e5ea7cc75b5ef
+  method: readme
+  term: hdf5
+  role: uses
+  file: README
+  line: null
+  evidence: General Time Series Data Format, a binary hdf5 data format for storing
+  url: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox/-/blob/65d314f40f85f9d49e683748112e5ea7cc75b5ef/README
+  verdict: correct
+  reason: describes its General Time Series format as binary HDF5
+  checked_by: agent
+  confirmed_by: null
+- id: c-3bafbca180
+  repo: https://github.com/wildmountainfarms/solarthing
+  commit: cdcd2f50111e79da662552639182f171d9598e85
+  method: readme
+  term: modbus
+  role: uses
+  file: README.md
+  line: null
+  evidence: '* **Renogy Rover** (And other Renogy products) over modbus serial.'
+  url: https://github.com/wildmountainfarms/solarthing/blob/cdcd2f50111e79da662552639182f171d9598e85/README.md
+  verdict: correct
+  reason: supports Renogy Rover over Modbus serial
+  checked_by: agent
+  confirmed_by: null
+- id: c-7436c02656
+  repo: https://github.com/open-energy-transition/earthpv
+  commit: 37c91a67842e117909045cdb5ff0111c9ab7c1da
+  method: readme
+  term: osm
+  role: uses
+  file: README.md
+  line: null
+  evidence: and puts every detection in front of **OpenStreetMap** mappers for verification. The
+  url: https://github.com/open-energy-transition/earthpv/blob/37c91a67842e117909045cdb5ff0111c9ab7c1da/README.md
+  verdict: correct
+  reason: detections are sent to OpenStreetMap mappers for verification
+  checked_by: agent
+  confirmed_by: null
+- id: c-a6070a7c54
+  repo: https://github.com/NatLabRockies/ATB-calc
+  commit: 08f8146c8cc6c4f4de756de10df4a635d260add2
+  method: readme
+  term: csv
+  role: uses
+  file: README.md
+  line: null
+  evidence: 'Process all techs and export to a flat file named `flat_file.csv`:'
+  url: https://github.com/NatLabRockies/ATB-calc/blob/08f8146c8cc6c4f4de756de10df4a635d260add2/README.md
+  verdict: correct
+  reason: exports results to flat_file.csv
+  checked_by: agent
+  confirmed_by: null
+- id: c-824ee3506c
+  repo: https://github.com/PyPSA/pypsa-usa
+  commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  method: readme
+  term: pypsa
+  role: uses
+  file: README.md
+  line: null
+  evidence: '## See our [readthedocs](https://pypsa-usa.readthedocs.io/en/latest/) for installation and usage instructions.'
+  url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/README.md
+  verdict: not_io
+  reason: match is only "pypsa" inside the project's own docs URL; PyPSA-USA is built on PyPSA, but this line doesn't show it
+  checked_by: agent
+  confirmed_by: null
+- id: c-3510e6a422
+  repo: https://github.com/NatLabRockies/GEOPHIRES-X
+  commit: 7794527836f271d0a5758cb603b47468f8bb18c7
+  method: readme
+  term: yaml
+  role: uses
+  file: README.rst
+  line: null
+  evidence: ':target: https://github.com/NREL/GEOPHIRES-X/blob/main/.pre-commit-config.yaml'
+  url: https://github.com/NatLabRockies/GEOPHIRES-X/blob/7794527836f271d0a5758cb603b47468f8bb18c7/README.rst
+  verdict: not_io
+  reason: match is a badge link to .pre-commit-config.yaml
+  checked_by: agent
+  confirmed_by: null
+- id: c-53c27fb4ea
+  repo: https://github.com/emoncms/emoncms
+  commit: a4936188aaadf978b2168a6d99311bb81c14acd3
+  method: readme
+  term: mqtt
+  role: uses
+  file: readme.md
+  line: null
+  evidence: '- Mosquitto, for MQTT input.'
+  url: https://github.com/emoncms/emoncms/blob/a4936188aaadf978b2168a6d99311bb81c14acd3/readme.md
+  verdict: correct
+  reason: Mosquitto for MQTT input
+  checked_by: agent
+  confirmed_by: null
+- id: c-657a1009a1
+  repo: https://github.com/sienna-platform/powersystems.jl
+  commit: 619d2ea67572e41bc125d37b13a146185a691644
+  method: readme
+  term: sienna
+  role: uses
+  file: README.md
+  line: null
+  evidence: The `PowerSystems.jl` package provides a rigorous data model using Julia structures to enable power systems analysis and modeling. In addition to stand-alone system analysis tools and data model building, the `PowerSyste
+  url: https://github.com/sienna-platform/powersystems.jl/blob/619d2ea67572e41bc125d37b13a146185a691644/README.md
+  verdict: not_io
+  reason: '"Sienna" matches only the Sienna-Platform GitHub org in links; PowerSystems.jl is itself part of Sienna (a home term, not something it uses)'
+  checked_by: agent
+  confirmed_by: null
+- id: c-d577baadff
+  repo: https://github.com/brightwind-dev/brightwind
+  commit: d80baac39c6718bc98f6eb7488fc484809040ae3
+  method: readme
+  term: csv
+  role: uses
+  file: README.md
+  line: null
+  evidence: '| `demo_data.csv` | BrightWind | A modified 2-year met mast dataset in CSV and Campbell Scientific format. |'
+  url: https://github.com/brightwind-dev/brightwind/blob/d80baac39c6718bc98f6eb7488fc484809040ae3/README.md
+  verdict: correct
+  reason: ships a demo met-mast dataset in CSV that the tool reads
+  checked_by: agent
+  confirmed_by: null
+- id: c-b6884af952
+  repo: https://github.com/nlrwindsystems/weis
+  commit: 3fe425819e026616cbd2329bdf077ca843ba7f30
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: '* _schema_ contains the YAML files and corresponding schemas representing the input files to WEIS'
+  url: https://github.com/nlrwindsystems/weis/blob/3fe425819e026616cbd2329bdf077ca843ba7f30/README.md
+  verdict: correct
+  reason: the input files to WEIS are YAML files with schemas
+  checked_by: agent
+  confirmed_by: null
+- id: c-b3b3210d2b
+  repo: https://github.com/openclimatefix/open-source-quartz-solar-forecast
+  commit: c07ad7402598979a7cd3c2eab7430098a3d56e78
+  method: readme
+  term: openmeteo
+  role: uses
+  file: README.md
+  line: null
+  evidence: The 9 NWP variables, from Open-Meteo documentation, are mentioned above with their appropariate units.
+  url: https://github.com/openclimatefix/open-source-quartz-solar-forecast/blob/c07ad7402598979a7cd3c2eab7430098a3d56e78/README.md
+  verdict: correct
+  reason: its NWP input variables come from Open-Meteo
+  checked_by: agent
+  confirmed_by: null
+- id: c-e9073c3898
+  repo: https://github.com/cityssm/emile
+  commit: 26c59621662ab9d200624dd75f618949547d1631
+  method: readme
+  term: sql
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- ✔️ SQLite database file.'
+  url: https://github.com/cityssm/emile/blob/26c59621662ab9d200624dd75f618949547d1631/README.md
+  verdict: correct
+  reason: stores data in a SQLite database file
+  checked_by: agent
+  confirmed_by: null
+- id: c-66fb46be37
+  repo: https://gitlab.uliege.be/deal-public/pase
+  commit: 32588c373955741af01fe939afec70a577b4d2fa
+  method: readme
+  term: pvlib
+  role: uses
+  file: README.md
+  line: null
+  evidence: '> **⚠ Breaking change (issue [#256](https://gitlab.uliege.be/deal-public/pase/-/issues/256), July 2026):** the conda environment files were rebuilt: Python `3.10` → `3.12`, `pyembree` replaced by `embreex`, and the `pyvi'
+  url: https://gitlab.uliege.be/deal-public/pase/-/blob/32588c373955741af01fe939afec70a577b4d2fa/README.md
+  verdict: correct
+  reason: changelog note that pvlib is pinned in the tool's conda environment (a dependency, stated in passing)
+  checked_by: agent
+  confirmed_by: null
+- id: c-e5e5d0d708
+  repo: https://gitlab.com/prospect-energy/prospect-server
+  commit: 9e3f63b1f71bd04210a035f5db17238baa7bfa86
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: 'Also use different credentials than the ones provided with the default environment variables and generate a new JWK key in place of the default one in: `docker_shared/jwks_pk.json`'
+  url: https://gitlab.com/prospect-energy/prospect-server/-/blob/9e3f63b1f71bd04210a035f5db17238baa7bfa86/README.md
+  verdict: correct
+  reason: the server reads a JWK key from docker_shared/jwks_pk.json; JSON, but only a key file
+  checked_by: agent
+  confirmed_by: null
+- id: c-ff3d5f2b62
+  repo: https://github.com/osemosys/muio
+  commit: b2c75842871cf83fba9f639ee464a48645ff352f
+  method: readme
+  term: osemosys
+  role: uses
+  file: README.md
+  line: null
+  evidence: '# Modelling User Interface for OSeMOSYS (MUIO)'
+  url: https://github.com/osemosys/muio/blob/b2c75842871cf83fba9f639ee464a48645ff352f/README.md
+  verdict: correct
+  reason: '"Modelling User Interface for OSeMOSYS"'
+  checked_by: agent
+  confirmed_by: null
+- id: c-26f1061e35
+  repo: https://github.com/woheller69/solxpect
+  commit: 5c7a052dbaea79834b00f7f2c822f3fa333691f8
+  method: readme
+  term: osm
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- Map data from OpenStreetMap, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF) (https://www.openstreetmap.org/copyright)'
+  url: https://github.com/woheller69/solxpect/blob/5c7a052dbaea79834b00f7f2c822f3fa333691f8/README.md
+  verdict: correct
+  reason: map data from OpenStreetMap (attribution for the map shown in the app)
+  checked_by: agent
+  confirmed_by: null
+- id: c-99df918197
+  repo: https://github.com/CURENT/andes
+  commit: eda5163c9ee8d19945a1dd5d1771fec5da608c27
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: JSON and Excel formats. Once a dynamic model is implemented, its PSS/E DYR
+  url: https://github.com/CURENT/andes/blob/eda5163c9ee8d19945a1dd5d1771fec5da608c27/README.md
+  verdict: correct
+  reason: models can be input in JSON and Excel formats
+  checked_by: agent
+  confirmed_by: null
+- id: c-792704ab24
+  repo: https://github.com/openclimatefix/solar-consumer
+  commit: e4bb97e244b0e32987457a803ea3298eb7298995
+  method: readme
+  term: entsoe
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- DE: Generation values from ENTSOE for several TSOs. National forecast values from ENTSOE too.'
+  url: https://github.com/openclimatefix/solar-consumer/blob/e4bb97e244b0e32987457a803ea3298eb7298995/README.md
+  verdict: correct
+  reason: DE generation and forecast values from ENTSO-E
+  checked_by: agent
+  confirmed_by: null
+- id: c-fe7c5813bf
+  repo: https://github.com/greco-project/pvcompare
+  commit: 5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e
+  method: readme
+  term: era5
+  role: uses
+  file: README.rst
+  line: null
+  evidence: '* download and formatting of `ERA5 weather data  `_ (global reanalysis data set),'
+  url: https://github.com/greco-project/pvcompare/blob/5fed7aa20d376f8f9ffd5a2b4d3847a9b0a8b63e/README.rst
+  verdict: correct
+  reason: downloads and formats ERA5 weather data
+  checked_by: agent
+  confirmed_by: null
+- id: c-9e724612d6
+  repo: https://github.com/pielube/messpy
+  commit: 4d9632c66a1bf1c255bac97f0e03a2ff464c42f8
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- json (input files are .json)'
+  url: https://github.com/pielube/messpy/blob/4d9632c66a1bf1c255bac97f0e03a2ff464c42f8/README.md
+  verdict: correct
+  reason: input files are .json
+  checked_by: agent
+  confirmed_by: null
+- id: c-394c67514e
+  repo: https://github.com/ladybug-tools/honeybee
+  commit: 3a8aacee5c98136d6393e33c2196b179a74b63e9
+  method: readme
+  term: energyplus
+  role: uses
+  file: README.md
+  line: null
+  evidence: Honeybee is a Python library to create, run and visualize the results of daylight ([RADIANCE](https://radiance-online.org//)) and energy analysis ([EnergyPlus](https://energyplus.net/)/[OpenStudio](https://www.openstudio
+  url: https://github.com/ladybug-tools/honeybee/blob/3a8aacee5c98136d6393e33c2196b179a74b63e9/README.md
+  verdict: correct
+  reason: runs EnergyPlus/OpenStudio energy analysis
+  checked_by: agent
+  confirmed_by: null
+- id: c-b1b9695b86
+  repo: https://github.com/open-energy-transition/mapyourgrid
+  commit: 26fceab3380e628c204e2c1e6362ef428a4cf46d
+  method: readme
+  term: osm
+  role: uses
+  file: README.md
+  line: null
+  evidence: Despite the urgent need to expand the global electricity grid, the industry has been unable to establish an open data standard for the exchange of transmission grid routing data and specifications across borders. In rece
+  url: https://github.com/open-energy-transition/mapyourgrid/blob/26fceab3380e628c204e2c1e6362ef428a4cf46d/README.md
+  verdict: correct
+  reason: full line names OpenStreetMap as the grid-data standard the initiative maps into
+  checked_by: agent
+  confirmed_by: null
+- id: c-a10bfcaf0e
+  repo: https://github.com/kth-desa/osembe_ecemf
+  commit: f65a46c9fefd9342ece41c70dd350564586282f9
+  method: readme
+  term: osemosys
+  role: uses
+  file: README.md
+  line: null
+  evidence: The repo contains a workflow to run OSeMOSYS models from datapackage to results file in IAMC format.
+  url: https://github.com/kth-desa/osembe_ecemf/blob/f65a46c9fefd9342ece41c70dd350564586282f9/README.md
+  verdict: correct
+  reason: runs OSeMOSYS models from datapackage to results
+  checked_by: agent
+  confirmed_by: null
+- id: c-23223bf1ea
+  repo: https://github.com/dea-ge/lava
+  commit: 43fdfd8b4683094d50a577bbd8a2ab780766ee5f
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: 'The Python package requirements to use the LAVA tool are in the `requirements.yaml` file. You can install these requirements in a new environment using `conda`:'
+  url: https://github.com/dea-ge/lava/blob/43fdfd8b4683094d50a577bbd8a2ab780766ee5f/README.md
+  verdict: not_io
+  reason: requirements.yaml is a conda environment file for installation, not data the tool reads
+  checked_by: agent
+  confirmed_by: null
+- id: c-e98b3a7b25
+  repo: https://gitlab.com/sesit/copper
+  commit: cb61d47a47e82cb56d0bbc4deefdd70079bb6d80
+  method: readme
+  term: csv
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- demand.csv and us_demand.csv synchronized for UTC'
+  url: https://gitlab.com/sesit/copper/-/blob/cb61d47a47e82cb56d0bbc4deefdd70079bb6d80/README.md
+  verdict: correct
+  reason: demand.csv input files
+  checked_by: agent
+  confirmed_by: null
+- id: c-8c593ae1ef
+  repo: https://github.com/galv-team/galv-backend
+  commit: a808ae3d606c3e62bc8a5fd14404bd65aeb72339
+  method: readme
+  term: sql
+  role: uses
+  file: README.md
+  line: null
+  evidence: Development is most easily done by using the provided Dockerfile and docker-compose.yml files.  The docker-compose.yml file will start a postgres database and the Django server.  The Django server will automatically relo
+  url: https://github.com/galv-team/galv-backend/blob/a808ae3d606c3e62bc8a5fd14404bd65aeb72339/README.md
+  verdict: correct
+  reason: docker-compose starts the Postgres database the Django server uses
+  checked_by: agent
+  confirmed_by: null
+- id: c-124c9750b2
+  repo: https://github.com/villasframework/node
+  commit: 019a6694f7f3e7185d58d41904aa6fa39eb176a0
+  method: readme
+  term: mqtt
+  role: uses
+  file: README.md
+  line: null
+  evidence: '- MQTT & AMQP'
+  url: https://github.com/villasframework/node/blob/019a6694f7f3e7185d58d41904aa6fa39eb176a0/README.md
+  verdict: correct
+  reason: lists MQTT among supported node types
+  checked_by: agent
+  confirmed_by: null
+- id: c-d6b9c0d4c0
+  repo: https://github.com/clover-energy/clover
+  commit: d5d1e865c7a234cdcb8ced8984938bdfa4bf6607
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: '* Ensure that `inputs/generation/generation_inputs.yaml` contains your renewables.ninja API token and that the other parameters within the file are set correctly;'
+  url: https://github.com/clover-energy/clover/blob/d5d1e865c7a234cdcb8ced8984938bdfa4bf6607/README.md
+  verdict: correct
+  reason: the tool reads inputs/generation/generation_inputs.yaml
+  checked_by: agent
+  confirmed_by: null
+- id: c-e7036d536f
+  repo: https://github.com/VUB-HYDR/REVUB
+  commit: 831c8ca48443d61787a3de48d4c91f66257a3abc
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: The [envs](https://github.com/VUB-HYDR/REVUB/tree/master/envs) folder contains a .yaml configuration file to install the needed packages to run the latest REVUB release.
+  url: https://github.com/VUB-HYDR/REVUB/blob/831c8ca48443d61787a3de48d4c91f66257a3abc/README.md
+  verdict: not_io
+  reason: the .yaml file is a conda environment file for installing packages
+  checked_by: agent
+  confirmed_by: null
+- id: c-d489003e09
+  repo: https://github.com/dynawo/dynawo
+  commit: f76114f2a4bae3ac18646cc770c536432ae88848
+  method: readme
+  term: hdf5
+  role: uses
+  file: README.md
+  line: null
+  evidence: '* [HDF5](https://www.hdfgroup.org/solutions/hdf5/), a data model, library and file format for storing and managing large amounts of numerical data, developed and maintained by The HDF Group and distributed under the HDF5'
+  url: https://github.com/dynawo/dynawo/blob/f76114f2a4bae3ac18646cc770c536432ae88848/README.md
+  verdict: correct
+  reason: HDF5 listed among third-party libraries Dynawo uses
+  checked_by: agent
+  confirmed_by: null
+- id: c-bf58029cf7
+  repo: https://github.com/danieljfarrell/pvtrace
+  commit: 788d5fffb13ec479a533e29fa4f0e04b7f293f77
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: Scenes can be described in a YAML file and traced without writing any Python. Save this as `scene.yml`,
+  url: https://github.com/danieljfarrell/pvtrace/blob/788d5fffb13ec479a533e29fa4f0e04b7f293f77/README.md
+  verdict: correct
+  reason: scenes can be described in a YAML file
+  checked_by: agent
+  confirmed_by: null
+- id: c-4862dd60f2
+  repo: https://github.com/kynema/kynema-ugf
+  commit: 4bb72c10d7195add3c95214dc6302dcf01ee1edf
+  method: readme
+  term: hdf5
+  role: uses
+  file: README.md
+  line: null
+  evidence: libraries (MPI, HDF5, NetCDF, parallel NetCDF), and YAML-CPP. In addition, it
+  url: https://github.com/kynema/kynema-ugf/blob/4bb72c10d7195add3c95214dc6302dcf01ee1edf/README.md
+  verdict: correct
+  reason: HDF5 listed among the libraries it builds on
+  checked_by: agent
+  confirmed_by: null
+- id: c-8fc4157c91
+  repo: https://github.com/instrat-pl/pypsa-pl
+  commit: a3032fa85883745c351c19c01931d0d1e2f25664
+  method: readme
+  term: entsoe
+  role: uses
+  file: README.md
+  line: null
+  evidence: Electricity final use time series | ENTSO-E. (2023). Total Load—Day Ahead / Actual. Transparency Platform. https://transparency.entsoe.eu/load-domain/r2/totalLoadR2/show
+  url: https://github.com/instrat-pl/pypsa-pl/blob/a3032fa85883745c351c19c01931d0d1e2f25664/README.md
+  verdict: correct
+  reason: cites ENTSO-E Transparency Platform load data as an input source
+  checked_by: agent
+  confirmed_by: null
+- id: c-d6309ccdc9
+  repo: https://github.com/big-map/big-map-registry
+  commit: 93c7f7e4a975559cdcea09e8cc9774ba99c45519
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: '*The App Store will assume that external references are in JSON format unless the referenced path ends with `.yaml` or `.yml`.*'
+  url: https://github.com/big-map/big-map-registry/blob/93c7f7e4a975559cdcea09e8cc9774ba99c45519/README.md
+  verdict: correct
+  reason: the App Store reads external references as JSON
+  checked_by: agent
+  confirmed_by: null
+- id: c-2409f4b71c
+  repo: https://gitlab.windenergy.dtu.dk/OpenLAC/BasicDTUController
+  commit: 7ac1f8f243235624aca3f8d4eab19ee4324eeb0a
+  method: readme
+  term: hawc2
+  role: uses
+  file: README.md
+  line: null
+  evidence: The scope of this project is to provide an open-source open-access controller that can be used by the wind energy community as a reference. The DTU Wind Energy Controller (DTUWEC) is designed for pitch-regulated variable
+  url: https://gitlab.windenergy.dtu.dk/OpenLAC/BasicDTUController/-/blob/7ac1f8f243235624aca3f8d4eab19ee4324eeb0a/README.md
+  verdict: correct
+  reason: 'full line: the controller is built for HAWC2 (DLLs used by HAWC2, line 13)'
+  checked_by: agent
+  confirmed_by: null
+- id: c-8602226eaa
+  repo: https://github.com/Electa-Git/FlexPlan.jl
+  commit: 9c2e99030032bbabc3a8a69b54b6a8eb92ca62af
+  method: readme
+  term: powermodels
+  role: uses
+  file: README.md
+  line: null
+  evidence: The package builds upon the [PowerModels](https://github.com/lanl-ansi/PowerModels.jl) and [PowerModelsACDC](https://github.com/Electa-Git/PowerModelsACDC.jl) packages, and uses a similar structure.
+  url: https://github.com/Electa-Git/FlexPlan.jl/blob/9c2e99030032bbabc3a8a69b54b6a8eb92ca62af/README.md
+  verdict: correct
+  reason: builds upon PowerModels
+  checked_by: agent
+  confirmed_by: null
+- id: c-58b400e8c2
+  repo: https://github.com/Lkruitwagen/solar-pv-global-inventory
+  commit: 9940a454de88a39ca92dbabf07e98d8623f0ec8b
+  method: readme
+  term: earth_obs
+  role: uses
+  file: README.md
+  line: null
+  evidence: '**Figure 1:** We detect utility-scale (>10kW) solar PV facilities with machine learning in Sentinel-2 and SPOT6/7 remote sensing imagery. Here, we show out-of-training-sample examples showing SPOT6/7 and Sentinel-2 optic'
+  url: https://github.com/Lkruitwagen/solar-pv-global-inventory/blob/9940a454de88a39ca92dbabf07e98d8623f0ec8b/README.md
+  verdict: correct
+  reason: detects facilities in Sentinel-2 and SPOT6/7 imagery
+  checked_by: agent
+  confirmed_by: null
+reserve:
+- id: c-0121d1c73a
+  repo: https://gitlab.uliege.be/deal-public/pase
+  commit: 32588c373955741af01fe939afec70a577b4d2fa
+  method: readme
+  term: csv
+  role: uses
+  file: README.md
+  line: null
+  evidence: Additionally, the `Weather_data` class processes weather data provided in CSV
+  url: https://gitlab.uliege.be/deal-public/pase/-/blob/32588c373955741af01fe939afec70a577b4d2fa/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-b1c693fe98
+  repo: https://github.com/NatLabRockies/reV
+  commit: a865fbde598b1ff6226889fb87c48659e3d9fb9c
+  method: readme
+  term: json
+  role: uses
+  file: README.rst
+  line: null
+  evidence: reV pipeline -c "/scratch/user/rev/config_pipeline.json"
+  url: https://github.com/NatLabRockies/reV/blob/a865fbde598b1ff6226889fb87c48659e3d9fb9c/README.rst
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-a06e91fbf2
+  repo: https://github.com/PREP-NexT/PREP-SHOT
+  commit: a411bb09e54624989f8cf0d1ae441e0de38af5ae
+  method: readme
+  term: json
+  role: uses
+  file: README.md
+  line: null
+  evidence: 'Each subdirectory of `examples/` is a self-contained scenario (`config.json` + `params.json` + `input/`). Pick one and run from inside it:'
+  url: https://github.com/PREP-NexT/PREP-SHOT/blob/a411bb09e54624989f8cf0d1ae441e0de38af5ae/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-5fc5f97c66
+  repo: https://gitlab.com/energyincities/python-ehub
+  commit: d1451ce8ebf15a3ce49f2610ee1e232c8f55b7c0
+  method: readme
+  term: excel
+  role: uses
+  file: README.md
+  line: null
+  evidence: To run a energy hub model, use the `General_input.xlsx` file to enter your data.
+  url: https://gitlab.com/energyincities/python-ehub/-/blob/d1451ce8ebf15a3ce49f2610ee1e232c8f55b7c0/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-e5ff663032
+  repo: https://github.com/sandialabs/pyNuMAD
+  commit: de09516cf16297c8661274acf1d88b51e13371c8
+  method: readme
+  term: yaml
+  role: uses
+  file: README.md
+  line: null
+  evidence: intuitive API for use with other softwares. The purpose of pyNuMAD is to provide an intermediary between raw blade data in the form of yaml, excel, xml files and analytical platforms
+  url: https://github.com/sandialabs/pyNuMAD/blob/de09516cf16297c8661274acf1d88b51e13371c8/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-ea159a4145
+  repo: https://github.com/yuhao-nie/skygpt
+  commit: 7238db7a7c49664835251c492f571dd4496f990d
+  method: readme
+  term: hdf5
+  role: uses
+  file: README.md
+  line: null
+  evidence: '|`video_prediction_dataset.hdf5` | A file-directory like structure consisting of two groups: "trainval" and "test", for storing model development set and test set, respectively, for video prediction and PV output predict'
+  url: https://github.com/yuhao-nie/skygpt/blob/7238db7a7c49664835251c492f571dd4496f990d/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-cb0533910f
+  repo: https://github.com/solectrus/solectrus
+  commit: 454c7d34b305dcfd8c6115c07571f55b95cb3a8a
+  method: readme
+  term: mcp
+  role: uses
+  file: README.md
+  line: null
+  evidence: '## AI access (Model Context Protocol)'
+  url: https://github.com/solectrus/solectrus/blob/454c7d34b305dcfd8c6115c07571f55b95cb3a8a/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-4ce1a8b1d0
+  repo: https://github.com/slipx06/sunsynk-power-flow-card
+  commit: 43d2a8039400d7f739cb17ad9d612755b3013b3e
+  method: readme
+  term: inverter_deye
+  role: uses
+  file: README.md
+  line: null
+  evidence: An animated Home Assistant card to emulate the power flow that's shown on the Sunsynk Inverter screen. You can use this to display data from many inverters e.g. Sunsynk, Deye, Solis, Lux, FoxESS, Goodwe, Huawei etc as lo
+  url: https://github.com/slipx06/sunsynk-power-flow-card/blob/43d2a8039400d7f739cb17ad9d612755b3013b3e/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-a2a3e847a5
+  repo: https://github.com/Electa-Git/PowerModelsACDC.jl
+  commit: 55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab
+  method: readme
+  term: matpower
+  role: uses
+  file: README.md
+  line: null
+  evidence: '* MatACDC-style ".m" files (matpower ".m"-derived).'
+  url: https://github.com/Electa-Git/PowerModelsACDC.jl/blob/55a655e0bcb77771a2b5ae9682f4e9cd6286b4ab/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-f0cd5091c8
+  repo: https://github.com/pypsa-meets-earth/earth-osm
+  commit: 94b7dac5a5e0ae8e753422aad877d7ab6c87057d
+  method: readme
+  term: osm
+  role: uses
+  file: README.md
+  line: null
+  evidence: '# earth-osm'
+  url: https://github.com/pypsa-meets-earth/earth-osm/blob/94b7dac5a5e0ae8e753422aad877d7ab6c87057d/README.md
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+skipped: []

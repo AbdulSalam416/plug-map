@@ -1,0 +1,1071 @@
+stratum: claims-dependency
+kind: claim
+label: dependency claims (not weak)
+seed: 20261214
+drawn: '2026-12-14'
+snapshot:
+  data:
+    energy-storage: '2026-10-11'
+    energy-systems: '2026-10-11'
+    renewable-energy: '2026-10-11'
+  plugmap_commit: a51102e9b81c9413b9eda7d3f28e967933fd15dc
+  sha256:
+    data/claims/energy-storage.jsonl: 31c10708248e46fb68b684fb6457d87a5c33250e8df12865e8e213c741c0c424
+    data/claims/energy-systems.jsonl: d4a9420c3c1b7a8e235a3b1c417d1042ddbdb8649fa8757d6b13eb0179eb8b20
+    data/claims/renewable-energy.jsonl: 96066e526c2c214ace292ffffb92ec9db295500d682c4b5711e92fbba83cc74e
+    data/deplinks.json: 71ead847f6fb569aa55e94c08367607deafc6c4259306bbfa01b6a56ce7ee762
+    data/deps/energy-storage.json: 91d7fad7eed25f02c5fa710e8705a1459ec5a83de2cd974d799d434837d0f2a9
+    data/deps/energy-systems.json: 25c45ccc6d0c785ec16e2d281dd9d566d55d0e6095d56e9aa1f7858b567da4c4
+    data/deps/renewable-energy.json: 5f4de474a4109a80dbd9b83adbc29edffa8ff156472eb7e95de36fdcb6ce16d9
+    data/snapshots.json: f301fb5b2718394c061104ff2490156a9ceae152ff3d88337c6112c3f01411e9
+    data/tools/energy-storage.json: d0090bf6c50e631084aa40030f2de0c96ecffb7b4bf9f9498cdd0b4fab145013
+    data/tools/energy-systems.json: b1e49e8679a31e95bcfcbf6278573838b67d64440a1d839ed8f6947f21e28fbb
+    data/tools/renewable-energy.json: 1e3991b070d4427019a02aa793a867859e9fcdb8da064c8ef3d94ffb9d8edd7d
+    site/data/energy-storage.json: 61169ea89e88eeab3e8512d9a77f4a5121d880b8bbd0c47a1f90786b490e9103
+    site/data/energy-systems.json: c388928d5398ddc52e9e056c899afd50c59b6eeaeb5fa29b8cbaa0bce62e9cce
+    site/data/links.json: 8c8b9c27be194a86f5424fab324a168d64ab2e5dc26a4785e2a5ad63e0cdcb8c
+    site/data/renewable-energy.json: ab01e63146788d10d514ad8e64931096e0e43ef4674e3506bf94761ad2abd3e1
+population: 677
+size: 50
+items:
+- id: c-bbd164888e
+  repo: https://github.com/biosteamdevelopmentgroup/biosteam
+  commit: dd394c1c57c316f471f9d86c015cd066a7f9c4c7
+  method: dependency
+  term: yaml
+  role: uses
+  dependency: pyyaml
+  file: requirements.txt
+  line: 9
+  manifests:
+  - requirements.txt (runtime)
+  - setup.py (dev)
+  - setup.py (runtime)
+  evidence: declares dependency pyyaml
+  url: https://github.com/biosteamdevelopmentgroup/biosteam/blob/dd394c1c57c316f471f9d86c015cd066a7f9c4c7/requirements.txt#L9
+  verdict: not_io
+  reason: pyyaml is declared (requirements.txt:9, setup.py) but no yaml import or call appears anywhere in the scanned sources
+  checked_by: agent
+  confirmed_by: null
+- id: c-d57b9f0a3e
+  repo: https://github.com/cjne/ha-myenergi
+  commit: ce5aca11dfe87b1644d73962d38d5797a21bcde4
+  method: dependency
+  term: home_assistant
+  role: uses
+  dependency: homeassistant
+  file: requirements_dev.txt
+  line: 4
+  manifests:
+  - requirements_dev.txt (dev)
+  evidence: declares dependency homeassistant
+  url: https://github.com/cjne/ha-myenergi/blob/ce5aca11dfe87b1644d73962d38d5797a21bcde4/requirements_dev.txt#L4
+  verdict: correct
+  reason: homeassistant listed in requirements_dev.txt; the integration imports homeassistant throughout custom_components/myenergi (it runs inside Home Assistant)
+  checked_by: agent
+  confirmed_by: null
+- id: c-29d7832929
+  repo: https://github.com/OnSSET/onsset
+  commit: 486c26039ecbf8614d68da90c7b4968b2f4a5b13
+  method: dependency
+  term: excel
+  role: uses
+  dependency: xlrd
+  file: setup.py
+  line: 31
+  manifests:
+  - setup.py (runtime)
+  evidence: declares dependency xlrd
+  url: https://github.com/OnSSET/onsset/blob/486c26039ecbf8614d68da90c7b4968b2f4a5b13/setup.py#L31
+  verdict: correct
+  reason: xlrd declared in setup.py; onsset/runner.py:49 calls pd.read_excel
+  checked_by: agent
+  confirmed_by: null
+- id: c-1efc049c12
+  repo: https://github.com/openclimatefix/solar-consumer
+  commit: e4bb97e244b0e32987457a803ea3298eb7298995
+  method: dependency
+  term: yaml
+  role: uses
+  dependency: pyyaml
+  file: pyproject.toml
+  line: 21
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency pyyaml
+  url: https://github.com/openclimatefix/solar-consumer/blob/e4bb97e244b0e32987457a803ea3298eb7298995/pyproject.toml#L21
+  verdict: correct
+  reason: pyyaml declared; solar_consumer/data/fetch_gb_data.py imports yaml
+  checked_by: agent
+  confirmed_by: null
+- id: c-f2a2fa78e5
+  repo: https://gitlab.com/dlr-ve/esy/remix/framework
+  commit: e9bf25036f905cc3e93c9fbaacf368251cb5d7b0
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: fiona
+  file: pyproject.toml
+  line: 58
+  manifests:
+  - pyproject.toml (optional)
+  evidence: declares dependency fiona
+  url: https://gitlab.com/dlr-ve/esy/remix/framework/-/blob/e9bf25036f905cc3e93c9fbaacf368251cb5d7b0/pyproject.toml#L58
+  verdict: correct
+  reason: fiona declared (optional); remix/framework/tools/plots.py:31 fiona.open(shp)
+  checked_by: agent
+  confirmed_by: null
+- id: c-0108c52d9e
+  repo: https://github.com/openenergyplatform/open-mastr
+  commit: 22d0db6cab8141ec6afe86b739b3f49346d82f88
+  method: dependency
+  term: sql
+  role: uses
+  dependency: sqlalchemy
+  file: pyproject.toml
+  line: 11
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency sqlalchemy
+  url: https://github.com/openenergyplatform/open-mastr/blob/22d0db6cab8141ec6afe86b739b3f49346d82f88/pyproject.toml#L11
+  verdict: correct
+  reason: sqlalchemy declared; open_mastr/mastr.py builds its database with sqlalchemy
+  checked_by: agent
+  confirmed_by: null
+- id: c-8cf84d34a7
+  repo: https://github.com/PyPSA/pypsa-usa
+  commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  method: dependency
+  term: netcdf
+  role: uses
+  dependency: netcdf4
+  file: pyproject.toml
+  line: 41
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency netcdf4
+  url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/pyproject.toml#L41
+  verdict: correct
+  reason: netcdf4 declared; workflow scripts write and read .nc files (e.g. build_temperature_profiles.py:83 to_netcdf)
+  checked_by: agent
+  confirmed_by: null
+- id: c-953b4c9995
+  repo: https://github.com/ipese/reho
+  commit: 340bc5c6acbe8e918c7dfc0f331f59890febf86c
+  method: dependency
+  term: sql
+  role: uses
+  dependency: sqlalchemy
+  file: pyproject.toml
+  line: 51
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency sqlalchemy
+  url: https://github.com/ipese/reho/blob/340bc5c6acbe8e918c7dfc0f331f59890febf86c/pyproject.toml#L51
+  verdict: correct
+  reason: sqlalchemy declared; reho/model/preprocessing/QBuildings.py imports create_engine and queries a database
+  checked_by: agent
+  confirmed_by: null
+- id: c-3c0b6dc74c
+  repo: https://github.com/danieljfarrell/pvtrace
+  commit: 788d5fffb13ec479a533e29fa4f0e04b7f293f77
+  method: dependency
+  term: rest_api
+  role: uses
+  dependency: fastapi
+  file: setup.py
+  line: 44
+  manifests:
+  - setup.py (optional)
+  evidence: declares dependency fastapi
+  url: https://github.com/danieljfarrell/pvtrace/blob/788d5fffb13ec479a533e29fa4f0e04b7f293f77/setup.py#L44
+  verdict: correct
+  reason: fastapi in the studio extra; pvtrace/studio/server.py imports FastAPI and serves an API
+  checked_by: agent
+  confirmed_by: null
+- id: c-39b5743c57
+  repo: https://github.com/natlabrockies/openoa
+  commit: bf2dacd44e0a54ad818b1a7691988d0b004f4496
+  method: dependency
+  term: netcdf
+  role: uses
+  dependency: netcdf4
+  file: pyproject.toml
+  line: 92
+  manifests:
+  - pyproject.toml (optional)
+  evidence: declares dependency netcdf4
+  url: https://github.com/natlabrockies/openoa/blob/bf2dacd44e0a54ad818b1a7691988d0b004f4496/pyproject.toml#L92
+  verdict: correct
+  reason: netcdf4 declared (optional); openoa/utils/downloader.py:311 xr.open_mfdataset of downloaded .nc files
+  checked_by: agent
+  confirmed_by: null
+- id: c-2198618b82
+  repo: https://github.com/sienna-platform/powersystems.jl
+  commit: 619d2ea67572e41bc125d37b13a146185a691644
+  method: dependency
+  term: yaml
+  role: uses
+  dependency: yaml
+  file: Project.toml
+  line: 22
+  manifests:
+  - Project.toml (runtime)
+  evidence: declares dependency yaml
+  url: https://github.com/sienna-platform/powersystems.jl/blob/619d2ea67572e41bc125d37b13a146185a691644/Project.toml#L22
+  verdict: correct
+  reason: YAML in Project.toml [deps]; src/parsers/common.jl:55 YAML.load(file)
+  checked_by: agent
+  confirmed_by: null
+- id: c-76fa26f1a9
+  repo: https://github.com/gmlc-dispatches/dispatches
+  commit: a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37
+  method: dependency
+  term: hdf5
+  role: uses
+  dependency: tables
+  file: setup.py
+  line: 140
+  manifests:
+  - setup.py (optional)
+  evidence: declares dependency tables
+  url: https://github.com/gmlc-dispatches/dispatches/blob/a9e9b7a7d132f53cd47d63e62c8b0a8722e7fd37/setup.py#L140
+  verdict: correct
+  reason: tables declared (optional); pd.read_hdf in dispatches/workflow/train_market_surrogates/dynamic/Simulation_Data.py:201
+  checked_by: agent
+  confirmed_by: null
+- id: c-04bb40efb4
+  repo: https://github.com/RAMP-project/RAMP
+  commit: 13e0ceeb7a7314881b814c527d0688a95ba83d65
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: requirements.txt
+  line: 4
+  manifests:
+  - requirements.txt (runtime)
+  - setup.py (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/RAMP-project/RAMP/blob/13e0ceeb7a7314881b814c527d0688a95ba83d65/requirements.txt#L4
+  verdict: correct
+  reason: openpyxl declared; ramp/post_process/post_process.py:164 pd.read_excel and a to_excel method
+  checked_by: agent
+  confirmed_by: null
+- id: c-27afa052b3
+  repo: https://github.com/natlabrockies/openoa
+  commit: bf2dacd44e0a54ad818b1a7691988d0b004f4496
+  method: dependency
+  term: hdf5
+  role: uses
+  dependency: h5py
+  file: pyproject.toml
+  line: 92
+  manifests:
+  - pyproject.toml (optional)
+  evidence: declares dependency h5py
+  url: https://github.com/natlabrockies/openoa/blob/bf2dacd44e0a54ad818b1a7691988d0b004f4496/pyproject.toml#L92
+  verdict: correct
+  reason: h5py declared with the comment "Required for netcdf4"; h5py itself isn't imported, but the tool reads HDF5 (WIND Toolkit via h5pyd in openoa/utils/qa.py) and NetCDF4/HDF5 files through xarray
+  checked_by: agent
+  confirmed_by: null
+- id: c-09c8f26198
+  repo: https://github.com/nlrwindsystems/wisdem
+  commit: 56c553596c99ddb81b26628c7141f482e10ce4ac
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: environment.yml
+  line: 21
+  manifests:
+  - environment.yml (runtime)
+  - environment_dev.yml (dev)
+  - pyproject.toml (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/nlrwindsystems/wisdem/blob/56c553596c99ddb81b26628c7141f482e10ce4ac/environment.yml#L21
+  verdict: correct
+  reason: openpyxl declared; wisdem/landbosse/landbosse_omdao/OpenMDAODataframeCache.py:85 pd.ExcelFile(engine='openpyxl')
+  checked_by: agent
+  confirmed_by: null
+- id: c-7db12d678c
+  repo: https://github.com/FZJ-IEK3-VSA/HIM
+  commit: 638a72a12f0e1405f44e5f8fc6ad8dba9698864d
+  method: dependency
+  term: excel
+  role: uses
+  dependency: xlrd
+  file: environment.yml
+  line: 16
+  manifests:
+  - environment.yml (runtime)
+  - setup.py (runtime)
+  evidence: declares dependency xlrd
+  url: https://github.com/FZJ-IEK3-VSA/HIM/blob/638a72a12f0e1405f44e5f8fc6ad8dba9698864d/environment.yml#L16
+  verdict: correct
+  reason: xlrd declared; HIM/workflow/preprocFunc.py:343 pd.read_excel of an .xls file
+  checked_by: agent
+  confirmed_by: null
+- id: c-e274b7e085
+  repo: https://github.com/richard-weinhold/pomato
+  commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
+  method: dependency
+  term: parquet
+  role: uses
+  dependency: pyarrow
+  file: requirements.txt
+  line: 22
+  manifests:
+  - requirements.txt (runtime)
+  - setup.py (runtime)
+  evidence: declares dependency pyarrow
+  url: https://github.com/richard-weinhold/pomato/blob/3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27/requirements.txt#L22
+  verdict: correct
+  reason: pyarrow declared; pomato/data/results.py:305 to_feather (Arrow)
+  checked_by: agent
+  confirmed_by: null
+- id: c-9f23e3aaad
+  repo: https://github.com/richard-weinhold/pomato
+  commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: requirements.txt
+  line: 7
+  manifests:
+  - requirements.txt (runtime)
+  - setup.py (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/richard-weinhold/pomato/blob/3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27/requirements.txt#L7
+  verdict: correct
+  reason: openpyxl declared; pomato/data/worker.py:135 pd.ExcelFile(engine="openpyxl")
+  checked_by: agent
+  confirmed_by: null
+- id: c-3252c5171a
+  repo: https://github.com/openedi/open-data-access-tools
+  commit: fcdf98f56bda82f0d8ef150771a4405cdd0b3a0c
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: geopandas
+  file: requirements.txt
+  line: 4
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency geopandas
+  url: https://github.com/openedi/open-data-access-tools/blob/fcdf98f56bda82f0d8ef150771a4405cdd0b3a0c/requirements.txt#L4
+  verdict: correct
+  reason: geopandas declared; oedi/AWS/athena.py builds a GeoDataFrame from WKT query results
+  checked_by: agent
+  confirmed_by: null
+- id: c-e9873e7a1e
+  repo: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox
+  commit: 65d314f40f85f9d49e683748112e5ea7cc75b5ef
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: pyproject.toml
+  line: 23
+  manifests:
+  - pyproject.toml (optional)
+  - pyproject.toml (runtime)
+  evidence: declares dependency openpyxl
+  url: https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox/-/blob/65d314f40f85f9d49e683748112e5ea7cc75b5ef/pyproject.toml#L23
+  verdict: correct
+  reason: openpyxl declared; wetb/prepost/misc.py:772 pd.read_excel and to_excel in h2_vs_hs2.py
+  checked_by: agent
+  confirmed_by: null
+- id: c-343b15523e
+  repo: https://github.com/energy-modelling-toolkit/Dispa-SET
+  commit: b30cc1a4a16b51ef2a1b33b1647647766180864f
+  method: dependency
+  term: excel
+  role: uses
+  dependency: xlrd
+  file: environment.yml
+  line: 10
+  manifests:
+  - environment.yml (runtime)
+  - setup.py (runtime)
+  evidence: declares dependency xlrd
+  url: https://github.com/energy-modelling-toolkit/Dispa-SET/blob/b30cc1a4a16b51ef2a1b33b1647647766180864f/environment.yml#L10
+  verdict: correct
+  reason: xlrd declared; dispaset/preprocessing/data_handler.py:565 imports xlrd to read Excel inputs
+  checked_by: agent
+  confirmed_by: null
+- id: c-d4c9aa90a0
+  repo: https://github.com/sanpen/veragrid
+  commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: requirements.txt
+  line: 9
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/requirements.txt#L9
+  verdict: correct
+  reason: openpyxl declared; src/VeraGridEngine/basic_structures.py:589 to_excel
+  checked_by: agent
+  confirmed_by: null
+- id: c-de72d526c5
+  repo: https://github.com/NatLabRockies/sup3r
+  commit: 0fd0c0f1b0409043da49e44db5527c1f1f1f74ca
+  method: dependency
+  term: netcdf
+  role: uses
+  dependency: netcdf4
+  file: pyproject.toml
+  line: 37
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency netcdf4
+  url: https://github.com/NatLabRockies/sup3r/blob/0fd0c0f1b0409043da49e44db5527c1f1f1f74ca/pyproject.toml#L37
+  verdict: correct
+  reason: netCDF4 declared; sup3r reads and writes .nc source and output files throughout its main code
+  checked_by: agent
+  confirmed_by: null
+- id: c-f2990feb34
+  repo: https://github.com/citylearn-project/citylearn
+  commit: 834575c1a0194c8ae9d648ae858376a94dfceb78
+  method: dependency
+  term: gym
+  role: uses
+  dependency: gymnasium
+  file: requirements.txt
+  line: 2
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency gymnasium
+  url: https://github.com/citylearn-project/citylearn/blob/834575c1a0194c8ae9d648ae858376a94dfceb78/requirements.txt#L2
+  verdict: correct
+  reason: gymnasium declared; citylearn/citylearn.py:10 from gymnasium import Env, spaces
+  checked_by: agent
+  confirmed_by: null
+- id: c-5c06037221
+  repo: https://github.com/NatLabRockies/HOPP
+  commit: 7d1905ea2b1db17600eeb04be02d7a59e365540a
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: pyproject.toml
+  line: 45
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/NatLabRockies/HOPP/blob/7d1905ea2b1db17600eeb04be02d7a59e365540a/pyproject.toml#L45
+  verdict: correct
+  reason: openpyxl declared; hopp/simulation/technologies/resource/greet_data.py imports openpyxl to read GREET workbooks
+  checked_by: agent
+  confirmed_by: null
+- id: c-ddaedea4b4
+  repo: https://github.com/nlrwindsystems/wisdem
+  commit: 56c553596c99ddb81b26628c7141f482e10ce4ac
+  method: dependency
+  term: openmdao
+  role: uses
+  dependency: openmdao
+  file: environment.yml
+  line: 20
+  manifests:
+  - environment.yml (runtime)
+  - environment_dev.yml (dev)
+  - pyproject.toml (runtime)
+  evidence: declares dependency openmdao
+  url: https://github.com/nlrwindsystems/wisdem/blob/56c553596c99ddb81b26628c7141f482e10ce4ac/environment.yml#L20
+  verdict: correct
+  reason: openmdao declared; wisdem glue code imports openmdao.api throughout
+  checked_by: agent
+  confirmed_by: null
+- id: c-5d62a1a684
+  repo: https://github.com/chrisyeh96/sustaingym
+  commit: eac2a4d5ce4ccf44b13c290edac72532c68e30f5
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: pyproject.toml
+  line: 31
+  manifests:
+  - pyproject.toml (optional)
+  evidence: declares dependency openpyxl
+  url: https://github.com/chrisyeh96/sustaingym/blob/eac2a4d5ce4ccf44b13c290edac72532c68e30f5/pyproject.toml#L31
+  verdict: correct
+  reason: openpyxl declared (optional); sustaingym/data/cogen/load_ambients.py:53 pd.read_excel
+  checked_by: agent
+  confirmed_by: null
+- id: c-fc66438ac9
+  repo: https://github.com/pypsa/atlite
+  commit: caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180
+  method: dependency
+  term: netcdf
+  role: uses
+  dependency: netcdf4
+  file: pyproject.toml
+  line: 37
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency netcdf4
+  url: https://github.com/pypsa/atlite/blob/caa5a273d9fd6f6c7fb52b85a0f11ce8cad05180/pyproject.toml#L37
+  verdict: correct
+  reason: netcdf4 declared; atlite/cutout.py opens and writes NetCDF cutouts
+  checked_by: agent
+  confirmed_by: null
+- id: c-65cab1ff6f
+  repo: https://github.com/natlabrockies/h2integrate
+  commit: c18b053889ce6e24433a489a6370b1ed0b85848b
+  method: dependency
+  term: openmeteo
+  role: uses
+  dependency: openmeteo-requests
+  file: pyproject.toml
+  line: 48
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency openmeteo-requests
+  url: https://github.com/natlabrockies/h2integrate/blob/c18b053889ce6e24433a489a6370b1ed0b85848b/pyproject.toml#L48
+  verdict: correct
+  reason: openmeteo-requests declared; h2integrate/resource/solar/openmeteo_solar.py:180 openmeteo_requests.Client
+  checked_by: agent
+  confirmed_by: null
+- id: c-d70b45f963
+  repo: https://github.com/OSeMOSYS/osemosys_global
+  commit: 5983d6b9c14160537c5c36cb5c1346a8cd882d3c
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: geopandas
+  file: setup.cfg
+  line: 51
+  manifests:
+  - setup.cfg (runtime)
+  evidence: declares dependency geopandas
+  url: https://github.com/OSeMOSYS/osemosys_global/blob/5983d6b9c14160537c5c36cb5c1346a8cd882d3c/setup.cfg#L51
+  verdict: correct
+  reason: geopandas declared; dashboard utilities import geopandas (workflow/scripts/osemosys_global/dashboard/utils.py:5)
+  checked_by: agent
+  confirmed_by: null
+- id: c-6e18f108ae
+  repo: https://github.com/richard-weinhold/pomato
+  commit: 3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27
+  method: dependency
+  term: geojson
+  role: uses
+  dependency: geojson
+  file: requirements.txt
+  line: 13
+  manifests:
+  - requirements.txt (runtime)
+  - setup.py (runtime)
+  evidence: declares dependency geojson
+  url: https://github.com/richard-weinhold/pomato/blob/3c2c80f7dbdb91683d7c5d9dbfabc63d49adfa27/requirements.txt#L13
+  verdict: correct
+  reason: geojson declared; pomato/visualization/geoplot_functions.py imports geojson
+  checked_by: agent
+  confirmed_by: null
+- id: c-2ee9a34530
+  repo: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake
+  commit: e9ade9059c419ccbd55250748910f74cb7063b7e
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: geopandas
+  file: pyproject.toml
+  line: 57
+  manifests:
+  - pyproject.toml (dev)
+  evidence: declares dependency geopandas
+  url: https://gitlab.windenergy.dtu.dk/TOPFARM/PyWake/-/blob/e9ade9059c419ccbd55250748910f74cb7063b7e/pyproject.toml#L57
+  verdict: correct
+  reason: geopandas declared only in a dev section, but py_wake/utils/maps.py:3 imports it in main code
+  checked_by: agent
+  confirmed_by: null
+- id: c-143a00d653
+  repo: https://github.com/tum-ens/hamlet
+  commit: 411116c7239c4b74bdc8e2d9918e7fbe19b03b61
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: pyproject.toml
+  line: 85
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/tum-ens/hamlet/blob/411116c7239c4b74bdc8e2d9918e7fbe19b03b61/pyproject.toml#L85
+  verdict: correct
+  reason: openpyxl declared with a comment on XLSX scenario configs; hamlet/functions.py:193 pd.ExcelFile and :241 to_excel
+  checked_by: agent
+  confirmed_by: null
+- id: c-a165597fa6
+  repo: https://github.com/FZJ-IEK3-VSA/bslib
+  commit: 0f4e822b7f005e3d0ed61e0376d0d6ba921ec3d9
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: requirements.txt
+  line: 7
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/FZJ-IEK3-VSA/bslib/blob/0f4e822b7f005e3d0ed61e0376d0d6ba921ec3d9/requirements.txt#L7
+  verdict: correct
+  reason: openpyxl declared; bslib/bslib_database.py:11 pd.read_excel
+  checked_by: agent
+  confirmed_by: null
+- id: c-93ef1dc32c
+  repo: https://github.com/e3-/resolve
+  commit: fd30d37edaf1fbb5026f299b0fcbbdc09d158ca1
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: pyproject.toml
+  line: 19
+  manifests:
+  - pyproject.toml (optional)
+  evidence: declares dependency openpyxl
+  url: https://github.com/e3-/resolve/blob/fd30d37edaf1fbb5026f299b0fcbbdc09d158ca1/pyproject.toml#L19
+  verdict: correct
+  reason: openpyxl declared (optional jupyter/ui extras); resolve/resolve/hourly_results_processing.py:1515 openpyxl.load_workbook
+  checked_by: agent
+  confirmed_by: null
+- id: c-866413d556
+  repo: https://github.com/nlrwindsystems/landbosse
+  commit: e8285aa15b65fe3c62637a6481995474308c3328
+  method: dependency
+  term: openmdao
+  role: uses
+  dependency: openmdao
+  file: environment.yml
+  line: 17
+  manifests:
+  - environment.yml (runtime)
+  - pyproject.toml (runtime)
+  evidence: declares dependency openmdao
+  url: https://github.com/nlrwindsystems/landbosse/blob/e8285aa15b65fe3c62637a6481995474308c3328/environment.yml#L17
+  verdict: correct
+  reason: openmdao declared; landbosse/landbosse_omdao/landbosse.py imports openmdao.api
+  checked_by: agent
+  confirmed_by: null
+- id: c-fea1957b02
+  repo: https://github.com/eiagov/nems
+  commit: 1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba
+  method: dependency
+  term: parquet
+  role: uses
+  dependency: pyarrow
+  file: requirements.txt
+  line: 107
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency pyarrow
+  url: https://github.com/eiagov/nems/blob/1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba/requirements.txt#L107
+  verdict: correct
+  reason: pyarrow declared; models/hmm/scripts/Initialize_GDS_HMM.py:31 imports pyarrow
+  checked_by: agent
+  confirmed_by: null
+- id: c-bb75758bde
+  repo: https://github.com/PyPSA/powerplantmatching
+  commit: 2889ad9d1754a7ee4368b9282d7af835bf572ca2
+  method: dependency
+  term: entsoe
+  role: uses
+  dependency: entsoe-py
+  file: pyproject.toml
+  line: 48
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency entsoe-py
+  url: https://github.com/PyPSA/powerplantmatching/blob/2889ad9d1754a7ee4368b9282d7af835bf572ca2/pyproject.toml#L48
+  verdict: correct
+  reason: entsoe-py declared; powerplantmatching/data.py:15 imports entsoe
+  checked_by: agent
+  confirmed_by: null
+- id: c-031864a542
+  repo: https://github.com/lanl-ansi/PowerModelsAnnex.jl
+  commit: f3f3fc83976d714962a45f6b90f10af8b05b5cc1
+  method: dependency
+  term: powermodels
+  role: uses
+  dependency: powermodels
+  file: Project.toml
+  line: 11
+  manifests:
+  - Project.toml (runtime)
+  evidence: declares dependency powermodels
+  url: https://github.com/lanl-ansi/PowerModelsAnnex.jl/blob/f3f3fc83976d714962a45f6b90f10af8b05b5cc1/Project.toml#L11
+  verdict: correct
+  reason: PowerModels in [deps]; src/PowerModelsAnnex.jl imports PowerModels
+  checked_by: agent
+  confirmed_by: null
+- id: c-7e35fbc9f6
+  repo: https://github.com/PyPSA/pypsa-usa
+  commit: 20b71907c56aeeeacae1e47fbf3ce44b05efd5ad
+  method: dependency
+  term: parquet
+  role: uses
+  dependency: pyarrow
+  file: pyproject.toml
+  line: 50
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency pyarrow
+  url: https://github.com/PyPSA/pypsa-usa/blob/20b71907c56aeeeacae1e47fbf3ce44b05efd5ad/pyproject.toml#L50
+  verdict: correct
+  reason: pyarrow declared; workflow/scripts/build_cost_data.py reads parquet files
+  checked_by: agent
+  confirmed_by: null
+- id: c-00ba283cc5
+  repo: https://github.com/FZJ-IEK3-VSA/FINE
+  commit: 2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b
+  method: dependency
+  term: raster_gis
+  role: uses
+  dependency: rasterio
+  file: pyproject.toml
+  line: 43
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency rasterio
+  url: https://github.com/FZJ-IEK3-VSA/FINE/blob/2f2e2ab2e2c08575f25ab2a66775b51aaf843a3b/pyproject.toml#L43
+  verdict: correct
+  reason: rasterio declared; fine/aggregations/technologyAggregation/techAggregationUtils.py imports rasterio.features to rasterize
+  checked_by: agent
+  confirmed_by: null
+- id: c-7d2f716a5e
+  repo: https://github.com/NatLabRockies/ATB-calc
+  commit: 08f8146c8cc6c4f4de756de10df4a635d260add2
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: requirements.txt
+  line: 7
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/NatLabRockies/ATB-calc/blob/08f8146c8cc6c4f4de756de10df4a635d260add2/requirements.txt#L7
+  verdict: correct
+  reason: openpyxl declared; lcoe_calculator/extractor.py:105 pd.read_excel
+  checked_by: agent
+  confirmed_by: null
+- id: c-eb0f742d10
+  repo: https://gitlab.windenergy.dtu.dk/pyconturb/pyconturb
+  commit: dedd3feb8c1c2ac9ec26c2bfc26bbbbbeec032dc
+  method: dependency
+  term: hdf5
+  role: uses
+  dependency: h5py
+  file: setup.py
+  line: 45
+  manifests:
+  - setup.py (runtime)
+  evidence: declares dependency h5py
+  url: https://gitlab.windenergy.dtu.dk/pyconturb/pyconturb/-/blob/dedd3feb8c1c2ac9ec26c2bfc26bbbbbeec032dc/setup.py#L45
+  verdict: correct
+  reason: h5py declared; pyconturb/coherence.py:161 h5py.File(coh_file, 'w')
+  checked_by: agent
+  confirmed_by: null
+- id: c-78711c2180
+  repo: https://github.com/arras-energy/gridlabd
+  commit: 076e78a6c16b2fbe472a31854f87bfee6deae5a9
+  method: dependency
+  term: raster_gis
+  role: uses
+  dependency: rasterio
+  file: requirements.txt
+  line: 42
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency rasterio
+  url: https://github.com/arras-energy/gridlabd/blob/076e78a6c16b2fbe472a31854f87bfee6deae5a9/requirements.txt#L42
+  verdict: correct
+  reason: rasterio declared; tools/fire_danger.py:125 rasterio.open
+  checked_by: agent
+  confirmed_by: null
+- id: c-40e415521d
+  repo: https://github.com/dos-group/vessim
+  commit: cd417e18dd28c7b5240843a34e0bce3d38ed5c9b
+  method: dependency
+  term: rest_api
+  role: uses
+  dependency: fastapi
+  file: pyproject.toml
+  line: 44
+  manifests:
+  - pyproject.toml (optional)
+  evidence: declares dependency fastapi
+  url: https://github.com/dos-group/vessim/blob/cd417e18dd28c7b5240843a34e0bce3d38ed5c9b/pyproject.toml#L44
+  verdict: correct
+  reason: fastapi declared (optional); vessim/_broker.py imports FastAPI for its API broker
+  checked_by: agent
+  confirmed_by: null
+- id: c-53f51ef957
+  repo: https://github.com/eiagov/nems
+  commit: 1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: pyogrio
+  file: requirements.txt
+  line: 116
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency pyogrio
+  url: https://github.com/eiagov/nems/blob/1bfbb2af4c3eb6e884227630ae67eb0e0e3c72ba/requirements.txt#L116
+  verdict: not_io
+  reason: pyogrio pinned in a full-environment requirements.txt (as is geopandas) but no pyogrio, geopandas or vector-file call appears in the scanned sources
+  checked_by: agent
+  confirmed_by: null
+- id: c-9379d7f7cd
+  repo: https://github.com/oemof/feedinlib
+  commit: 4c7300a85206f0a0fdb62af363df02fc09347f37
+  method: dependency
+  term: era5
+  role: uses
+  dependency: cdsapi
+  file: setup.py
+  line: 84
+  manifests:
+  - setup.py (runtime)
+  evidence: declares dependency cdsapi
+  url: https://github.com/oemof/feedinlib/blob/4c7300a85206f0a0fdb62af363df02fc09347f37/setup.py#L84
+  verdict: correct
+  reason: cdsapi declared; src/feedinlib/cds_request_tools.py imports cdsapi to download ERA5
+  checked_by: agent
+  confirmed_by: null
+- id: c-00921c284a
+  repo: https://github.com/philippverpoort/posted
+  commit: 660b72ba5303690f6b9b4ce51306ed987b0d9317
+  method: dependency
+  term: yaml
+  role: uses
+  dependency: pyyaml
+  file: pyproject.toml
+  line: 15
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency pyyaml
+  url: https://github.com/philippverpoort/posted/blob/660b72ba5303690f6b9b4ce51306ed987b0d9317/pyproject.toml#L15
+  verdict: correct
+  reason: pyyaml declared; posted/_read.py imports yaml
+  checked_by: agent
+  confirmed_by: null
+- id: c-baeb76230d
+  repo: https://github.com/sesmg/sesmg
+  commit: 8f1344d5112452661fab48cf7443d2c71c092747
+  method: dependency
+  term: oemof
+  role: uses
+  dependency: oemof.solph
+  file: requirements.txt
+  line: 6
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency oemof.solph
+  url: https://github.com/sesmg/sesmg/blob/8f1344d5112452661fab48cf7443d2c71c092747/requirements.txt#L6
+  verdict: correct
+  reason: oemof.solph declared; program_files/processing/optimize_model.py imports solph
+  checked_by: agent
+  confirmed_by: null
+- id: c-029dfbc58f
+  repo: https://github.com/MarvinLer/pypownet
+  commit: 8839d90b11f0241844355594184156c42b1d1ef6
+  method: dependency
+  term: gym
+  role: uses
+  dependency: gym
+  file: requirements.txt
+  line: 4
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency gym
+  url: https://github.com/MarvinLer/pypownet/blob/8839d90b11f0241844355594184156c42b1d1ef6/requirements.txt#L4
+  verdict: correct
+  reason: gym declared; pypownet/environment.py imports gym.spaces and registers a gym env
+  checked_by: agent
+  confirmed_by: null
+reserve:
+- id: c-66d0646443
+  repo: https://github.com/oemof/oemof-thermal
+  commit: e0c3c6dc68daca7df7f893c52bb0de2585b60cf4
+  method: dependency
+  term: pvlib
+  role: uses
+  dependency: pvlib
+  file: pyproject.toml
+  line: 44
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency pvlib
+  url: https://github.com/oemof/oemof-thermal/blob/e0c3c6dc68daca7df7f893c52bb0de2585b60cf4/pyproject.toml#L44
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-06395efec7
+  repo: https://github.com/esmap-world-bank-group/epm
+  commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
+  method: dependency
+  term: mcp
+  role: uses
+  dependency: mcp
+  file: pyproject.toml
+  line: 40
+  manifests:
+  - pyproject.toml (runtime)
+  - requirements.txt (runtime)
+  evidence: declares dependency mcp
+  url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pyproject.toml#L40
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-68905ed27d
+  repo: https://github.com/esmap-world-bank-group/epm
+  commit: 3a6ce82a44f3777ba67072616a3982e5000dc1ed
+  method: dependency
+  term: entsoe
+  role: uses
+  dependency: entsoe-py
+  file: pyproject.toml
+  line: 38
+  manifests:
+  - pyproject.toml (runtime)
+  - requirements.txt (runtime)
+  evidence: declares dependency entsoe-py
+  url: https://github.com/esmap-world-bank-group/epm/blob/3a6ce82a44f3777ba67072616a3982e5000dc1ed/pyproject.toml#L38
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-c8260c76a6
+  repo: https://github.com/oemof/oemof-demand
+  commit: 25930c5fd6ef5b1058fae923ed48cb833f3cbce2
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: geopandas
+  file: pyproject.toml
+  line: 77
+  manifests:
+  - pyproject.toml (dev)
+  - pyproject.toml (optional)
+  evidence: declares dependency geopandas
+  url: https://github.com/oemof/oemof-demand/blob/25930c5fd6ef5b1058fae923ed48cb833f3cbce2/pyproject.toml#L77
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-859c368b6d
+  repo: https://github.com/nlrwindsystems/landbosse
+  commit: e8285aa15b65fe3c62637a6481995474308c3328
+  method: dependency
+  term: excel
+  role: uses
+  dependency: openpyxl
+  file: environment.yml
+  line: 12
+  manifests:
+  - environment.yml (runtime)
+  - pyproject.toml (runtime)
+  evidence: declares dependency openpyxl
+  url: https://github.com/nlrwindsystems/landbosse/blob/e8285aa15b65fe3c62637a6481995474308c3328/environment.yml#L12
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-65c73feff4
+  repo: https://github.com/RentadroneCL/Photovoltaic_Fault_Detector
+  commit: 393c2af0bfcacdaceb6674836c8c4c7c8a4f0abb
+  method: dependency
+  term: grpc
+  role: uses
+  dependency: grpcio
+  file: requirements.txt
+  line: 4
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency grpcio
+  url: https://github.com/RentadroneCL/Photovoltaic_Fault_Detector/blob/393c2af0bfcacdaceb6674836c8c4c7c8a4f0abb/requirements.txt#L4
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-ec245623f5
+  repo: https://github.com/reegis/deflex
+  commit: a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd
+  method: dependency
+  term: vector_gis
+  role: uses
+  dependency: geopandas
+  file: setup.py
+  line: 82
+  manifests:
+  - setup.py (dev)
+  - setup.py (optional)
+  evidence: declares dependency geopandas
+  url: https://github.com/reegis/deflex/blob/a081c8a2959985ed7d0fd1ebe14cc11f4e2c7dbd/setup.py#L82
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-94f22df051
+  repo: https://github.com/e2nIEE/simbench
+  commit: 876e7a7be470258cefa524a36eeb08293008b5dc
+  method: dependency
+  term: pandapower
+  role: uses
+  dependency: pandapower
+  file: pyproject.toml
+  line: 36
+  manifests:
+  - pyproject.toml (runtime)
+  evidence: declares dependency pandapower
+  url: https://github.com/e2nIEE/simbench/blob/876e7a7be470258cefa524a36eeb08293008b5dc/pyproject.toml#L36
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-37ef0f0f98
+  repo: https://github.com/sanpen/veragrid
+  commit: dfa9ff3957a6bd6c101260367a6264c889bbc1b8
+  method: dependency
+  term: excel
+  role: uses
+  dependency: xlrd
+  file: requirements.txt
+  line: 7
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency xlrd
+  url: https://github.com/sanpen/veragrid/blob/dfa9ff3957a6bd6c101260367a6264c889bbc1b8/requirements.txt#L7
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+- id: c-4d3fe9acbb
+  repo: https://github.com/Lkruitwagen/solar-pv-global-inventory
+  commit: 9940a454de88a39ca92dbabf07e98d8623f0ec8b
+  method: dependency
+  term: geojson
+  role: uses
+  dependency: geojson
+  file: requirements.txt
+  line: 1
+  manifests:
+  - requirements.txt (runtime)
+  evidence: declares dependency geojson
+  url: https://github.com/Lkruitwagen/solar-pv-global-inventory/blob/9940a454de88a39ca92dbabf07e98d8623f0ec8b/requirements.txt#L1
+  verdict: null
+  reason: null
+  checked_by: null
+  confirmed_by: null
+skipped: []

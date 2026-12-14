@@ -37,9 +37,9 @@ config/categories.yml ─┐
 
 | Reader | Finds | Direction? | Precision |
 |---|---|---|---|
-| Code calls | `to_netcdf(`, `pd.read_parquet(`, `EntsoePandasClient(`… | yes | high (30/30 in a spot check) |
-| Dependencies | `netcdf4` in requirements, `PowerModels` in Project.toml… | no | high, but a dependency may be unused |
-| README | "supports CIM", "data from ERA5"… | no | lower; ecosystem names need a usage word on the same line |
+| Code calls | `to_netcdf(`, `pd.read_parquet(`, `EntsoePandasClient(`… | yes | high: 49/50 in the [accuracy sample](accuracy.md) |
+| Dependencies | `netcdf4` in requirements, `PowerModels` in Project.toml… | no | high: 48/50; a dependency may be unused |
+| README | "supports CIM", "data from ERA5"… | no | lower: 44/50; ecosystem names need a usage word on the same line |
 
 Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are recorded with `weak: true` and left out of the site.
 
@@ -75,6 +75,7 @@ Weak dependencies (e.g. `xarray`, which suggests but doesn't prove NetCDF) are r
 | `plugmap/schema.py` | check every file in `data/` against its JSON Schema in `schema/`, with a validator for the subset of draft 2020-12 the schemas use (no third-party library) |
 | `plugmap/datapackage.py` | `datapackage.json` (Frictionless Data Package v2) generated from the files in `data/` |
 | `plugmap/changes.py` | `python -m plugmap changes`: what changed per tool between two copies of `data/` (a folder, or `data/` at a git ref read with `git show`); `data/changes/<date>.json` and the Markdown for the re-map pull request |
+| `plugmap/accuracy.py` | `python -m plugmap accuracy`: precision and fit per stratum from the verdict files in `tests/accuracy/` (drawn by `tests/accuracy/draw.py`), written to `data/accuracy.json`; see [accuracy.md](accuracy.md) |
 | `plugmap/ai.py` | providers (OpenAI Responses API, Anthropic Messages API), prompt, verification, proposals file |
 | `plugmap/cli.py` | the `python -m plugmap` commands |
 

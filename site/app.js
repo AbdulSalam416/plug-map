@@ -213,6 +213,14 @@
         var w = ends[row[0]], r = ends[row[1]];
         if (!w || !r) { return; }
         var l = { w: w, r: r, tier: id, rank: rank, terms: (row[2] || []).map(function (v) { return { k: v[0], wc: v[1], rc: v[2], shared: v[3] || [] }; }) };
+        // A direct link: r declares w's package. Entries in r's manifests: file, name as written,
+        // scope (runtime or optional), extra, and "conda→pypi" when a conda name matched a PyPI one.
+        l.deps = (row[3] || []).map(function (d) { return { f: d[0], n: d[1], s: d[2], x: d[3] || null, cr: d[4] || null }; })
+          .sort(function (a, b) { return (a.s === 'runtime' ? 0 : 1) - (b.s === 'runtime' ? 0 : 1) || (a.cr ? 1 : 0) - (b.cr ? 1 : 0); });
+        if (l.deps.length) {
+          l.scope = l.deps.some(function (d) { return d.s === 'runtime'; }) ? 'runtime' : 'optional';
+          l.cross = l.deps.every(function (d) { return d.cr; });
+        }
         links.push(l); w.down.push(l); r.up.push(l);
       });
     });
@@ -251,7 +259,7 @@
   // A tier listed here but not yet in `tiers` is simply never shown.
   var TIER = {
     direct: { name: 'Direct dependency', tone: 'ink',
-      note: 'One tool declares the other as a package dependency.' },
+      note: 'One tool lists the other’s package as a dependency it needs to run or for an optional feature, not only for tests or docs.' },
     names: { name: 'Same variable names', tone: 'green',
       note: 'They use the same variable names or conventions in the files that read and write this format.' },
     domain: { name: 'Domain format', tone: 'blue',
@@ -261,20 +269,39 @@
   };
   function tierInfo(id) { return TIER[id] || { name: id, tone: 'grey', note: '' }; }
   // The terms of a link that earned its tier: the ones with shared names, or the domain formats.
-  // For a container link, every term.
+  // For a container link, every term. A direct link earned its tier from a manifest, not a format.
   function earned(id, v) {
+    if (id === 'direct') { return false; }
     if (id === 'names') { return v.shared.length > 0; }
     if (id === 'domain') { return D.sem(v.k); }
     return true;
   }
-  // Every directed link in the mapped data (one tool writes a format in its own code, another reads
-  // it in its own code), counted once per pair of tools, by tier.
+  // How a direct link's dependency is declared: "optional extra ‘tsam’", "optional", "" for runtime;
+  // and whether it rests only on a conda package matched to the PyPI name.
+  function depScope(l) {
+    if (l.scope !== 'optional') { return ''; }
+    var x = l.deps.filter(function (d) { return d.x; })[0];
+    return x ? 'optional extra ‘' + x.x + '’' : 'optional';
+  }
+  // The evidence of a direct link: the dependent's manifest entry, linked at the commit that was read.
+  // `brief` leaves out the scope, for rows that already say it.
+  function depEvidence(l, cls, brief) {
+    var d = l.deps[0], href = evidenceLink(l.r, { f: d.f });
+    return h('span', { class: cls || 'ev' }, l.r.n + ' declares ', h('span', { class: 'mono' }, d.n), ' in ',
+      href ? h('a', { href: href, target: '_blank', rel: 'noopener' }, d.f) : d.f,
+      [brief ? '' : depScope(l), l.cross ? 'a conda package matched to the PyPI name' : ''].filter(Boolean).map(function (s) { return ' · ' + s; }).join(''),
+      l.deps.length > 1 ? ' (+' + (l.deps.length - 1) + ' more)' : '');
+  }
+  // Every directed link in the mapped data (one tool declares another's package as a dependency, or
+  // writes a format in its own code that another reads in its own code), counted once per pair, by tier.
+  // `on` counts, for direct links, how many tools depend on each tool.
   function linkStrength() {
-    var out = { total: D.links.length, n: {}, terms: {}, profiles: {} };
+    var out = { total: D.links.length, n: {}, terms: {}, profiles: {}, on: {} };
     D.tiers.forEach(function (id) { out.n[id] = 0; out.terms[id] = {}; });
     D.links.forEach(function (l) {
       var profiles = {};
       out.n[l.tier]++;
+      if (l.tier === 'direct') { out.on[l.w.idx] = (out.on[l.w.idx] || 0) + 1; }
       l.terms.forEach(function (v) {
         v.shared.forEach(function (x) { profiles[x.split(':')[0]] = true; });
         // Name the format that earned the label, not a container the same two tools also share.
@@ -463,7 +490,9 @@
     var via = {}, detail = {};
     D.tiers.forEach(function (id) {
       via[id] = top(s.terms[id], id === 'names' ? 3 : 4);
-      detail[id] = id === 'names'
+      detail[id] = id === 'direct'
+        ? 'Most depended on: ' + top(s.on, 3).map(function (i) { return D.tools[i].n; }).join(', ')
+        : id === 'names'
         ? 'Through ' + names(via[id]) + ' files with the same ' +
           Object.keys(s.profiles).map(function (p) { return (D.raw.profiles || {})[p] || p; }).join(' or ')
         : (id === 'container' ? 'Mostly through ' : 'Through ') + names(via[id]);
@@ -473,7 +502,7 @@
     return h('section', { class: 'panel strength' },
       h('h2', null, 'How strong are the links between tools?'),
       h('p', { class: 'small muted' }, s.total
-        ? fmt(s.total) + ' links: ' + (D.tiers.indexOf('direct') >= 0 ? 'one tool declares the other as a dependency, or ' : '') + 'one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
+        ? fmt(s.total) + ' links: ' + (s.n.direct ? 'one tool declares the other’s package as a dependency, or ' : '') + 'one tool writes a format in its own code and another reads it in theirs. A shared format shows two tools could fit together, not that they do, so each link is labelled by how much the evidence shows.'
         : 'No links yet: they appear once tools in the mapped categories write and read the same format in their code.'),
       s.total ? [
         h('div', { class: 'spectrum', role: 'img', 'aria-label': label }, D.tiers.map(function (id) {
@@ -486,7 +515,8 @@
             h('span', { class: 'tier-share' }, share(s.n[id])),
             h('span', { class: 'tier-count' }, plural(s.n[id], 'link')),
             h('span', { class: 'small muted' }, ti.note),
-            s.n[id] && via[id].length ? h('span', { class: 'tier-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })),
+            s.n[id] && (via[id].length || id === 'direct') ? h('span', { class: 'tier-via' },
+              via[id].length ? h('span', { class: 'marks', 'aria-hidden': 'true' }, via[id].map(function (k) { return mark(k, 'sm'); })) : null,
               h('span', { class: 'tiny muted' }, detail[id])) : null);
         }))] : null,
       h('p', { class: 'tiny muted' }, 'Counted across the ' + plural(cats.length, 'mapped category', 'mapped categories') + ' (' + cats.join(', ') +
@@ -680,14 +710,15 @@
       groups.length ? groups : h('p', { class: 'muted' }, 'No formats, protocols or data sources detected yet for this tool. That usually means the vocabulary doesn’t cover what it uses yet; see Vocabulary.'),
       reportMissing(t, groups.length > 0));
 
-    // Every link is a shared format with the direction found in code, but the evidence differs; its
-    // tier comes with it from data/links.json. Strongest tier first, then rarer formats, then more stars.
+    // A link is a declared dependency (the dependency is upstream) or a shared format with the
+    // direction found in code; its tier comes with it from data/links.json. Strongest tier first, then
+    // rarer formats, then more stars.
     // Remaining ties keep a fixed order: by this tool's first claim behind the link, then catalog order.
     function neighbours(links, upstream) {
       return links.map(function (l) {
         var mine = function (v) { return upstream ? v.rc : v.wc; };  // this tool's claim for the term
         var terms = l.terms.slice().sort(function (a, b) { return mine(a) - mine(b); });
-        var e = { u: upstream ? l.w : l.r, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: terms.length ? mine(terms[0]) : -1 };
+        var e = { u: upstream ? l.w : l.r, l: l, tier: l.tier, rank: l.rank, w: 0, shared: [], named: {}, first: terms.length ? mine(terms[0]) : -1 };
         terms.forEach(function (v) {
           e.w += D.idf[v.k] || 0;
           if (v.shared.length) { e.named[v.k] = true; e.shared = e.shared.concat(v.shared); }
@@ -702,7 +733,8 @@
         return (a.rank - b.rank) || (b.w - a.w) || (b.u.st - a.u.st) || (a.first - b.first) || (a.u.idx - b.u.idx);
       });
     }
-    function side(title, note, verb, list, none) {
+    // verb: what the other tool does with a shared format; depVerb: what a direct link says about it.
+    function side(title, note, verb, depVerb, list, none) {
       var counts = {}, rows = [], last = null;
       list.forEach(function (e) { counts[e.tier] = (counts[e.tier] || 0) + 1; });
       // Grouped under the label each link earned, so the label is said once per group, not on every row.
@@ -713,10 +745,16 @@
           rows.push(h('h3', { class: 'nb-tier', title: ti.note },
             h('span', { class: 'swatch fill ' + ti.tone, 'aria-hidden': 'true' }), ti.name, h('span', { class: 'chip-count' }, counts[e.tier])));
         }
+        var formats = e.via.length ? verb + ' ' + e.via.slice(0, 3).join(', ') : '';
+        var what = e.tier === 'direct'
+          ? [depVerb, depScope(e.l), formats ? 'also ' + formats : ''].filter(Boolean).join(' · ')
+          : formats || tierInfo(e.tier).name;
         rows.push(h('a', { class: 'nb', href: toolHref(e.u) }, h('span', { class: 'name' }, e.u.n),
-          h('span', { class: 'nb-via' }, h('span', { class: 'marks', 'aria-hidden': 'true' }, e.keys.slice(0, 3).map(function (k) { return mark(k, 'sm'); })),
-            h('span', { class: 'tiny muted' }, (e.via.length ? verb + ' ' + e.via.slice(0, 3).join(', ') : tierInfo(e.tier).name) + ' · ' + e.u.c)),
+          h('span', { class: 'nb-via' }, e.keys.length ? h('span', { class: 'marks', 'aria-hidden': 'true' }, e.keys.slice(0, 3).map(function (k) { return mark(k, 'sm'); })) : null,
+            h('span', { class: 'tiny muted' }, what + ' · ' + e.u.c)),
           e.shared.length ? h('span', { class: 'tiny' }, 'Same ' + profileText(e.shared, 3)) : null));
+        // The manifest line behind a direct link, outside the row's link to the tool page.
+        if (e.tier === 'direct') { rows.push(depEvidence(e.l, 'tiny nb-ev', true)); }
       });
       return h('section', { class: 'section', style: 'gap:4px' },
         h('h2', null, title),
@@ -725,8 +763,10 @@
         list.length > 5 ? h('span', { class: 'tiny muted', style: 'padding-top:6px' }, (list.length - 5) + ' more') : null);
     }
     var right = h('aside', { class: 'side stack', style: 'gap:40px' },
-      side('Upstream', 'Tools that write what this one reads.', 'writes', neighbours(t.up, true), 'None found yet.'),
-      side('Downstream', 'Tools that read what this one writes.', 'reads', neighbours(t.down, false), 'None found yet.'));
+      side('Upstream', 'Tools this one builds on, or that write what it reads.', 'writes', 'is a dependency of this tool',
+        neighbours(t.up, true), 'None found yet.'),
+      side('Downstream', 'Tools that build on this one, or read what it writes.', 'reads', 'depends on this tool',
+        neighbours(t.down, false), 'None found yet.'));
     add(main, h('div', { class: 'row-wrap', style: 'gap:56px' }, left, right));
   }
 
@@ -921,8 +961,10 @@
         l.w.cl[v.wc] ? h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'writes'), evidence(l.w, l.w.cl[v.wc])) : null,
         l.r.cl[v.rc] ? h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'reads'), evidence(l.r, l.r.cl[v.rc])) : null,
         v.shared.length ? h('span', { class: 'tiny' }, 'Same ' + profileText(v.shared, 3)) : null,
+        // A direct link earned its label from a manifest: show that line instead of naming formats.
+        l.tier === 'direct' ? h('span', { class: 'ev-line' }, h('span', { class: 'ev-role' }, 'uses'), depEvidence(l)) : null,
         others.length ? h('span', { class: 'tiny muted' }, 'Also shared: ' + others.map(function (x) { return V[x.k].l; }).join(', ') +
-          (earned(l.tier, v) ? '' : '. Labelled “' + tierInfo(l.tier).name + '” because of ' + by.join(', '))) : null);
+          (earned(l.tier, v) || l.tier === 'direct' ? '' : '. Labelled “' + tierInfo(l.tier).name + '” because of ' + by.join(', '))) : null);
     }
     var groups = D.tiers.map(function (id) {
       var list = all.filter(function (l) { return l.tier === id; });
@@ -936,7 +978,7 @@
     return h('section', { class: 'section' },
       h('h2', null, 'Links through ' + term.l),
       h('p', { class: 'small muted' }, plural(all.length, 'link') + ': one tool writes ' + term.l + ' in its own code and another reads it in theirs. ' +
-        'A link is labelled by the strongest evidence for the pair, which can come from another format the two tools also share; the row says so when it does.'),
+        'A link is labelled by the strongest evidence for the pair, which can come from another format the two tools also share, or from one declaring the other as a dependency; the row says so when it does.'),
       groups);
   }
 
@@ -1017,9 +1059,9 @@
       h('h2', null, 'Reading the numbers'),
       h('ul', null,
         h('li', null, h('b', null, 'Plug'), ': a specific format, protocol, standard, data source or ecosystem. General formats (CSV, JSON, YAML, Excel and similar) are shown on tool pages but not counted.'),
-        h('li', null, h('b', null, 'Upstream / downstream'), ': tools that write what this one reads, or read what it writes, from calls in their own code (not tests or examples). A shared format shows the tools could fit together, not that they do, so each link is labelled by how much the evidence shows:',
+        h('li', null, h('b', null, 'Upstream / downstream'), ': tools this one builds on (it declares their package as a dependency) or that build on it, and tools that write what this one reads, or read what it writes, from calls in their own code (not tests or examples). A shared format shows the tools could fit together, not that they do, so each link is labelled by how much the evidence shows:',
           h('ul', null,
-            D.tiers.indexOf('direct') >= 0 ? h('li', null, h('b', null, 'Direct dependency'), ': one tool declares the other as a package dependency in its manifest. The strongest sign, though a declared dependency can go unused.') : null,
+            D.tiers.indexOf('direct') >= 0 ? h('li', null, h('b', null, 'Direct dependency'), ': one tool’s manifest lists the other’s package as a dependency it needs to run or for an optional feature; dependencies only for tests, docs or tooling don’t count. The strongest sign, though a declared dependency can go unused.') : null,
             h('li', null, h('b', null, 'Same variable names'), ': the files that read and write the format also use the same variable names or conventions (see below).' + (D.tiers.indexOf('direct') >= 0 ? '' : ' The strongest sign.')),
             h('li', null, h('b', null, 'Domain format'), ': a format that fixes what the data means, not only how it is stored. Each vocabulary pack marks its own. Marked so far: ' + semList() + '.'),
             h('li', null, h('b', null, 'Container format only'), ': a shared container such as NetCDF, HDF5, Parquet or GeoPackage. Two tools can both use one and still name, scale or grid the data differently. Most links are of this kind today.')),

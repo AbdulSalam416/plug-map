@@ -169,22 +169,30 @@ Claim keys (weak claims are left out):
 
 ### `links.json`
 
-A link W → R means tool W writes a term in its own code and tool R reads the same term in its own code. Only claims with `method: code`, `where: main`, role `reads` or `writes`, a non-generic term and not `weak` count; a tool is never linked to itself. There is one link per (writer, reader) pair, through every term they share that way.
+A link W → R means W is upstream of R, for one of two reasons:
+
+- **R depends on W**: R's manifests list W's package as a dependency (`data/deplinks.json`) with scope `runtime` or `optional`. A `dev` dependency (tests, docs, tooling) doesn't count, as a code call found only in tests doesn't. The dependency is upstream: R builds on W.
+- **W writes what R reads**: tool W writes a term in its own code and tool R reads the same term in its own code. Only claims with `method: code`, `where: main`, role `reads` or `writes`, a non-generic term and not `weak` count.
+
+A tool is never linked to itself. There is one link per (writer, reader) pair, through every term they share that way. A pair with a dependency is `direct` and keeps those terms; a format link the other way round (R writes what W reads) is a separate pair and keeps its own tier.
 
 ```json
 {"tools": ["github.com/WEC-Sim/WEC-Sim", "gitlab.windenergy.dtu.dk/pyconturb/pyconturb", …],
- "links": {"names":     [[125, 129, [["netcdf", 8, 9, ["era5:t2m"]]]], …],
+ "links": {"direct":    [[3, 169, [], [["pyproject.toml", "pvlib", "optional", "optional"]]], …,
+                         [145, 147, [["netcdf", 12, 13]], [["environment.yaml", "pypsa", "runtime", null, "conda→pypi"]]], …],
+           "names":     [[131, 135, [["netcdf", 8, 9, ["era5:t2m"]]]], …],
            "domain":    […, [16, 90, [["netcdf", 14, 5], ["pypsa", 7, 6], ["vector_gis", 13, 8]]], …],
            "container": [[0, 1, [["hdf5", 2, 3]]], …]}}
 ```
 
-Here tool 125 (solarforecastarbiter-core) writes NetCDF, with the claim at position 8 in its `cl`, and tool 129 (feedinlib) reads it, claim 9; both files use the ERA5 variable `t2m`.
+Here tool 131 (solarforecastarbiter-core) writes NetCDF, with the claim at position 8 in its `cl`, and tool 135 (feedinlib) reads it, claim 9; both files use the ERA5 variable `t2m`. Tool 169 (pvcaptest) declares tool 3's package (pvlib) under its extra called `optional`; tool 147 (whobs-server) lists `pypsa` in its conda environment, matched to PyPSA's PyPI name (tool 145), and also reads the NetCDF PyPSA writes. Positions change whenever the file is rebuilt.
 
 | part | meaning |
 |---|---|
 | `tools` | tool keys: the repository URL without scheme and trailing slash (`u` in the category files, and the `#/tool/` route) |
 | `links` | links grouped by tier id; every tier in `index.json` → `tiers` has a list, possibly empty |
-| link | `[writer, reader, terms]`; writer and reader are positions in `tools` |
+| link | `[writer, reader, terms]`, and for `direct` `[writer, reader, terms, deps]`; writer and reader are positions in `tools`. For a direct link the writer is the dependency and the reader the dependent; `terms` is empty when they share no format that way |
+| deps | the reader's manifest entries naming the writer's package, `runtime` and `optional` only: `[file, name as written, scope, extra, cross registry]`, trailing empty values left out (`extra` is `null` when only the last is set). `cross registry` is `"conda→pypi"` when a conda package was matched to a PyPI name. Evidence link: the reader's `{u}/blob/{k}/{file}` |
 | term | `[term id, writer claim, reader claim, shared]`; the claims are positions in each tool's `cl` list, so the evidence of each side is `cl[i]` (file `f`, line `l`) |
 | `shared` | profile entries found on both sides for this term, sorted; left out when there are none |
 
@@ -192,6 +200,7 @@ A link's tier is the strongest its terms support, strongest first:
 
 | tier | when |
 |---|---|
+| `direct` | the reader declares the writer's package as a `runtime` or `optional` dependency |
 | `names` | for some term, the writer's and the reader's files share a profile entry (same CF standard name, ERA5 variable or CF conventions marker) |
 | `domain` | some term is a domain format (`semantic: true` in the vocabulary, `sem` in `index.json`) |
 | `container` | otherwise: only container formats are shared |

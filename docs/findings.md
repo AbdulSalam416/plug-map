@@ -32,6 +32,8 @@ This is the second run of the day. It read the same commits as the first, so the
 
 **Package identity is uneven.** 279 of 520 tools declare a package name (pyproject.toml 162, setup.py 78, package.json 16, DESCRIPTION 11, setup.cfg 10, go.mod 2). The other 241 can only be identified by their repository URL.
 
+**Direct dependencies.** 152 links are direct dependencies: one tool's manifest lists another catalog tool's package as a dependency it needs to run (134) or for an optional feature (18). Another 8 are dependencies only for tests, docs or tooling, and aren't counted. They connect 99 dependent tools to 51 others, most often pvlib (34 tools build on it), PyPSA and pandapower (11 each), oemof-solph (8) and windpowerlib (7). Most of these pairs share no format in the code: only 12 also had a format link the same way (10 container, 2 domain), and those moved into the new tier. Five rest on a conda package matched to the PyPI name. A declared dependency is the strongest sign two tools fit, but it says nothing about which data passes between them, and it only shows for tools that publish a package name.
+
 ## Known limits
 
 - Jupyter notebooks are not read. General formats (CSV, JSON, Excel, YAML) are only scanned in Python, Julia and R. Languages other than these 12 (Go, C#, Ruby…) only get dependency and README claims.

@@ -59,6 +59,10 @@ MAX_PROFILE = 100  # names kept per claim
 # is looked up as far back.
 SPAN_LINES = 30
 FIRST_NAME = re.compile(r"\(\s*([A-Za-z_]\w*)\s*[,)]")
+# A line that defines or imports a function rather than calling it (`def from_mpc(`, `use
+# parquet::arrow::...;`). It still counts, but a call is better evidence.
+DECLARATION = re.compile(r"^\s*(?:(?:async\s+)?def|class|(?:export\s+)?function|(?:pub(?:\([\w:]+\))?\s+)?fn"
+                         r"|use|import|from\s+[\w.]+\s+import|using|#\s*include)\b|<-\s*function\s*\(")
 
 
 def norm_dir(name):
@@ -320,7 +324,7 @@ def claims(vocab, repo_dir):
             continue
         rows = list(code_lines(lines, ext))
         code_parts, joined = [code for _, _, code in rows], None
-        first = {}  # (term, role) -> first matching line in this file: (line number, stripped line)
+        first = {}  # (term, role) -> best line in this file: (line number, stripped line, is a declaration)
         hits = {}  # (term, role) -> line numbers of every match in this file
         for k, (i, s, code) in enumerate(rows):
             for n, (term, role, term_exts, rx) in enumerate(vocab.code):
@@ -336,17 +340,20 @@ def claims(vocab, repo_dir):
                         c = found[(term, role)] = {"term": term, "role": role, "method": "code", "weak": False,
                                                    "count": 0}
                     c["count"] += 1
-                    first.setdefault((term, role), (i, s))
+                    decl = 1 if DECLARATION.search(code) else 0
+                    if (term, role) not in first or decl < first[(term, role)][2]:
+                        first[(term, role)] = (i, s, decl)
                     hits.setdefault((term, role), []).append(i)
         profiles = file_profiles(vocab, rows, hits) if place == "main" else {}
-        for key, (i, s) in first.items():
+        for key, (i, s, decl) in first.items():
             c = found[key]
             entries = profiles.get(key[0])
             if entries is not None and key[1] in ("reads", "writes"):
                 c.setdefault("profile", set()).update(entries)
             # Lower is better: main code first, then (for a profiled format) a file whose code
-            # holds profile entries, so the evidence line sits next to the names.
-            r = (PRIORITY[place], 0 if entries or key[0] not in vocab.profiles else 1)
+            # holds profile entries, so the evidence line sits next to the names, then a call
+            # rather than a definition or an import.
+            r = (PRIORITY[place], 0 if entries or key[0] not in vocab.profiles else 1, decl)
             if key not in rank or r < rank[key]:
                 rank[key] = r
                 c.update(evidence=s[:180], file=rel, line=i, where=place)

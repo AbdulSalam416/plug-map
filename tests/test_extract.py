@@ -186,6 +186,18 @@ class MultiLanguageTest(unittest.TestCase):
 
 
 
+class EvidenceTest(unittest.TestCase):
+    def test_a_call_is_better_evidence_than_a_definition_or_an_import(self):
+        by = claims_for({"pkg/a.py": "def from_mpc(path):\n    return 1\n",
+                         "pkg/b.py": "def read_csv(f):\n    return pd.read_csv(f)\n",
+                         "src/r.rs": "use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;\n"
+                                     "let r = ParquetRecordBatchReaderBuilder::try_new(bytes)?;\n"})
+        self.assertEqual((by[("csv", "reads")]["file"], by[("csv", "reads")]["line"]), ("pkg/b.py", 2))
+        self.assertEqual(by[("parquet", "reads")]["line"], 2)
+        self.assertEqual(by[("matpower", "reads")]["evidence"], "def from_mpc(path):",
+                         "a definition is still evidence when there is no call")
+
+
 class ProfileScopeTest(unittest.TestCase):
     def test_names_go_to_the_format_of_the_nearest_call_and_evidence_follows_them(self):
         by = claims_for({

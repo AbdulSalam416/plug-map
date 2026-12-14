@@ -44,7 +44,7 @@ One JSON object per line, one claim each. Example:
 
 To link to the evidence on GitHub: `{repo}/blob/{commit}/{file}#L{line}`. On GitLab: `{repo}/-/blob/{commit}/{file}#L{line}`.
 
-Code claims are deduplicated per (term, role): one row with a `count` and the best evidence: the first match in main code, else in examples, else in tests. A claim with `where` other than `main` was found only in tests or examples. The site shows it but doesn't count it as a read/write direction, because a test that writes a fixture file says little about what the tool itself writes. Comments and docstrings are not scanned. Dependency claims are one per (term, dependency). README claims are one per term.
+Code claims are deduplicated per (term, role): one row with a `count` and the best evidence: the first match in main code, else in examples, else in tests, taking a call over a line that defines or imports the function (`def read_csv(`, `use parquet::…`), which still counts. A claim with `where` other than `main` was found only in tests or examples. The site shows it but doesn't count it as a read/write direction, because a test that writes a fixture file says little about what the tool itself writes. Comments and docstrings are not scanned. Dependency claims are one per (term, dependency). README claims are one per term.
 
 ## `data/tools/<slug>.json`
 

@@ -57,6 +57,16 @@
       "schema": "schema/catalog_counts.schema.json"
     },
     {
+      "name": "changes-2027-01-01",
+      "title": "Changes in the re-map of 2027-01-01",
+      "description": "What changed per tool between the previous snapshot and this one (named after the read date; a re-extraction from the same commits adds `.extracted-<date>`).",
+      "path": "data/changes/2027-01-01.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "schema": "schema/changes.schema.json"
+    },
+    {
       "name": "claims-energy-storage",
       "title": "Claims: Energy Storage",
       "description": "One claim per line: tool, term, role (reads, writes, speaks, pulls, uses), method (code, dependency, readme) and the evidence, pinned to a commit. The schema applies to each line.",
